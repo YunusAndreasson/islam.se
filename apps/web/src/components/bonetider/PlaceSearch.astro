@@ -1,44 +1,40 @@
 ---
-import JsonScript from "../JsonScript.astro";
 import SearchInput from "../finder/SearchInput.astro";
 import SectionLink from "../SectionLink.astro";
 import LocationButton from "../finder/LocationButton.astro";
-import { placesByCounty } from "../../lib/bonetider/places-index";
-const entries = placesByCounty().flatMap(g => g.places.map(p => ({name: p.name, county: g.county, href: `/bonetider/${p.slug}/`})));
 ---
 
 <search class="place-search" id="place-search" aria-label="Hitta bönetider">
 	<label class="sr-only" for="place-query">Sök ort</label>
 	<div class="place-controls">
 		<SearchInput id="place-query" placeholder="Sök ort" controls="place-results" />
-		<LocationButton class="bf-geo place-geo" aria-describedby="place-location-status">Använd min plats</LocationButton>
+		<LocationButton class="bf-geo place-geo" aria-describedby="place-location-status">Min plats</LocationButton>
 	</div>
 	<SectionLink class="place-directory" href="/bonetider/orter/">Alla orter</SectionLink>
 	<p id="place-location-status" class="place-status" role="status"></p>
 	<p class="place-status" id="place-result-status" role="status"></p>
 	<ul id="place-results" hidden aria-label="Orter som matchar"></ul>
-	<JsonScript id="place-search-data" data={entries} />
 </search>
 
 <style>
 	/* Alone on its line: the full touch target, not a section link's 24px. */
 	.place-directory { padding-block: .65rem; margin-block: 0; }
 	.place-search { margin-block: var(--space-unit) var(--space-half); }
-	.place-controls { display: flex; flex-wrap: wrap; gap: var(--space-control); }
+
 	.place-help, .place-status { color: var(--color-muted); font-size: var(--step--2); margin: 0.5rem 0 0; }
 	.place-status:empty { margin: 0; }
 	/* Results are native links: Tab, Enter, opening in a new tab, and link previews all work. */
 	#place-results { margin: 0.75rem 0 0; padding: 0; border: var(--border-row); border-radius: var(--radius-sm); }
-	#place-results :global(li + li) { border-top: var(--border-row); }
-	#place-results :global(a) { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: var(--tap-target); padding: 0.7rem 1rem; text-decoration: none; font-family: var(--font-heading); }
+	#place-results :global(li + li) { border-block-start: var(--border-row); }
+	#place-results :global(a) { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-block-size: var(--tap-target); padding: 0.7rem 1rem; text-decoration: none; font-family: var(--font-heading); }
 	#place-results :global(a:hover), #place-results :global(a:focus-visible) { background: var(--wash-hover); }
 	#place-results :global(span) { color: var(--color-muted); font-size: var(--step--2); text-align: end; }
-	@media (width <= 30rem) { .place-geo { width: 100%; } }
+	@media (width <= 36rem) { .place-controls :global(.finder-input) { flex-basis: 9rem; } }
 </style>
 
 <script>
 	import { createPlaceSearch } from "../../lib/bonetider/place-search";
-	import { readJsonScript } from "../../lib/json-script";
+
 	import { onPage } from "../../scripts/page";
 
 	onPage((signal) => {
@@ -46,10 +42,34 @@ const entries = placesByCounty().flatMap(g => g.places.map(p => ({name: p.name, 
 		const results = document.querySelector<HTMLUListElement>("#place-results");
 		const status = document.querySelector<HTMLElement>("#place-result-status");
 		if (!input || !results || !status) return;
-		const search = createPlaceSearch(readJsonScript(document.querySelector("#place-search-data"), []));
+		// Defer fetching and normalizing the directory until focus or a restored query.
+		let search: ReturnType<typeof createPlaceSearch> | undefined;
+		let loading = false;
+		const prepare = async () => {
+			if (loading || search) return;
+			loading = true;
+			try {
+				const response = await fetch("/data/orter.json", { signal });
+				if (!response.ok) throw new Error();
+				const rows: [string, string, string][] = await response.json();
+				if (signal.aborted) return;
+				search = createPlaceSearch(rows.map(([name, county, href]) => ({ name, county, href })));
+				render();
+			} catch {
+				if (!signal.aborted && input.value.trim()) status.textContent = "Sökningen är inte tillgänglig. Välj Alla orter.";
+			} finally {
+				loading = false;
+			}
+		};
+		input.addEventListener("focus", prepare, { once: true, signal });
 		const render = () => {
 			const query = input.value.trim();
-			const matches = search(query);
+			if (query && !search) {
+				status.textContent = "Söker …";
+				void prepare();
+				return;
+			}
+			const matches = search?.(query) ?? [];
 			const shown = matches.slice(0, 8);
 			results.replaceChildren(...shown.map((place) => {
 				const li = document.createElement("li");

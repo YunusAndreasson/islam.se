@@ -21,12 +21,10 @@ import {
   type PrayerSlotKey,
 } from './settings/types';
 import { isValidLatLng } from './coordinates';
+import { solarParams } from './solar/sun';
 import { getDisplayZone } from './zone-time';
 
-export interface LatLng {
-  latitude: number;
-  longitude: number;
-}
+export type LatLng = Pick<Coordinates, 'latitude' | 'longitude'>;
 
 /** Each preset key → its adhan factory. Drives both compute and the settings UI. */
 const METHOD_FACTORY: Record<CalculationMethodKey, () => CalculationParameters> = {
@@ -110,7 +108,79 @@ export function computePrayerTimes(
     : new Coordinates(Number.NaN, Number.NaN);
   const params = buildParams(settings, c);
   if (!valid) params.polarCircleResolution = PolarCircleResolution.Unresolved;
-  return enforceChronologicalOrder(new PrayerTimes(c, date, params));
+  const times = enforceChronologicalOrder(new PrayerTimes(c, date, params));
+  if (valid) repairAsr(times, coords, date, settings);
+  return times;
+}
+
+/** Below this noon altitude the sun casts no shadow the ʿAṣr rule can measure. */
+const ASR_MIN_NOON_ALT_DEG = 1;
+/** The latitude ʿAṣr is taken from must clear the horizon comfortably at noon. */
+const ASR_SOURCE_NOON_ALT_DEG = 3;
+/** The same step adhan's Aqrab al-Balad resolver walks toward the equator. */
+const ASR_LATITUDE_STEP = 0.5;
+const ASR_MAX_STEPS = 60;
+
+const noonAltitude = (latitude: number, day: Date) =>
+  90 - Math.abs(latitude - (solarParams(day).declRad * 180) / Math.PI);
+
+const asrInOrder = ({ dhuhr, asr, maghrib }: PrayerTimes) => dhuhr < asr && asr < maghrib;
+
+function roundToMinute(ms: number, rounding: PrayerSettings['rounding']): Date {
+  if (rounding === 'none') return new Date(ms);
+  const minutes = ms / 60_000;
+  return new Date((rounding === 'up' ? Math.ceil(minutes) : Math.round(minutes)) * 60_000);
+}
+
+/**
+ * ʿAṣr in the weeks around the polar night, by the rule islam.se uses (the owner's decision,
+ * 2026-12-25; keep this and apps/web/src/lib/bonetider/prayer-times.ts the same).
+ *
+ * With the noon sun within about a degree of the horizon there is no shadow to measure, and the
+ * search either wanders off or lands on a time that means nothing. ʿAṣr is then estimated the way
+ * the polar night already is (Aqrab al-Balad): from the nearest latitude toward the equator where
+ * the noon sun clears the horizon. What is taken over is ʿAṣr's PLACE in that afternoon, as a
+ * fraction of the time from Ẓuhr to Maghrib, so it always falls inside the reader's own.
+ *
+ * A day without a Maghrib is left alone: there is no afternoon to divide.
+ */
+function repairAsr(times: PrayerTimes, coords: LatLng, day: Date, settings: PrayerSettings): void {
+  const dhuhr = times.dhuhr.getTime();
+  const maghrib = times.maghrib.getTime();
+  if (!(dhuhr < maghrib)) return;
+  if (asrInOrder(times) && noonAltitude(coords.latitude, day) >= ASR_MIN_NOON_ALT_DEG) return;
+  const toward = coords.latitude >= 0 ? -1 : 1;
+  for (let step = 1; step <= ASR_MAX_STEPS; step++) {
+    const latitude = coords.latitude + toward * step * ASR_LATITUDE_STEP;
+    if (noonAltitude(latitude, day) < ASR_SOURCE_NOON_ALT_DEG) continue;
+    const source = new Coordinates(latitude, coords.longitude);
+    const ref = new PrayerTimes(source, day, buildParams(settings, source));
+    if (!asrInOrder(ref)) continue;
+    const fraction =
+      (ref.asr.getTime() - ref.dhuhr.getTime()) / (ref.maghrib.getTime() - ref.dhuhr.getTime());
+    times.asr = roundToMinute(dhuhr + fraction * (maghrib - dhuhr), settings.rounding);
+    return;
+  }
+}
+
+/**
+ * {@link computePrayerTimes} for the map's prayer lines, which keep one time the schedule leaves
+ * out: ʿAṣr on a day without a night.
+ *
+ * With neither Maghrib nor ʿIshāʾ there is nothing to bound the search for ʿAṣr, and the schedule
+ * prints a gap. The search itself is sound there: under the midnight sun the shadow reaches its
+ * length in the afternoon as it does farther south, and a line that stopped at the boundary said
+ * the opposite. The dark half of the year is the caller's to leave out (see field.ts).
+ */
+export function computeLineTimes(coords: LatLng, date: Date, settings: PrayerSettings): PrayerTimes {
+  const c = new Coordinates(coords.latitude, coords.longitude);
+  const raw = new PrayerTimes(c, date, buildParams(settings, c));
+  const { asr } = raw;
+  const times = enforceChronologicalOrder(raw);
+  const wait = asr.getTime() - times.dhuhr.getTime();
+  if (Number.isNaN(times.maghrib.getTime()) && Number.isNaN(times.isha.getTime()) &&
+      wait > 0 && wait < 43_200_000) times.asr = asr;
+  return times;
 }
 
 /**
@@ -136,6 +206,8 @@ export function computePrayerTimes(
  *    minutes past Sunrise right at the edge of the rule's own validity (see
  *    `polar-boundary.test.ts`, which pins the map's midnight-sun line to exactly where adhan's
  *    raw Sunrise goes NaN). It is checked against Sunrise and never the other way round.
+ *    By the printed minute: the rule leaves Fajr some milliseconds past a whole minute that
+ *    Sunrise stands on exactly, and that is the same time, not a contradiction.
  *  • **ʿAṣr** is the one slot found by a SHADOW-RATIO search, and in polar winter the sun never
  *    climbs enough for the ratio to occur, so the search falls through and wanders.
  *  • **ʿIshāʾ** rides the twilight rule like Fajr, so Maghrib bounds it, not the reverse.
@@ -156,7 +228,8 @@ export function computePrayerTimes(
  *
  * ʿAṣr's upper bound is Maghrib, falling back to ʿIshāʾ when the day has no computable sunset.
  * With neither there is no night for ʿAṣr to precede, nothing to bound the search, and the
- * honest answer is the same gap the polar slots already show.
+ * honest answer is the same gap the polar slots already show. Where the day has a Maghrib, the
+ * schedule then fills an ʿAṣr left out here by estimate (see repairAsr); the map's lines do not.
  */
 function enforceChronologicalOrder(times: PrayerTimes): PrayerTimes {
   const blank = (key: PrayerSlotKey): number => {
@@ -179,7 +252,8 @@ function enforceChronologicalOrder(times: PrayerTimes): PrayerTimes {
   if (Number.isNaN(sunrise) || sunrise > dhuhr) sunrise = blank('sunrise');
   const dawnBound = Number.isNaN(sunrise) ? dhuhr : sunrise;
   const fajr = times.fajr.getTime();
-  if (Number.isNaN(fajr) || fajr > dawnBound) blank('fajr');
+  if (Number.isNaN(fajr) || Math.floor(fajr / 60_000) > Math.floor(dawnBound / 60_000)) blank('fajr');
+  else if (fajr > dawnBound) times.fajr = new Date(dawnBound);
 
   // Evening: Maghrib after Ẓuhr, then ʿIshāʾ after Maghrib — or, with no sunset, after Ẓuhr.
   let maghrib = times.maghrib.getTime();
@@ -224,6 +298,7 @@ export type PrayerKey = PrayerSlotKey;
  */
 export function nextPrayerKeyAt(times: PrayerTimes, now: number): PrayerKey | null {
   for (const key of PRAYER_ORDER) {
+    if (key === 'sunrise') continue;
     const at = times[key].getTime();
     if (Number.isFinite(at) && at >= now) return key;
   }
@@ -238,35 +313,30 @@ export interface NextPrayer {
    *  `tomorrow` because "tomorrow" is actively wrong once the user can view other days: past
    *  ʿIshāʾ on a day three ahead, this is the day FOUR ahead. */
   nextDay: boolean;
+  /** The slot was calculated for the previous calendar date. */
+  previousDay?: true;
 }
 
-/**
- * The prayer the dock counts down to: the first of the viewed day's slots at or after `now`,
- * falling back to the NEXT day's Fajr once the day's own ʿIshāʾ has passed. Null when neither
- * exists, which the dock renders as its empty copy ("Inga fler böner …").
- *
- * `nextDayFajr` is passed in rather than computed here because the caller memoises it per
- * (day, place, settings) — `next` re-runs on every 30 s tick, and computing a whole adhan day
- * each tick all evening for a value that only changes at midnight was waste.
- *
- * THE FALLBACK IS RANGE-CHECKED, and that is not defensive padding. "The next day's Fajr" is
- * not automatically in the future: under the middle-of-the-night rule Fajr sits at the middle
- * of the night, and far enough north around the equinox that lands just BEFORE midnight —
- * swept over 2026, the Fajr belonging to 28 March at Treriksröset falls at 23:59 on the 27th.
- * Handed onward unchecked it is a negative countdown, and the dock renders anything ≤ 0 as
- * "nu": the hero would sit on "Fajr 23:59 · nu" at an instant when nothing is due and stay
- * there. `nextPrayerKeyAt` cannot produce that — it filters on `at >= now` — so this fallback
- * was the one path into the dock that skipped the check.
- */
+/** Earliest obligatory occurrence across the viewed date and its neighbours.
+ * Previous Isha can fall after midnight and northern Fajr before it. Older callers
+ * that only have the following Fajr can still pass its epoch. */
 export function selectNextPrayer(
   times: PrayerTimes,
-  nextDayFajr: number | null,
+  nextDay: number | PrayerTimes | null,
   now: number,
+  previousTimes?: PrayerTimes,
 ): NextPrayer | null {
-  const key = nextPrayerKeyAt(times, now);
-  if (key) return { key, at: times[key].getTime(), nextDay: false };
-  if (nextDayFajr == null || !Number.isFinite(nextDayFajr) || nextDayFajr < now) return null;
-  return { key: 'fajr', at: nextDayFajr, nextDay: true };
+  let best: NextPrayer | null = null;
+  for (const [day, offset] of [[previousTimes, -1], [times, 0], [nextDay, 1]] as const) {
+    if (day == null) continue;
+    const key = typeof day === 'number' ? 'fajr' : nextPrayerKeyAt(day, now);
+    if (!key) continue;
+    const at = typeof day === 'number' ? day : day[key].getTime();
+    if (Number.isFinite(at) && at >= now && (!best || at < best.at)) {
+      best = { key, at, nextDay: offset === 1, ...(offset === -1 && { previousDay: true }) };
+    }
+  }
+  return best;
 }
 
 // Prayer names in academic Arabic transliteration (DIN 31635 / ALA-LC style):

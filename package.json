@@ -30,22 +30,23 @@
 		"pdf": "pnpm books",
 		"rattelser": "pnpm --filter @islam-se/web run rattelser",
 		"ai-barometern": "pnpm --filter @islam-se/web run ai-barometern",
-		"ship": "pnpm build && pnpm books && cd apps/web && node scripts/assert-full-build.mjs && node scripts/assert-page-budgets.mjs && wrangler pages deploy dist --project-name islam-se --branch master --commit-dirty=true && npx tsx scripts/indexnow.ts",
+		"ship": "node scripts/assert-ship-on-master.mjs && pnpm build && pnpm books && cd apps/web && node scripts/assert-full-build.mjs && node scripts/assert-page-budgets.mjs && wrangler pages deploy dist --project-name islam-se --branch master --commit-dirty=true && npx tsx scripts/indexnow.ts",
+		"ship:weather": "cd scripts/weather && pnpm --ignore-workspace install --frozen-lockfile && node check.mjs && pnpm --ignore-workspace exec cf deploy",
 		"ship:mailer": "cd apps/web/workers/rattelse-mailer && wrangler deploy",
 		"deploy": "pnpm ship",
-		"test:checkers": "python3 scripts/check-quran-quotes.py --self-test && python3 scripts/check-book-passages.py --self-test && python3 scripts/check-house-style.py --self-test && python3 scripts/check-chart-sources.py --self-test && python3 scripts/check-chrome-copy.py --self-test",
+		"test:checkers": "python3 scripts/check-quran-quotes.py --self-test && python3 scripts/check-book-passages.py --self-test && python3 scripts/check-house-style.py --self-test && python3 scripts/check-chart-sources.py --self-test && python3 scripts/check-chrome-copy.py --self-test && python3 scripts/redaktion/publish.py --self-test",
 		"deps:update": "bash update-deps.sh",
 		"typecheck:web": "pnpm --filter @islam-se/web run check",
 		"books": "pnpm --filter @islam-se/web run books"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.5",
-		"@types/node": "^26.6.6",
-		"knip": "^6.44.1",
-		"markdownlint-cli2": "^0.24.0",
-		"typescript": "^7.0.2",
-		"vitest": "^5.1.0",
-		"wrangler": "^4.158.0"
+		"@biomejs/biome": "^2.6.12",
+		"@types/node": "^26.6.12",
+		"knip": "^6.58.0",
+		"markdownlint-cli2": "^0.25.0",
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2",
+		"wrangler": "^4.177.0"
 	},
 	"packageManager": "pnpm@11.1.3+sha512.c85357fe17ca12dd23dd7071822666dfd7e3cb76fe214e3370b5ea2fb34f2a231185509b63e717f3cd0acb38dd3f8d82bcd5e8172400ae678b70ea4fbed0896d"
 }

@@ -1,71 +1,72 @@
 ---
 title: "Vintergatan vi släckte"
 publishedAt: "2025-07-27T12:00:00.000Z"
-wordCount: 1236
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 859
 qualityScore: 8.9
-description: "En tredjedel av mänskligheten har aldrig sett Vintergatan. Siffran är ny – den kommer ur en internationell kartläggning av konstgjort nattljus publicerad i *Science Advances* 2016. I Europa lever nittio procent under himlar så genomlysta att stjärnhimlen krympt till ett fåtal punkter."
+description: "Sex av tio européer kan inte längre se Vintergatan där de bor. Det har också gjort en av Koranens bilder svårare att förstå: ett mörker så tätt att den som håller upp handen knappt ser den."
 category: "Skapelsen"
+imageAlt: "En äldre man i mössa och tjock jacka står vid ett teleskop på ett fält om natten. Hela horisonten lyser orange av en stad, och bara några få stjärnor syns."
+imageCaption: "Fyra stjärnor och en stad vid horisonten."
 ---
-En tredjedel av mänskligheten har aldrig sett Vintergatan. Siffran är ny – den kommer ur en internationell kartläggning av konstgjort nattljus publicerad i *Science Advances* 2016.[^1] I Europa lever nittio procent under himlar så genomlysta att stjärnhimlen krympt till ett fåtal punkter. Sverige, Norge och norra Skottland tillhör de sista europeiska regioner där Vintergatan överhuvudtaget kan urskiljas.
+När forskare 2016 kartlade hur konstgjort ljus lyser upp natthimlen fann de att mer än en tredjedel av jordens befolkning bor där Vintergatan inte längre syns. I Europa gäller det sex av tio invånare.[^1]
 
 ```chart
 type: bars
 unit: procent
 source: Falchi et al., "The New World Atlas of Artificial Night Sky Brightness", Science Advances 2:6, 2016
-note: Andelen som lever under en himmel där Vintergatan inte längre går att urskilja.
+note: Uppskattad andel av befolkningen som inte kan se Vintergatan där den bor. Siffrorna är avrundade.
 emphasis: Europa
 data:
-  Europa: 90
-  Världen: 33
+  Europa: 60
+  Nordamerika: 80
 ```
 
-Under nästan hela den mänskliga historien såg varje människa Vintergatan varje klar natt. Nomaden styrde efter den, bonden sådde efter den, diktaren och teologen tydde den. Att vi gjort den osynlig är det tystaste av alla civilisationsexperiment. Inget beslut fattades. Inget larm ljöd. Vi tände en gatlampa i taget, och en natt var himlen tom.
+Skenet från en större stad når långt ut över landsbygden och ligger kvar som en blek rand över horisonten när de sista husen för länge sedan har försvunnit ur backspegeln. Den som vill se de stjärnor som finns ovanför hans eget tak måste resa någon annanstans.
 
-Frågan är inte estetisk. Vintergatan var aldrig bara vacker – den var en erfarenhet, en kroppslig påminnelse om att det synliga har en gräns. Det vi förlorade var vad mörkret möjliggjorde.
+Förlusten brukar beskrivas som ett bekymmer för astronomer och nattdjur. Den har också gjort en av Koranens bilder svårare att förstå.
 
 ## Mörkerversen
 
-Koranens mest kommenterade vers – ljusversen – gestaltar det gudomliga ljuset i en stegvis förtätad bild: en lykta i en nisch, en lampa inuti glas som skimrar som en stjärna, tänd med olja som nästan lyser av sig själv. *Nūrun ʿalā nūr* – ljus på ljus.[^2]
+Ljusversen hör till de mest kommenterade i Koranen. Guds ljus liknas där vid en lampa i en nisch, inuti ett glas som skimrar som en stjärna, och oljan är så klar att den nästan lyser innan elden har rört vid den. *Nūrun ʿalā nūr*, heter det till sist: ljus på ljus.[^2]
 
-Fem verser senare, i samma sura, kommer dess tvilling:
+Fem verser längre fram i samma sura kommer motbilden:
 
-> Eller som mörker i ett bråddjupt hav som täcks av vågor ovanpå vågor med mörka molnmassor ovanför sig – mörker; det ena över det andra. Sträcker han ut sin hand kan han nästan inte se den.[^3]
+> [Vad de har gjort] kan också liknas vid det djupa mörkret i ett bottenlöst hav, ytterligare förmörkat av vågorna som svallar över varandra och molnmassorna ovanför; skikt på skikt av mörker [så tätt att den som] håller upp sin hand knappt kan se den.[^3]
 
-Ljusversen bygger uppåt: skikt på skikt av ljus, lampa i glas i nisch, och ytterst en olja som nästan lyser av sig själv. Mörkerversen bygger nedåt: skikt på skikt av mörker, vågor under vågor under moln, och ytterst en hand som försvinner. De kan inte skiljas åt. Den ena beskriver hur upplysning byggs; den andra beskriver hur det känns när den helt saknas. Den som bara läser ljusversen missar hälften av teologin. Ljus utan mörker är inte uppenbarelse – det är belysning.
+Den ena versen är den andra vänd ut och in. Runt lågan finns glaset och runt glaset nischen. Över havets vågor ligger nya vågor och över dem moln. Längst in, där lampan skulle ha brunnit, håller någon upp en hand och kan knappt se den. "Nej", slutar versen, "den [vars mörker] Gud inte lyser upp med [Sitt] ljus finner aldrig ljus!"
 
-Och mörkerversen ställer ett krav på sin läsare. Den tilltalar människor som *vet* hur det känns – som har stått i mörker så djupt att den egna handen försvinner. Koranen uppenbarades för en ökenbefolkning som kände natten med hela kroppen; versen kräver inte förklaring, den kräver igenkänning. I en värld utan verklig natt riktar sig versen till ett minne vi inte längre äger. Förståndet kan fortfarande tolka den. Kroppen kan inte bekräfta den. Och Koranen talar sällan enbart till förståndet.
+De som först hörde versen visste vad den talade om. I Hijaz på 600-talet var en molnig natt utan måne mörk på riktigt, och de flesta hade någon gång fått leta sig fram med händerna. En läsare i dagens Malmö kan slå upp varje ord och ändå sakna det som bilden är gjord av.
 
-Hjalmar Söderberg lät doktor Glas formulera den kosmiska bakgrunden:
+Vad natten är, sedd utifrån, säger Hjalmar Söderbergs doktor Glas:
 
 > Det är den smala koniska skuggan af vår lilla planet. En liten spetsig kägla af mörker midt i ett haf af ljus.[^4]
 
-Ljuset härskar i universum. Mörkret är undantaget – en tunn skuggkägla kastad av en liten planet i ett ofantligt hav av strålning. Allt som natthimlen visar oss visar den oss *inifrån* den smala skuggan. Utanför den finns bara bländning. Tar vi bort undantaget förlorar ljuset sin läsbarhet – precis som ett öga utan ögonlock upphör att se, inte för att det saknar ljus, utan för att det aldrig kan stänga ute det.
+I doktorns rymd är det alltså ljuset som är det vanliga och mörkret som är undantaget. Ändå är det inifrån den lilla käglan som människan har sett allt hon har sett av stjärnorna. På dagsidan bländas hon av den närmaste av dem.
 
-## Seende kräver mörker
+## Ett råd om ögonen
 
-Det moderna antagandet löper rakt: mer ljus, mer kunskap, mer frihet. Vi belyser allt vi kan. Men den islamiska traditionen pekar åt ett annat håll: mot ett seende som förutsätter att det yttre ljuset dämpas för att det inre ska vakna.
+Ett litet stycke före ljusversen, i samma sura, uppmanas de troende att sänka blicken.[^5] Ibn Qayyim (1292–1350) trodde inte att det var en slump. I *Rawḍat al-Muḥibbīn* räknar han upp vad den vinner som låter bli att stirra på det förbjudna, och en av vinsterna är att hjärtat blir ljusare. Det är säkert därför, skriver han med det sedvanliga förbehållet att Gud vet bäst, som ljusversen kommer just där den kommer.[^6]
 
-Ibn Qayyim (1292–1350) kallar den andliga urskillningsförmågan – *firāsah* – en frukt av hjärtats ljus. Men hjärtats ljus stärks av att *sänka* den yttre blicken. I *Rawḍat al-Muḥibbīn* tydliggör han sambandet: den som matar ögat med ständiga bilder fördunklar det inre seendet; den som drar undan det yttre skärper det inre.[^5] Inte *trots* att det yttre ögat dämpas – *därför att* det dämpas.
+Hjärtat liknar han vid en polerad spegel. Så länge den är blank syns tingen i den som de är, och därav kommer *firāsah*, förmågan att urskilja vad som är sant. Varje blick som får löpa fritt är som en andedräkt på glaset.[^6]
 
-I *Ighāthat al-Lahfān* namnger han hjärtesoten: den som förlorat sin *baṣīrah* – sin inre syn – har gjort det genom att aldrig låta ögat vila.[^6] Det var ljuset som utmattade det. Frågan gäller synens villkor: den yttre och den inre blicken delar en gemensam resurs, och vad den ena förbrukar saknar den andra. I *al-Wābil al-Ṣayyib* visar han hur hjärtats ljus föds ur samverkan mellan uppenbarelse och *fiṭrah* – den medfödda mottaglighet varje människa bär.[^7] Men fiṭrah formas i stillhet, inte i brus. Utan mörker har uppenbarelsens ljus ingenting att fästa vid.
+Ibn Qayyim skriver om begär och inte om belysning. Men hans iakttagelse att ögat kan se sig blint gäller fler sorters bilder än dem han hade i tankarna. I *Ighāthat al-Lahfān* räknas förlusten av den inre synen, *baṣīrah*, till hjärtats sjukdomar.[^7] I *al-Wābil al-Ṣayyib* föds hjärtats ljus när uppenbarelsen möter den mottaglighet som varje människa är skapad med, *fiṭrah*.[^8] Det tycks vara fullt möjligt att bära på den mottagligheten och aldrig få tillfälle att använda den. "Själen är alltjämt vaken och hjärtat vet fortfarande – men avbrotten är många", skrev Ibn al-Jawzī (d. 1201),[^9] i ett Bagdad utan vare sig reklamskyltar eller telefoner.
 
-Ibn al-Jawzī (d. 1201) fångade villkoret i en enda mening: "Själen är alltjämt vaken och hjärtat vet fortfarande – men avbrotten är många."[^8] Avbrotten: ljus som aldrig släcks, bilder som aldrig upphör, ögat som aldrig vilar.
+## Dagen dras av
 
-Islam behandlar det fysiska mörkret som heligt villkor – i gudstjänsten, inte enbart i bildspråket. Profeten ﷺ pekade ut nattbönen som den förnämsta frivilliga bönen: "den bästa bönen efter de föreskrivna är nattens bön."[^9] Den hålls i nattens sista tredjedel, mörkrets djupaste timmar. Koranen förlägger sin egen uppenbarelses höjdpunkt i samma mörker: "Ödesbestämmelsens natt är bättre än tusen månader."[^10] Inte prövningens mörker – mottaglighetens. I mörkret upphör sinnenas herravälde. Hjärtat ser klarare ju mindre ögat tävlar.
+Mörkret har också sin plats i gudstjänsten. "[D]en bästa bönen efter de föreskrivna är nattens bön", sade Profeten ﷺ,[^10] och den bes helst under nattens sista tredjedel. Till en natt förlägger Koranen dessutom sin egen början: "Allmaktens Natt är mera värd än tusen månader."[^11]
 
-Koranen ger natten en tyngd ingen annan företeelse bär:
+Natten räknas till Guds tecken:
 
-> Ett tecken för dem är natten; Vi drar undan dagen ur den och då sveps de i mörker.[^11]
+> Också i natten har de ett tecken; Vi klär av den dagen – och de sveps i mörker.[^12]
 
-Verbet avslöjar ordningen. Dagen *dras undan*. Natten läggs inte till – den är vad som kvarstår när det yttre skiktet avlägsnats. Dag är överdraget. Natt är underlaget. Den som aldrig upplevt verkligt mörker uppfattar natten som brist, ett tomrum mellan två dagsljus. Koranen vänder rangordningen: natten är det *tecken* som framträder först när störningen upphör.
+"Klär av" är rätt tänkt av översättaren, men arabiskan är råare. Verbet *salakha* används om att dra skinnet av ett slaktat djur. Dagen är huden, och natten finns där hela tiden under den.
 
-Tecknet försvinner. Natthimlen över Europa är redan hundra till tusen gånger ljusare än för tvåhundra år sedan.[^12] Under ett enda sekel har mörkret gått från livsbetingelse till kuriositet – åttio procent av svenskarna bor numera i städer, och mörkret över tallmon och tjärnen tillhör sommarstugan, inte vardagen. Varje förlorad grad av mörker är en förlorad grad av läsbarhet: inte bara av stjärnor, utan av den erfarenhet som mörkerversen förutsätter. Ljusversen förblir begriplig – den handlar om värme och glans, och vi har gott om båda. Men mörkerversen kräver en kropp som stått i mörker och känt sin hjälplöshet. Den erfarenheten håller vi på att utrota.
+Numera lossnar huden inte riktigt. Natthimlen över Europa är hundra till tusen gånger ljusare än för tvåhundra år sedan,[^13] och mörkret över tallmon och tjärnen hör för de flesta svenskar till sommarstugan. Ljusversen klarar sig ändå, för lampor och glas har vi gott om. Mörkerversen är det värre med. Den förutsätter att läsaren någon gång har hållit upp handen och inte sett den.
 
-Ralph Waldo Emerson ställde 1836 en fråga som då var retorisk: om stjärnorna bara visade sig en enda natt på tusen år – hur skulle inte människor tro och tillbe och i generationer bevara minnet av den gudsstad som uppenbarats för dem?[^13]
+År 1836 föreställde sig Ralph Waldo Emerson att stjärnorna bara visade sig en enda natt på tusen år. Hur skulle människorna då inte tro och tillbe, frågade han, och i generationer bevara minnet av den gudsstad som hade uppenbarats för dem?[^14] Det var ett tankeexperiment. I verkligheten kom stjärnorna varje kväll, och ingen gjorde något väsen av det.
 
-Frågan är inte längre retorisk. Vi har besvarat den med gatulyktor, reklamskyltar, köpcentrens nattliga dagrar. Vintergatan försvann inte. Vi slutade kunna se den.
-
-Ibn Qayyim visste att hjärtats förblindning föds ur oupphörlig stimulans – ur ljusets ständiga krav på ögat. Mörkret var inte ljusets fiende. Det var dess villkor. Emerson frågade vad som skulle hända om stjärnorna visade sig en enda natt. Vi svarade genom att släcka dem.
+De kommer fortfarande varje kväll. Vintergatan går upp över Europa också i natt, och sex av tio som bor där kan inte se den.
 
 ---
 
@@ -73,12 +74,13 @@ Ibn Qayyim visste att hjärtats förblindning föds ur oupphörlig stimulans –
 [^2]: Koranen, al-Nūr 24:35.
 [^3]: Koranen, al-Nūr 24:40.
 [^4]: Hjalmar Söderberg, *Doktor Glas* (1905).
-[^5]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn* (De älskandes trädgård), kap. om blickens sänkning.
-[^6]: Ibn Qayyim al-Jawziyyah, *Ighāthat al-Lahfān min Maṣāʾid al-Shayṭān*, kap. om hjärtats sjukdomar.
-[^7]: Ibn Qayyim al-Jawziyyah, *al-Wābil al-Ṣayyib* (Det välgörande regnet), kap. om hjärtats ljus.
-[^8]: Ibn al-Jawzī, *Ṣayd al-Khāṭir* (Tankens fångst).
-[^9]: Ḥadīth i *Ṣaḥīḥ Muslim*, Kitāb Ṣalāt al-Musāfirīn.
-[^10]: Koranen, al-Qadr 97:3.
-[^11]: Koranen, Yā Sīn 36:37.
-[^12]: "Utrotningshotat nattmörker", *Forskning & Framsteg* 4/2016.
-[^13]: Ralph Waldo Emerson, *Nature* (1836), kap. 1.
+[^5]: Koranen, al-Nūr 24:30–31.
+[^6]: Ibn Qayyim al-Jawziyya, *Rawḍat al-Muḥibbīn* (De älskandes trädgård), kapitlet om blickens sänkning (1:101).
+[^7]: Ibn Qayyim al-Jawziyya, *Ighāthat al-Lahfān min Maṣāʾid al-Shayṭān*, kap. om hjärtats sjukdomar.
+[^8]: Ibn Qayyim al-Jawziyya, *al-Wābil al-Ṣayyib* (Det välgörande regnet), kap. om hjärtats ljus.
+[^9]: Ibn al-Jawzī, *Ṣayd al-Khāṭir* (Tankens fångst).
+[^10]: Ḥadīth i *Ṣaḥīḥ Muslim*, Kitāb Ṣalāt al-Musāfirīn.
+[^11]: Koranen, al-Qadr 97:3.
+[^12]: Koranen, Yā Sīn 36:37. Om verbet *salakha*, "dra av huden", se Lane, *Arabic-English Lexicon*, under *s-l-kh*.
+[^13]: "Utrotningshotat nattmörker", *Forskning & Framsteg* 4/2016.
+[^14]: Ralph Waldo Emerson, *Nature* (1836), kap. 1.

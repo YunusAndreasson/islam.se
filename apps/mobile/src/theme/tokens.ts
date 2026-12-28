@@ -25,6 +25,24 @@ export const radius = {
   round: 999,
 } as const;
 
+/** A card that lies ON a screen's ground, in settings, weather and forms. The cards that
+ *  float over the map are glass, with `radius.xl` and a shadow. */
+export const card = {
+  borderRadius: radius.lg, borderCurve: 'continuous', overflow: 'hidden',
+} as const satisfies ViewStyle;
+
+/** The gutters and foot of a scrolling screen. `page` starts with its own title;
+ *  `subpage` stands under a native header that carries the title. */
+export const page = { paddingHorizontal: space.lg, paddingBottom: space.xxxl + space.lg } as const;
+export const subpage = { ...page, paddingTop: space.sm } as const;
+
+/** How a control answers a finger, or says that it cannot. */
+export const dim = {
+  pressed: { opacity: 0.6 },
+  pressedFill: { opacity: 0.85 },
+  disabled: { opacity: 0.5 },
+} as const;
+
 /**
  * THE MARK'S OWN COLOURS — the blue/gold concentric rings of the islam.se logo.
  * These are the SAME values as `--mark-blue` / `--mark-gold` in
@@ -86,33 +104,58 @@ export const lightPalette = {
   // 2026 refinement: shifted from `#3a4684` toward Prussian/sapphire (H 230°→226°,
   // L 37%→34%) — the May 2026 "refined jewel tone" centre, away from periwinkle.
   accent: '#33437a',
-  accentDeep: '#26315e',
   accentSoft: '#e7e8f1',
+  // Accent ink ON its own tint — the "Nu" / "Standard" chip, the quiet intro button. In
+  // light that is simply `accent` (Lc 78 on the tint). It is a token of its own because in
+  // dark it cannot be: see the dark value.
+  onAccentSoft: '#33437a',
 
   // Highlight — warm brass-gold. The "live right now" emphasis (next prayer, qibla
-  // lock). `highlightText` is the legible brass foreground on light surfaces; `onHighlight`
-  // is the legible text/icon colour on a brass fill.
+  // lock). Three jobs, three values:
+  //   • `highlight` is the GRAPHIC brass (needle, location dot). It never carries text.
+  //   • `highlightText` is the brass that can be READ — as ink on a light surface, and as
+  //     the FILL of the one solid brass surface, the lock pill, with `onHighlight` on it.
+  //   • `highlightSoft` is the tile under "this one, now" (the next prayer's row).
+  //
+  // `highlightSoft` is a LUMINOUS gold wash, not a darker inset, and the next-prayer row is
+  // why. Prayer names sit on it in their own hue (PRAYER_TEXT_COLORS), tuned to clear
+  // 4.5:1 on the dock card with almost nothing to spare — so the old `#f1e7d0`, a step
+  // darker than the card, put five of the six under it at 4.20–4.40:1 on the single row
+  // the reader looks at first. Lifting L 0.930 → 0.957 buys that back (4.58:1 worst), and
+  // raising chroma 0.032 → 0.048 on the same hue (H 87) keeps the tile as distinct from
+  // the card as it was: it now separates by warmth instead of by darkness, which also
+  // holds over the night dock's cool card where a darker tile only read as a smudge.
+  // lib/solar/palette.test.ts measures the names on it across every dock surface.
   highlight: '#b8862f',
-  highlightSoft: '#f1e7d0',
+  highlightSoft: '#fff0cd',
   highlightText: '#805b1f',
   onAccent: '#ffffff', //     text/icon on an indigo fill
-  onHighlight: '#1a1712', //  text/icon on a brass fill
+  // Text/icon on a `highlightText` fill. Warm white on the deep brass, not dark ink on the
+  // graphic brass: dark-on-`highlight` passed WCAG (5.5:1) and measured APCA Lc 43 — a
+  // mid-tone fill is exactly where WCAG 2 over-rates dark text — on the one sentence the
+  // qibla screen exists to say. This pair measures Lc 84 / 6.0:1.
+  onHighlight: '#fffdf8',
 
-  // Slider / track, the switch knob and the dock's grab handle.
+  // `track` is a base line that should recede: the tail of the qibla needle.
   track: 'rgba(26,23,18,0.14)',
   thumb: '#fffdf8', //        switch knob (warm white)
-  handle: 'rgba(26,23,18,0.20)', // dock grab handle
+  // `handle` is the quiet BODY OF A CONTROL that must still be found: the dock's grab
+  // handle and a switch's off track (components/ui/AppSwitch). 0.30, not the 0.20 it was:
+  // at 0.20 it stood 1.5:1 off the card while the dark one stands 2.6:1 off its own, so
+  // the one affordance that says "this card opens" was plain in one theme and a whisper
+  // in the other. 0.30 is the same OKLab lightness step from the card (0.21) as dark's
+  // (0.24).
+  handle: 'rgba(26,23,18,0.30)',
 
-  // The day scrubber IS the mark: a gold disc inside a blue ring, sliding along a
-  // blue trail. This is the one place in the chrome that draws the logo rather than
-  // referencing it, which is why it reaches for `brand` (see that export's note) —
-  // the elapsed trail is brand blue's channels, and the knob is the mark itself.
+  // The day scrubber's knob IS the mark: a gold disc inside a blue ring. This is the one
+  // place in the chrome that draws the logo rather than referencing it, which is why it
+  // reaches for `brand` (see that export's note). The track under it is the day's own sky
+  // (SKY_TRACK_STOPS in lib/solar/palette).
   //
   // Brand gold is 1.75:1 on this light ground and could never carry text, but a knob
   // is not text: the 2 px `scrubberRing` at 7.2:1 is what draws its boundary, and
   // WCAG non-text contrast is satisfied by that boundary, not by the fill. Keep the
   // ring if the fill is ever changed.
-  trackFill: 'rgba(42,85,127,0.40)', // brand.blue.light channels — keep in step
   scrubberKnob: brand.gold.light,
   scrubberRing: brand.blue.light,
 
@@ -182,11 +225,15 @@ export const darkPalette: Palette = {
   // Dark accent mirrors the light token's Prussian shift (green-ward, not just dimmer),
   // so light↔dark sits on one hue axis. Lifted from #94a2dd (Lc 51 → 65) because it is
   // read as TEXT here, not just drawn as an icon — "Återställ", the Om links, the qibla
-  // status line. `accentDeep` is the PRESSED fill under it and keeps the same OKLab-L
-  // press delta (0.082) it always had, so the press still reads as one step down.
+  // status line.
   accent: '#adbcf8',
-  accentDeep: '#90a1e5',
   accentSoft: 'rgba(173,188,248,0.16)',
+  // `accent` on its own tint measured Lc 58 here against light's 78: the tint lifts the
+  // ground toward the very colour the text is, and no alpha fixes it (Lc 61.5 at 0.08, by
+  // which point the tile is gone). So the ink is lifted instead — same hue (H 273), L 0.805
+  // → 0.88 — to Lc 72 on the tint, on 11 pt bold chip labels that are the smallest text in
+  // the app. Still plainly the accent, still a tier under `ink` (Lc 80 on the same tile).
+  onAccentSoft: '#cbd6fd',
 
   // `highlight` is the GRAPHIC brass — the qibla needle, the location dot, the widget
   // glyphs. It stays at the 2026 "Cloud Dancer calm" value: as a graphic it needs Lc 45
@@ -200,18 +247,14 @@ export const darkPalette: Palette = {
   highlightSoft: 'rgba(200,154,72,0.16)',
   highlightText: brand.gold.dark,
   onAccent: '#161a26',
-  onHighlight: '#161a26',
+  onHighlight: '#161a26', //    on a `highlightText` fill, as in light: Lc 82 on the brand gold
 
   track: 'rgba(225,232,255,0.16)',
   thumb: '#e8e3d8',
   handle: 'rgba(225,232,255,0.32)',
 
   // Scrubber = the mark, dark cut. Both halves take the DARK brand pair for the same
-  // reason the pair exists: #2a557f collapses to 2.1:1 on this ground. The alpha is
-  // 0.60 rather than light mode's 0.40 because brand blue on navy is a far quieter
-  // trail than the periwinkle this replaced — 0.60 restores its old visual weight
-  // without letting the trail outshout the prayer pips riding on it.
-  trackFill: 'rgba(75,115,157,0.60)', // brand.blue.dark channels — keep in step
+  // reason the pair exists: #2a557f collapses to 2.1:1 on this ground.
   scrubberKnob: brand.gold.dark,
   scrubberRing: brand.blue.dark,
 
@@ -229,8 +272,17 @@ export const darkPalette: Palette = {
 // the object can be `as const` (literal weights) and spread straight into styles;
 // tabular figures live in `mono` below.
 export const type = {
+  // Single display numeral on the Qibla and Fajr alarm screens.
+  readout: { fontSize: 54, fontWeight: '400' },
+  introTitle: { fontFamily: 'Literata', fontSize: 32, fontWeight: '400', lineHeight: 39 },
+  introCompact: { fontFamily: 'Literata', fontSize: 24, fontWeight: '400', lineHeight: 30 },
   title: { fontSize: 28, fontWeight: '700', letterSpacing: 0, lineHeight: 34 },
   headline: { fontSize: 20, fontWeight: '700', letterSpacing: 0, lineHeight: 26 },
+  // The crown of a card: the line that heads a list without being a screen's title — the
+  // dock's date, the day picker's month, the collapsed dock's prayer name. One step under
+  // `headline`, so a card's crown never competes with the headline of the screen it floats
+  // on, and a clear step over the 15 pt rows it heads. `footnote` below is its second line.
+  subhead: { fontSize: 18, fontWeight: '700', letterSpacing: 0.1, lineHeight: 24 },
   // The one paragraph that sits under a hero title (the introduction's `lead`). A tier of
   // its own rather than `body`, because `body` is also what the CONTROLS underneath it are
   // set in — a lead at the same size and weight as the option labels it introduces reads
@@ -244,6 +296,10 @@ export const type = {
   // header that whispers the group name rather than shouting it. Paired with a muted ink
   // colour at the call-site; the near-zero tracking keeps it quiet next to 16pt body rows.
   label: { fontSize: 13, fontWeight: '600', letterSpacing: 0.1 },
+  // The second line of a crown (the Hijri date under the Gregorian one). Between `callout`
+  // and `caption` on purpose: it is still read, not skimmed past, but it must not be
+  // mistaken for one of the 15 pt rows underneath.
+  footnote: { fontSize: 14, fontWeight: '400', lineHeight: 20 },
   caption: { fontSize: 13, fontWeight: '400', lineHeight: 18 },
   micro: { fontSize: 11, fontWeight: '500', letterSpacing: 0.3 },
 } as const;

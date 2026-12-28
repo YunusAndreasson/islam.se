@@ -115,19 +115,29 @@ describe('createTroubleBurst', () => {
     expect(burst.hit(30_000)).toBe(false);
   });
 
-  // `quiet` is what makes "the map finished rendering" believable as recovery: the renderer
+  // The silence is what makes "the map finished rendering" believable as recovery: the renderer
   // can report a finished frame while requests are still erroring, and clearing the notice on
   // that would blink it off in front of a map that is still empty.
   it('is not quiet while failures are still arriving, and is once they stop', () => {
     const burst = createTroubleBurst(3, 4_000);
     burst.hit(1_000);
-    expect(burst.quiet(2_000)).toBe(false);
-    expect(burst.quiet(4_999)).toBe(false);
-    expect(burst.quiet(5_000)).toBe(true);
+    expect(burst.msUntilQuiet(2_000)).toBeGreaterThan(0);
+    expect(burst.msUntilQuiet(4_999)).toBeGreaterThan(0);
+    expect(burst.msUntilQuiet(5_000)).toBe(0);
+  });
+
+  it('says how long the silence still has to last', () => {
+    const burst = createTroubleBurst(3, 4_000);
+    burst.hit(1_000);
+    burst.hit(1_500);
+    expect(burst.msUntilQuiet(2_000)).toBe(3_500);
+    expect(burst.msUntilQuiet(5_500)).toBe(0);
+    burst.clear();
+    expect(burst.msUntilQuiet(2_000)).toBe(0);
   });
 
   it('starts out quiet, before anything has failed', () => {
-    expect(createTroubleBurst().quiet(0)).toBe(true);
+    expect(createTroubleBurst().msUntilQuiet(0)).toBe(0);
   });
 
   // THE COST THIS AVOIDS: MapLibre logs one failure per tile, glyph and TileJSON request —
@@ -151,7 +161,7 @@ describe('createTroubleBurst', () => {
     expect(burst.hit(200)).toBe(true);
 
     burst.clear();
-    expect(burst.quiet(200)).toBe(true);
+    expect(burst.msUntilQuiet(200)).toBe(0);
     burst.hit(1_000);
     burst.hit(1_100);
     expect(burst.hit(1_200)).toBe(true);

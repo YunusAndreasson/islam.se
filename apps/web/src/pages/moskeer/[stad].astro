@@ -1,9 +1,11 @@
 ---
+import "../../components/finder/finder.css";
 import { getImage } from "astro:assets";
 import DefinitionList from "../../components/DefinitionList.astro";
 import MosqueList from "../../components/moskeer/MosqueList.astro";
+import MosqueMap from "../../components/moskeer/MosqueMap.astro";
 import MosqueHero from "../../components/moskeer/MosqueHero.astro";
-import MosquePageHeader from "../../components/moskeer/MosquePageHeader.astro";
+import PageHead from "../../components/PageHead.astro";
 import PrayerField from "../../components/bonetider/PrayerField.astro";
 import LinkList from "../../components/LinkList.astro";
 import SectionLink from "../../components/SectionLink.astro";
@@ -14,7 +16,7 @@ import { SCB_POP_YEAR } from "../../lib/bonetider/meta";
 import { nearbyPlaces, officialPopulation, placeBySlug } from "../../lib/bonetider/places-index";
 import { computePrayerTimes, formatTime } from "../../lib/bonetider/prayer-times";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
-import { genitive, kommunLabel, nf0 } from "../../lib/format";
+import { genitive, kommunLabel } from "../../lib/format";
 import { ORG_ID, breadcrumbList, cityPlace, faqPageJsonLd, imageObject, webPageJsonLd } from "../../lib/jsonld";
 import {
 	type MosqueCityGroup,
@@ -58,7 +60,6 @@ const county = place.county || lan;
 const hasScb = place.scbPopulation != null;
 const pop = officialPopulation(place);
 
-const popText = nf0.format(pop);
 
 // The town's own prayer times, from the same coordinates and defaults /bonetider/[stad]
 // uses — one calculation, two pages, never two answers. 54 queries pair the two words
@@ -130,7 +131,6 @@ if (photo) {
 }
 
 const whereKommun = kommun && kommun !== city ? `, ${kommunLabel(kommun)}` : "";
-const popClause = hasScb ? ` ${city} har ${popText} invånare.` : "";
 
 // A kommun seat (Stockholm, Göteborg) hands off to its stadsdelar; a stadsdel points
 // back up. Without the hand-off the page answering "moskéer i stockholm" would list 4
@@ -143,9 +143,9 @@ const listedMosques = isSeat ? [...mosques, ...siblings.flatMap((g) => g.mosques
 
 const leadTail =
 	isSeat && siblingTotal > 0
-		? ` Ytterligare ${pluralMoske(siblingTotal, false, true)} finns i stadsdelarna, längre ned på sidan.`
+		? ` Längre ned listar vi ytterligare ${pluralMoske(siblingTotal, false, true)} i stadsdelarna.`
 		: "";
-const lead = `I ${city}${whereKommun} finns ${pluralMoske(n, true, true)}. Här hittar du adress, öppningsår, huvudman och vägbeskrivning till ${n === 1 ? "moskén" : "varje moské"}.${popClause}${leadTail}`;
+const lead = `I ${city}${whereKommun} finns ${pluralMoske(n, true, true)}.${leadTail}`;
 
 // The bönetider side suppresses this parenthetical when the name repeats the county —
 // "Örebro (Örebro län)" in a snippet. ⚠️ Test the SHORT county form: `lanLabel` is
@@ -185,8 +185,8 @@ const faq = [
 	{
 		q: `Var ligger ${firstMosque.name}?`,
 		a: firstMosque.address
-			? `${firstMosque.name} ligger i ${kommunLabel(kommun)} (${lanLabel}). Adress: ${swedishAddress(firstMosque)}. På sidan finns vägbeskrivning via Apple Maps och Google Maps.`
-			: `${firstMosque.name} ligger i ${kommunLabel(kommun)} (${lanLabel}). På sidan finns vägbeskrivning via Apple Maps och Google Maps.`,
+			? `${firstMosque.name} ligger i ${kommunLabel(kommun)} (${lanLabel}). Adress: ${swedishAddress(firstMosque)}. Vägbeskrivningen på sidan öppnas i din kartapp.`
+			: `${firstMosque.name} ligger i ${kommunLabel(kommun)} (${lanLabel}). Vägbeskrivningen på sidan öppnas i din kartapp.`,
 	},
 ];
 // The honest answer, and the one no calculator gives: our times are astronomical, the
@@ -196,7 +196,7 @@ const faq = [
 if (hasTimes) {
 	faq.push({
 		q: `Vilka bönetider gäller i ${n === 1 ? "moskén" : "moskéerna"} i ${city}?`,
-		a: `Tiderna på den här sidan är beräknade efter solens läge i ${city} och säger när varje bön går in: i dag Fajr ${t.fajr}, Ẓuhr ${t.dhuhr}, ʿAṣr ${t.asr}, Maghrib ${t.maghrib} och ʿIshāʾ ${t.isha}. När den gemensamma bönen (jamāʿa) hålls är en annan sak – ${n === 1 ? "moskén" : "varje moské"} sätter sin egen iqāma-tid, oftast en stund efter att tiden gått in så att de som kommer hinner fram, och fredagsbönen har ett fast klockslag. Vi publicerar inte enskilda moskéers jamāʿa-tider; fråga moskén inför besöket.`,
+		a: `Tiderna på den här sidan är beräknade efter solens läge i ${city} och säger när varje bön går in: i dag Fajr ${t.fajr}, Ẓuhr ${t.dhuhr}, ʿAṣr ${t.asr}, Maghrib ${t.maghrib} och ʿIshāʾ ${t.isha}. När den gemensamma bönen (jamāʿa) hålls är en annan sak – ${n === 1 ? "moskén" : "varje moské"} sätter sin egen iqāma-tid, oftast en stund efter att tiden gått in så att de som kommer hinner fram, och tiden för fredagsbönen bestämmer den också själv. Vi publicerar inte enskilda moskéers jamāʿa-tider; fråga moskén inför besöket.`,
 	});
 }
 
@@ -217,6 +217,7 @@ const crumbs = [
 ---
 
 <Base
+	preloadFonts={["body", "sans", "display"]}
 	title={pageTitle}
 	description={description}
 	{...(ogImage === undefined ? {} : { ogImage })}
@@ -262,23 +263,26 @@ const crumbs = [
 	]}
 >
 	<main id="main" class="home moskeer-stad">
-		<MosquePageHeader
-			crumbs={crumbs}
-			title={`${n === 1 ? "Moské" : "Moskéer"} i ${city}`}
-			meta={`${lanLabel} · ${pluralMoske(n)}`}
-			lead={lead}
-			updatedDate={MOSKEER_DATA_DATE}
-			updatedLabel={updated}
-		/>
-
+		<PageHead title={`${n === 1 ? "Moské" : "Moskéer"} i ${city}`} crumbs={crumbs}>
+			<Fragment slot="meta">{`${lanLabel} · ${pluralMoske(n)}`} · Senast uppdaterad <time datetime={MOSKEER_DATA_DATE}>{updated}</time></Fragment>
+		</PageHead>
+		<div class="mk-city-nav">
+			<p>{lead}</p>
+			<a href={`/bonetider/${citySlug}/`}>Bönetider i {city}</a>
+		</div>
+		<noscript><style is:global>.moskeer-stad :is(.mk-city-map, .mk-show-map) { display: none; }</style></noscript>
+		<details class="mk-city-map disclosure">
+			<summary>Karta · {pluralMoske(listedMosques.length)}</summary>
+			<MosqueMap city={city} />
+		</details>
 
 		<div class:list={["mk-stad-top", photo && "mk-stad-top--foto"]}>
-			<MosqueList mosques={mosques} />
+			<MosqueList map mosques={mosques} />
 			{photo && <MosqueHero photo={photo} />}
 		</div>
 
 		{isSeat && siblings.length > 0 && (
-			<TitledSection class="page-section tool-section mk-section" id="mk-stad-delar" title={`Moskéer i ${genitive(city)} stadsdelar`}>
+			<TitledSection class="mk-section" id="mk-stad-delar" title={`Moskéer i ${genitive(city)} stadsdelar`}>
 				<p class="mk-stad-note">
 					Ytterligare {pluralMoske(siblingTotal, false, true)} i {kommunLabel(kommun)}, ordnade efter stadsdel.
 				</p>
@@ -289,7 +293,7 @@ const crumbs = [
 								<a href={`/moskeer/${g.citySlug}/`}>{g.city}</a>
 								<span class="mk-city-count">{g.mosques.length}</span>
 							</h3>
-							<MosqueList mosques={g.mosques} cityLink={true} />
+							<MosqueList map mosques={g.mosques} cityLink={true} />
 						</section>
 					))}
 				</div>
@@ -298,7 +302,7 @@ const crumbs = [
 
 		{hasTimes && (
 			<TitledSection
-				class="page-section tool-section mk-section mk-times"
+				class="mk-section mk-times"
 				id="mk-stad-tider"
 				title={`Bönetider i ${city} i dag`}
 			>
@@ -327,12 +331,12 @@ const crumbs = [
 			</p>
 		</section>
 
-		<TitledSection class="page-section tool-section mk-section" id="mk-stad-faq" title="Vanliga frågor">
+		<TitledSection class="mk-section" id="mk-stad-faq" title="Vanliga frågor">
 			<DefinitionList items={faq} />
 		</TitledSection>
 
 		{nearbyCities.length > 0 && (
-			<TitledSection class="page-section tool-section mk-section" id="mk-stad-nearby" title="Moskéer i närliggande orter">
+			<TitledSection class="mk-section" id="mk-stad-nearby" title="Moskéer i närliggande orter">
 				<LinkList variant="pills" items={nearbyCityLinks} />
 			</TitledSection>
 		)}
@@ -345,6 +349,17 @@ const crumbs = [
 </Base>
 
 <style>
+	.mk-city-nav { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-block: 0 var(--space-half); }
+	.mk-city-nav p { max-inline-size: 60ch; margin: 0; font-size: var(--step--1); text-wrap: pretty; }
+	.mk-city-nav a, .mk-city-map summary { font: 500 var(--step--1)/1.4 var(--font-heading); }
+	.mk-city-map { border-block-start: 2px solid var(--color-text); border-block-end: var(--border-row); }
+	.mk-city-map summary { min-block-size: var(--tap-target); cursor: pointer; padding-block: .8rem; }
+	.mk-city-map[open] { padding-block-end: var(--space-half); }
+	.mk-stad-top :global(.mk-list-name) { font: 600 var(--step-1)/1.25 var(--font-body); }
+	.mk-stad-top :global(.mk-list-addr) { font: var(--step--1)/1.5 var(--font-heading); }
+	.mk-stad-top :global(.mk-list-item) { padding-block: var(--space-half) var(--space-unit); }
+	.moskeer-stad :global(.mk-list-item:is(.is-active, .is-preview)) { background: var(--wash-selected); }
+
 	.moskeer-stad {
 		overflow-x: clip;
 	}
@@ -353,7 +368,7 @@ const crumbs = [
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4rem 1.5rem;
-		margin-top: var(--space-group);
+		margin-block-start: var(--space-group);
 	}
 
 	.mk-cross p {
@@ -364,7 +379,7 @@ const crumbs = [
 		font-size: var(--step--1);
 		color: var(--color-muted);
 		margin: 0;
-		max-width: 44rem;
+		max-inline-size: 44rem;
 	}
 
 	/* The note to the table over it, as on a prayer-time page, and clear of it: set in the
@@ -375,12 +390,12 @@ const crumbs = [
 		line-height: 1.5;
 		color: var(--text-quiet);
 		margin: var(--space-group) 0 0;
-		max-width: var(--content-width);
+		max-inline-size: var(--content-width);
 		text-wrap: pretty;
 	}
 
 	.mk-city-group {
-		margin-top: var(--space-unit);
+		margin-block-start: var(--space-unit);
 	}
 
 	/* The town's own mosques and its photograph side by side, from 64rem: under the list
@@ -395,59 +410,8 @@ const crumbs = [
 		}
 
 		.mk-stad-top--foto > :global(.mk-hero) {
-			margin-top: var(--space-half);
+			margin-block-start: var(--space-half);
 		}
-	}
-
-	/* The orter as a directory, in columns from 48rem (three from 72rem): read down,
-	   then across, like a printed index. One long column at the reading measure left
-	   two fifths of the 76rem canvas empty the whole way down (2026-09-26). Padding,
-	   not margin, between groups: a margin at the head of a column is dropped in one
-	   engine and kept in another. */
-	@media (width >= 48rem) {
-		.mk-city-groups {
-			columns: 2;
-			column-gap: var(--grid-gutter);
-			margin-top: var(--space-phi);
-		}
-
-		.mk-city-groups .mk-city-group {
-			margin-top: 0;
-			padding-bottom: var(--space-phi);
-			break-inside: avoid;
-		}
-	}
-
-	@media (width >= 72rem) {
-		.mk-city-groups {
-			columns: 3;
-		}
-	}
-
-	.mk-city-head {
-		font-size: var(--step-0);
-		display: flex;
-		align-items: baseline;
-		gap: 0.6rem;
-		margin: 0;
-	}
-
-	.mk-city-head a {
-		color: var(--color-accent);
-		text-decoration: none;
-	}
-
-	.mk-city-head a:hover {
-		text-decoration: underline;
-		text-underline-offset: var(--underline-offset);
-	}
-
-	.mk-city-count {
-		font-family: var(--font-body);
-		font-size: var(--step--3);
-		font-weight: 400;
-		color: var(--color-muted);
-		font-variant-numeric: lining-nums tabular-nums;
 	}
 
 </style>

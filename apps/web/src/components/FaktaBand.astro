@@ -10,21 +10,23 @@ import WithHonorifics from "./WithHonorifics.astro";
 /** The homepage's facts: an opening, the five pillars and the six articles of faith
  * as three columns of one box on a wide screen, one under the other on a narrow one.
  * Shared alignments and space carry the hierarchy without adding cards or rules to
- * the editorial canvas. */
+ * the editorial canvas.
+ *
+ * AN INDEX THAT STILL TEACHES (2026-12-18). Each term was a 23px name over a two-line
+ * blurb, eleven of them: 725px at 1440, a full section of definitions on a front page.
+ * A row is now the term at the body's size (the Compact tier) over one line of gloss
+ * (lib/fakta.ts, `kort`), and the whole row opens its answer. The gloss stays because
+ * this page has a reason to teach on its front that a newspaper's does not: »Allmosan ·
+ * az-zakāt« alone keeps the vocabulary and drops what sets zakat apart from charity. */
 
 // No count in the closing link (2026-09-27): none of the publications this site
 // measures itself against (DN, SvD, NE, Bokmässan) puts a number in an onward link.
 const [pelare, trosartiklar] = FAKTA_CLUSTERS;
-
-// »Förutbestämmelsen« is a few pixels wider than half a phone, and the site-wide
-// overflow-wrap then broke it as »Förutbestämmelse / n«. A soft hyphen at the compound's
-// joint gives the browser the Swedish break; where the word fits it is invisible.
-const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "Förut­");
 ---
 
 <section class="fakta-band grunden home-movement" aria-labelledby="fakta-band-title">
 	<div class="grunden-head">
-		<Kicker form="head">Fakta om islam</Kicker>
+		<Kicker>Fakta om islam</Kicker>
 		{/* The opening's own words and its drawing. A box only on a wide screen, where the
 		    opening is a column; below that it dissolves into the head's grid. */}
 		<div class="grunden-opening">
@@ -35,7 +37,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 				Islam bygger på tron på en enda Gud och på Muhammed <Honorific /> som hans sändebud.
 			</p>
 			<ul class="grunden-vidare" role="list">
-				<li><SectionLink href="/vad-ar-islam/">Läs introduktionen till islam</SectionLink></li>
+				<li><SectionLink href="/vad-ar-islam/">Introduktion till islam</SectionLink></li>
 				<li><SectionLink href="/svar/">Alla frågor och svar</SectionLink></li>
 			</ul>
 			<div class="grunden-ritning">
@@ -45,7 +47,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 					ankare="vanster"
 					hojd={[4.5, 10]}
 					bredd={[7, 14]}
-					sizes="(min-width: 60rem) 17rem, (min-width: 48rem) calc((100vw - 10rem) / 3), 7rem"
+					sizes="(width >= 60rem) 17rem, (width >= 48rem) calc((100vw - 10rem) / 3), 7rem"
 				/>
 			</div>
 		</div>
@@ -65,7 +67,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 							{" "}
 							<span class="grunden-tr" lang="ar-Latn">{item.translit}</span>
 						</p>
-						<p class="grunden-blurb"><WithHonorifics text={item.blurb} /></p>
+						<p class="grunden-blurb"><WithHonorifics text={item.kort} /></p>
 					</li>
 				))}
 			</ol>
@@ -77,18 +79,19 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 			<h3 class="label grunden-group-head" id="grunden-tro">
 				{trosartiklar.overview ? <a href={`/svar/${trosartiklar.overview}/`}>{trosartiklar.name}</a> : trosartiklar.name}
 			</h3>
-			<ul class="grunden-tro">
-				{trosartiklar.items.map((item) => (
+			<ol class="grunden-tro">
+				{trosartiklar.items.map((item, i) => (
 					<li class="grunden-item">
+						<span class="grunden-num" aria-hidden="true">{i + 1}</span>
 						<p class="grunden-term">
-							<a class="grunden-name" href={`/svar/${item.svarSlug}/`}>{avstavad(item.label)}</a>
+							<a class="grunden-name" href={`/svar/${item.svarSlug}/`}>{item.label}</a>
 							{" "}
 							<span class="grunden-tr" lang="ar-Latn">{item.translit}</span>
 						</p>
-						<p class="grunden-blurb"><WithHonorifics text={item.blurb} /></p>
+						<p class="grunden-blurb"><WithHonorifics text={item.kort} /></p>
 					</li>
 				))}
-			</ul>
+			</ol>
 		</div>
 	)}
 </section>
@@ -99,7 +102,8 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 	   three labels on one line. It was the opening over five full-width rows over a grid
 	   of six: 1 324px at 1440, a screen and a half of a wide window for eleven terms of
 	   one line each, the tallest movement on the page ("too high", user review). The
-	   same words now stand in about 790px.
+	   same words then stood in about 790px, and since 2026-12-18 (one line of gloss to
+	   a term, the term at the body's size) the movement stands in about 450.
 
 	   The five full-width rows had replaced five 173px columns that read as "tight"
 	   (2026-09-25). A third of this canvas is 373px, the width the articles of faith
@@ -119,7 +123,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 			"lead lead"
 			"vidare vidare";
 		column-gap: var(--space-unit);
-		margin-bottom: var(--space-phi);
+		margin-block-end: var(--space-phi);
 	}
 
 	.grunden-opening {
@@ -176,11 +180,15 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 		}
 	}
 
-	/* The one visible heading on the page carrying the head term: a real h2 at the
-	   section-heading rung, in the text cut like every other heading on the page. */
+	/* The one visible heading on the page carrying the head term: a real h2 in the
+	   Secondary tier, the display cut at the ladder's 32.8px, as the rail's second
+	   choice and the essäserie's title are set (FeatureEssay, »Two ranks in the rail«). */
 	.grunden-title {
-		font-size: var(--step-3);
 		margin: 0 0 var(--space-half);
+		font-family: var(--font-headline);
+		font-size: var(--step-3);
+		font-weight: var(--weight-display);
+		letter-spacing: -0.012em;
 	}
 
 	.grunden-title a {
@@ -196,11 +204,11 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 
 	.grunden-lead {
 		margin: 0;
-		max-width: 34em;
+		max-inline-size: 34em;
 	}
 
 	.grunden-group + .grunden-group {
-		margin-top: var(--space-phi);
+		margin-block-start: var(--space-phi);
 	}
 
 	.grunden-group-head {
@@ -226,29 +234,36 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: var(--space-group) var(--grid-gutter);
+		gap: var(--space-half) var(--grid-gutter);
 	}
 
-	/* A pillar: the numeral beside the name, the gloss beneath. One grammar at every
-	   width. */
-	.grunden-pelare .grunden-item {
+	/* The numeral sits beside the name, with the gloss aligned under the name. The row
+	   is the link's target: the name's link is stretched over it. */
+	.grunden-item {
+		position: relative;
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: 0.9rem;
 		align-items: baseline;
 	}
 
-	.grunden-pelare .grunden-blurb {
+	.grunden-name::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.grunden-blurb {
 		grid-column: 2;
 	}
 
 	.grunden-num {
 		/* Match the title's metrics so each ordinal reads as part of its row. */
 		font-family: var(--font-display);
-		font-size: var(--step-1);
+		font-size: var(--step-0);
 		font-weight: 400;
-		line-height: 1.2;
-		color: var(--color-brass-ink);
+		line-height: 1.25;
+		color: var(--color-gold-ink);
 		font-variant-numeric: lining-nums tabular-nums;
 	}
 
@@ -258,20 +273,20 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 	.grunden-term {
 		margin: 0;
 		font-family: var(--font-display);
-		font-size: var(--step-1);
-		line-height: 1.2;
+		font-size: var(--step-0);
+		line-height: 1.25;
 	}
 
 	.grunden-name {
 		font-weight: 600;
 		color: var(--color-text);
 		text-decoration: none;
+	}
 
-		&:hover {
-			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: var(--underline-offset);
-		}
+	.grunden-item:has(.grunden-name:hover) .grunden-name {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: var(--underline-offset);
 	}
 
 	/* No margin before the term: the word space separates the two, and a margin would
@@ -285,37 +300,20 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 	}
 
 	.grunden-blurb {
-		margin: 0.35rem 0 0;
+		margin: 0.1rem 0 0;
 		font-size: var(--step--2);
-		line-height: 1.5;
+		line-height: 1.45;
 		color: var(--text-quiet);
 		text-wrap: pretty;
 	}
 
-	/* Below the three columns the beliefs stand in pairs. Tablet widths keep their
-	   glosses; phones show the terms. The pairs stand on the page's gutter, so their
-	   second column is on the centre line the news and the promotions turn on (it stood
-	   12px left of it at 768, on a 24px gap of its own); a phone's two-ups share one
-	   group-space, as the doorways' and the footer's do. */
-	@media (width < 60rem) {
+	/* On a tablet the beliefs stand in pairs, on the page's gutter, so their second column
+	   is on the centre line the news and the promotions turn on. A phone sets them as it
+	   sets the pillars, one under the other with their glosses (2026-12-21): in pairs they
+	   had no room for a gloss, and »Förutbestämmelsen« was wider than its column. */
+	@media (48rem <= width < 60rem) {
 		.grunden-tro {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.grunden-tro .grunden-term {
-			font-size: var(--step-0);
-		}
-	}
-
-	@media (width < 48rem) {
-		.grunden-tro .grunden-blurb {
-			display: none;
-		}
-	}
-
-	@media (width < 40rem) {
-		.grunden-tro {
-			column-gap: var(--space-group);
 		}
 	}
 
@@ -339,7 +337,7 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 		}
 
 		.grunden-group + .grunden-group {
-			margin-top: 0;
+			margin-block-start: 0;
 		}
 
 		/* Three labels on one line: the movement's kicker and the two lists' heads. */
@@ -373,8 +371,8 @@ const avstavad = (label: string) => label.replace(/^Förut(?=bestämmelse)/, "F�
 			flex: 1;
 			align-self: stretch;
 			min-block-size: 7rem;
-			max-block-size: 17rem;
-			margin-top: var(--space-unit);
+			max-block-size: 12rem;
+			margin-block-start: var(--space-unit);
 		}
 	}
 

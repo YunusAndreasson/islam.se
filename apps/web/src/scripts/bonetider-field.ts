@@ -7,6 +7,7 @@ import {
 	countdownLabel,
 	formatTime,
 	nextPrayer,
+	nextTimeLead,
 	PRAYER_LABELS,
 	PRAYER_ORDER,
 	PRAYER_SWEDISH_NAMES,
@@ -18,7 +19,12 @@ import {
 // Type-only: the renderer itself is imported dynamically in mountOne. It drags in the Sweden
 // and neighbour outlines plus the marching-squares contour build, and this module is mounted by
 // the mast on EVERY page — a static import shipped ~32 kB gzip of map to essays and svar pages.
-import type { createFieldRenderer, FieldLocation, Scheme } from "../lib/bonetider/render-field";
+import type {
+	createFieldRenderer,
+	FieldLocation,
+	MapDetail,
+	Scheme,
+} from "../lib/bonetider/render-field";
 import type { PrayerSettings } from "../lib/bonetider/settings";
 import { solarParams, sunPositionAt } from "../lib/bonetider/solar/sun";
 import {
@@ -30,6 +36,7 @@ import {
 } from "../lib/bonetider/storage";
 import { LOCATING, locationFailed } from "../lib/geolocation";
 import { nearest } from "../lib/geom";
+import { hijriAtLabel } from "../lib/markesdagar";
 import { onPage } from "./page";
 import { paintHorizon } from "./prayer-horizon";
 import { currentScheme, watchScheme } from "./scheme";
@@ -50,6 +57,8 @@ interface Instance {
 	 *  skipped while off-screen — it's pure GPU/CPU waste on a long page. Defaults
 	 *  true (fail-open: a field always renders unless proven off-screen). */
 	visible: boolean;
+	canvas: HTMLCanvasElement | null;
+	startRenderer?: () => void;
 	/** Present for map fields; absent for the canvas-less top strip. */
 	render?: (
 		cfg: Parameters<ReturnType<typeof createFieldRenderer>["render"]>[0],
@@ -63,18 +72,19 @@ interface Instance {
 		nextTime: HTMLElement | null;
 		countdown: HTMLElement | null;
 		place: HTMLElement | null;
-		/** Hub only: the "Visar <ort> · <dag>" line, so a static build cannot name yesterday. */
+		/** Hub only: the displayed date, updated independently of the place name. */
 		captionDate: HTMLElement | null;
 		/** Strip only: the sun/moon icon container, toggled day vs night over the place. */
 		dayIcon: HTMLElement | null;
 		times: Map<PrayerKey, HTMLElement>;
 		rows: Map<PrayerKey, HTMLElement>;
 	};
+	resizeObserver?: ResizeObserver;
 	/** Cached prayer-time state, recomputed only when the day, settings, location, or the
 	 *  current next-prayer target changes — NOT every second. The per-second tick reads
 	 *  `target` from here and only re-renders the countdown string. */
 	state?: PrayerState;
-	/** The next-prayer key currently reflected in the DOM (is-next class + name), so a
+	/** The next-prayer key currently reflected in the DOM (highlight + name), so a
 	 *  roll-over between per-minute repaints can refresh those without a full readout rewrite. */
 	renderedNextKey?: PrayerKey;
 }
@@ -115,12 +125,15 @@ function invalidateStorageCache(): void {
 const visObserver = new IntersectionObserver(
 	(entries) => {
 		for (const e of entries) {
-			const inst = instances.find((i) => i.el === e.target);
+			const inst = instances.find((i) => i.canvas === e.target);
 			if (!inst) continue;
 			const wasVisible = inst.visible;
 			inst.visible = e.isIntersecting;
 			// Becoming visible: render now rather than waiting for the next minute tick.
-			if (inst.visible && !wasVisible) paint(inst, new Date());
+			if (inst.visible && !wasVisible) {
+				if (inst.startRenderer) inst.startRenderer();
+				else paint(inst, new Date());
+			}
 		}
 	},
 	{ rootMargin: "200px" },
@@ -165,6 +178,7 @@ function mountOne(el: HTMLElement): void {
 		fixed,
 		base,
 		visible: true,
+		canvas,
 		readout: {
 			nextName: el.querySelector(".bf-next-name"),
 			nextSub: el.querySelector(".bf-next-sub"),
@@ -180,34 +194,31 @@ function mountOne(el: HTMLElement): void {
 	instances.push(inst);
 	// Only canvas fields are worth observing; the strip/readout have no render to skip.
 	if (canvas) {
-		// A below-the-fold canvas must NOT render at boot: the per-pixel twilight wash +
-		// marching-squares contour build is a ~550ms long task that, on the homepage (the
-		// map sits far down the page), blocks the hero image's LCP paint.
-		//
-		// Hand the visibility decision to the IntersectionObserver rather than reading
-		// getBoundingClientRect here: a synchronous rect read at boot forces a full layout
-		// (~30ms forced reflow on the long homepage) only to learn the map is off-screen.
-		// The observer reports the same thing asynchronously, off the critical path, and
-		// paints the field the instant it scrolls in — or right away (pre-paint) if it is
-		// already on screen. Start hidden so the boot paint below skips the canvas; the
-		// cheap readout still paints now, so times/countdown are live immediately.
+		// A collapsed city map has no layout box. Observe the canvas itself so
+		// reading the timetable alone never requests either map chunk.
 		inst.visible = false;
-		visObserver.observe(el);
-		// ...and idle-gate the chunk itself. Until the city pages led with the map, every
-		// canvas on the site sat below the fold, so the observer alone kept the ~550ms
-		// contour build off the critical path. An above-the-fold stage intersects
-		// immediately, which would run that long task inside the initial load of all
-		// 2 128 city pages — 91 % of them on a phone. The stage holds its space with the
-		// flat SEA colour meanwhile and the times are already painted, so nothing the
-		// reader actually came for is waiting on this.
-		whenIdle(() => loadRenderer(inst, canvas, variant));
+		inst.startRenderer = () => {
+			delete inst.startRenderer;
+			whenIdle(() => void loadRenderer(inst, canvas, variant));
+		};
+		visObserver.observe(canvas);
+		const toggle = el.querySelector<HTMLButtonElement>(".bf-map-toggle");
+		if (toggle) {
+			toggle.hidden = false;
+			toggle.addEventListener("click", () => {
+				const open = toggle.getAttribute("aria-expanded") !== "true";
+				toggle.setAttribute("aria-expanded", String(open));
+				toggle.textContent = open ? "Dölj solkartan" : "Visa solkartan";
+			});
+		}
 	}
 	// The front page's horizon fits its labels to the line as drawn, so a resize (a phone
 	// turned, a window dragged) re-runs the fit instead of waiting for the minute tick.
 	if (el.classList.contains("bonetider-horizon")) {
-		new ResizeObserver(() => {
+		inst.resizeObserver = new ResizeObserver(() => {
 			if (el.isConnected) paint(inst, new Date());
-		}).observe(el);
+		});
+		inst.resizeObserver.observe(el);
 	}
 	paint(inst, new Date());
 }
@@ -225,6 +236,34 @@ function whenIdle(fn: () => void): void {
 	else window.setTimeout(fn, 200);
 }
 
+/** The page map's detail (lib/bonetider/map-detail-page.ts): the wall's Natural Earth lakes,
+ *  rivers and place names at the page's scale. One load shared by every field on the page;
+ *  until it arrives, and if it never does, the map is the coarse outline it always was. */
+let pageDetail: MapDetail | undefined;
+let pageDetailLoad: Promise<boolean> | null = null;
+function loadPageDetail(): Promise<boolean> {
+	pageDetailLoad ??= import("../lib/bonetider/map-detail-page")
+		.then((d) => {
+			pageDetail = {
+				sweden: d.SWEDEN_DETAIL,
+				neighbors: d.NEIGHBORS_DETAIL,
+				islands: d.ISLANDS_DETAIL,
+				lakes: d.LAKES_DETAIL,
+				rivers: d.RIVERS_DETAIL,
+				towns: d.TOWNS_DETAIL,
+				borders: d.BORDERS_DETAIL,
+				countries: d.COUNTRIES_DETAIL,
+				seas: d.SEAS_DETAIL,
+				cities: d.CITIES_DETAIL,
+				parks: d.PARKS_DETAIL,
+				relief: undefined,
+			};
+			return true;
+		})
+		.catch(() => false);
+	return pageDetailLoad;
+}
+
 /** Fetch the renderer alongside the readout paint, so it is normally in place before the
  *  field scrolls into view. Until it resolves `inst.render` is undefined and paint() just
  *  skips the canvas, exactly as it already does for an off-screen field. Never rejects. */
@@ -237,9 +276,24 @@ async function loadRenderer(
 		const { createFieldRenderer } = await import("../lib/bonetider/render-field");
 		if (!inst.el.isConnected) return;
 		const r = createFieldRenderer(canvas);
-		inst.render = (cfg, now) => r.render({ ...cfg, variant }, now);
-		// The field may already have scrolled in while the chunk was loading.
-		if (inst.visible) paint(inst, new Date());
+		inst.render = (cfg, now) =>
+			r.render({ ...cfg, variant, ...(pageDetail ? { detail: pageDetail } : {}) }, now);
+		// The first delivery paints an already-visible field. Later deliveries keep
+		// the canvas bitmap in step with its CSS size so resizing cannot stretch it.
+		inst.resizeObserver = new ResizeObserver(() => {
+			if (inst.el.isConnected && inst.visible) paint(inst, new Date());
+		});
+		inst.resizeObserver.observe(canvas);
+		// The lakes, rivers and names come after the first paint: the coarse outline is
+		// already a whole map, and the detail is a 64 kB chunk every city page shares.
+		requestAnimationFrame(() =>
+			whenIdle(() => {
+				if (!inst.el.isConnected) return;
+				void loadPageDetail().then((loaded) => {
+					if (loaded && inst.el.isConnected && inst.visible) paint(inst, new Date());
+				});
+			}),
+		);
 	} catch {
 		// Chunk never arrived: the times, countdown and place stay live, and .bf-stage keeps
 		// the flat SEA colour it is painted with pre-JS, so the block reads as intended.
@@ -251,6 +305,20 @@ function isDaylight(loc: FieldLocation, now: Date): boolean {
 	const { declRad, eotMin } = solarParams(now);
 	const utcMin = now.getUTCHours() * 60 + now.getUTCMinutes() + now.getUTCSeconds() / 60;
 	return sunPositionAt(loc.latitude, loc.longitude, utcMin, declRad, eotMin).altDeg >= 0;
+}
+
+/** The front page's dateline under the wordmark (Header.astro): the civil day, and the
+ *  islamic date that is running now, which turns at the reader's maghrib. */
+function paintDateline(now: Date, maghrib: Date): void {
+	const line = document.querySelector(".mast-dateline");
+	if (!line) return;
+	const day = line.querySelector(".mast-dateline-dag");
+	if (day) {
+		day.setAttribute("datetime", stockholmIsoDate(now));
+		day.textContent = stockholmDateLabel(now, "full");
+	}
+	const hijri = line.querySelector(".mast-dateline-hijri");
+	if (hijri) hijri.textContent = hijriAtLabel(now, maghrib);
 }
 
 function paint(inst: Instance, now: Date): void {
@@ -321,12 +389,15 @@ function writeReadout(inst: Instance, now: Date, st: PrayerState, location: Fiel
 			?.replaceChildren(document.createTextNode(formatTime(st.today[key])));
 	}
 	for (const [key, row] of inst.readout.rows) {
-		row.classList.toggle("is-next", key === st.nextKey);
 		row.classList.toggle(
 			"is-next-today",
 			key === st.nextKey && st.target === st.today[key].getTime(),
 		);
 	}
+	// »i morgon«, where a sentence names the next prayer and it is tomorrow's Fajr: the
+	// front page's six cells then mark none of today's, and the sentence says why.
+	const day = inst.el.querySelector<HTMLElement>(".bf-next-day");
+	if (day) day.hidden = st.target === st.today[st.nextKey].getTime();
 	if (inst.readout.nextName) inst.readout.nextName.textContent = PRAYER_LABELS[st.nextKey];
 	if (inst.readout.nextSub) inst.readout.nextSub.textContent = PRAYER_SWEDISH_NAMES[st.nextKey];
 	if (inst.readout.nextTime) inst.readout.nextTime.textContent = formatTime(new Date(st.target));
@@ -336,11 +407,15 @@ function writeReadout(inst: Instance, now: Date, st: PrayerState, location: Fiel
 			: "—";
 	}
 	if (inst.readout.place) inst.readout.place.textContent = location.name;
+	const lead = nextTimeLead(st.nextKey, st.target, st.today);
+	const label = inst.el.querySelector(".bf-next-lead");
+	if (label) label.textContent = lead;
 	if (inst.el.matches(".mast-prayer")) {
 		inst.el.setAttribute(
 			"aria-label",
-			`Nästa bön: ${PRAYER_LABELS[st.nextKey]} ${formatTime(new Date(st.target))}, ${location.name} – visa bönetider`,
+			`${lead}: ${PRAYER_LABELS[st.nextKey]} ${formatTime(new Date(st.target))} ${location.name} – visa bönetider`,
 		);
+		paintDateline(now, st.today.maghrib);
 	}
 	inst.el
 		.querySelector(".bf-times")
@@ -350,6 +425,43 @@ function writeReadout(inst: Instance, now: Date, st: PrayerState, location: Fiel
 		inst.readout.captionDate.textContent = stockholmDateLabel(now);
 	}
 	inst.renderedNextKey = st.nextKey;
+	const weather = inst.el.querySelector<HTMLElement>("[data-prayer-weather]");
+	if (weather) void updateWeather(weather, st, location);
+}
+
+async function updateWeather(panel: HTMLElement, st: PrayerState, location: FieldLocation) {
+	// Sunrise is shown in the timetable but isn't a prayer.
+	const key = st.nextKey === "sunrise" ? "dhuhr" : st.nextKey;
+	const time = st.nextKey === "sunrise" ? st.today.dhuhr.getTime() : st.target;
+	const target = [location.latitude, location.longitude, time].join("/");
+	if (panel.dataset.target !== target) {
+		panel.hidden = true;
+		panel.dataset.target = target;
+	}
+	if (
+		!Number.isFinite(time) ||
+		location.latitude < 55 ||
+		location.latitude > 70 ||
+		location.longitude < 10 ||
+		location.longitude > 25 ||
+		document.hidden
+	)
+		return;
+
+	const forecast = await import("../lib/bonetider/weather")
+		.then(({ prayerWeather }) => prayerWeather(location, time))
+		.catch(() => undefined);
+	if (!panel.isConnected || panel.dataset.target !== target) return;
+	const heading = panel.querySelector("strong");
+	const result = panel.querySelector("p");
+	if (!(forecast && heading && result)) {
+		panel.hidden = true;
+		return;
+	}
+	const day = time === st.today[key].getTime() ? "" : " i morgon";
+	heading.textContent = `${PRAYER_LABELS[key]}${day} · ${formatTime(new Date(time))}`;
+	result.textContent = forecast.replace(/ (?=°C|%)/g, "\u00a0");
+	panel.hidden = false;
 }
 
 /** Hide every "use my location" button when the browser has no Geolocation API
@@ -456,7 +568,8 @@ function runTick(): void {
 			const inst = instances[i];
 			if (!inst) continue;
 			if (!inst.el.isConnected) {
-				visObserver?.unobserve(inst.el);
+				if (inst.canvas) visObserver.unobserve(inst.canvas);
+				inst.resizeObserver?.disconnect();
 				instances.splice(i, 1);
 				continue;
 			}
@@ -474,7 +587,10 @@ function startClock(): void {
 	document.addEventListener("visibilitychange", () => {
 		// Coming back can be minutes later, so repaint at once instead of waiting out a delay.
 		if (document.hidden) scheduleTick();
-		else runTick();
+		else {
+			lastMinute = -1;
+			runTick();
+		}
 	});
 }
 
@@ -488,17 +604,8 @@ function updateCountdownOnly(inst: Instance, now: Date): void {
 	const location = resolveLocation(inst);
 	const st = ensureState(inst, now, location, settings);
 	if (inst.renderedNextKey !== st.nextKey) {
-		for (const [key, row] of inst.readout.rows) {
-			row.classList.toggle("is-next", key === st.nextKey);
-			row.classList.toggle(
-				"is-next-today",
-				key === st.nextKey && st.target === st.today[key].getTime(),
-			);
-		}
-		if (inst.readout.nextName) inst.readout.nextName.textContent = PRAYER_LABELS[st.nextKey];
-		if (inst.readout.nextSub) inst.readout.nextSub.textContent = PRAYER_SWEDISH_NAMES[st.nextKey];
-		if (inst.readout.nextTime) inst.readout.nextTime.textContent = formatTime(new Date(st.target));
-		inst.renderedNextKey = st.nextKey;
+		writeReadout(inst, now, st, location);
+		return;
 	}
 	inst.readout.countdown.textContent = Number.isFinite(st.target)
 		? countdownLabel(st.target - now.getTime())

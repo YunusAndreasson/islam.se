@@ -20,9 +20,13 @@ export const spread = (xs, unit = "") =>
 		? `${median(xs)}${unit} (${Math.min(...xs)}–${Math.max(...xs)})`
 		: `${xs[0]}${unit}`;
 
-/** Load the declared browser driver; browser installation is an explicit setup step. */
-export async function chromium() {
-	return (await import("playwright")).chromium;
+// Use the system browser when the matching Playwright download is absent.
+export async function launchBrowser() {
+	const { chromium: driver } = await import("playwright");
+	const system = process.env.CHROME_PATH || "/usr/bin/chromium";
+	return driver.launch({
+		executablePath: !existsSync(driver.executablePath()) && existsSync(system) ? system : undefined,
+	});
 }
 
 const TYPES = {

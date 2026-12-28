@@ -1,3 +1,4 @@
+import { BLOCK_STRIDE, outsideBlock } from './segment-bounds';
 import { type Camera, mercX, mercY, type ScreenPoint, worldSize } from './projection';
 
 /** The side margin a label keeps from the screen edges. Declared before the worklets: the
@@ -9,9 +10,9 @@ const LABEL_SIDE = 32;
  *  the raw anchor when no stretch of the line crosses that band, and the anchor can then be
  *  on screen but under the status bar, the nav discs or the dock — a pill that should not
  *  be drawn at all. */
-export function insideLabelBand(p: ScreenPoint, camera: Camera, top: number, bottom: number): boolean {
+export function insideLabelBand(p: ScreenPoint, camera: Camera, top: number, bottom: number, side = LABEL_SIDE): boolean {
   'worklet';
-  return p.x >= LABEL_SIDE && p.x <= camera.width - LABEL_SIDE && p.y >= top && p.y <= camera.height - bottom;
+  return p.x >= side && p.x <= camera.width - side && p.y >= top && p.y <= camera.height - bottom;
 }
 
 /** Keep a displaced label on its actual line, in the map area clear of controls. */
@@ -21,10 +22,12 @@ export function visibleLineLabel(
   camera: Camera,
   top: number,
   bottom: number,
+  bounds?: readonly Float64Array[],
+  side = LABEL_SIDE,
 ): ScreenPoint {
   'worklet';
-  const left = LABEL_SIDE;
-  const right = camera.width - LABEL_SIDE;
+  const left = side;
+  const right = camera.width - side;
   const lower = camera.height - bottom;
   if (right < left || lower < top) return anchor;
   if (anchor.x >= left && anchor.x <= right && anchor.y >= top && anchor.y <= lower) {
@@ -37,8 +40,17 @@ export function visibleLineLabel(
   let bestDistance = Infinity;
   let bestX = anchor.x;
   let bestY = anchor.y;
-  for (const line of mercLines) {
+  const minX = (left - 1 - ox) / scale, maxX = (right + 1 - ox) / scale;
+  const minY = (top - 1 - oy) / scale, maxY = (lower + 1 - oy) / scale;
+  for (let j = 0; j < mercLines.length; j++) {
+    const line = mercLines[j]!;
+    const boxes = bounds?.[j];
     for (let i = 2; i + 1 < line.length; i += 2) {
+      if (boxes && i % BLOCK_STRIDE === 2 &&
+          outsideBlock(boxes, (i - 2) / BLOCK_STRIDE * 4, minX, minY, maxX, maxY)) {
+        i += BLOCK_STRIDE - 2;
+        continue;
+      }
       const ax = line[i - 2];
       const ay = line[i - 1];
       const bx = line[i];
@@ -77,8 +89,9 @@ export function visibleLineLabel(
         ? enter
         : ((anchor.x - x) * dx + (anchor.y - y) * dy) / lengthSquared;
       const t = Math.max(enter, Math.min(leave, closest));
-      const px = x + t * dx;
-      const py = y + t * dy;
+      // Rounding at a moving dock edge must not toggle the pill's visibility.
+      const px = Math.max(left, Math.min(right, x + t * dx));
+      const py = Math.max(top, Math.min(lower, y + t * dy));
       const distance = (px - anchor.x) ** 2 + (py - anchor.y) ** 2;
       if (distance < bestDistance) {
         bestDistance = distance;

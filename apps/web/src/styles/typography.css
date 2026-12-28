@@ -14,7 +14,7 @@
 	}
 
 	html[data-player-visible] {
-		scroll-padding-block-end: 4.5rem;
+		scroll-padding-block-end: calc(var(--player-room) + 1rem);
 	}
 
 	/* Footnote round-trips land mid-prose with no cue — flash the arrival point.
@@ -29,7 +29,7 @@
 
 		@keyframes target-flash {
 			from {
-				background-color: color-mix(in srgb, var(--color-warm), transparent 55%);
+				background-color: var(--wash-mark);
 			}
 			to {
 				background-color: transparent;
@@ -38,7 +38,7 @@
 	}
 
 	::selection {
-		background: color-mix(in srgb, var(--color-warm), transparent 70%);
+		background: var(--wash-mark);
 		color: var(--color-text);
 	}
 
@@ -123,8 +123,7 @@
 		   fit is correct. */
 		letter-spacing: 0;
 		line-height: 1.25;
-		margin-top: var(--space-phi);
-		margin-bottom: var(--space-half);
+		margin-block: var(--space-phi) var(--space-half);
 	}
 
 	/* h3 — the rank the system never defined. Essays are h2-only by design
@@ -148,13 +147,12 @@
 		font-weight: 600;
 		letter-spacing: 0;
 		line-height: 1.3;
-		margin-top: var(--space-unit);
-		margin-bottom: var(--space-half);
+		margin-block: var(--space-unit) var(--space-half);
 	}
 
 	/* Prose */
 	p {
-		margin-bottom: var(--space-unit);
+		margin-block-end: var(--space-unit);
 	}
 
 	/* Links.
@@ -178,11 +176,11 @@
 	a {
 		color: var(--color-accent);
 		text-decoration-line: underline;
-		text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+		text-decoration-color: var(--underline-quiet);
 		text-decoration-thickness: from-font;
 		text-decoration-skip-ink: auto;
 		text-underline-offset: var(--underline-offset);
-		transition: text-decoration-color var(--dur-fast) ease;
+		transition: text-decoration-color var(--dur-fast) var(--ease-standard);
 
 		/* Full strength on hover AND on keyboard focus — the second is not decoration,
 		   it is how a keyboard user sees which link they are on. */
@@ -243,12 +241,12 @@
 		   measured 427px inside a 380px viewport). */
 		content: none;
 		position: absolute;
-		bottom: calc(100% + 0.4em);
-		left: 50%;
+		inset-block-end: calc(100% + 0.4em);
+		inset-inline-start: 50%;
 		translate: -50% 0;
 		z-index: 20;
-		width: max-content;
-		max-width: min(20rem, 60vw);
+		inline-size: max-content;
+		max-inline-size: min(20rem, 60vw);
 		padding: 0.4em 0.6em;
 		border-radius: 0.2rem;
 		background: var(--color-text);
@@ -266,7 +264,7 @@
 		visibility: hidden;
 		pointer-events: none;
 		transition:
-			opacity var(--dur-fast) ease,
+			opacity var(--dur-fast) var(--ease-standard),
 			visibility var(--dur-fast);
 	}
 
@@ -299,9 +297,9 @@
 		.honorific[data-tip]::after {
 			position: fixed;
 			inset-inline: 1rem;
-			bottom: 1rem;
-			width: auto;
-			max-width: none;
+			inset-block-end: 1rem;
+			inline-size: auto;
+			max-inline-size: none;
 			translate: none;
 		}
 	}
@@ -310,11 +308,12 @@
    Same size as body text (DESIGN.md: quotes carry the argument's weight). */
 	blockquote {
 		border-inline-start: 3px solid var(--color-quote-mark);
-		padding-inline-start: var(--space-unit);
+		padding-inline-start: var(--space-group);
 		margin-block: var(--space-phi);
+		text-wrap: pretty;
 
 		p:last-child {
-			margin-bottom: 0;
+			margin-block-end: 0;
 		}
 	}
 
@@ -327,7 +326,7 @@
 	.q-attr,
 	.q-attr-p {
 		display: block;
-		margin-top: calc(var(--space-unit) * 0.5);
+		margin-block-start: var(--space-half);
 		font-size: var(--step--2);
 		font-style: normal;
 		color: var(--color-muted);
@@ -345,18 +344,22 @@
 			display: block;
 			inline-size: 2.5rem;
 			block-size: 2px;
-			margin-bottom: var(--space-half);
+			margin-block-end: var(--space-half);
 			background: var(--color-quote-mark);
 		}
 
 		p {
 			margin: 0;
 			/* The pull quote's own display size (DESIGN.md, »The Scale«: composed for one
-			   place), growing with the room the column gives it. */
-			font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.1rem);
+			   place), growing with the room the column gives it. In the display cut's
+			   italic, drawn for this size; the slant and the weight keep the line from reading
+			   as a section heading. */
+			font-family: var(--font-headline);
+			font-size: clamp(1.6rem, 1.1rem + 1.9vw, 2.5rem);
 			font-style: italic;
-			line-height: 1.3;
-			letter-spacing: -0.01em;
+			font-weight: 400;
+			line-height: 1.16;
+			letter-spacing: -0.012em;
 			text-indent: 0;
 			text-wrap: balance;
 			hyphens: manual;
@@ -371,9 +374,14 @@
 		font-weight: 600;
 	}
 
-	/* Emphasis — subtle weight boost so italic is easier to spot in Literata */
-	em {
-		font-weight: 580;
+	/* Emphasis is italic, and the italic is the whole mark: bold is `strong`'s. Literata's
+	   italic is the lighter drawing of the two at text sizes, so in running prose it takes
+	   a little weight (450 beside the roman's 400) to keep the line's colour even. It was
+	   580 on every <em>, a step under strong's 600: emphasis read as bold italic, the two
+	   ranks as one, and a cited title was the heaviest thing in a margin note. Anywhere
+	   else an <em> keeps the weight of what it stands in (a heading, a label, a note). */
+	.prose :where(p, li, blockquote, dd) > em {
+		font-weight: 450;
 	}
 
 	/* Abbreviations — small caps via Literata's smcp/c2sc glyphs, classical convention */
@@ -385,39 +393,32 @@
 	/* Horizontal rule */
 	hr {
 		border: none;
-		border-top: var(--border-rule);
+		border-block-start: var(--border-rule);
 		margin-block: var(--space-phi);
 	}
 
-	/* Footnote references.
-
-   This used to ask for Literata's native `sups` glyphs at font-size: 1em. It
-   never rendered: body sets `font-variant-numeric: oldstyle-nums`, and the
-   high-level font-variant-* properties beat low-level font-feature-settings for
-   the features they both control — so every marker came out as a full-size
-   oldstyle figure sitting on the baseline. "…eller vet det icke.1" read as a
-   typo rather than a citation, on every essay on the site.
-
-   So position the marker explicitly instead of relying on the font: lining
-   figures (oldstyle digits have descenders and wobble at superscript size), a
-   real size reduction, and a real raise. line-height: 0 keeps the raised glyph
-   from opening up the line it sits in. */
+	/* Footnote references, in the faces' own superior figures (`sups`): drawn at this
+	   size, so their stems match the text beside them, where a full-size figure scaled to
+	   68 % came out thinner. Asked for with the high-level property: body sets
+	   `font-variant-numeric`, and high-level font-variant-* properties beat
+	   font-feature-settings. A face without the glyphs gets a synthesised superior.
+	   line-height: 0 keeps the mark from opening the line it sits in. */
 	sup {
 		font-variant-numeric: lining-nums;
+		font-variant-position: super;
 		font-feature-settings: normal;
-		font-size: 0.68em;
+		font-size: 1em;
 		line-height: 0;
 		position: relative;
-		vertical-align: super;
-		top: 0;
+		vertical-align: baseline;
+		inset-block-start: 0;
 
 		a {
 			color: var(--color-accent);
 			text-decoration: none;
-			font-weight: 500;
-			/* rem, not em: the marker is now 0.68em, so em padding would shrink the
-		   tap target with it and drop it under the 24px floor. Same trick as
-		   .data-footnote-backref below. */
+			font-weight: 400;
+			/* The tap target, over the 24px floor. Same trick as .data-footnote-backref
+		   below. */
 			padding: 0.6rem;
 			margin: -0.6rem;
 
@@ -430,8 +431,8 @@
 	/* Screen reader only (remark-gfm footnote heading) */
 	.sr-only {
 		position: absolute;
-		width: 1px;
-		height: 1px;
+		inline-size: 1px;
+		block-size: 1px;
 		padding: 0;
 		margin: -1px;
 		overflow: hidden;
@@ -444,10 +445,10 @@
 	   closing vignette, rosette between pärlstav since 2026-09-27 (»Stuckatur« below). */
 	.prose > hr:last-of-type {
 		border: none;
-		width: min(10rem, 100%);
-		height: 1.5rem;
+		inline-size: min(10rem, 100%);
+		block-size: 1.5rem;
 		margin: var(--space-phi) auto;
-		background: var(--color-divider);
+		background: var(--color-stucco);
 		mask: url("/ornament.svg?v=5") center / 100% 100% no-repeat;
 	}
 
@@ -476,15 +477,18 @@
 	.fn-popover {
 		position: absolute;
 		z-index: 100;
-		max-width: min(28rem, calc(100vw - 24px));
-		max-height: calc(100dvh - 24px);
+		/* A shrink-to-fit note can change width after its left offset is set. */
+		inline-size: max-content;
+		overflow-wrap: anywhere;
+		max-inline-size: min(28rem, calc(100vw - 24px));
+		max-block-size: calc(100dvh - 24px);
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		padding: 0.75rem 1.214rem;
 		background: var(--color-bg);
 		border: var(--border-row);
 		border-radius: var(--radius-lg);
-		box-shadow: 0 4px 24px rgb(var(--hero-black) / 0.08);
+		box-shadow: var(--shadow-float);
 		font-family: var(--font-heading);
 		font-size: var(--step--3);
 		line-height: 1.55;
@@ -498,16 +502,18 @@
 		opacity: 0;
 		visibility: hidden;
 		pointer-events: none;
-		transform: translateY(4px);
+		translate: 0 4px;
 		transition:
-			opacity var(--dur-fast) ease,
-			transform var(--dur-fast) ease,
+			opacity var(--dur-fast) var(--ease-standard),
+			translate var(--dur-fast) var(--ease-standard),
 			visibility 0s linear var(--dur-fast);
 
 		p {
-			margin-bottom: 0;
+			margin-block-end: 0;
 		}
 
+		/* A cited title keeps the book face inside the apparatus' sans, at the note's own
+		   size and weight: the italic is the mark. (It was 580, with every other <em>.) */
 		em {
 			font-family: var(--font-body);
 		}
@@ -517,20 +523,84 @@
 		opacity: 1;
 		visibility: visible;
 		pointer-events: auto;
-		transform: translateY(0);
+		translate: 0 0;
 		transition-delay: 0s;
 	}
 
-	/* Same resolved-theme keying as the body weight below: a shadow tuned for the
-	   dark palette has to follow the toggle, not the OS. */
-	@media (prefers-color-scheme: dark) {
-		:root:not([data-theme="light"]) .fn-popover {
-			box-shadow: 0 4px 24px rgb(var(--hero-black) / 0.3);
+	/* The same note on a phone: a card at the foot of the screen, over the player and the
+	   page (scripts/footnote-popover.ts, `noteCard`). In reading size: here it is the
+	   whole of what is being read. */
+	.fn-card {
+		inset: auto 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+		inline-size: auto;
+		max-inline-size: 32rem;
+		max-block-size: 50dvh;
+		margin-inline: auto;
+		padding-block: 1.1rem 1.2rem;
+		padding-inline: 1.25rem 3.25rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		border: var(--border-row);
+		border-radius: var(--radius-sheet);
+		box-shadow: var(--shadow-sheet);
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-family: var(--font-heading);
+		font-size: var(--step--1);
+		line-height: 1.5;
+		font-variant-numeric: oldstyle-nums;
+		overflow-wrap: anywhere;
+		outline: none;
+		opacity: 0;
+		translate: 0 1.5rem;
+		transition:
+			opacity var(--dur-fast) var(--ease-standard),
+			translate var(--dur-base) var(--ease-out),
+			display var(--dur-base) allow-discrete,
+			overlay var(--dur-base) allow-discrete;
+
+		&:popover-open {
+			opacity: 1;
+			translate: 0 0;
+		}
+
+		@starting-style {
+			&:popover-open {
+				opacity: 0;
+				translate: 0 1.5rem;
+			}
+		}
+
+		p {
+			margin-block-end: 0;
+		}
+
+		p + p {
+			margin-block-start: 0.6rem;
+		}
+
+		em {
+			font-family: var(--font-body);
 		}
 	}
 
-	:root[data-theme="dark"] .fn-popover {
-		box-shadow: 0 4px 24px rgb(var(--hero-black) / 0.3);
+	.fn-card-close {
+		position: absolute;
+		inset-block-start: 0.25rem;
+		inset-inline-end: 0.25rem;
+		display: grid;
+		place-items: center;
+		inline-size: var(--tap-target);
+		block-size: var(--tap-target);
+		border: 0;
+		background: transparent;
+		color: var(--color-muted);
+		cursor: pointer;
+	}
+
+	/* The marker whose note is open: the figure is marked, not the finger's room round it. */
+	a[data-note-open] {
+		background: var(--wash-mark) content-box;
 	}
 
 	/* ============================================================
@@ -554,7 +624,7 @@
 	   paragraphs (Bringhurst: no added space between indented paragraphs;
 	   DESIGN.md: spacing or indentation, never both). */
 		> p:has(+ p) {
-			margin-bottom: 0;
+			margin-block-end: 0;
 		}
 
 		> p + p:not([class]) {
@@ -573,11 +643,11 @@
 		ol:not([class]) {
 			list-style: revert;
 			padding-inline-start: 1.5em;
-			margin-bottom: var(--space-unit);
+			margin-block-end: var(--space-unit);
 		}
 
 		li {
-			margin-bottom: calc(var(--space-unit) * 0.25);
+			margin-block-end: calc(var(--space-unit) * 0.25);
 		}
 	}
 
@@ -585,12 +655,18 @@
 	/* Keep the same note scale before and after client-side relocation. */
 	.footnotes,
 	.footnotes-relocated {
-		margin-top: 0;
-		padding-top: 0;
-		margin-bottom: calc(var(--space-phi2) + env(safe-area-inset-bottom, 0px));
-		font-size: var(--step--3);
-		line-height: 1.5;
-		color: var(--color-text);
+		margin-block-start: 0;
+		padding-block-start: 0;
+		margin-block-end: calc(var(--space-phi2) + env(safe-area-inset-bottom, 0px));
+		font-size: var(--step--2);
+		line-height: 1.55;
+		color: var(--text-quiet);
+		overflow-wrap: anywhere;
+
+		li::marker {
+			color: var(--color-accent);
+			font-weight: 600;
+		}
 
 		ol {
 			list-style: decimal;
@@ -599,10 +675,10 @@
 		}
 
 		li {
-			margin-bottom: var(--space-half);
+			margin-block-end: var(--space-half);
 
 			p {
-				margin-bottom: 0;
+				margin-block-end: 0;
 			}
 		}
 
@@ -626,10 +702,10 @@
 	   ring between two plain rules, in the same 10rem box. */
 	.section-ornament {
 		display: block;
-		width: min(10rem, 100%);
-		height: 1.5rem;
+		inline-size: min(10rem, 100%);
+		block-size: 1.5rem;
 		margin: var(--space-phi) auto;
-		background: var(--color-divider);
+		background: var(--color-stucco);
 		mask: url("/ornament.svg?v=5") center / 100% 100% no-repeat;
 	}
 
@@ -655,10 +731,16 @@
 		main:not(.svar-page, .fordjupning-page) article .prose > p:first-child::first-letter {
 			-webkit-initial-letter: 3;
 			initial-letter: 3;
+			/* Literata's display cut: an initial stands ~85px tall, and the text cut at that
+			   size is a paragraph's letter enlarged. The h1 has already fetched the file. */
+			font-family: var(--font-headline);
+			font-weight: 500;
 			color: var(--color-accent);
-			margin-right: 0.08em;
+			/* In rem: an em here is the paragraph's 19px and not the initial's height, so
+			   0.08em was 1.5px and a D stood against the words beside it. */
+			margin-inline-end: 0.4rem;
 			/* Å/Ä/Ö ring and dots extend above cap height — negative margin gives room */
-			margin-top: -0.08em;
+			margin-block-start: -0.08em;
 		}
 	}
 
@@ -693,7 +775,7 @@
 		opacity: 0.35;
 		text-decoration: none;
 		display: inline;
-		transition: opacity var(--dur-fast) ease;
+		transition: opacity var(--dur-fast) var(--ease-standard);
 	}
 
 	.prose a[href^="http"]:hover::after {
@@ -781,9 +863,8 @@
 			word-break: break-all;
 		}
 
-		.content-column {
-			max-width: none;
-			padding: 0;
+		.article-page > * {
+			max-inline-size: none;
 		}
 
 		.footnotes,

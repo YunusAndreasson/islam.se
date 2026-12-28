@@ -15,14 +15,18 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 const mockLegacy = new Map<string, string>();
 const mockKv = new Map<string, string>();
-const mockFail = { legacyKeys: false };
+const mockFail = { legacyKeys: false, remove: false };
+let mockPendingRead: (() => Promise<string>) | undefined;
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
   __esModule: true,
   default: {
-    getItem: jest.fn(async (k: string) => mockLegacy.get(k) ?? null),
+    getItem: jest.fn(async (k: string) => mockPendingRead ? mockPendingRead() : mockLegacy.get(k) ?? null),
     setItem: jest.fn(async (k: string, v: string) => void mockLegacy.set(k, v)),
-    removeItem: jest.fn(async (k: string) => void mockLegacy.delete(k)),
+    removeItem: jest.fn(async (k: string) => {
+      if (mockFail.remove) throw new Error('legacy store unavailable');
+      mockLegacy.delete(k);
+    }),
     multiGet: jest.fn(async (keys: string[]) => keys.map((k) => [k, mockLegacy.get(k) ?? null])),
     getAllKeys: jest.fn(async () => {
       if (mockFail.legacyKeys) throw new Error('storage unavailable');
@@ -55,6 +59,8 @@ beforeEach(() => {
   mockLegacy.clear();
   mockKv.clear();
   mockFail.legacyKeys = false;
+  mockFail.remove = false;
+  mockPendingRead = undefined;
 });
 
 describe('migration from AsyncStorage', () => {
@@ -140,4 +146,32 @@ describe('multiGet', () => {
       ['absent', null],
     ]);
   });
+});
+
+it.each(['get', 'multi'])('a slow %s migration cannot overwrite a newer write', async read => {
+  mockKv.set(MARKER, 'done');
+  const storage = freshStorage();
+  let start!: () => void;
+  let finish!: (value: string) => void;
+  const started = new Promise<void>(resolve => { start = resolve; });
+  mockPendingRead = () => new Promise(resolve => { finish = resolve; start(); });
+  const load = read === 'get' ? storage.getItem('prefs') : storage.multiGet(['prefs']);
+  await started;
+  const save = storage.setItem('prefs', 'new');
+  await Promise.resolve();
+  finish('old');
+  await Promise.all([load, save]);
+  expect(mockKv.get('prefs')).toBe('new');
+});
+
+it('a failed legacy delete leaves the latest data intact until retry', async () => {
+  mockKv.set('prefs', 'new');
+  mockLegacy.set('prefs', 'old');
+  const storage = freshStorage();
+  mockFail.remove = true;
+  await expect(storage.removeItem('prefs')).rejects.toThrow();
+  expect(await storage.getItem('prefs')).toBe('new');
+  mockFail.remove = false;
+  await storage.removeItem('prefs');
+  expect(await storage.getItem('prefs')).toBeNull();
 });

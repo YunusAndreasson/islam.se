@@ -1,0 +1,42 @@
+[Unit]
+Description=Redaktionen: the pages
+# Without the rule the port would be open to the internet, so the pages stop with it.
+Requires=redaktion-firewall.service
+After=network.target redaktion-firewall.service
+
+[Service]
+User=redaktion-web
+Group=redaktion-web
+SupplementaryGroups=redaktion
+UMask=0007
+WorkingDirectory=/opt/redaktion/app/apps/redaktion
+# The password's hash and the cookie key. The user that runs the models can't read them.
+EnvironmentFile=/etc/redaktion/web.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3200
+Environment=REDAKTION_DATA=/opt/redaktion/data
+Environment=REDAKTION_OUTBOX=/opt/redaktion/publish
+Environment=REDAKTION_REPO=/opt/redaktion/repo
+Environment=REDAKTION_DEPLOYED=/opt/redaktion/state/deployed-sha
+Environment=ISLAM_DATA_DIR=/opt/redaktion/repo/data
+ExecStart=/opt/redaktion/node/bin/node server.mjs
+Restart=on-failure
+RestartSec=3
+
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/opt/redaktion/data /opt/redaktion/publish
+InaccessiblePaths=/opt/redaktion/home /opt/redaktion/library /opt/redaktion/backups
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target

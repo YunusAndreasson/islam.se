@@ -83,3 +83,9 @@ describe('two hint stores are independent', () => {
     expect((await b.noteLaunch()).launches).toBe(1);
   });
 });
+
+it('preserves a permission answer when a launch and showing are still being saved', async () => {
+  const store = createHintStore('concurrent:v1', { retryAfterLaunches: 4, maxShowings: 2 });
+  await Promise.all([store.noteResolved(), store.noteShown(), store.noteLaunch(), store.noteLaunch()]);
+  expect(await store.loadRecord()).toEqual({ launches: 1, shown: 1, resolved: true });
+});

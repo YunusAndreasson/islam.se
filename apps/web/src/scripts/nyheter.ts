@@ -29,7 +29,7 @@ import {
 	statusHtml,
 	tidsetiketter,
 } from "../../functions/nyheter/_nyheter.js";
-import { copyText, flashText } from "./clipboard";
+import { flashText, shareOrCopy } from "./clipboard";
 import { onPage } from "./page";
 
 /** The payload shape is declared once, as a JSDoc typedef beside the renderer. */
@@ -40,14 +40,13 @@ const GE_UPP_MS = 8000;
 
 /** One request feeds both surfaces and belongs to the current Astro page. A request that
  *  hangs is given up like one that fails, so the bar is taken out instead of being held,
- *  empty and busy, for as long as the connection does. (`AbortSignal.any` is recent
- *  enough that an older Safari falls back to the page's signal alone.) */
+ *  empty and busy, for as long as the connection does. */
 function hamta(signal: AbortSignal): Promise<Nyhet[] | null> {
 	const timeout = AbortSignal.timeout(GE_UPP_MS);
 	return (
 		fetch(FEED_URL, {
 			headers: { accept: "application/json" },
-			signal: typeof AbortSignal.any === "function" ? AbortSignal.any([signal, timeout]) : signal,
+			signal: AbortSignal.any([signal, timeout]),
 		})
 			.then((r) => (r.ok ? r.json() : null))
 			.then(parseFeed)
@@ -93,6 +92,9 @@ function fyllStatus(artiklar: Nyhet[]): void {
  *  story on zuhd.news, where it keeps a permanent home. */
 function losUppLank(signal: AbortSignal): void {
 	const hash = location.hash;
+	document.querySelector(".nyhet--utpekad")?.classList.remove("nyhet--utpekad");
+	const notis = document.getElementById("nyheter-passerad");
+	if (notis) notis.hidden = true;
 	if (!hash.startsWith("#nyhet-")) return;
 	const slug = hash.slice("#nyhet-".length);
 	// zuhd's slugs are `YYYY-MM-DD-kebab-case` and nothing else. Validating here
@@ -103,12 +105,11 @@ function losUppLank(signal: AbortSignal): void {
 	if (traff) {
 		// No behaviour of its own: html's scroll-behavior eases it, except for a reader who
 		// asked for less motion, which an explicit "smooth" here overrode.
-		traff.scrollIntoView({ block: "center" });
+		traff.scrollIntoView({ block: "center", behavior: "instant" });
 		traff.classList.add("nyhet--utpekad");
 		markeraTillfalligt(traff, signal);
 		return;
 	}
-	const notis = document.getElementById("nyheter-passerad");
 	if (!notis) return;
 	const lank = notis.querySelector("a");
 	if (lank) lank.setAttribute("href", `https://zuhd.news/s/${slug}`);
@@ -146,21 +147,67 @@ function kopplaDelning(rot: HTMLElement): void {
 		if (!lank) return;
 		const url = new URL(lank.getAttribute("href") ?? "", location.href).href;
 		const titel = lank.closest("li")?.querySelector(".nyhet-titel")?.textContent ?? "";
-		const tillbaka = () => {
-			// The anchor's own behaviour is the fallback throughout: the fragment
-			// lands in the address bar and the link has still done its job.
-			location.hash = `#nyhet-${lank.dataset.dela}`;
-		};
 		e.preventDefault();
-		if (navigator.share) {
-			navigator.share({ title: titel, url }).catch(tillbaka);
-			return;
-		}
-		copyText(url).then((kopierad) => {
-			if (kopierad) flashText(lank, "Kopierad");
-			else tillbaka();
+		void shareOrCopy({ title: titel, url }).then((utfall) => {
+			if (utfall === "copied") flashText(lank, "Kopierad");
+			// The anchor's own behaviour is the last fallback: the fragment lands in the
+			// address bar and the link has still done its job.
+			else if (utfall === "failed") location.hash = `#nyhet-${lank.dataset.dela}`;
 		});
 	});
+}
+
+// Observe the SVG itself. Narrow screens give it no layout box, so the map
+// module stays unloaded until a desktop-sized globe approaches the viewport.
+function visaGlober(full: HTMLElement, signal: AbortSignal): void {
+	const glober = full.querySelectorAll(".nyhet-glob");
+	if (!(glober.length && "IntersectionObserver" in window)) return;
+
+	const paths = new Map<string, string>();
+	const draw = async (glob: Element) => {
+		const { kustlinje } = await import("../lib/nyheter-glob");
+		if (signal.aborted) return;
+		const lat = Number(glob.getAttribute("data-lat"));
+		const lng = Number(glob.getAttribute("data-lng"));
+		const key = `${lat},${lng}`;
+		const d = paths.get(key) ?? kustlinje(lat, lng);
+		if (!d) return;
+		paths.set(key, d);
+		glob.querySelector("path")?.setAttribute("d", d);
+	};
+	const observer = new IntersectionObserver(
+		(entries) => {
+			for (const { target, isIntersecting } of entries) {
+				if (!isIntersecting) continue;
+				observer.unobserve(target);
+				// A failed optional import leaves the text-only feed intact.
+				draw(target).catch(() => observer.disconnect());
+			}
+		},
+		{ rootMargin: "400px 0px" },
+	);
+	for (const glob of glober) observer.observe(glob);
+	signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+}
+
+function aktiveraFlode(full: HTMLElement, signal: AbortSignal): void {
+	kopplaDelning(full);
+	visaGlober(full, signal);
+	const knapp = full.querySelector<HTMLButtonElement>(".nyheter-indexlista button");
+	if (knapp) {
+		knapp.hidden = false;
+		knapp.addEventListener(
+			"click",
+			() => {
+				const open = knapp.getAttribute("aria-expanded") !== "true";
+				knapp.setAttribute("aria-expanded", String(open));
+				knapp.textContent = open ? "Dölj rubriker" : "Visa rubriker";
+			},
+			{ signal },
+		);
+	}
+	window.addEventListener("hashchange", () => losUppLank(signal), { signal });
+	losUppLank(signal);
 }
 
 async function boot(signal: AbortSignal): Promise<void> {
@@ -173,30 +220,22 @@ async function boot(signal: AbortSignal): Promise<void> {
 		// The status line carries a `.nyhet-relativ` of its own, and it is outside
 		// the list — so the re-labelling has to run over the section, not the <ol>.
 		uppdateraTider(document);
-		kopplaDelning(full);
-		losUppLank(signal);
+		aktiveraFlode(full, signal);
 		return;
 	}
 
+	if (full) document.getElementById("nyheter-sektion")?.removeAttribute("hidden");
 	const artiklar = await hamta(signal);
 	// Cancellation can race with a fulfilled response. Never paint into a later page.
 	if (signal.aborted) return;
 	const iFonster = artiklar ? inomFonster(artiklar, Date.now(), FONSTER_H) : [];
 
 	if (rail) {
-		// The bar holds its place from the first paint and is shown only when it has
-		// rows (nyheter.css, »The front page's news bar«). With nothing to show it is
-		// taken out: on a reference site an empty news frame reads as a broken page,
-		// and there is no way for the reader to tell that it is simply a quiet day.
-		//
-		// Ranked, then re-sorted by time. zuhd publishes ~55 a day, so six rows is
-		// a selection and something has to choose — `rangordna` picks the ones that
-		// matter to this site's reader. But a news bar that is not in time order is
-		// not one, so the chosen rows are shown newest first.
+		// Lead with the highest-ranked selection. The supporting headlines run newest first.
 		const ram = document.getElementById("nyheter-rail");
 		if (iFonster.length > 0) {
-			const valda = rangordna(iFonster).slice(0, RAIL_ANTAL);
-			fyll(rail, inomFonster(valda, Date.now(), FONSTER_H), "rail");
+			const [lead, ...rest] = rangordna(iFonster).slice(0, RAIL_ANTAL);
+			if (lead) fyll(rail, [lead, ...inomFonster(rest, Date.now(), FONSTER_H)], "rail");
 			ram?.setAttribute("data-lage", "klar");
 		} else {
 			ram?.setAttribute("data-lage", "tom");
@@ -204,32 +243,19 @@ async function boot(signal: AbortSignal): Promise<void> {
 	}
 
 	if (full) {
-		const sektion = document.getElementById("nyheter-sektion");
-		const tom = document.getElementById("nyheter-tom");
 		if (iFonster.length > 0) {
 			fyll(full, iFonster, "full");
 			fyllStatus(iFonster);
-			kopplaDelning(full);
-			if (tom) tom.hidden = true;
-			sektion?.removeAttribute("hidden");
+			aktiveraFlode(full, signal);
 		} else {
 			full.removeAttribute("aria-busy");
-			// ⚠️ Two different silences, and they must not read the same.
-			//   artiklar === null → the fetch FAILED. Say so, and point at zuhd.
-			//   artiklar present but empty → a quiet day. The feed is healthy and there is
-			//     simply nothing inside the window; telling the reader it »kunde inte
-			//     hämtas« would be false. Stay hidden, exactly as the rail does.
-			if (artiklar === null && tom) {
-				tom.hidden = false;
-				sektion?.removeAttribute("hidden");
-			}
+			const id = artiklar === null ? "nyheter-tom" : "nyheter-stilla";
+			document.getElementById(id)?.removeAttribute("hidden");
+			if (artiklar !== null) losUppLank(signal);
 		}
-		losUppLank(signal);
 	}
 }
 
-// As soon as the page is there, and again after every swap (page.ts): the request starts
-// before the images have arrived, and the page's signal cancels it if the reader leaves.
 onPage((signal) => {
-	boot(signal);
+	void boot(signal);
 });

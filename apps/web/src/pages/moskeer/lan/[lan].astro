@@ -1,13 +1,14 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import DefinitionList from "../../../components/DefinitionList.astro";
 import MosqueList from "../../../components/moskeer/MosqueList.astro";
-import MosquePageHeader from "../../../components/moskeer/MosquePageHeader.astro";
+import PageHead from "../../../components/PageHead.astro";
 import TitledSection from "../../../components/TitledSection.astro";
 import Base from "../../../layouts/Base.astro";
 import { formatDate } from "../../../lib/articles";
+import { joinSwedish } from "../../../lib/format";
 import { ORG_ID, breadcrumbList, faqPageJsonLd, webPageJsonLd } from "../../../lib/jsonld";
 import {
-	type Mosque,
 	lanSlug,
 	mosqueItemList,
 	mosquesByCity,
@@ -25,11 +26,7 @@ export function getStaticPaths() {
 	}));
 }
 
-interface Props {
-	lan: string;
-	lanLabel: string;
-	mosques: Mosque[];
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { lan, lanLabel, mosques } = Astro.props;
 const total = mosques.length;
 
@@ -42,13 +39,9 @@ const oldest = oldestMosque(mosques);
 
 const updated = formatDate(MOSKEER_DATA_DATE);
 
-const cityNames = cityGroups.map((g) => g.city);
-const cityList =
-	cityNames.length <= 1
-		? cityNames.join("")
-		: `${cityNames.slice(0, -1).join(", ")} och ${cityNames[cityNames.length - 1]}`;
+const cityList = joinSwedish(cityGroups.map((g) => g.city));
 
-const lead = `I ${lanLabel} finns ${pluralMoske(total, true, true)} i ${pluralOrt(cityCount, true)}. Nedan hittar du adress, öppningsår och vägbeskrivning till varje moské, ordnade efter ort.`;
+const lead = `I ${lanLabel} finns ${pluralMoske(total, true, true)} i ${pluralOrt(cityCount, true)}. Moskéerna är ordnade efter ort, med adress, vägbeskrivning och öppningsår där det är känt.`;
 
 const description = `Moskéer i ${lanLabel}: ${pluralMoske(total)} i ${pluralOrt(cityCount)} med adress, öppningsår och vägbeskrivning. Hitta närmaste moské på kartan över hela Sverige.`;
 
@@ -96,14 +89,10 @@ const crumbs = [
 	]}
 >
 	<main id="main" class="home moskeer-lan">
-		<MosquePageHeader
-			crumbs={crumbs}
-			title={`Moskéer i ${lanLabel}`}
-			meta={`${pluralMoske(total)} · ${pluralOrt(cityCount)}`}
-			lead={lead}
-			updatedDate={MOSKEER_DATA_DATE}
-			updatedLabel={updated}
-		/>
+		<PageHead title={`Moskéer i ${lanLabel}`} crumbs={crumbs}>
+			<Fragment slot="meta">{`${pluralMoske(total)} · ${pluralOrt(cityCount)}`} · Senast uppdaterad <time datetime={MOSKEER_DATA_DATE}>{updated}</time></Fragment>
+			{lead}
+		</PageHead>
 
 		<div class="mk-city-groups">
 			{cityGroups.map((g) => (
@@ -117,7 +106,7 @@ const crumbs = [
 			))}
 		</div>
 
-		<TitledSection class="page-section tool-section mk-section" id="mk-lan-faq" title="Vanliga frågor">
+		<TitledSection class="mk-section" id="mk-lan-faq" title="Vanliga frågor">
 			<DefinitionList items={faq} />
 		</TitledSection>
 
@@ -134,58 +123,7 @@ const crumbs = [
 	}
 
 	.mk-city-group {
-		margin-top: var(--space-phi);
-	}
-
-	/* The orter as a directory, in columns from 48rem (three from 72rem): read down,
-	   then across, like a printed index. One long column at the reading measure left
-	   two fifths of the 76rem canvas empty the whole way down (2026-09-26). Padding,
-	   not margin, between groups: a margin at the head of a column is dropped in one
-	   engine and kept in another. */
-	@media (width >= 48rem) {
-		.mk-city-groups {
-			columns: 2;
-			column-gap: var(--grid-gutter);
-			margin-top: var(--space-phi);
-		}
-
-		.mk-city-groups .mk-city-group {
-			margin-top: 0;
-			padding-bottom: var(--space-phi);
-			break-inside: avoid;
-		}
-	}
-
-	@media (width >= 72rem) {
-		.mk-city-groups {
-			columns: 3;
-		}
-	}
-
-	.mk-city-head {
-		font-size: var(--step-1-sans);
-		display: flex;
-		align-items: baseline;
-		gap: 0.6rem;
-		margin: 0;
-	}
-
-	.mk-city-head a {
-		color: var(--color-accent);
-		text-decoration: none;
-	}
-
-	.mk-city-head a:hover {
-		text-decoration: underline;
-		text-underline-offset: var(--underline-offset);
-	}
-
-	.mk-city-count {
-		font-family: var(--font-body);
-		font-size: var(--step--3);
-		font-weight: 400;
-		color: var(--color-muted);
-		font-variant-numeric: lining-nums tabular-nums;
+		margin-block-start: var(--space-phi);
 	}
 
 </style>

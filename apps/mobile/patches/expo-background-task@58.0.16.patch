@@ -1,0 +1,41 @@
+diff --git a/android/src/main/java/expo/modules/backgroundtask/BackgroundTaskScheduler.kt b/android/src/main/java/expo/modules/backgroundtask/BackgroundTaskScheduler.kt
+index 3c00eae..5b4582f 100644
+--- a/android/src/main/java/expo/modules/backgroundtask/BackgroundTaskScheduler.kt
++++ b/android/src/main/java/expo/modules/backgroundtask/BackgroundTaskScheduler.kt
+@@ -87,7 +87,10 @@ object BackgroundTaskScheduler {
+     // cancel/reschedule loop.
+     if (
+       cancelExisting &&
+-      (existingWorkInfo?.state == WorkInfo.State.ENQUEUED || existingWorkInfo?.state == WorkInfo.State.RUNNING)
++      ((existingWorkInfo?.state == WorkInfo.State.ENQUEUED &&
++        // A run queued by a version that asked for a connection still waits for one: replace it.
++        existingWorkInfo.constraints.requiredNetworkType == NetworkType.NOT_REQUIRED) ||
++        existingWorkInfo?.state == WorkInfo.State.RUNNING)
+     ) {
+       Log.d(TAG, "Worker is already scheduled, skipping cancel-and-replace scheduling.")
+       return true
+@@ -104,8 +107,9 @@ object BackgroundTaskScheduler {
+     val data = Data.Builder()
+       .putString("appScopeKey", appScopeKey)
+       .build()
++    // Prayer times are computed on the phone: a reader without a connection needs them too.
+     val constraints = Constraints.Builder()
+-      .setRequiredNetworkType(NetworkType.CONNECTED)
++      .setRequiredNetworkType(NetworkType.NOT_REQUIRED)
+       .build()
+ 
+     // Get Work manager
+diff --git a/ios/BackgroundTaskScheduler.swift b/ios/BackgroundTaskScheduler.swift
+index 906678b..a623adc 100644
+--- a/ios/BackgroundTaskScheduler.swift
++++ b/ios/BackgroundTaskScheduler.swift
+@@ -90,7 +90,8 @@ public class BackgroundTaskScheduler {
+       stopWorkerOnce()
+ 
+       let request = BGProcessingTaskRequest(identifier: BackgroundTaskConstants.BackgroundWorkerIdentifier)
+-      request.requiresNetworkConnectivity = true
++      // Prayer times are computed on the phone: a reader without a connection needs them too.
++      request.requiresNetworkConnectivity = false
+       request.requiresExternalPower = false
+       request.earliestBeginDate = Date().addingTimeInterval(intervalSeconds)
+ 

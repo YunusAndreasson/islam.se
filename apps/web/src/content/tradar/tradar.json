@@ -2,7 +2,7 @@
 	{
 		"id": "valet-2026",
 		"title": "Valet 2026",
-		"framing": "Essäer om hijabdebatten, moskéernas roll i valrörelsen och de krav islamisk rätt ställer på den som röstar.",
+		"framing": "Får en moské uppmana besökarna att rösta på ett visst parti? Frågan väcktes på nytt efter valet.",
 		"essays": [
 			"vid-samma-bord",
 			"matstickan-som-redan-finns",
@@ -16,18 +16,18 @@
 	{
 		"id": "folkmordet-i-gaza",
 		"title": "Folkmordet i Gaza",
-		"framing": "Om hur civila dödsfall godkänns inför flyganfall, Bokmässans val av talare och journalisten Anas al-Sharifs testamente.",
+		"framing": "Innan bomben faller har Israels armé redan räknat ut hur många civila som väntas dö och godkänt siffran.",
 		"essays": [
 			"folkmordet-skrevs-under-i-forvag",
 			"bokmassan-och-idfs-forre-talesman",
 			"om-dessa-ord-nar-er"
 		],
-		"imageAlt": "Sönderbombade flervåningshus och fält av betongbråte i flyktinglägret Jabalia i norra Gaza under en grå himmel"
+		"imageAlt": "I ett tält skriver en mamma i mörk sjal med tuschpenna på insidan av sin sons underarm. Pojken sitter i skräddarställning på en madrass och ser rakt in i kameran, och bakom honom väntar hans lillasyster med ärmen uppkavlad och armen framsträckt. AI-genererad illustration."
 	},
 	{
 		"id": "maskinen-och-manniskan",
-		"title": "Maskinen och människan",
-		"framing": "Essäer om AI i myndighetsbeslut och krigföring, och om ansvaret hos dem som använder tekniken.",
+		"title": "Vem ansvarar för AI:s beslut?",
+		"framing": "När Försäkringskassan lät en algoritm granska vabansökningar pekade den ut kvinnor mer än dubbelt så ofta som män.",
 		"essays": [
 			"bergen-som-vagrade",
 			"den-starkaste-tjanaren",
@@ -41,7 +41,7 @@
 	{
 		"id": "hjartats-anatomi",
 		"title": "Hjärtats anatomi",
-		"framing": "Ibn Qayyim al-Jawziyyas texter om begär, självbehärskning och hur vanor förändrar människan.",
+		"framing": "Vad vinner den avundsjuke på att någon annan förlorar? Ibn Qayyim al-Jawziyya om begär och självbehärskning.",
 		"essays": [
 			"langtan-heter-angest",
 			"ormboet-i-hjartat",
@@ -54,8 +54,8 @@
 	},
 	{
 		"id": "tungan-och-sanningen",
-		"title": "Tungan och sanningen",
-		"framing": "Om ansvar för det man säger och det man tiger om. Essäerna tar upp lögn, tystnad och böneutrop.",
+		"title": "När är det fel att tiga?",
+		"framing": "Den som sprider ett falskt rykte gör skada. Ibn Qayyim riktar också blicken mot den som vet hur det ligger till.",
 		"essays": [
 			"det-tungan-inte-nar",
 			"tungans-fastning",
@@ -63,12 +63,12 @@
 			"rosten-over-taken",
 			"eld-mot-en-rost"
 		],
-		"imageAlt": "Toppen av en vit minaret med en högtalare på balkongen i snöfall, och bakom den, oskarp över snöiga tak, en ärgad kyrkspira"
+		"imageAlt": "Åtta människor sitter längs ett mötesbord, och de flesta ser ned i bordet eller på sina händer. En man i mitten har höjt blicken och ser ut att vara på väg att säga något."
 	},
 	{
 		"id": "natten",
-		"title": "Natten",
-		"framing": "Om sömnlöshet, nattbön och sömnens plats i Koranen och islamisk tradition.",
+		"title": "Sömnen och nattbönen",
+		"framing": "Doktor Glas ligger vaken i midsommarljuset. I Koranen är natten en tid för både vila och bön.",
 		"essays": [
 			"ljusa-bla-natt",
 			"nattbonens-ansikte",
@@ -76,12 +76,12 @@
 			"traden-hade-andakt",
 			"silvertarnans-hijra"
 		],
-		"imageAlt": "En ensam man går uppför en lång diagonal trappa längs en mörk betongvägg, i ett svagt ljus från höger"
+		"imageAlt": "Fasaden på ett bostadshus en ljus sommarnatt: ett strikt rutnät av balkonger med neddragna persienner, och på en enda balkong står en man i ljus dräkt i bön"
 	},
 	{
 		"id": "strindbergs-kris",
 		"title": "Strindbergs kris",
-		"framing": "Strindbergs religiösa sökande under Inferno-åren, jämfört med klassiska islamiska texter.",
+		"framing": "Sommaren 1896 har August Strindberg förlorat sin tro men känner fortfarande ett behov av att tacka någon.",
 		"essays": [
 			"skapad-ur-ingenting",
 			"strindbergs-enda-steg",

@@ -36,7 +36,7 @@ function fullConfig(): ScreenConfig {
 		quietMinutes: 12,
 		settings: {
 			...DEFAULT_SETTINGS,
-			calculationMethod: "Turkey",
+			calculationMethod: "Egyptian",
 			madhab: "hanafi",
 			highLatitudeRule: "middleOfTheNight",
 			rounding: "up",
@@ -57,7 +57,23 @@ describe("screen config hash", () => {
 		// The zero-config screen linked from a city page is just the ort. If this grows,
 		// the QR code on the setup page grows with it.
 		const hash = encodeScreenConfig({ ...DEFAULT_SCREEN_CONFIG, ort: "goteborg" });
-		expect(hash).toBe("ort=goteborg");
+		expect(hash).toBe("ort=goteborg&metod=Turkey");
+	});
+
+	// Until 2026-12-25 the site's default was Muslim World League and links left it out. Reading
+	// such a link by today's default would move Maghrib seven minutes on a wall in a mosque,
+	// with nobody there having asked for it.
+	it("keeps the method of a screen set up before the default changed", () => {
+		const { config, issues } = decodeScreenConfig(
+			"#ort=goteborg&ortnamn=G%C3%B6teborg&lat=57.7&lon=11.97",
+		);
+		expect(config.settings.calculationMethod).toBe("MuslimWorldLeague");
+		expect(issues).toEqual([]);
+		expect(decodeScreenConfig(encodeScreenConfig(config)).config).toEqual(config);
+	});
+
+	it("follows the site when the address says nothing", () => {
+		expect(decodeScreenConfig("").config.settings).toEqual(DEFAULT_SETTINGS);
 	});
 
 	it("stays inside the QR code the setup page hands the mosque", () => {

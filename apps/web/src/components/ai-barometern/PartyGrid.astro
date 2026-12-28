@@ -23,7 +23,7 @@ const { rows, caption, source, linkQuestions = true } = Astro.props;
 ---
 
 <figure class="chart abm-figure">
-	<div class="abm-scroll">
+	<div class="abm-scroll" tabindex="0" role="region" aria-label={caption}>
 		<table class="abm-party-table">
 			<caption class="sr-only">{caption}</caption>
 			<thead>

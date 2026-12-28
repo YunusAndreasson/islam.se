@@ -1,18 +1,15 @@
 import { getCollection } from "astro:content";
-import type { InferGetStaticPropsType } from "astro";
-import { ogEndpoint } from "../../../lib/og-endpoints";
+import { shareCardEndpoint, svarCard } from "../../../lib/share-card";
 
-// A title card per answer page. They all shared /og-default.png before, so every
-// shared link and Discover card showed the same generic image.
+// One share card per answer: its picture where it has one, a title card where it has none.
 export async function getStaticPaths() {
 	const entries = await getCollection("svar");
-	return entries.map((entry) => ({
-		params: { slug: entry.id },
-		props: { title: entry.data.title, framing: entry.data.description },
-	}));
+	return Promise.all(
+		entries.map(async (entry) => ({
+			params: { slug: entry.id },
+			props: { card: await svarCard(entry) },
+		})),
+	);
 }
 
-export const GET = ogEndpoint<InferGetStaticPropsType<typeof getStaticPaths>>(
-	(p) => ({ kicker: "Frågor och svar", title: p.title, framing: p.framing }),
-	(p) => `svar|${p.title}|${p.framing}`,
-);
+export const GET = shareCardEndpoint;

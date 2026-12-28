@@ -31,9 +31,7 @@ const FORDJUPNING_ART: ReadonlyMap<string, ImageMetadata> = new Map(
 	artEntries.map(([path, mod]) => [basename(path, /\.[^.]+$/), mod.default]),
 );
 
-/** What a fördjupning is, in the index page's own two sentences. The same words open
- *  /fordjupning/, frame the front page's Fördjupning section and frame the band on
- *  /svar/; written once, because three copies of one sentence come apart. */
+/** Shared introduction for the reference index and its homepage section. */
 export const FORDJUPNING_INGRESS =
 	"Längre artiklar om islams lära, historia och vardagsliv, med källor och exempel från Sverige.";
 

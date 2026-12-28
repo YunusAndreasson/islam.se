@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import { type LatLng } from '@/lib/prayer-times';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
+import { storage } from '@/lib/storage';
 import { oracleTimes } from '@/test-utils/prayer-oracle';
 import type { PrayerActivityProps } from '@/widgets/PrayerLiveActivity';
 import {
@@ -10,7 +11,7 @@ import {
   type LiveActivityApi,
   resetLiveActivityStateForTests,
 } from './live-activity';
-import { buildPayloadAt } from './payload';
+import { activityTargetAt } from './payload';
 import { first } from '@/test-utils/at';
 
 const STOCKHOLM: LatLng = { latitude: 59.3293, longitude: 18.0686 };
@@ -24,6 +25,7 @@ const PASSED = ref.asr.getTime() + 60 * 1000;
 
 type Policy = 'immediate' | { after: Date };
 interface FakeActivity {
+  getId(): string;
   dismissAt: Date | null;
   end: jest.Mock<(policy: Policy, props?: PrayerActivityProps) => Promise<void>>;
 }
@@ -32,8 +34,11 @@ interface FakeActivity {
  * listed until dismissed. Removing it here would hide duplicate-banner regressions. */
 function fakeApi() {
   const instances: FakeActivity[] = [];
+  let ids = 0;
   const start = jest.fn((_props: PrayerActivityProps, _url: string | undefined, _stale: Date) => {
+    const id = `activity-${++ids}`;
     const activity: FakeActivity = {
+      getId: () => id,
       dismissAt: null,
       end: jest.fn(async (policy: Policy) => {
         if (policy !== 'immediate') {
@@ -54,27 +59,40 @@ function fakeApi() {
 /** The props one sync at `now` hands ActivityKit — composed the way syncPrayerLiveActivity
  *  composes them, which Jest cannot reach through its dynamic import. */
 function propsAt(now: number): PrayerActivityProps | null {
-  const payload = buildPayloadAt(STOCKHOLM, DEFAULT_SETTINGS, now, 'Stockholm');
+  const payload = activityTargetAt(STOCKHOLM, DEFAULT_SETTINGS, now);
   const following =
     payload.nextAtMs == null
       ? null
-      : buildPayloadAt(STOCKHOLM, DEFAULT_SETTINGS, payload.nextAtMs + 1, 'Stockholm');
+      : activityTargetAt(STOCKHOLM, DEFAULT_SETTINGS, payload.nextAtMs + 1);
   return buildPrayerActivityProps(payload, now, following);
 }
 
 /** What one foreground at `now` does to the activity. */
 const syncAt = (api: LiveActivityApi, now: number): Promise<void> =>
-  applyPrayerActivity(api, propsAt(now));
+  applyPrayerActivity(api, propsAt(now), { canStart: true, now });
 
 /** What one background-task run at `now` does: it may clean up, never start. */
 const backgroundSyncAt = (api: LiveActivityApi, now: number): Promise<void> =>
-  applyPrayerActivity(api, propsAt(now), { canStart: false });
+  applyPrayerActivity(api, propsAt(now), { canStart: false, now });
 
 /** Half an hour before Maghrib on the fixture day — the next prayer after ʿAṣr, in window. */
 const BEFORE_MAGHRIB = ref.maghrib.getTime() - 30 * 60 * 1000;
 
 describe('applyPrayerActivity', () => {
-  beforeEach(() => resetLiveActivityStateForTests());
+  beforeEach(async () => {
+    resetLiveActivityStateForTests();
+    await storage.removeItem('liveActivity:v1');
+  });
+
+  it('hands off to the alarm at wake-up and restores normal dismissal after a skip', async () => {
+    const { api, instances } = fakeApi();
+    const props = propsAt(ref.fajr.getTime() - 1800000);
+    const wakeAt = ref.fajr.getTime() - 600000;
+    await applyPrayerActivity(api, props, { canStart: true, wakeAt });
+    expect(first(instances).dismissAt?.getTime()).toBe(wakeAt);
+    await applyPrayerActivity(api, props);
+    expect(first(instances).dismissAt?.getTime()).toBe(ref.fajr.getTime());
+  });
 
   // Also clean up any legacy active banner encountered after its prayer.
   it('ends the activity once the prayer it counted down to has passed', async () => {
@@ -96,6 +114,7 @@ describe('applyPrayerActivity', () => {
     const { api, instances, start } = fakeApi();
     await syncAt(api, INSIDE);
     expect(start).toHaveBeenCalledTimes(1);
+    expect(start.mock.calls[0]?.[1]).toBe('islamse:///countdown/prayer-times');
     expect(instances).toHaveLength(1);
   });
 
@@ -152,11 +171,73 @@ describe('applyPrayerActivity', () => {
     await syncAt(api, INSIDE);
     const old = first(instances, 'previous session');
     resetLiveActivityStateForTests();
+    // A record of some other activity says nothing about this one.
+    await storage.setItem('liveActivity:v1', JSON.stringify({ id: 'another', key: 'x' }));
     await syncAt(api, INSIDE);
     expect(old.end).toHaveBeenLastCalledWith('immediate');
     expect(start).toHaveBeenCalledTimes(2);
     expect(instances).toHaveLength(1);
     expect(first(instances, 'new session').dismissAt).toEqual(new Date(ref.asr.getTime()));
+  });
+
+  // The background task runs in a fresh process. It used to take the banner down, and is not
+  // allowed to start another: the countdown was gone until the app was next opened.
+  it.each([true, false])('leaves a correct banner alone after a cold start (foreground %s)', async canStart => {
+    const { api, instances, start } = fakeApi();
+    await syncAt(api, INSIDE);
+    const activity = first(instances, 'previous session');
+    resetLiveActivityStateForTests();
+    await applyPrayerActivity(api, propsAt(INSIDE + 60_000), { canStart });
+    expect(instances).toEqual([activity]);
+    expect(activity.end).toHaveBeenCalledTimes(1);
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  // A swiped banner leaves ActivityKit's list, which looked the same as never having had one:
+  // it came back on every foreground of that hour.
+  it.each(['same process', 'cold start'])('a banner the reader swiped away stays away for that prayer, and the next prayer gets its own (%s)', async process => {
+    const { api, instances, start } = fakeApi();
+    await syncAt(api, INSIDE);
+    instances.length = 0;
+    if (process === 'cold start') resetLiveActivityStateForTests();
+    await syncAt(api, INSIDE + 60_000);
+    await backgroundSyncAt(api, INSIDE + 90_000);
+    await syncAt(api, INSIDE + 120_000);
+    expect(start).toHaveBeenCalledTimes(1);
+    await syncAt(api, BEFORE_MAGHRIB);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(instances).toHaveLength(1);
+  });
+
+  it('a wake-up time read late does not bring a swiped Fajr banner back', async () => {
+    const { api, instances, start } = fakeApi();
+    const now = ref.fajr.getTime() - 1800000;
+    const props = propsAt(now);
+    await applyPrayerActivity(api, props, { canStart: true, now });
+    instances.length = 0;
+    await applyPrayerActivity(api, props, { canStart: true, now, wakeAt: ref.fajr.getTime() - 600000 });
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it('a banner that made way for the Fajr alarm has not been swiped away', async () => {
+    const { api, instances, start } = fakeApi();
+    const fajr = ref.fajr.getTime();
+    const now = fajr - 50 * 60_000;
+    await applyPrayerActivity(api, propsAt(now), { canStart: true, now, wakeAt: fajr - 30 * 60_000 });
+    // The alarm rang with the app closed: the system took the banner down on time.
+    instances.length = 0;
+    await syncAt(api, fajr - 25 * 60_000);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(first(instances).dismissAt?.getTime()).toBe(fajr);
+  });
+
+  it('replaces a banner that never got its dismissal time', async () => {
+    // The app was killed between start() and end(): nothing would ever remove this one.
+    const { api, instances, start } = fakeApi();
+    start(propsAt(INSIDE)!, undefined, new Date());
+    await syncAt(api, INSIDE);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(first(instances, 'replacement').dismissAt).toEqual(new Date(ref.asr.getTime()));
   });
 
   it('ends the activity once there is nothing to count down to', async () => {
@@ -189,6 +270,19 @@ describe('applyPrayerActivity', () => {
       await backgroundSyncAt(api, INSIDE);
       expect(start).not.toHaveBeenCalled();
       expect(instances).toHaveLength(0);
+    });
+
+    it('leaves a correct banner alone when it cannot read the alarm', async () => {
+      const { api, instances } = fakeApi();
+      const props = propsAt(ref.fajr.getTime() - 1800000);
+      await applyPrayerActivity(api, props, { canStart: true, wakeAt: ref.fajr.getTime() - 600000 });
+      resetLiveActivityStateForTests();
+      await applyPrayerActivity(api, props, { canStart: false });
+      expect(first(instances).end).toHaveBeenCalledTimes(1);
+      expect(instances).toHaveLength(1);
+      // In the foreground it can be replaced with the right dismissal, and is.
+      await applyPrayerActivity(api, props);
+      expect(first(instances).dismissAt?.getTime()).toBe(ref.fajr.getTime());
     });
 
     // The overnight case this run exists for: »Dags för ʿIshāʾ« would otherwise sit on the

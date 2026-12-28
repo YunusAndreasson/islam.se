@@ -1,282 +1,311 @@
-// The iOS home-screen + lock-screen widget (WidgetKit), built with Expo UI / SwiftUI
-// components.
-//
-// ⚠️ CRITICAL ARCHITECTURE CONSTRAINT — the `'widget'` layout MUST be self-contained.
-// babel-preset-expo's widgets-plugin serialises ONLY this function's own source to a
-// string (generator.generate(fn).code). At render time the iOS extension evaluates
-// that string STANDALONE — `evaluateScript("(" + layout + ")")` in WidgetsJSRuntime.swift
-// — in a JSContext whose globalThis holds only the @expo/ui components + modifiers + the
-// jsx runtime. Nothing from THIS module's scope is in that bundle. So the layout may
-// reference ONLY: its params, @expo/ui imports (VStack/Text/font/… — provided on
-// globalThis), and identifiers it defines INSIDE its own body. Any reference to a
-// module-level helper, constant, or imported value (a palette, a shared `normalize`) is
-// undefined at render → ReferenceError → the widget renders BLACK (cf. expo/expo#46200). Keep everything inline. Because the layout string lives in the app's
-// MAIN JS bundle (written to the app group by createWidget at launch), fixes ship via EAS
-// Update (OTA) — no native rebuild. Only the @expo/ui runtime is build-time, and it's
-// already complete.
+// Expo serializes just this function. Keep runtime helpers inside it.
 import {
-  AccessoryWidgetBackground,
-  Divider,
-  HStack,
-  Spacer,
-  Text,
-  VStack,
-  ZStack,
+  AccessoryWidgetBackground, Circle, Divider, HStack, Link, Rectangle,
+  Spacer, Text, VStack, ZStack,
 } from '@expo/ui/swift-ui';
 import {
-  containerBackground,
-  environment,
-  font,
-  foregroundStyle,
-  lineLimit,
-  minimumScaleFactor,
-  monospacedDigit,
-  truncationMode,
-  widgetURL,
+  accessibilityElement, accessibilityLabel, background, containerBackground, cornerRadius, dynamicTypeSize, environment, font, foregroundStyle,
+  frame, lineLimit, minimumScaleFactor, monospacedDigit, offset, padding,
+  truncationMode, widgetURL,
 } from '@expo/ui/swift-ui/modifiers';
 import { createWidget, type WidgetEnvironment } from 'expo-widgets';
+import type { WidgetHero, WidgetPayload } from '@/widget/payload';
 
-import type { WidgetPayload } from '@/widget/payload';
+type Configuration = { detail: 'automatic' | 'city' | 'hijri' | 'times' };
 
-function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, widgetEnvironment: WidgetEnvironment) {
+function PrayerTimesWidgetLayout(rawPayload: WidgetPayload, env: WidgetEnvironment<Configuration>) {
   'widget';
-  // Everything below is INTENTIONALLY inline — see the file header. Do not lift any of
-  // this to module scope or the widget goes black.
 
-  // Brand palette (mirrors src/theme/tokens.ts — only the tokens this widget uses).
-  const LIGHT = {
-    paper: '#f6f3ed',
-    ink: '#1a1712',
-    inkMuted: '#6f6456',
-    inkFaint: '#8c8170',
-    highlightText: '#805b1f',
-  };
-  // Kept byte-for-byte in step with darkPalette — see the APCA note there for why these
-  // three moved (a widget on a dark home screen is exactly where thin tiers show).
-  const DARK = {
-    paper: '#161a26',
-    ink: '#e8e3d8',
-    inkMuted: '#c1c6d4',
-    inkFaint: '#b1b8cd',
-    highlightText: '#fad486',
-  };
-  // iOS 18 tinted home screens ('accented') and the Lock Screen ('vibrant') desaturate
-  // the widget — the brass-vs-ink hue hierarchy collapses, so it rides on white opacity
-  // + weight instead. The system supplies/replaces the background in both modes.
-  const MONO = {
-    paper: '#00000000',
-    ink: '#ffffff',
-    inkMuted: '#ffffffbf',
-    inkFaint: '#ffffff8c',
-    highlightText: '#ffffff',
-  };
-  // Null/partial-safe: WidgetKit renders a placeholder with null props before the app
-  // pushes data; reading fields off null would throw → black.
-  const p = (rawPayload ?? {}) as Partial<WidgetPayload>;
-  const mode = widgetEnvironment.widgetRenderingMode;
-  const desaturated = mode === 'accented' || mode === 'vibrant';
-  const theme =
-    p.theme === 'light' || p.theme === 'dark' ? p.theme : (widgetEnvironment.colorScheme ?? 'light');
-  const c = desaturated ? MONO : theme === 'dark' ? DARK : LIGHT;
-
+  // Only the gallery snapshot provider supplies this flag. Never put examples in a timeline.
+  const gallery = (rawPayload as { gallery?: boolean } | null)?.gallery;
+  const p: Partial<WidgetPayload> = gallery ? {
+    location: 'Stockholm', tomorrowFajr: '04:51',
+    hero: { kind: 'next', title: 'Maghrib', time: '18:42', then: 'Därefter ʿIshāʾ 20:14' },
+    sky: { label: 'Solnedgång', light: ['#f5bc9b', '#ffefce', '#d75728'], dark: ['#40273d', '#613628', '#ffcf7e'] },
+    rows: ['Fajr', 'Ẓuhr', 'ʿAṣr', 'Maghrib', 'ʿIshāʾ'].map((arabic, i) => ({
+      arabic, key: (['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const)[i]!,
+      time: ['04:49', '12:32', '15:39', '18:42', '20:14'][i]!,
+      isMarker: false, isNext: i === 3, isCurrent: i === 2,
+    })),
+  } : rawPayload ?? {};
+  const family = env.widgetFamily;
+  const detail = env.configuration?.detail ?? 'automatic';
+  // StandBy and the iPad Lock Screen take the background away and show the widget on black or
+  // on the wallpaper. A reader's light theme would leave near-black text there.
+  const bare = (env as { showsContainerBackground?: boolean }).showsContainerBackground === false;
+  const dark = bare || p.theme === 'dark' || (p.theme !== 'light' && env.colorScheme === 'dark');
+  const mono = env.widgetRenderingMode === 'accented' || env.widgetRenderingMode === 'vibrant';
+  const quiet = mono || bare || env.isLuminanceReduced;
+  const colors = p.sky?.[dark ? 'dark' : 'light'];
+  const ink = mono ? '#ffffff' : dark ? '#fff5e3' : '#191821';
+  const muted = mono ? '#ffffffcc' : dark ? '#e5dfdf' : '#403743';
+  const brass = mono ? ink : dark ? '#ffda92' : '#633b13';
+  // widget/sky.test.ts holds these two against every sky. White on a light sky was 1.04:1.
+  const fill = mono ? '#ffffff40' : dark ? '#ffffff29' : '#1918212e';
   const rows = Array.isArray(p.rows) ? p.rows : [];
-  const location = typeof p.location === 'string' ? p.location : '';
-  const hijri = typeof p.hijri === 'string' ? p.hijri : '';
-  const nextArabic = typeof p.nextArabic === 'string' ? p.nextArabic : '';
-  const nextTime = typeof p.nextTime === 'string' && p.nextTime ? p.nextTime : '–';
-  const nextAtMs = typeof p.nextAtMs === 'number' ? p.nextAtMs : null;
-  const nextRow = rows.find((r) => r.isNext);
-  const nextKindLabel = nextRow?.isMarker ? 'Nästa tid' : 'Nästa bön';
-  // Post-Isha the hero shows tomorrow's Fajr — say so (app convention: "i morgon").
-  const tomorrow = p.nextIsTomorrow === true;
-  const eyebrowLabel = tomorrow ? 'I morgon' : nextKindLabel;
-
-  // Tabular figures for every clock/countdown — the widget twin of the app's `mono`
-  // token (tabular-nums): schedule times column-align, the countdown doesn't jitter.
+  const prayers = rows.filter(row => !row.isMarker);
+  // The app decides what leads (widget/payload). Without it, this is a schedule stored by
+  // 1.3.34 or earlier, and the app has not been opened since the update.
+  const hero: WidgetHero | null = p.hero ?? (p.nextArabic ? {
+    kind: 'next', title: p.nextArabic, time: p.nextTime || '–',
+    ...(p.nextIsTomorrow ? { label: 'I morgon', day: 'i morgon' } : {}),
+    ...(typeof p.nextAtMs === 'number' ? { atMs: p.nextAtMs } : {}),
+  } : null);
+  const arrived = hero?.kind === 'arrived';
+  const target = typeof hero?.atMs === 'number' && Number.isFinite(hero.atMs) ? hero.atMs : null;
+  const emptyLabel = rows.length ? 'Ingen tid' : 'Öppna appen';
+  const previous = p.previousAtMs;
+  const base = 'islamse:///widget/prayer-times';
+  const link = widgetURL(base);
+  // Captions and rows follow the reader's text size as far as each frame has room for.
+  const grow = dynamicTypeSize({ max: family === 'systemSmall' || family === 'systemLarge' ? 'xxLarge' : 'xLarge' });
+  const root = [containerBackground(quiet || !colors
+    ? mono ? '#00000000' : dark ? '#161a26' : '#f6f3ed'
+    : { type: 'linearGradient', colors: [colors[0], colors[1]], startPoint: { x: 0, y: 0 }, endPoint: { x: 0, y: 1 } },
+  'widget'), link, grow];
+  const accessory = [containerBackground('#00000000', 'widget'), link, grow];
+  // Every line shrinks before it is cut. In the small widget on an ordinary iPhone, »Därefter
+  // Maghrib 14:56« needs 0.77 at the standard text size and 0.61 at the largest it follows.
+  const fit = [lineLimit(1), minimumScaleFactor(0.5)];
   const tabular = monospacedDigit();
-  // Shared root chrome: the iOS-17 widget background. The system's own content margins
-  // (~16pt, adaptive per device/family) provide the inset — no manual padding on top,
-  // which would double it. +native-intent consumes this link and dismisses to the
-  // existing map on warm opens, avoiding a second copy of Bönetider in the stack.
-  const destination = widgetURL('islamse:///widget/prayer-times');
-  const root = [containerBackground(c.paper, 'widget'), destination];
-
-  // Sentence case follows the app's quiet section headings. Prayers carry no
-  // glyph anywhere in the app (see components/ui/Icon), so the name below is what says
-  // which prayer it is, and the eyebrow, name, time and countdown share one leading edge.
-  const eyebrow = (label: string) => (
-    <Text modifiers={[font({ size: 12, weight: 'medium' }), foregroundStyle(c.inkMuted), lineLimit(1)]}>
-      {label}
-    </Text>
+  type Style = 'caption2' | 'caption' | 'footnote' | 'subheadline' | 'callout' | 'body' | 'headline';
+  const caption = (value: string, textStyle: Style = 'caption2', room = fit) => (
+    <Text modifiers={[font({ textStyle }), foregroundStyle(muted), ...room]}>{value}</Text>
   );
-  // Keep names and clock values on one line; allow a little fitting on narrow layouts.
-  const fit = [lineLimit(1), minimumScaleFactor(0.75)];
-  // Location gives the times their context. Keep one readable line, without a
-  // competing calendar date; if location is unavailable, the Hijri date can fill it.
-  const footer = location || hijri;
-  const footerStyle = [font({ size: 12 }), foregroundStyle(c.inkMuted), lineLimit(1), truncationMode('tail')];
-
-  // ── Lock screen (vibrant): one glanceable line/card per accessory family ─────────
-  if (widgetEnvironment.widgetFamily === 'accessoryInline') {
-    // A single system-styled line next to the clock — keep it terse.
-    return (
-      <Text modifiers={[font({ size: 13, weight: 'semibold' }), tabular, destination]}>
-        {(nextArabic || 'Bönetider') + (nextTime !== '–' ? ` ${nextTime}` : '')}
-      </Text>
+  // The large name and time are set to fill their frame: a number is a fixed size.
+  const clock = (value: string, size: number | Style, weight: 'regular' | 'medium' | 'semibold' | 'bold' = 'semibold', color = ink) => (
+    <Text modifiers={[font(typeof size === 'number' ? { size, weight } : { textStyle: size, weight }), tabular, foregroundStyle(color), ...fit]}>{value}</Text>
+  );
+  // WidgetKit supplies the final-minute entry. Keep the timer native so
+  // switching precision never requires a JavaScript clock or an app wake-up.
+  const minutePrecision = !p.showSeconds;
+  // Just begun, there is nothing to count down to: the line says what follows instead.
+  const simplified = env.levelOfDetail === 'simplified';
+  const small = family === 'systemSmall';
+  const countdown = (textStyle: Style, color = brass) => {
+    if (arrived && hero.then && !simplified) return caption(hero.then, textStyle);
+    if (target == null || simplified || env.isLuminanceReduced) return null;
+    // Not `fit`: some iOS versions draw live text in a widget at its smallest allowed size,
+    // whatever room there is. No .textVariant either: with it the line lost its font and colour.
+    const left = (
+      <Text countsDown minutePrecision={minutePrecision} timerInterval={{ lower: new Date(previous != null && previous < target ? previous : target - 172_800_000), upper: new Date(target) }}
+        modifiers={[environment('locale', 'sv_SE'), font({ textStyle, weight: 'medium' }), tabular, foregroundStyle(color), lineLimit(1), minimumScaleFactor(0.75),
+          ...(small ? [dynamicTypeSize({ max: 'large' })] : [])]} />
     );
+    // »11 timmar, 42 minuter« is as wide as the small widget. With »om« before it, or at a
+    // larger text size, it is cut on every iPhone.
+    return small ? left : (
+      <HStack spacing={3} alignment="firstTextBaseline">
+        <Text modifiers={[font({ textStyle, weight: 'medium' }), foregroundStyle(color)]}>om</Text>
+        {left}
+      </HStack>
+    );
+  };
+  // The headline as one phrase, for the surfaces with a single line and for VoiceOver.
+  const phrase = hero ? `${arrived ? hero.label + ' ' : ''}${hero.title}${hero.day ? ' ' + hero.day : ''}` : '';
+  if (family === 'accessoryInline') {
+    return <Text modifiers={[tabular, link]}>{hero ? `${phrase} ${hero.time}` : `Bönetider · ${emptyLabel}`}</Text>;
   }
-  if (widgetEnvironment.widgetFamily === 'accessoryCircular') {
-    // The time is the reason to glance here, so it takes the circle: big and bold, with the
-    // prayer's name as a small label over it (a glyph used to sit there, and a glyph could
-    // not tell Fajr from ʿIshāʾ at 14 pt anyway).
+  if (family === 'accessoryCircular') {
     return (
-      <ZStack modifiers={[containerBackground('#00000000', 'widget'), destination]}>
+      <ZStack modifiers={accessory}>
         <AccessoryWidgetBackground />
-        <VStack alignment="center" spacing={0}>
-          {nextArabic ? (
-            <Text modifiers={[font({ size: 11, weight: 'semibold' }), foregroundStyle(c.inkMuted), ...fit]}>
-              {nextArabic}
-            </Text>
-          ) : null}
-          <Text modifiers={[font({ size: 17, weight: 'bold' }), tabular, foregroundStyle(c.ink), ...fit]}>
-            {nextTime}
-          </Text>
-        </VStack>
+        {/* A timed ProgressView supplies a second time label behind this stack. */}
+        {hero ? (
+          <VStack spacing={0} modifiers={[padding({ horizontal: 6 }), accessibilityElement('ignore'),
+            accessibilityLabel(`${phrase} klockan ${hero.time}`)]}>
+            {clock(hero.kind === 'fajrEnd' ? 'Fajr slut' : hero.title, 10)}
+            {clock(hero.time, 14)}
+          </VStack>
+        ) : (
+          <VStack spacing={0} modifiers={[accessibilityElement('combine')]}>
+            {clock(rows.length ? 'Ingen' : 'Öppna', 11)}
+            {clock(rows.length ? 'tid' : 'appen', 11)}
+          </VStack>
+        )}
       </ZStack>
     );
   }
-  if (widgetEnvironment.widgetFamily === 'accessoryRectangular') {
-    return (
-      <VStack alignment="leading" spacing={1} modifiers={[containerBackground('#00000000', 'widget'), destination]}>
-        {eyebrow(eyebrowLabel)}
-        <HStack spacing={6} alignment="firstTextBaseline">
-          <Text modifiers={[font({ size: 15, weight: 'semibold' }), foregroundStyle(c.ink), ...fit]}>
-            {nextArabic || 'Bönetider'}
-          </Text>
-          <Text modifiers={[font({ size: 15, weight: 'semibold' }), tabular, foregroundStyle(c.ink), ...fit]}>
-            {nextTime}
-          </Text>
+  if (family === 'accessoryRectangular') {
+    if (env.configuration?.detail === 'times' && prayers.length === 5) {
+      const line = (row: (typeof prayers)[number]) => (
+        <HStack key={row.key} spacing={4} modifiers={[accessibilityElement('combine')]}>
+          {clock(row.arabic, 'caption', row.isNext ? 'bold' : 'regular', row.isNext ? ink : muted)}
+          <Spacer minLength={0} />
+          {clock(row.time, 'caption', row.isNext ? 'bold' : 'medium', row.isNext ? ink : muted)}
         </HStack>
-        {nextAtMs != null ? (
-          <Text
-            date={new Date(nextAtMs)}
-            dateStyle="relative"
-            modifiers={[environment('locale', 'sv_SE'), font({ size: 12 }), tabular, foregroundStyle(c.inkMuted), lineLimit(1)]}
-          />
-        ) : null}
+      );
+      return (
+        <HStack alignment="top" spacing={10} modifiers={accessory}>
+          <VStack spacing={2}>{prayers.slice(0, 3).map(line)}</VStack>
+          <VStack alignment="leading" spacing={2}>
+            {prayers.slice(3).map(line)}
+            {hero?.day ? caption(hero.day, 'caption') : null}
+          </VStack>
+        </HStack>
+      );
+    }
+    // Three lines at most: the prayer after this one gives way to a label.
+    return (
+      <VStack alignment="leading" spacing={2} modifiers={accessory}>
+        {hero?.label || !hero ? caption(hero?.label ?? (p.status === 'zone' ? 'Ny tidszon' : 'Bönetider'), 'caption') : null}
+        {hero ? clock(`${hero.title}  ${hero.time}`, 'headline') : caption(emptyLabel, 'caption')}
+        {countdown('caption', muted)}
+        {hero?.then && !hero.label && !simplified ? caption(hero.then, 'caption') : null}
       </VStack>
     );
   }
-
-  // No schedule yet → a branded placeholder, never a black box.
-  if (rows.length === 0) {
+  if (!rows.length) {
     return (
       <VStack alignment="leading" spacing={6} modifiers={root}>
-        <Spacer />
-        <Text modifiers={[font({ size: 19, weight: 'bold' }), foregroundStyle(c.highlightText)]}>
-          Bönetider
+        {clock('Bönetider', 19)}
+        <Text modifiers={[font({ textStyle: 'footnote' }), foregroundStyle(muted)]}>
+          {p.status === 'zone' ? 'Ny tidszon. Öppna appen för rätt tider.'
+            : p.status === 'expired' ? 'Bönetiderna behöver uppdateras. Öppna appen.' : 'Öppna appen för att läsa in bönetider.'}
         </Text>
-        <Text modifiers={[font({ size: 13 }), foregroundStyle(c.inkMuted)]}>
-          Öppna appen för att läsa in dagens bönetider.
-        </Text>
-        <Spacer />
       </VStack>
     );
   }
-
-  // iOS 26 can request a distance-readable presentation. Keep the next prayer and
-  // its time, without the schedule, subtitle or small footer competing with them.
-  if (widgetEnvironment.levelOfDetail === 'simplified') {
-    return (
-      <VStack alignment="leading" spacing={6} modifiers={root}>
-        {eyebrow(eyebrowLabel)}
-        <Spacer />
-        <Text modifiers={[font({ size: 26, weight: 'bold' }), foregroundStyle(c.highlightText), ...fit]}>
-          {nextArabic || 'Bönetider'}
-        </Text>
-        <Text modifiers={[font({ size: 42, weight: 'bold' }), tabular, foregroundStyle(c.ink), ...fit]}>
-          {nextTime}
-        </Text>
-        <Spacer />
-      </VStack>
-    );
-  }
-
-  // ── Small (2×2): one focused message — next prayer, big time, countdown ──────────
-  // Eyebrow pinned top, the name/time/countdown block centred, location pinned bottom.
-  if (widgetEnvironment.widgetFamily === 'systemSmall') {
+  if (simplified) {
     return (
       <VStack alignment="leading" spacing={3} modifiers={root}>
-        {eyebrow(eyebrowLabel)}
-        <Spacer />
-        <Text modifiers={[font({ size: 22, weight: 'semibold' }), foregroundStyle(c.highlightText), ...fit]}>
-          {nextArabic || 'Bönetider'}
-        </Text>
-        <Text modifiers={[font({ size: 38, weight: 'medium' }), tabular, foregroundStyle(c.ink), ...fit]}>
-          {nextTime}
-        </Text>
-        {nextAtMs != null ? (
-          <Text
-            date={new Date(nextAtMs)}
-            dateStyle="relative"
-            modifiers={[environment('locale', 'sv_SE'), font({ size: 13 }), tabular, foregroundStyle(c.inkMuted), lineLimit(1)]}
-          />
-        ) : null}
-        <Spacer />
-        {footer ? <Text modifiers={footerStyle}>{footer}</Text> : null}
+        {hero?.label ? caption(hero.label, 'footnote') : null}
+        {clock(hero?.title ?? 'Ingen kommande tid', 25)}
+        {hero ? clock(hero.time, 44) : null}
+      </VStack>
+    );
+  }
+  const large = family === 'systemLarge';
+  const location = detail === 'times' || detail === 'hijri' ? '' : p.location;
+  const hijri = detail === 'times' || detail === 'city' ? '' : p.hijri;
+  // Which day a time falls on matters more than the date.
+  const note = small ? '' : p.note;
+  const context = location || hijri || note ? (
+    <HStack spacing={6}>
+      {/* A city can have any length, and must not shrink out of sight. */}
+      {location ? caption(location, 'caption2', [lineLimit(1), truncationMode('tail')]) : null}
+      {location ? <Spacer /> : null}
+      {note ? caption(note) : hijri && (!small || !location) ? small ? caption(hijri) : (
+        <Link destination={base + '?shortcut=manen'}>{caption(hijri)}</Link>
+      ) : null}
+    </HStack>
+  ) : null;
+  const altitude = p.solar?.altitude ?? 0;
+  // The hour angle moves the disc from morning left to evening right.
+  // Project onto a fixed miniature horizon and keep the halo inside the tile.
+  const size = small ? 17 : large ? 34 : 24;
+  const horizonWidth = small ? 44 : size * 2;
+  const night = altitude < -12;
+  const x = size * 0.48 * Math.sin((p.solar?.hourAngle ?? (gallery ? 90 : 0)) * Math.PI / 180);
+  const y = -size * 0.55 * Math.max(-0.65, Math.min(1, altitude / 48));
+  const diameter = size * (night ? 0.2 : 0.68);
+  const glow = size * (night ? 0.48 : 0.76);
+  const star = (dx: number, dy: number, d: number, alpha: string) => (
+    <Circle modifiers={[frame({ width: d, height: d }), foregroundStyle((colors?.[2] ?? ink) + alpha), offset({ x: dx, y: dy })]} />
+  );
+  const sun = quiet || !colors ? null : (
+    <ZStack modifiers={[frame({ width: horizonWidth, height: size * 1.65 }), accessibilityLabel(`Solens läge, ${p.sky?.label}`)]}>
+      <Circle modifiers={[frame({ width: glow * 2, height: glow * 2 }), foregroundStyle({
+        type: 'radialGradient', colors: [colors[2] + '72', colors[2] + '00'],
+        center: { x: 0.5, y: 0.5 }, startRadius: 0, endRadius: glow,
+      }), offset({ x, y })]} />
+      <Circle modifiers={[frame({ width: diameter, height: diameter }), foregroundStyle(colors[2]), offset({ x, y })]} />
+      <Rectangle modifiers={[frame({ width: horizonWidth, height: 1 }), foregroundStyle({
+        type: 'linearGradient', colors: [colors[2] + '20', colors[2], colors[2] + '20'],
+        startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 0 },
+      })]} />
+      {small && night ? star(-17, -6, 1.3, '96') : null}
+      {small && night ? star(-9, -11, 2, 'f0') : null}
+      {small && night ? star(-2, -7, 1.1, 'aa') : null}
+      {small && night ? star(9, -13, 1.3, '96') : null}
+      {small && night ? star(15, -8, 1.7, 'dc') : null}
+      {Math.abs(altitude) < 6 ? (
+        <VStack spacing={small ? 1 : 2} modifiers={[offset({ x, y: size * 0.23 })]}>
+          <Rectangle modifiers={[frame({ width: size * 0.55, height: 1 }), foregroundStyle(colors[1])]} />
+          <Rectangle modifiers={[frame({ width: size * 0.32, height: 1 }), foregroundStyle(colors[1])]} />
+        </VStack>
+      ) : null}
+    </ZStack>
+  );
+  if (small) {
+    // StandBy is read from across a room: a larger name and time, and nothing that isn't news.
+    return (
+      <VStack alignment="leading" spacing={1} modifiers={root}>
+        {hero?.label ? caption(hero.label) : null}
+        <Spacer minLength={0} />
+        <HStack spacing={2}>
+          {clock(hero?.title ?? 'Ingen tid', bare ? 24 : 19)}
+          <Spacer minLength={0} />
+          {sun}
+        </HStack>
+        {hero ? clock(hero.time, bare ? 46 : 38) : null}
+        {countdown('subheadline')}
+        <Spacer minLength={0} />
+        {bare ? null : context}
       </VStack>
     );
   }
 
-  // ── Medium (4×2): hero column │ schedule column, centred, footer pinned bottom ───
+  // Now: a filled ground. Next: brass and bold. The same on Android and in the app's preview.
+  const cell = (row: WidgetPayload['rows'][number]) => {
+    const spoken = row.isCurrent ? `pågår nu, började ${row.time}`
+      : `${row.isNext ? 'nästa bön, ' : ''}${row.time.length === 5 ? 'klockan ' + row.time : 'ingen beräknad tid'}`;
+    const color = row.isNext ? brass : row.isCurrent ? ink : muted;
+    const weight = row.isNext ? 'bold' : row.isCurrent ? 'semibold' : 'regular';
+    const modifiers = [
+      frame({ maxWidth: 1000 }), padding({ vertical: large ? 4 : 3, horizontal: large ? 7 : 0 }),
+      background(row.isCurrent ? fill : '#00000000'), cornerRadius(7),
+      accessibilityElement('ignore'),
+      accessibilityLabel(`${row.arabic}, ${spoken}`),
+    ];
+    const title = clock(row.arabic, large ? 'subheadline' : 'caption2', weight, color);
+    const time = clock(row.time, large ? 'callout' : 'footnote', row.isNext ? 'bold' : row.isCurrent ? 'semibold' : 'medium', row.isNext ? brass : ink);
+    return large
+      ? <HStack key={row.key} modifiers={modifiers}>{title}<Spacer />{time}</HStack>
+      : <VStack key={row.key} spacing={2} modifiers={modifiers}>{title}{time}</VStack>;
+  };
+  const sunrise = hero?.kind === 'fajrEnd' ? null : rows.find(row => row.isMarker && row.time.length === 5);
+  const tomorrowDawn = p.tomorrowFajr?.length === 5 ? p.tomorrowFajr : null;
   return (
-    <VStack alignment="leading" spacing={0} modifiers={root}>
-      <Spacer />
-      <HStack spacing={14} alignment="center">
-        {/* Hero (left) — eyebrow, prayer name (brass), big time, live countdown */}
-        <VStack alignment="leading" spacing={4}>
-          {eyebrow(eyebrowLabel)}
-          <Text modifiers={[font({ size: 22, weight: 'semibold' }), foregroundStyle(c.highlightText), ...fit]}>
-            {nextArabic || 'Bönetider'}
-          </Text>
-          <Text modifiers={[font({ size: 36, weight: 'medium' }), tabular, foregroundStyle(c.ink), ...fit]}>
-            {nextTime}
-          </Text>
-          {nextAtMs != null ? (
-            <Text
-              date={new Date(nextAtMs)}
-              dateStyle="relative"
-              modifiers={[environment('locale', 'sv_SE'), font({ size: 13 }), tabular, foregroundStyle(c.inkMuted), lineLimit(1)]}
-            />
-          ) : null}
+    <VStack alignment="leading" spacing={large ? 6 : 4} modifiers={root}>
+      {context}
+      <HStack spacing={5} alignment="center">
+        <VStack alignment="leading" spacing={1}>
+          {hero?.label ? caption(hero.label, large ? 'footnote' : 'caption2') : null}
+          {clock(hero ? `${hero.title}  ${hero.time}` : 'Ingen kommande tid', large ? 31 : 26)}
+          {countdown(large ? 'body' : 'subheadline')}
         </VStack>
-        <Divider />
-        {/* Schedule (right) — names left, times right-aligned, next prayer in brass */}
-        <VStack alignment="leading" spacing={5}>
-          {rows.map((row) => {
-            const col = row.isNext ? c.highlightText : row.isMarker ? c.inkFaint : c.ink;
-            const w: 'semibold' | 'regular' = row.isNext ? 'semibold' : 'regular';
-            return (
-              <HStack key={row.key} spacing={12} alignment="firstTextBaseline">
-                <Text modifiers={[font({ size: 13, weight: w }), foregroundStyle(col), ...fit]}>
-                  {row.arabic}
-                </Text>
-                <Spacer />
-                <Text modifiers={[font({ size: 13, weight: w }), tabular, foregroundStyle(col), ...fit]}>
-                  {row.time}
-                </Text>
-              </HStack>
-            );
-          })}
-        </VStack>
+        <Spacer />
+        {sun}
       </HStack>
-      <Spacer />
-      {footer ? <Text modifiers={footerStyle}>{footer}</Text> : null}
+      <Divider />
+      {large ? (
+        <VStack spacing={1}>{prayers.map(cell)}</VStack>
+      ) : (
+        <HStack spacing={2}>{prayers.map(cell)}</HStack>
+      )}
+      {large ? (
+        <>
+          {sunrise || tomorrowDawn ? (
+            <HStack spacing={5}>
+              {sunrise ? caption('Soluppgång ' + sunrise.time) : null}
+              <Spacer minLength={0} />
+              {tomorrowDawn ? (
+                <HStack spacing={3}>{caption('Fajr i morgon')}{clock(tomorrowDawn, 'caption')}</HStack>
+              ) : null}
+            </HStack>
+          ) : null}
+          <Spacer />
+          <Divider />
+          <HStack>
+            <Link destination={base + '?shortcut=qibla'}>{clock('Qibla', 'subheadline')}</Link>
+            <Spacer />
+            <Link destination={base + '?shortcut=calendar'}>{clock('Kalender', 'subheadline')}</Link>
+          </HStack>
+        </>
+      ) : null}
     </VStack>
   );
 }
 
-// Name MUST match the `widgets[].name` in app.json's expo-widgets plugin config.
-const PrayerTimesWidget = createWidget<WidgetPayload>('PrayerTimesWidget', PrayerTimesWidgetLayout);
-
-export default PrayerTimesWidget;
+export default createWidget<WidgetPayload, Configuration>('PrayerTimesWidget', PrayerTimesWidgetLayout);

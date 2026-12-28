@@ -183,7 +183,7 @@ const EVENTS: EventDef[] = [
 	},
 	{
 		name: "Arafa",
-		note: "den mest förtjänstfulla fastan på året för den som inte vallfärdar",
+		note: "fastan den dagen sonar två års synder för den som inte vallfärdar",
 		start: [12, 9],
 	},
 	{

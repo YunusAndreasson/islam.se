@@ -13,7 +13,8 @@
 // The quiet link under the directions button is "Rapportera fel". The dataset is a snapshot
 // and the person reading this card is standing near the place, so this is where a
 // correction is worth asking for.
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
+import type { LayoutChangeEvent } from 'react-native';
 
 import { type Mosque, formatMosqueAddress, locationLabel } from '@/lib/mosques';
 import { openDirections } from '@/lib/mosques/directions';
@@ -27,10 +28,12 @@ interface Props {
   userCoords: LatLng;
   /** Distance in dp from the screen bottom, so the card floats above the dock. */
   bottom: number;
+  onLayout?: (event: LayoutChangeEvent) => void;
   onClose: () => void;
 }
 
-export function MosqueCard({ mosque, userCoords, bottom, onClose }: Props) {
+export function MosqueCard({ mosque, userCoords, bottom, onLayout, onClose }: Props) {
+  const router = useRouter();
   // "Öppnad 2007" and "Huvudman: …" only when the dataset actually has them.
   const meta: string[] = [];
   if (mosque.opened) meta.push(`Öppnad ${mosque.opened}`);
@@ -47,12 +50,13 @@ export function MosqueCard({ mosque, userCoords, bottom, onClose }: Props) {
       userCoords={userCoords}
       meta={meta.length > 0 ? meta.join('  ·  ') : null}
       bottom={bottom}
+      onLayout={onLayout}
       onClose={onClose}
       onDirections={() => openDirections(mosque)}
       secondary={{
         label: 'Rapportera fel',
         accessibilityLabel: `Rapportera fel om ${mosque.name}`,
-        onPress: () => router.push({ pathname: '/moske-rattelse', params: { id: mosque.id } }),
+        onPress: () => router.navigate({ pathname: '/moske-rattelse', params: { id: mosque.id } }),
       }}
     />
   );

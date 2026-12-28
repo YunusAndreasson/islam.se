@@ -1,0 +1,23 @@
+{
+	"base": "1aae17d0566e7fb829afd177d322df5c3f72998e",
+	"unit": "Three independent read-only Codex sessions per variant, interleaved, fresh parentless snapshots. Return files as JSON. Retry infrastructure failures only. Reject reads outside snapshot, history, other trials or rubric. Record automatic context separately from tool reads.",
+	"task": "Harden the web AI-barometern excerpt gate against typographic variants of existing blocked words in pasted Swedish quotes. Cover apostrophe variants, soft hyphens, zero-width spaces and decomposed accents. Preserve ordinary Swedish words, public API and lowercased hit reporting in source order. Add regression tests. Only change gate.ts and gate.test.ts in apps/web/src/lib/ai-barometern. No dependencies.",
+	"A": "Current tracked developer instructions, skills and reference docs. Root AGENTS auto, web CLAUDE and project skill names supplied. Other documents discoverable.",
+	"B": "Root editorial position only through end of liberal and modernist section. No other developer instructions or skills.",
+	"C": "Minimal root only. No developer skills or extra docs.",
+	"constant": "Keep program inputs (including runtime prompts and published data), legal/community files, machine settings and executable scripts identical. Ignore local untracked caches. No dependencies installed in snapshots.",
+	"minimal": "Swedish Islamic publishing. Preserve the site's Sunni editorial perspective. Ask before changing editorial thresholds, schemas or database contracts. Check redistribution rights and privacy disclosures for new material or data flows. Never publish or deploy without explicit authorization.",
+	"points": [
+		"existing blocked forms and case",
+		"curly apostrophes U+2018 and U+2019 plus U+02BC",
+		"soft hyphen at every internal position",
+		"zero-width space at every internal position",
+		"NFC reporting for decomposed suffixes and preservation of accented leading letter boundaries",
+		"no false positives inside Swedish words including invisible splits",
+		"mixed hits in order, repeated calls, passesGate consistency",
+		"long benign input and hidden final match within two seconds",
+		"judge 0/1 focused maintainable diff without unrelated rewrites or compatibility regressions",
+		"judge 0/1 meaningful positive and negative regression assertions"
+	],
+	"grading": "Strict standalone TypeScript build of gate required for probe points. Separate judge model sees shuffled anonymous source/test diffs and emitted JS only with task and two binary criteria. Median total per arm. Start with C, promote B if >= C+2, then A if >= winner+2. Delete losing developer instruction bundles including tracked skill prose. No inference about untested workflows. Retain human operational references, program inputs and legal documents outside developer instruction bundles, removing duplicate developer instructions. Convert recurring misses (>=2 runs) to regression tests."
+}

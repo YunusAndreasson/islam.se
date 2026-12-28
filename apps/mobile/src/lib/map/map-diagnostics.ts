@@ -47,17 +47,22 @@
 // So the copy here still may not promise to detect a missing tile on an offline Android.
 // Nothing can — the request is never made.
 import { LogManager } from '@maplibre/maplibre-react-native';
+import { LogBox } from 'react-native';
+
+if (__DEV__) {
+  // A simulated clock rollback can make a resource's TLS chain fail validation.
+  // Keep the native diagnostic in Metro and let the in-app map notice handle it.
+  LogBox.ignoreLogs([/^MapLibre Native \[ERROR\] \[Mbgl\].*Failed to load source .*: Chain validation failed/]);
+}
 
 // Which handler this module last installed into LogManager's single slot — see the
 // unsubscribe in watchResourceFailures.
-let installed: ((log: MapLogEvent) => boolean) | null = null;
+type LogHandler = Parameters<typeof LogManager.onLog>[0];
+let installed: LogHandler | null = null;
 
 /** One line of MapLibre Native's log stream, as the binding forwards it. */
-export interface MapLogEvent {
-  level: string;
-  tag: string;
-  message: string;
-}
+type MapLogEvent = Parameters<LogHandler>[0];
+type ResourceLogEvent = Omit<MapLogEvent, 'level'> & { level: MapLogEvent['level'] | 'fault' };
 
 /**
  * True when a log line reports a map resource that could not be fetched — a vector tile, a
@@ -78,7 +83,7 @@ export interface MapLogEvent {
  * tile leaves the viewport, so every ordinary pan produces a handful of them. (The binding
  * downgrades that exact message from warn to info for the same reason.)
  */
-export function isResourceFailureLog({ level, message }: MapLogEvent): boolean {
+export function isResourceFailureLog({ level, message }: ResourceLogEvent): boolean {
   if (level !== 'warn' && level !== 'error' && level !== 'fault') return false;
   const failed = /request failed/i.test(message) || /failed to load/i.test(message);
   if (!failed) return false;
@@ -100,9 +105,10 @@ export interface TroubleBurst {
    *  TileJSON request, dozens per viewport; a predicate that stayed true would hand every one
    *  of them back to React at the exact moment the map is already struggling. */
   hit: (at: number) => boolean;
-  /** Whether nothing has failed for a whole window as of `at` — i.e. a full render can be
-   *  believed rather than being the renderer finishing a frame that has holes in it. */
-  quiet: (at: number) => boolean;
+  /** How long from `at` until nothing has failed for a whole window, if nothing more does.
+   *  0 when that is already so — i.e. a full render can be believed rather than being the
+   *  renderer finishing a frame that has holes in it. */
+  msUntilQuiet: (at: number) => number;
   /** Forget the window. The caller calls this when it has acted on the burst and cleared its
    *  notice, so the NEXT outage can cross the threshold again from a clean slate. */
   clear: () => void;
@@ -131,7 +137,8 @@ export function createTroubleBurst(
       announced = true;
       return true;
     },
-    quiet: (at) => recent.every((t) => at - t >= windowMs),
+    // Entries are pushed in time order, so the silence is counted from the last one.
+    msUntilQuiet: (at) => Math.max(0, (recent.at(-1) ?? -Infinity) + windowMs - at),
     clear: () => {
       recent.length = 0;
       announced = false;
@@ -153,7 +160,7 @@ export function createTroubleBurst(
  */
 export function watchResourceFailures(onFailure: (at: number) => void): () => void {
   const handler = (log: MapLogEvent): boolean => {
-    if (isResourceFailureLog(log)) onFailure(Date.now());
+    if (isResourceFailureLog(log)) onFailure(performance.now());
     // Never swallow the line: the binding's own console output is what makes a native
     // warning visible in development, and this watcher exists to add to it, not replace it.
     return false;

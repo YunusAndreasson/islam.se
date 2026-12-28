@@ -42,6 +42,10 @@ export const APPROACH_MIN_STEP = 0.01;
 export const APPROACH_EASE_MS = 1200;
 /** The longest a single catch-up may take — see {@link approachEaseMs}. */
 const APPROACH_EASE_MAX_MS = 2400;
+/** A catch-up of at least this many zoom levels (four minutes of lean: the app opened or
+ *  brought back near a prayer) is a movement the reader watches, and the next prayer's line
+ *  is drawn in with it. A tick's step, forty times smaller, moves the camera alone. */
+export const APPROACH_SWEEP_STEP = 0.2;
 /** The approaching line is held at least this fraction of the width inside the east edge,
  *  so it is seen rather than grazing the bezel. */
 export const LINE_EDGE_MARGIN = 0.03;

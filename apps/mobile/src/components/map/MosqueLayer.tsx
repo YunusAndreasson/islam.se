@@ -33,31 +33,8 @@
 // reason: the hole has to match the speck it uncovers. The glyph tier is not cleared, since
 // collision hides an unknown subset of glyphs and a hole where one was culled would be an
 // empty patch of daylight. The wash overlay is pointerEvents="none", so a tap falls
-// straight through to the symbol layer and onPress fires (default 44×44 hitbox).
-//
-// ⚠️ TWO SOURCES over the same points, and the split is load-bearing: only the GLYPH tier
-// may be tapped. A pressable source hit-tests EVERY layer it owns —
-// `queryRenderedFeatures(pointWithHitbox, *pressableSource.getLayerIDs())` in the binding's
-// MLRNMapView — so while the dust shared the pressable source, the 44×44 hitbox meant a tap
-// anywhere within ~22 dp of a 1.2 px, 42 %-opacity speck opened a detail card. Below z7 the
-// glyph layer does not exist at all, so at the national view the dust was the ONLY tap
-// target: tapping southern Sweden reliably opened a card for a mosque nobody could see, let
-// alone aim at. Across the z7–8 overlap both tiers answered and the first feature in the
-// result could belong to a DIFFERENT mosque than the glyph under the finger. A second, plain
-// GeoJSONSource (no onPress) makes the dust inert; 234 points indexed twice is nothing.
-// (That last symptom had a second cause, which the split did not fix: the handler took
-// features[0]. It now takes the nearest — see mosqueForPress — and the hitbox below is
-// tighter, so a crowded city answers with the mosque that was actually aimed at.)
-//
-// SELECTION. Tapping a mosque opens MosqueCard, and until now the map said nothing about
-// WHICH pin the card belonged to — in a city with a dozen mosques the reader had to infer it
-// from the finger they had just lifted. A third layer draws a thin gold ring around the
-// selected mosque: on the DUST source, deliberately, because that source has no onPress. A
-// ring on the pressable source would become a tap target of its own, and at the national
-// view (no glyph layer at all) it would be the ONLY one — re-opening the card the user is
-// trying to dismiss. It carries no minzoom, so zooming out with the card open still shows
-// where its mosque is, and it is mounted from the start rather than on selection — see the
-// ⚠️ at the layer itself for why that is what keeps it BENEATH the glyph.
+// through to the map. The map tests only the rendered glyph layer after a tap.
+// Dust and the selection ring share its data but never enter the hit test.
 //
 // DRAW ORDER. Every layer here is inserted beneath its own placeholder at the end of the
 // basemap style (lib/map/layer-slots), so these draw above the basemap's own labels in a
@@ -68,43 +45,37 @@
 // losing to town names in the dense city views, `beforeId` on these layers is the knob; do
 // not turn it blind, because guessing the direction wrong drops mosque glyphs instead.
 //
-// The glyph isn't a bundled asset: we render MaterialCommunityIcons' `mosque` to a
-// bitmap at the current theme's muted-ink colour (getImageSource) and register it via
-// <Images>. That keeps a real mosque silhouette without shipping an SDF, and it re-tints
-// itself when the OS light/dark theme flips.
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+// THE GLYPH IS A BUNDLED IMAGE, one per theme, like the burial ground's beside it. It used
+// to be drawn on the device: @expo/vector-icons rasterised Material Design Icons' `mosque`
+// from its font at runtime, in an effect, and the symbol layer waited on a piece of state
+// for the result — so the glyph tier mounted a beat after the map, and a whole icon font
+// shipped to draw one shape. scripts/build-map-pins.mjs now renders that same outline to
+// PNGs in PLACE_GOLD; the theme flip picks the other file.
 import { GeoJSONSource, Images, Layer } from '@maplibre/maplibre-react-native';
-import type { PressEventWithFeatures } from '@maplibre/maplibre-react-native';
-import { useEffect, useMemo, useState } from 'react';
-import type { ImageSourcePropType, NativeSyntheticEvent } from 'react-native';
+import { useMemo } from 'react';
 
-import { hapticLight } from '@/lib/haptics';
-import { DUST_PRESENCE_STOPS, DUST_RADIUS_STOPS, GLYPH_PRESENCE_STOPS, zoomExpression } from '@/lib/map/dust';
+import {
+  DUST_PRESENCE_STOPS,
+  DUST_RADIUS_STOPS,
+  GLYPH_MIN_ZOOM,
+  zoomExpression,
+} from '@/lib/map/dust';
 import { slotFor } from '@/lib/map/layer-slots';
-import { type Mosque, mosqueForPress, toFeatureCollection } from '@/lib/mosques';
+import { toFeatureCollection } from '@/lib/mosques';
 import { useActiveScheme, useColors } from '@/theme/useColors';
+import { PLACE_GOLD, placeGlyphLayout, placeGlyphPaint, placeRingPaint } from './place-layer-style';
 import { useFeatureSelection } from './useFeatureSelection';
 
 const SOURCE_ID = 'mosques';
-const DUST_SOURCE_ID = 'mosques-dust';
 const LAYER_ID = 'mosque-symbols';
 const DUST_LAYER_ID = 'mosque-dust';
 const SELECTED_LAYER_ID = 'mosque-selected';
-// Rendered glyph size in px; scaled DOWN on the map by icon-size so the marker stays a
-// quiet ~20–26 px place mark, never a billboard.
-const GLYPH_PX = 48;
-
-// The tap target around a glyph, replacing the binding's default 22 dp in each direction
-// (a 44×44 box — MLRNPressableSource.DEFAULT_HITBOX). 44×44 is an Apple-HIG *button* size
-// and it is the wrong shape for a POI: MapLibre hit-tests every symbol whose rendered box
-// meets this one, so the effective reach is the box plus half a glyph. At z7, where the
-// glyphs first appear, 22 dp is about seven kilometres of ground — a tap meant to dismiss
-// the open card could land on a mosque in the next town instead.
-//
-// 14 dp keeps a comfortable target (the glyph is ~19 dp wide at z7 and ~35 dp at z13, so
-// tapping the glyph itself always hits) while roughly halving the phantom reach. It is the
-// second half of the fix; which of several hits WINS is settled by mosqueForPress.
-export const GLYPH_HITBOX = { top: 14, right: 14, bottom: 14, left: 14 } as const;
+// 48 px logical in PLACE_GOLD (the script's BASE_PX), scaled DOWN on the map by icon-size
+// so the marker stays a quiet ~20–26 px place mark, never a billboard.
+const PINS = {
+  light: require('../../../assets/map/mosque-pin-light.png'),
+  dark: require('../../../assets/map/mosque-pin-dark.png'),
+} as const;
 
 // Each mosque is one tiny, soft warm dot — a "snow" dusting, not a glow. A per-scheme colour +
 // master opacity (`peak`) is all the circle layer needs; radius / blur / the zoom crossfade live
@@ -112,29 +83,23 @@ export const GLYPH_HITBOX = { top: 14, right: 14, bottom: 14, left: 14 } as cons
 // hint "zoom in here", never a field that competes with the prayer lines.
 type DotStyle = {
   /** Opaque hex — the dot's alpha comes from circle-opacity (`peak`), not the colour.
-   *  ALSO the colour the zoomed-in glyph is rasterised in, so the dot literally becomes
-   *  the mosque as you zoom (see glyphColor). */
+   *  ALSO the colour the zoomed-in glyph is drawn in (the bundled pins are PLACE_GOLD), so
+   *  the dot literally becomes the mosque as you zoom. */
   color: string;
   /** Dot opacity at the national view; tapers to 0 by the glyph handoff. */
   peak: number;
 };
 // Dark: a warm pale-gold fleck glinting on the navy basemap through the twilight wash.
 // 9.87:1 on the navy land — comfortably past the 3:1 a non-text UI element needs.
-const SNOW_DARK: DotStyle = { color: '#e8c894', peak: 0.5 };
+const SNOW_DARK: DotStyle = { color: PLACE_GOLD.dark, peak: 0.5 };
 // Light: a deeper muted brass so the tiny dot still registers on warm parchment (a pale fleck
 // would vanish there), a touch lower to match the lighter ground. 4.20:1 on parchment — which
 // is what settled the "does gold work in light mode too?" question: it does, but only at THIS
 // weight. The dark mode's pale gold would be 1.4:1 there, i.e. invisible.
-const SNOW_LIGHT: DotStyle = { color: '#967038', peak: 0.42 };
+const SNOW_LIGHT: DotStyle = { color: PLACE_GOLD.light, peak: 0.42 };
 
-/** The gold every place glyph on the map wears, per scheme: this layer's dust and glyph, and
- *  BurialGroundLayer's selection ring. Its PNG pins are pre-rendered in these same two
- *  colours by scripts/build-burial-pins.mjs — change them there too. */
-export const PLACE_GOLD = { light: SNOW_LIGHT.color, dark: SNOW_DARK.color } as const;
 
 interface Props {
-  /** Tapped-mosque callback — the map screen lifts this into the detail card. */
-  onSelect: (mosque: Mosque) => void;
   /** The mosque whose card is open, if any — gets a ring so the card has a visible anchor
    *  on the map. Null clears it. */
   selectedId?: string | null;
@@ -142,7 +107,7 @@ interface Props {
   styleRevision?: number;
 }
 
-export function MosqueLayer({ onSelect, selectedId, styleRevision = 0 }: Props) {
+export function MosqueLayer({ selectedId, styleRevision = 0 }: Props) {
   const selectionSource = useFeatureSelection(selectedId, styleRevision);
   const c = useColors();
   const scheme = useActiveScheme();
@@ -156,67 +121,14 @@ export function MosqueLayer({ onSelect, selectedId, styleRevision = 0 }: Props) 
   //
   // The reservation still holds where it matters: the "live now" brass is the palette's
   // c.highlight family and it moves, pulses or counts down. Mosques are static ground.
-  // Changing this back is one line — glyphColor = c.inkMuted.
-  const glyphColor = snow.color;
-  // The rendered glyph as a full RN image source (keeps `scale` so the retina bitmap
-  // isn't drawn double-size), or null until it resolves / if it never does.
-  const [icon, setIcon] = useState<ImageSourcePropType | null>(null);
+  // (The gold is in the bundled pins now: a different colour means re-running the script.)
 
-  const data = useMemo(() => toFeatureCollection(), []);
-
-  useEffect(() => {
-    let mounted = true;
-    // Rasterises the vector glyph to a bitmap. try/catch guards environments where the
-    // native rasteriser is absent (jsdom under test); .catch handles async rejection.
-    // Either way a missing glyph leaves the layer un-rendered, never crashing the map.
-    try {
-      void MaterialCommunityIcons.getImageSource('mosque', GLYPH_PX, glyphColor)
-        .then((src) => {
-          // getImageSource resolves to { uri, scale, width, height } — pass the whole
-          // thing so MapLibre honours the device pixel ratio.
-          if (mounted && src && typeof src === 'object' && 'uri' in src) {
-            setIcon(src);
-          }
-        })
-        .catch(() => {});
-    } catch {
-      // no-op
-    }
-    return () => {
-      mounted = false;
-    };
-  }, [glyphColor]);
-
-  const handlePress = (e: NativeSyntheticEvent<PressEventWithFeatures>) => {
-    // The NEAREST hit, not the first one: MapLibre returns every symbol whose box meets the
-    // hitbox, in no particular order, so features[0] could be a mosque the finger never
-    // touched. See mosqueForPress in lib/mosques for the bug that motivated it.
-    const mosque = mosqueForPress(e.nativeEvent?.features, e.nativeEvent?.lngLat);
-    if (!mosque) return;
-    // A source press BUBBLES to <Map onPress>, which clears the selection — so opening a
-    // card would immediately close it again. Stopping here is the pairing the binding
-    // documents on MapProps.onPress ("to prevent this use event.stopPropagation() in the
-    // Source handler"). Called only on a real hit, so a tap that finds no mosque still
-    // reaches the map and dismisses whatever card is open.
-    e.stopPropagation();
-    // A control landing synchronously under the finger — the one place the haptics
-    // policy allows a tick on a tap (opening a screen is otherwise silent feedback).
-    hapticLight();
-    onSelect(mosque);
-  };
+  const data = useMemo(() => JSON.stringify(toFeatureCollection()), []);
 
   return (
     <>
-      {/* Register the glyph bitmap only once it has rasterised — the symbol layer below
-          is gated on the same icon, so the source never references a missing image. The
-          dust tier does NOT wait on it: at the national view (where the dust lives) the
-          few-ms raster is long done, and gating the country-scale view on a city-scale
-          glyph would be backwards. */}
-      {icon && <Images images={{ 'mosque-pin': { source: icon, sdf: false } }} />}
-      {/* DUST — its own source, deliberately WITHOUT onPress (see the header): the specks
-          are a hint to zoom in, never a tap target. Declared first so it keeps drawing
-          beneath the glyphs across the z7–8 crossfade. */}
-      <GeoJSONSource ref={selectionSource} id={DUST_SOURCE_ID} data={data}>
+      <Images images={{ 'mosque-pin': { source: PINS[scheme], sdf: false } }} />
+      <GeoJSONSource ref={selectionSource} id={SOURCE_ID} data={data}>
         {/* The national-view "snow": one tiny soft dot per mosque. maxzoom caps native
             work once the crossfade has handed off to the glyphs (opacity already 0 by then). */}
         <Layer
@@ -228,89 +140,34 @@ export function MosqueLayer({ onSelect, selectedId, styleRevision = 0 }: Props) 
             'circle-color': snow.color,
             // Tiny — a snow fleck at national zoom, growing only slightly toward the glyph
             // handoff. Small enough that even 235 of them read as a light dusting, not clutter.
-            'circle-radius': zoomExpression(DUST_RADIUS_STOPS) as never,
+            'circle-radius': zoomExpression(DUST_RADIUS_STOPS),
             // A little blur turns each hard pixel into a soft speck (snow, not confetti).
             'circle-blur': 0.4,
             // Crossfade: in by the national view, out by ~z7.8 as the glyphs fade in — a
             // dissolve, not a pop. See DUST_PRESENCE_STOPS; the wash's holes follow it too.
-            'circle-opacity': zoomExpression(DUST_PRESENCE_STOPS, snow.peak) as never,
+            'circle-opacity': zoomExpression(DUST_PRESENCE_STOPS, snow.peak),
           }}
         />
-        {/* The selection ring (see the header for why it lives on this source and not the
-            pressable one). Sized to sit just outside the glyph it circles, and a plain
-            stroke: the fill stays fully transparent so the basemap and the wash read through
-            it, and it never becomes a second dot.
-        
-            ALWAYS MOUNTED, with a transparent stroke when no card is open: native feature
-            state reveals only the selected ring, so a selection neither mounts a layer nor
-            changes a filter. Its place beneath the glyph comes from its slot
-            (lib/map/layer-slots), not from when it mounted. */}
+        {/* Feature state reveals the ring without mounting a new layer above the glyph. */}
         <Layer
           id={SELECTED_LAYER_ID}
           beforeId={slotFor('mosque-selected')}
           type="circle"
-          paint={{
-            'circle-opacity': 0,
-            'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 7, 7, 13, 13, 20],
-            'circle-stroke-color': snow.color,
-            'circle-stroke-width': 1.5,
-            'circle-stroke-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.9, 0],
-          }}
+          paint={placeRingPaint(snow.color)}
         />
-      </GeoJSONSource>
-      {/* GLYPHS — the city-view place marks, and the ONLY tappable tier. Only mount once
-          the icon bitmap exists so the layer never paints a "missing image" box. */}
-      <GeoJSONSource id={SOURCE_ID} data={data} onPress={handlePress} hitbox={GLYPH_HITBOX}>
-        {icon && (
-          <Layer
-            id={LAYER_ID}
-            beforeId={slotFor('mosque-symbols')}
-            type="symbol"
-            minzoom={7}
-            layout={{
-              'icon-image': 'mosque-pin',
-              // Small, and grows only gently with zoom — a place mark, not a billboard.
-              'icon-size': ['interpolate', ['linear'], ['zoom'], 7, 0.4, 13, 0.72],
-              // Icons thin themselves out at low zoom instead of clumping (POI behaviour).
-              'icon-allow-overlap': false,
-              'icon-optional': false,
-              // WHICH mosque survives that thinning. With both allow-overlaps false, the
-              // spec's default symbol-z-order ("auto") falls back to SOURCE order — so in
-              // Malmö (twelve mosques) placement was decided by how data.json happens to be
-              // sorted, i.e. by county spelling, and the survivors reshuffled on every pan.
-              // `sort` is the opening year, undated mosques last (see toFeatureCollection):
-              // lower key = placed first, so the established ones hold the crowded views.
-              'symbol-sort-key': ['get', 'sort'],
-              // The name is a bonus, not required — it drops before the icon does.
-              'text-optional': true,
-              'text-field': ['get', 'name'],
-              'text-font': ['Noto Sans Regular'],
-              // Labels appear only when zoomed in close: size interpolates up from 0.
-              'text-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0, 13, 11.5],
-              // A name that collides above its icon gets to try the other three sides
-              // before it gives up, instead of vanishing outright — which is what a fixed
-              // 'text-anchor': 'top' meant in exactly the dense city views where the names
-              // matter most. `text-anchor` is @disabledBy this and so is gone; `text-offset`
-              // stays and is read as an ABSOLUTE distance, applied per winning anchor.
-              'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
-              'text-justify': 'auto',
-              'text-offset': [0, 0.85],
-              'text-allow-overlap': false,
-              'text-padding': 6,
-              'text-max-width': 8,
-            }}
-            paint={{
-              // Fade the glyph in as it enters, and keep it a touch soft — quiet, not loud.
-              'icon-opacity': zoomExpression(GLYPH_PRESENCE_STOPS) as never,
-              'text-color': c.ink,
-              // Halo in the ground colour (parchment / navy) so the name reads over the
-              // solar wash — the same trick the basemap's own town labels use.
-              'text-halo-color': c.paper,
-              'text-halo-width': 1.4,
-              'text-halo-blur': 0.3,
-            }}
-          />
-        )}
+        <Layer
+          id={LAYER_ID}
+          beforeId={slotFor('mosque-symbols')}
+          type="symbol"
+          minzoom={GLYPH_MIN_ZOOM}
+          layout={{
+            ...placeGlyphLayout,
+            'icon-image': 'mosque-pin',
+            // Prioritize older mosques when symbols collide.
+            'symbol-sort-key': ['get', 'sort'],
+          }}
+          paint={placeGlyphPaint(c)}
+        />
       </GeoJSONSource>
     </>
   );

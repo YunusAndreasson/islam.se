@@ -71,6 +71,19 @@ beforeEach(async () => {
 });
 
 describe('the task definition', () => {
+  // Registering the task on a foreground launch used to evaluate the worker's
+  // storage, notification and widget modules before the router could render.
+  it('registers without evaluating the background worker', () => {
+    const loadWorker = jest.fn(() => jest.requireActual('@/lib/refresh-prayer-surfaces'));
+    jest.doMock('@/lib/refresh-prayer-surfaces', loadWorker);
+    try {
+      jest.isolateModules(() => { jest.requireActual('@/lib/notification-refresh'); });
+      expect(loadWorker).not.toHaveBeenCalled();
+    } finally {
+      jest.dontMock('@/lib/refresh-prayer-surfaces');
+    }
+  });
+
   it('is registered at import time, not on mount', () => {
     // The OS starts a bare JS runtime and looks the task up by name immediately. A
     // definition that waited for a component would not exist yet and the wake-up — which
@@ -80,6 +93,67 @@ describe('the task definition', () => {
 });
 
 describe('a background wake-up', () => {
+  // Android shows nothing new from an app with 50 notifications up. Five a day, never swiped
+  // away and never opened, get there in ten days.
+  it('takes down the reminders a later prayer has replaced', async () => {
+    const shown = (id: string, hours: number) => ({ request: { identifier: id,
+      content: { data: { source: 'prayer-times', key: 'dhuhr', prayerAt: Date.now() - hours * 3600_000 } } } });
+    jest.mocked(Notifications.getPresentedNotificationsAsync).mockResolvedValueOnce(
+      [shown('old', 30), shown('older', 54), shown('current', 1)] as unknown as Notifications.Notification[]);
+    const dismiss = jest.mocked(Notifications.dismissNotificationAsync);
+    dismiss.mockClear();
+    await taskExecutor()();
+    expect(dismiss.mock.calls.flat().sort()).toEqual(['old', 'older']);
+  });
+
+  it.each([true, false])('keeps the previous location on a failed GPS read (enabled %s)', async enabled => {
+    await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+      ...DEFAULT_SETTINGS, notifications: { ...DEFAULT_SETTINGS.notifications, enabled },
+    }));
+    const id = 'cached-alarm-' + enabled;
+    await storage.setItem('prayerNotificationIds:v1', JSON.stringify([id]));
+    const read = storage.getItem.bind(storage);
+    const mock = jest.spyOn(storage, 'getItem').mockImplementation(async key => {
+      if (key === 'lastGpsCoords:v1') throw new Error('unavailable');
+      return read(key);
+    });
+    try {
+      expect(await taskExecutor()()).toBe(BackgroundTask.BackgroundTaskResult.Failed);
+      expect(scheduleMock).not.toHaveBeenCalled();
+      expect(widgetSync).not.toHaveBeenCalled();
+      expect(liveActivitySync).not.toHaveBeenCalled();
+      if (enabled) {
+        expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith(id);
+        expect(ongoingSync).not.toHaveBeenCalled();
+      } else {
+        expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith(id);
+        expect(ongoingSync).toHaveBeenCalled();
+      }
+    } finally {
+      mock.mockRestore();
+      await storage.removeItem('prayerNotificationIds:v1');
+    }
+  });
+
+  it('does not move the reader to the default place when the saved position is damaged', async () => {
+    await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+      ...DEFAULT_SETTINGS, notifications: { ...DEFAULT_SETTINGS.notifications, enabled: true },
+    }));
+    await storage.setItem('lastGpsCoords:v1', JSON.stringify({ latitude: 999 }));
+    expect(await taskExecutor()()).toBe(BackgroundTask.BackgroundTaskResult.Failed);
+    expect(scheduleMock).not.toHaveBeenCalled();
+    expect(widgetSync).not.toHaveBeenCalled();
+  });
+
+  it('uses the selected city even with a corrupt GPS record', async () => {
+    await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+      ...DEFAULT_SETTINGS, locationMode: 'manual', manualLocation: { name: 'Kiruna', latitude: 67.86, longitude: 20.23 },
+    }));
+    await storage.setItem('lastGpsCoords:v1', '{');
+    expect(await taskExecutor()()).toBe(BackgroundTask.BackgroundTaskResult.Success);
+    expect(widgetSync).toHaveBeenCalledWith({ latitude: 67.86, longitude: 20.23 }, expect.anything(), expect.any(String));
+  });
+
   it('re-seeds the window from the cached fix', async () => {
     await storage.setItem(
       SETTINGS_STORAGE_KEY,
@@ -107,6 +181,16 @@ describe('a background wake-up', () => {
     expect(scheduleMock).not.toHaveBeenCalled();
   });
 
+  it('clears a pending reminder on a background wake after an interrupted opt-out', async () => {
+    // The preference can reach disk before foreground cancellation finishes.
+    // Skipping reconciliation on wake left that old alarm free to fire.
+    await storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(DEFAULT_SETTINGS));
+    await storage.setItem('prayerNotificationIds:v1', JSON.stringify(['previous-release-alarm']));
+    expect(await taskExecutor()()).toBe(BackgroundTask.BackgroundTaskResult.Success);
+    expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('previous-release-alarm');
+    expect(scheduleMock).not.toHaveBeenCalled();
+  });
+
   it('schedules for the default location when no fix was ever cached', async () => {
     // A reader who picked a city by hand, or who never granted location: the task cannot
     // start the GPS from the background, so the resolution table's fallback IS the answer.
@@ -122,20 +206,15 @@ describe('a background wake-up', () => {
     expect(scheduleMock.mock.calls.length).toBeGreaterThan(0);
   });
 
-  it('survives a notification centre that refuses, and never throws into the OS', async () => {
-    // syncPrayerNotifications already swallows scheduling failures by design — permissions
-    // revoked mid-flight, an OS quota — and saves whatever it managed to schedule. What
-    // this pins is the boundary above it: whatever happens in there, the executor RESOLVES.
-    // An executor that rejected would surface to the OS as a crashed background task, and
-    // both platforms respond to that by scheduling us less often — turning one bad wake-up
-    // into a lastingly worse one.
+  it('reports failed scheduling to the OS and still refreshes the widget', async () => {
     await storage.setItem(
       SETTINGS_STORAGE_KEY,
       JSON.stringify({ ...DEFAULT_SETTINGS, notifications: { ...DEFAULT_SETTINGS.notifications, enabled: true } }),
     );
     scheduleMock.mockRejectedValueOnce(new Error('notification centre unavailable'));
 
-    await expect(taskExecutor()()).resolves.toBe(BackgroundTask.BackgroundTaskResult.Success);
+    await expect(taskExecutor()()).resolves.toBe(BackgroundTask.BackgroundTaskResult.Failed);
+    expect(widgetSync).toHaveBeenCalled();
   });
 });
 
@@ -156,7 +235,7 @@ describe('the other surfaces the same wake-up refreshes', () => {
     // previous run, so reconciliation cannot be gated on the enabled flag here.
     expect(ongoingSync).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
       notifications: expect.objectContaining({ enabled: false }),
-    }), expect.any(String));
+    }));
   });
 
   // ActivityKit refuses to START an activity from the background. The task may update or
@@ -164,7 +243,7 @@ describe('the other surfaces the same wake-up refreshes', () => {
   it('never asks for a Live Activity to be started', async () => {
     await storage.setItem(SETTINGS_STORAGE_KEY, remindersOff);
     await taskExecutor()();
-    const options = liveActivitySync.mock.calls[0]?.[4];
+    const options = liveActivitySync.mock.calls[0]?.[3];
     expect(options).toEqual({ canStart: false });
   });
 

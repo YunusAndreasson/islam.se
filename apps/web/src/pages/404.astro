@@ -1,10 +1,8 @@
 ---
 import { Search } from "@lucide/astro";
-import Ritning from "../components/Ritning.astro";
 import SectionOrnament from "../components/SectionOrnament.astro";
 import Base from "../layouts/Base.astro";
 import { MAST_SECTION_LINKS, MAST_UTILITY_LINKS } from "../lib/navigation";
-import { RITNINGAR } from "../lib/ritningar";
 
 // A miss should end somewhere: the search, then the doorways the mast offers. Built
 // from the mast arrays so the list cannot drift from the site's own navigation.
@@ -20,16 +18,14 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 	description="Sidan du söker finns inte."
 	noindex={true}
 >
-	<main id="main" class="content-column notfound">
-		{/* An empty bench and a lantern by a path that turns away: the page went elsewhere. */}
-		<Ritning {...RITNINGAR.vilse} class="notfound-ritning" hojd={[7, 10]} bredd={[10, 14]} />
+	<main id="main" class="home notfound">
 		<p class="label notfound-code">404</p>
 		<h1 class="notfound-title">Sidan finns inte</h1>
 		<p class="notfound-lead">
 			Adressen kan ha ändrats, eller så har sidan tagits bort.
 		</p>
 		{/* [data-open-search] is picked up by SearchOverlay's click delegation. */}
-		<button class="notfound-search" type="button" data-open-search>
+		<button class="pill notfound-search" type="button" data-open-search>
 			<Search size={16} stroke-width={1.75} aria-hidden="true" />
 			Sök på islam.se
 		</button>
@@ -42,21 +38,13 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 
 <style>
 	.notfound {
-		min-height: 56vh;
+		min-block-size: 56vh;
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
-		text-align: center;
-		padding-block: var(--space-phi2);
 	}
 
 	/* .label sets this at small-caps size, so it is small text and takes the
 	   4.5:1 tier. --color-warm is the 3:1 UI/border tier (3.01:1) and fails it. */
-	.notfound-ritning {
-		align-self: center;
-		margin-bottom: var(--space-unit);
-	}
-
 	.notfound-code {
 		color: var(--color-muted);
 		margin: 0 0 var(--space-half);
@@ -71,33 +59,13 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 		font-size: var(--step--1);
 		line-height: 1.55;
 		color: var(--text-body);
-		max-width: 30rem;
-		margin: var(--space-unit) auto 0;
+		max-inline-size: 30rem;
+		margin: var(--space-half) 0 0;
 	}
 
 	.notfound-search {
-		display: inline-flex;
-		align-items: center;
-		align-self: center;
-		gap: 0.5rem;
-		min-height: var(--tap-target);
-		margin-top: var(--space-unit);
-		padding: 0 1.1rem;
-		border: var(--border-row);
-		border-radius: var(--radius-pill);
-		background: transparent;
-		color: var(--color-accent);
-		font-family: var(--font-heading);
-		font-size: var(--step--1);
-		font-weight: 500;
-		cursor: pointer;
-		transition:
-			color var(--dur-fast) ease,
-			border-color var(--dur-fast) ease;
-
-		&:hover {
-			border-color: var(--color-warm);
-		}
+		align-self: start;
+		margin-block-start: var(--space-unit);
 	}
 
 	/* Padded so each doorway is a real target (2.75rem tall), not a bare word. */
@@ -105,9 +73,8 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: center;
 		column-gap: 1.25rem;
-		margin-top: var(--space-half);
+		margin-block-start: var(--space-half);
 		font-family: var(--font-heading);
 		font-size: var(--step--1);
 		font-weight: 500;
@@ -116,7 +83,7 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 	.notfound-links a {
 		display: inline-flex;
 		align-items: center;
-		min-height: var(--tap-target);
+		min-block-size: var(--tap-target);
 		color: var(--color-accent);
 		text-decoration: none;
 
@@ -128,6 +95,6 @@ const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_
 	}
 
 	.notfound .section-ornament {
-		margin-top: var(--space-phi);
+		margin: var(--space-phi) 0 0;
 	}
 </style>

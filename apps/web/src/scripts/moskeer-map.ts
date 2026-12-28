@@ -1,5 +1,5 @@
 // Client mount for the /moskeer map. MapLibre GL with the keyless OpenFreeMap Positron
-// basemap, recolored on load into the site's warm editorial palette so the map reads as
+// basemap, themed before its first frame into the site's warm editorial palette so the map reads as
 // part of islam.se rather than a generic slippy map. The mosque list is server-rendered
 // (always present, the keyboard/no-JS path); this script adds the interactive map, the
 // search/län filter that drives both, and the selection callout.
@@ -14,6 +14,7 @@
 // <head> by `inlineStylesheets: "always"` — a 456 kB document on the page that has to
 // rank for "moskéer i sverige". Keep every top-level maplibre import type-only.
 
+import type { FeatureCollection } from "geojson";
 import type * as maplibregl from "maplibre-gl";
 import type {
 	ExpressionSpecification,
@@ -35,10 +36,11 @@ import maplibreCssUrl from "maplibre-gl/dist/maplibre-gl.css?url";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { BURIAL_GLYPH_GRID, BURIAL_GLYPH_PATH } from "../lib/begravningsplatser/glyph";
 import { SWEDEN_BBOX } from "../lib/bonetider/sweden-outline";
-import { LOCATING, locationFailed } from "../lib/geolocation";
+import { locationFailed, requestMapLocation } from "../lib/geolocation";
 import { nearest } from "../lib/geom";
-import { readJsonScript } from "../lib/json-script";
-import { filterFromUrl, matchesFilter, queryTerms, urlWithFilter } from "../lib/moskeer/filter";
+import { styleBasemapLayer } from "../lib/moskeer/basemap";
+import { directionsLinks } from "../lib/moskeer/directions";
+import { matchesFilter, queryTerms } from "../lib/moskeer/filter";
 import { fold } from "../lib/search-text";
 import { escapeXml } from "../lib/xml";
 import { onPage } from "./page";
@@ -53,9 +55,6 @@ interface MosqueDatum {
 	address?: string;
 	opened?: number;
 	organisation?: string;
-	google: string;
-	apple: string;
-	geo: string;
 }
 
 /** A Muslim burial ground — the map's second kind of place (see moskeer.astro). */
@@ -71,8 +70,6 @@ interface BurialDatum {
 	address?: string;
 	opened?: number;
 	source: string;
-	google: string;
-	apple: string;
 }
 
 // Palette matched to the Bönetider canvas so the two map surfaces feel identical.
@@ -92,8 +89,10 @@ const PALETTE = {
 		border: "#b9a687", // country/admin line — the strongest mark on the base
 		label: "#6f6555",
 		halo: "#fff6e8",
-		brass: "#b8862f",
-		brassOn: "#fffaf0",
+		mosque: "#9e7710",
+		cluster: "#805a09",
+		burial: "#6c6357",
+		markerEdge: "#fffaf0",
 		clusterText: "#fffaf0",
 	},
 	dark: {
@@ -104,8 +103,10 @@ const PALETTE = {
 		border: "#45403a",
 		label: "#a09890",
 		halo: "#1d1912",
-		brass: "#c89a48",
-		brassOn: "#1d1912",
+		mosque: "#e1b761",
+		cluster: "#e1b761",
+		burial: "#bdb6aa",
+		markerEdge: "#1d1912",
 		clusterText: "#1d1912",
 	},
 } as const;
@@ -132,9 +133,9 @@ const GRAVE_IMAGE = "mk-grave";
 const GRAVE_PX = 22;
 
 /** The shared burial glyph (lib/begravningsplatser/glyph) rasterised for MapLibre in the
- *  marker palette: a brass grave inside a ring of the page ground — the pairing the mosque
- *  dots already wear (brass fill, brassOn stroke), so the two kinds of place read as one
- *  family and only the shape tells them apart. Drawn with Path2D from the path string rather
+ *  same muted ink as the rings on the homepage. Gold mosque dots share the pale or
+ *  dark outline that separates both symbols from roads and water.
+ *  Drawn with Path2D from the path string rather
  *  than loaded as an image: no request, nothing for a CSP to block, no decode to wait on. */
 function burialGlyph(p: (typeof PALETTE)[Scheme]): ImageData | null {
 	const ratio = 2;
@@ -148,9 +149,9 @@ function burialGlyph(p: (typeof PALETTE)[Scheme]): ImageData | null {
 	const path = new Path2D(BURIAL_GLYPH_PATH);
 	ctx.lineJoin = "round";
 	ctx.lineWidth = 2.4;
-	ctx.strokeStyle = p.brassOn;
+	ctx.strokeStyle = p.markerEdge;
 	ctx.stroke(path);
-	ctx.fillStyle = p.brass;
+	ctx.fillStyle = p.burial;
 	ctx.fill(path);
 	return ctx.getImageData(0, 0, size, size);
 }
@@ -190,14 +191,20 @@ const LOCALE: Record<string, string> = {
 	"CooperativeGesturesHandler.MobileHelpText": "Använd två fingrar för att flytta kartan",
 };
 
-// Lucide Scan icon. Astro components cannot render inside this MapLibre control,
-// so the script uses the same path data as @lucide/astro's generated icon.
+// Lucide House icon: the map's start view, as map tools draw it. It was Scan (four
+// corners) until 2026-11-20, which beside the fullscreen arrows read as a second
+// »enlarge«. Astro components cannot render inside this MapLibre control, so the
+// script uses the same path data as @lucide/astro's generated icon.
 const RESET_ICON =
-	'<svg class="lucide lucide-scan" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>';
+	'<svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 
 // "Visa hela Sverige" — refit the whole country. MapLibre ships no home/reset control, so
 // this minimal IControl drops one button into the top-right control group.
 class ResetViewControl implements maplibregl.IControl {
+	constructor(
+		private bounds: LngLatBoundsLike,
+		private city?: string,
+	) {}
 	private map: maplibregl.Map | undefined;
 	private container?: HTMLDivElement;
 
@@ -208,11 +215,11 @@ class ResetViewControl implements maplibregl.IControl {
 		const btn = document.createElement("button");
 		btn.type = "button";
 		btn.className = "mk-ctrl-reset";
-		btn.title = "Visa hela Sverige";
-		btn.setAttribute("aria-label", "Visa hela Sverige");
+		btn.title = this.city ? `Visa hela ${this.city}` : "Visa hela Sverige";
+		btn.setAttribute("aria-label", btn.title);
 		btn.innerHTML = RESET_ICON;
 		btn.addEventListener("click", () => {
-			this.map?.fitBounds(SWEDEN_BOUNDS, { ...SWEDEN_FIT });
+			this.map?.fitBounds(this.bounds, this.city ? { padding: 52, maxZoom: 14 } : SWEDEN_FIT);
 		});
 		container.appendChild(btn);
 		this.container = container;
@@ -250,10 +257,9 @@ function showMapError(el: HTMLElement): void {
 	if (status) status.textContent = "Kartan kunde inte laddas. Du kan fortfarande använda listan.";
 }
 
-async function mount() {
+async function mount(sig: AbortSignal) {
 	const el = document.getElementById("moskeer-map");
-	const dataEl = document.getElementById("moskeer-data");
-	if (!(el && dataEl)) return;
+	if (!el) return;
 	if (el.dataset.mkMounted === "true") return;
 	el.dataset.mkMounted = "true";
 	// Hoisted out of the helpers below: those are function declarations, so TypeScript
@@ -262,16 +268,22 @@ async function mount() {
 	// instead of one per selection.
 	const stage: HTMLElement = el.closest<HTMLElement>(".mk-stage") ?? el;
 
-	const parsed = readJsonScript<MosqueDatum[] | null>(dataEl, null);
-	if (!parsed) return;
-	// Its own binding: the function declarations below are hoisted, so they would not see
-	// the check above narrow `parsed`.
-	const data = parsed;
-
-	// The heavy pair, fetched only once the stage is about to be seen.
+	const city = stage.dataset.city;
+	const cards = Array.from(document.querySelectorAll<HTMLElement>(".moskeer-stad .mk-list-item"));
+	const ids = new Set(cards.map((card) => card.id));
 	let maplibre: typeof maplibregl;
+	let data: MosqueDatum[];
+	let burials: BurialDatum[];
 	try {
-		[maplibre] = await Promise.all([import("maplibre-gl"), loadMaplibreCss()]);
+		const directory = fetch("/data/moskeer.json", { signal: sig }).then(async (response) => {
+			if (!response.ok) throw new Error("Missing mosque data");
+			return (await response.json()) as { mosques: MosqueDatum[]; burials: BurialDatum[] };
+		});
+		const [lib, payload] = await Promise.all([import("maplibre-gl"), directory, loadMaplibreCss()]);
+		maplibre = lib;
+		data = city ? payload.mosques.filter((m) => ids.has(m.id)) : payload.mosques;
+		burials = city ? [] : payload.burials;
+		if (!data.length) throw new Error("No matching mosques");
 	} catch {
 		showMapError(el);
 		delete el.dataset.mkMounted;
@@ -280,14 +292,11 @@ async function mount() {
 	// Must precede the first Map: the worker pool is built on construction.
 	maplibre.setWorkerUrl(maplibreWorkerUrl);
 	// A View-Transitions navigation during the fetch leaves a detached container.
-	if (!el.isConnected) {
+	if (sig.aborted || !el.isConnected) {
 		delete el.dataset.mkMounted;
 		return;
 	}
 	const byId = new Map(data.map((m) => [m.id, m]));
-	// The burial grounds share the map but not the list (see moskeer.astro). A missing or
-	// broken payload leaves this a mosque map rather than a broken one.
-	const burials = readJsonScript<BurialDatum[]>(document.getElementById("begravning-data"), []);
 	const burialById = new Map(burials.map((b) => [b.id, b]));
 	const burialSearch = new Map(
 		burials.map((b) => [b.id, fold(`${b.name} ${b.section} ${b.location} ${b.address ?? ""}`)]),
@@ -298,15 +307,7 @@ async function mount() {
 	const lanSelect = document.querySelector<HTMLSelectElement>("#mk-lan");
 	const geoBtn = document.querySelector<HTMLButtonElement>("#mk-geo");
 	const geoStatus = document.querySelector<HTMLElement>("#mk-geo-status");
-	const count = document.querySelector<HTMLElement>("#mk-count");
 	const callout = document.querySelector<HTMLElement>("#mk-callout");
-	const empty = document.querySelector<HTMLElement>("#mk-empty");
-	// Always-available escape from a filter, next to the controls that set it. The
-	// "Rensa filter" button inside #mk-empty only appears once a search has already
-	// failed, which is the one moment a reader does not need help getting back.
-	const resetBtn = document.querySelector<HTMLElement>("#mk-reset");
-	const clearBtn = document.querySelector<HTMLButtonElement>("#mk-clear");
-	const groups = Array.from(document.querySelectorAll<HTMLDetailsElement>(".mk-lan"));
 	const items = Array.from(document.querySelectorAll<HTMLElement>(".mk-item"));
 
 	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -314,12 +315,6 @@ async function mount() {
 
 	// Typed as what `setData` accepts; this was built `as const` and forced through
 	// with `as never`, which silenced checking on exactly the argument v6 could change.
-	// Read off maplibre's own signature: @types/geojson is only a transitive dep, so
-	// the global `GeoJSON` namespace is not reliably in scope.
-	type FeatureCollection = Extract<
-		Parameters<GeoJSONSource["setData"]>[0],
-		{ type: "FeatureCollection" }
-	>;
 	const fc = (
 		rows: readonly Pick<MosqueDatum, "id" | "name" | "lng" | "lat">[],
 	): FeatureCollection => ({
@@ -340,16 +335,23 @@ async function mount() {
 	// registered after this line. WebGL is genuinely absent in the wild: blocked by a
 	// privacy extension, unavailable on old hardware, off in a hardened profile.
 	// showMapError marks the container and says in the status line that the list still works.
+	const bounds = city ? new maplibre.LngLatBounds() : undefined;
+	for (const mosque of data) bounds?.extend([mosque.lng, mosque.lat]);
+	const initialBounds = bounds ?? SWEDEN_BOUNDS;
 	let map: maplibregl.Map;
 	try {
 		map = new maplibre.Map({
 			container: el,
 			globalState: { "mk-scheme": scheme },
 			style: "https://tiles.openfreemap.org/styles/positron",
-			bounds: SWEDEN_BOUNDS,
+			transformStyle: (_previous, next) => ({
+				...next,
+				layers: next.layers.map((layer) => styleBasemapLayer(layer, themeColor)),
+			}),
+			bounds: initialBounds,
 			// Frame all of Sweden on load; padding keeps the far north/south off the
 			// edges and the south clear of the scale bar and attribution pill.
-			fitBoundsOptions: { ...SWEDEN_FIT },
+			fitBoundsOptions: city ? { padding: 52, maxZoom: 14 } : SWEDEN_FIT,
 			// No maxBounds: with this wide container, clamping the pan range also pins the
 			// minimum zoom, which cropped Sweden and disabled zoom-out. minZoom sits below
 			// the Sweden-fit zoom so the – button still has room.
@@ -369,6 +371,29 @@ async function mount() {
 		console.warn("[moskeer] kartan kunde inte skapas (saknad WebGL-kontext?):", err);
 		return;
 	}
+	// Desktop-only hover tooltip: one reusable popup showing the mosque name. Gated to
+	// fine-pointer devices so it never appears on touch, and aria-hidden so it doesn't
+	// double-announce alongside the aria-live callout.
+	const hoverPopup = window.matchMedia("(hover: hover)").matches
+		? new maplibre.Popup({
+				closeButton: false,
+				closeOnClick: false,
+				offset: 12,
+				className: "mk-hover",
+			})
+		: null;
+
+	// Tie the map to the same Astro page as the observer, even if later setup fails.
+	sig.addEventListener(
+		"abort",
+		() => {
+			hoverPopup?.remove();
+			map.remove();
+			delete el.dataset.mkMounted;
+			delete el.dataset.interactive;
+		},
+		{ once: true },
+	);
 	// Without this, a failure at tiles.openfreemap.org just means `load` never fires:
 	// an empty rectangle, nothing logged. The list beside the map still works.
 	let mapFailed = false;
@@ -400,7 +425,7 @@ async function mount() {
 		new maplibre.NavigationControl({ showCompass: true, visualizePitch: true }),
 		"top-right",
 	);
-	map.addControl(new ResetViewControl(), "top-right");
+	map.addControl(new ResetViewControl(initialBounds, city), "top-right");
 	map.addControl(new maplibre.ScaleControl({ maxWidth: 90, unit: "metric" }), "bottom-left");
 	// Fullscreen the whole .mk-stage (map + callout + controls) so the selection card
 	// doesn't get orphaned outside the fullscreen subtree.
@@ -418,7 +443,7 @@ async function mount() {
 		showAccuracyCircle: true,
 		fitBoundsOptions: { maxZoom: 11 },
 	});
-	map.addControl(geolocate, "top-right");
+	if (geoBtn) map.addControl(geolocate, "top-right");
 	geolocate.on("geolocate", (e) => {
 		geoBtn?.removeAttribute("aria-busy");
 		if (geoStatus) geoStatus.textContent = "";
@@ -435,7 +460,7 @@ async function mount() {
 		if (best) {
 			if (search) search.value = "";
 			if (lanSelect) lanSelect.value = "";
-			applyFilter();
+			search?.dispatchEvent(new Event("input"));
 			if (geoStatus) geoStatus.textContent = `Närmast dig: ${best.name}.`;
 			lastTrigger = null;
 			selectMosque(best.id, true);
@@ -445,68 +470,6 @@ async function mount() {
 		geoBtn?.removeAttribute("aria-busy");
 		if (geoStatus) geoStatus.textContent = locationFailed(e.code);
 	});
-
-	// Which paint props to overwrite for a given Positron layer, keyed generically by
-	// type + id so we don't hard-code Positron's (versioned) layer list.
-	// The exact paint-property names touched below — maplibre-gl 6 tightened
-	// setPaintProperty's key to `keyof AllPaintProperties` instead of a bare string.
-	type PaintProp =
-		| "background-color"
-		| "text-color"
-		| "text-halo-color"
-		| "fill-color"
-		| "line-color"
-		| "line-opacity";
-	type Edit = [PaintProp, ExpressionSpecification | number];
-	function fillEdits(id: string): Edit[] {
-		if (/water/.test(id)) return [["fill-color", themeColor("water")]];
-		if (/building/.test(id)) return [["fill-color", themeColor("building")]];
-		if (/landcover|landuse|wood|park|grass|forest|sand|wetland/.test(id)) {
-			return [["fill-color", themeColor("land")]];
-		}
-		return [];
-	}
-	function lineEdits(id: string): Edit[] {
-		if (/water|waterway/.test(id)) return [["line-color", themeColor("water")]];
-		// Country / admin borders: a soft, low-contrast line at reduced opacity.
-		if (/boundary|admin|border/.test(id)) {
-			return [
-				["line-color", themeColor("border")],
-				["line-opacity", 0.45],
-			];
-		}
-		if (/road|street|highway|bridge|tunnel|transit|rail|path|motorway|trunk/.test(id)) {
-			return [["line-color", themeColor("road")]];
-		}
-		return [];
-	}
-	function paintEdits(type: string, id: string): Edit[] {
-		if (type === "background") return [["background-color", themeColor("land")]];
-		if (type === "symbol") {
-			return [
-				["text-color", themeColor("label")],
-				["text-halo-color", themeColor("halo")],
-			];
-		}
-		if (type === "fill") return fillEdits(id);
-		if (type === "line") return lineEdits(id);
-		return [];
-	}
-
-	// Bind the external base style once. Theme flips subsequently update global state.
-	function recolorBase() {
-		const layers = map.getStyle()?.layers;
-		if (!layers) return;
-		for (const layer of layers) {
-			for (const [prop, color] of paintEdits(layer.type, layer.id)) {
-				try {
-					map.setPaintProperty(layer.id, prop, color);
-				} catch {
-					/* layer doesn't carry this paint prop — skip */
-				}
-			}
-		}
-	}
 
 	function updateGraveImage() {
 		// The two-colour bitmap still needs a redraw; style expressions handle everything else.
@@ -550,6 +513,7 @@ async function mount() {
 			it.removeAttribute("aria-current");
 		}
 		activeId = "";
+		for (const card of cards) card.classList.remove("is-active");
 		setActiveRing("");
 		if (restoreFocus && lastTrigger) {
 			document.dispatchEvent(new CustomEvent("mosques:show-list"));
@@ -598,6 +562,7 @@ async function mount() {
 		const m = byId.get(id) ?? burialById.get(id);
 		if (!m) return;
 		activeId = id;
+		for (const card of cards) card.classList.toggle("is-active", card.id === id);
 		setActiveRing(id);
 
 		// THE ANSWER HAS TO BE ON SCREEN. The län list runs a thousand-odd pixels below
@@ -618,7 +583,7 @@ async function mount() {
 		if (callout) {
 			if ("section" in m) renderBurialCallout(m);
 			else renderCallout(m);
-			if (lastTrigger && matchMedia("(width < 50rem)").matches)
+			if (lastTrigger && (city || matchMedia("(width < 48rem)").matches))
 				callout
 					.querySelector<HTMLButtonElement>(".mk-callout-close")
 					?.focus({ preventScroll: true });
@@ -628,7 +593,7 @@ async function mount() {
 
 		const offset: [number, number] = [
 			0,
-			-Math.min((callout?.offsetHeight ?? 0) / 2, stage.clientHeight / 4),
+			-Math.min((callout?.offsetHeight ?? 0) / 2 + 22, stage.clientHeight / 3),
 		];
 		if (fly) {
 			const target = {
@@ -636,7 +601,7 @@ async function mount() {
 				center: [m.lng, m.lat] as [number, number],
 				zoom: Math.max(map.getZoom(), 11),
 			};
-			if (reduceMotion) map.jumpTo(target);
+			if (reduceMotion) map.easeTo({ ...target, duration: 0 });
 			else map.flyTo({ ...target, speed: 1.2 });
 		}
 		if (!fly) map.easeTo({ center: [m.lng, m.lat], offset, duration: reduceMotion ? 0 : 250 });
@@ -669,6 +634,8 @@ async function mount() {
 
 	function renderCallout(m: MosqueDatum) {
 		if (!callout) return;
+		const directions = directionsLinks(m);
+		const href = rowsById.get(m.id)?.getAttribute("href");
 		callout.setAttribute("aria-label", "Vald moské");
 		// The same words as the list row beside the map (MosqueList): »· öppnad 1995«,
 		// »Huvudman«. The callout said »Öppnad« and »Finansiering / huvudman«.
@@ -684,9 +651,9 @@ async function mount() {
 			<p class="mk-callout-meta">${facts.map(escapeXml).join(" · ")}</p>
 			${org}
 			<div class="mk-dir">
-				<span class="label">Vägbeskrivning</span>
-				<a href="${escapeXml(mapHref(m.apple))}" class="pill">Apple Maps</a>
-				<a href="${escapeXml(mapHref(m.google))}" class="pill">Google Maps</a>
+				<a href="${escapeXml(directions.apple)}" class="pill directions directions--apple">Vägbeskrivning</a>
+				<a href="${escapeXml(directions.google)}" class="pill directions directions--google">Vägbeskrivning</a>
+				${href ? `<a href="${escapeXml(href)}" class="pill">Om moskén</a>` : ""}
 			</div>`;
 		callout.hidden = false;
 		// Wrapped, not passed directly: closeCallout now takes `restoreFocus`, and handing it
@@ -699,6 +666,7 @@ async function mount() {
 	 *  opening hours and who to call. Only an https source becomes a link. */
 	function renderBurialCallout(b: BurialDatum) {
 		if (!callout) return;
+		const directions = directionsLinks(b);
 		callout.setAttribute("aria-label", "Valt gravkvarter");
 		const facts: string[] = [b.location];
 		if (b.opened) facts.push(`i bruk sedan ${b.opened}`);
@@ -714,9 +682,8 @@ async function mount() {
 			<p class="mk-callout-meta">${facts.map(escapeXml).join(" · ")}</p>
 			${source}
 			<div class="mk-dir">
-				<span class="label">Vägbeskrivning</span>
-				<a href="${escapeXml(mapHref(b.apple))}" class="pill">Apple Maps</a>
-				<a href="${escapeXml(mapHref(b.google))}" class="pill">Google Maps</a>
+				<a href="${escapeXml(directions.apple)}" class="pill directions directions--apple">Vägbeskrivning</a>
+				<a href="${escapeXml(directions.google)}" class="pill directions directions--google">Vägbeskrivning</a>
 			</div>`;
 		callout.hidden = false;
 		callout.querySelector(".mk-callout-close")?.addEventListener("click", () => closeCallout());
@@ -781,102 +748,49 @@ async function mount() {
 				lan,
 			),
 		);
-		const visibleGraves = burials.filter((b) =>
-			matchesFilter(burialSearch.get(b.id) ?? "", b.lan, terms, lan),
-		);
+		const visibleGraves =
+			gravesToggle?.checked === false
+				? []
+				: burials.filter((b) => matchesFilter(burialSearch.get(b.id) ?? "", b.lan, terms, lan));
 		// The reader is typing — leave the caret where it is (see closeCallout).
 		const stillShown =
 			visible.some((m) => m.id === activeId) || visibleGraves.some((b) => b.id === activeId);
 		if (activeId && !stillShown) closeCallout(false);
 		// Frame everything the filter found, including cemetery-only searches.
-		if (!contextLost && map.getSource("mosques"))
+		if (!(activeId || contextLost) && map.getSource("mosques"))
 			fitSearchResults(q, lan, [...visible, ...visibleGraves]);
 		updatePlaces("mosques", visible);
 		updatePlaces("burials", visibleGraves);
 	}
 
-	/** List: hide non-matching items + empty groups; auto-open groups when searching.
-	 *  Returns the number of items left visible, for the count and the empty state. */
-	function syncList(terms: readonly string[], lan: string): number {
-		let shown = 0;
-		for (const g of groups) {
-			let gShown = 0;
-			for (const li of g.querySelectorAll<HTMLElement>("li")) {
-				const hay = li.querySelector<HTMLElement>(".mk-item")?.dataset.search ?? "";
-				const hit = matchesFilter(hay, g.dataset.lan, terms, lan);
-				li.hidden = !hit;
-				if (hit) gShown++;
-			}
-			const groupCount = g.querySelector(".mk-lan-count");
-			if (groupCount) groupCount.textContent = String(gShown);
-			g.hidden = gShown === 0;
-			g.open = gShown > 0 && (terms.length > 0 || lan !== "");
-			shown += gShown;
-		}
-		return shown;
-	}
-
-	/** Mirror the filter into the URL. Without this the search and the län picker were
-	 *  the only state on the page that could not be linked, bookmarked or reloaded:
-	 *  "moskéer i Skåne" was something you could see but not send to anyone, Back did
-	 *  not undo a filter, and a refresh silently threw the reader back to all 234.
-	 *
-	 *  replaceState rather than pushState — a filter is not a page, and one history
-	 *  entry per keystroke would bury the Back button under the search field. The raw
-	 *  typed string goes in the URL, not the folded haystack form, so the link stays
-	 *  readable ("?q=malmö", not "?q=malmo"). */
-	function syncUrl(raw: string, lan: string) {
-		const next = urlWithFilter(location.href, raw, lan);
-		if (next !== location.href) history.replaceState(history.state, "", next);
-	}
-
 	function applyFilter() {
-		const raw = search?.value.trim() ?? "";
-		const terms = queryTerms(raw);
-		const lan = lanSelect?.value ?? "";
-		syncMap(terms.join(" "), terms, lan);
-		const shown = syncList(terms, lan);
-		if (count) count.textContent = `${shown} ${shown === 1 ? "moské" : "moskéer"}`;
-		if (empty) empty.hidden = shown !== 0;
-		if (resetBtn) resetBtn.hidden = raw === "" && lan === "";
-		syncUrl(raw, lan);
-	}
-
-	/** The other half of syncUrl: put a linked ?q=/?lan= back into the controls before
-	 *  the first filter pass, so the page opens showing what the link promised. An
-	 *  unknown län is ignored rather than silently blanking the picker. */
-	function restoreFilterFromUrl() {
-		const linked = filterFromUrl(
-			location.search,
-			lanSelect ? Array.from(lanSelect.options, (o) => o.value) : [],
-		);
-		if (linked.raw && search) search.value = linked.raw;
-		if (linked.lan && lanSelect) lanSelect.value = linked.lan;
+		if (city) return;
+		const terms = queryTerms(search?.value ?? "");
+		syncMap(terms.join(" "), terms, lanSelect?.value ?? "");
 	}
 
 	// ── Wire events ──────────────────────────────────────────────────────────────────
-	const ac = new AbortController();
-	const sig = ac.signal;
 
-	// Desktop-only hover tooltip: one reusable popup showing the mosque name. Gated to
-	// fine-pointer devices so it never appears on touch, and aria-hidden so it doesn't
-	// double-announce alongside the aria-live callout.
-	const hoverPopup = window.matchMedia("(hover: hover)").matches
-		? new maplibre.Popup({
-				closeButton: false,
-				closeOnClick: false,
-				offset: 12,
-				className: "mk-hover",
-			})
-		: null;
+	function pointCoordinates(feature: MapGeoJSONFeature): [number, number] | null {
+		if (feature.geometry.type !== "Point") return null;
+		const [lng, lat] = feature.geometry.coordinates;
+		return lng === undefined || lat === undefined ? null : [lng, lat];
+	}
 
+	const rowsById = new Map([...items, ...cards].map((item) => [item.dataset.id ?? item.id, item]));
+	let previewRow: HTMLElement | undefined;
 	/** Pointer cursor + name chip for whatever is under the mouse — a mosque dot or a grave. */
 	function showHoverName(f: MapGeoJSONFeature | undefined) {
 		map.getCanvas().style.cursor = "pointer";
 		if (!(hoverPopup && f)) return;
 		const name = f.properties?.name as string | undefined;
+		const id = f.properties?.id;
+		previewRow?.classList.remove("is-preview");
+		previewRow = rowsById.get(id);
+		previewRow?.classList.add("is-preview");
 		if (!name) return;
-		const coords = (f.geometry as { coordinates: [number, number] }).coordinates;
+		const coords = pointCoordinates(f);
+		if (!coords) return;
 		hoverPopup
 			.setLngLat(coords)
 			.setHTML(`<span class="mk-hover-name">${escapeXml(name)}</span>`)
@@ -885,19 +799,22 @@ async function mount() {
 	}
 
 	function hideHoverName() {
+		previewRow?.classList.remove("is-preview");
+		previewRow = undefined;
 		map.getCanvas().style.cursor = "";
 		hoverPopup?.remove();
 	}
 
 	map.on("load", () => {
 		map.setGlobalStateProperty("mk-scheme", scheme);
-		recolorBase();
-		// Reveal the canvas now that the base is recolored — scheduled one frame on (so the
-		// marker layers added below are already in) and up here rather than at the end, so the
-		// dark base still shows even if a later call throws. Until this lands the canvas is held
-		// at opacity 0 (see moskeer.astro) over the .mk-map dark background, so dark mode fades
-		// in already-dark instead of flashing the light Positron base white.
-		requestAnimationFrame(() => el.classList.add("is-ready"));
+		// Reveal the themed basemap and the place markers together on the next frame.
+		requestAnimationFrame(() => {
+			if (sig.aborted) return;
+			const focusMap = document.activeElement === stage.querySelector(".mk-overview");
+			el.classList.remove("is-error");
+			el.classList.add("is-ready");
+			if (focusMap) map.getCanvas().focus({ preventScroll: true });
+		});
 		// Graves first, so every mosque layer below draws over them: where a cemetery and a
 		// mosque meet at country scale, the mosque — what this page is for — stays in front.
 		// No clustering: some eighty sparse points never need it. Overlap is allowed, so a
@@ -912,10 +829,15 @@ async function mount() {
 			source: "burials",
 			paint: {
 				"circle-radius": 14,
-				"circle-color": themeColor("brass"),
-				"circle-opacity": selectedOpacity(0.16),
+				"circle-color": themeColor("burial"),
+				"circle-opacity": [
+					"case",
+					["boolean", ["feature-state", "hover"], false],
+					0.3,
+					selectedOpacity(0.16),
+				],
 				"circle-stroke-width": 2,
-				"circle-stroke-color": themeColor("brass"),
+				"circle-stroke-color": themeColor("burial"),
 				"circle-stroke-opacity": selectedOpacity(0.9),
 			},
 		});
@@ -926,9 +848,10 @@ async function mount() {
 				source: "burials",
 				layout: {
 					"icon-image": GRAVE_IMAGE,
-					// Grows gently with zoom, like the mosque dots: small enough not to crowd the
-					// country view, comfortable to aim at once a region fills the frame.
-					"icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 8, 0.8, 12, 1],
+					// Grows with zoom, like the mosque dots: at the country view a step under the
+					// mosques this page is for (at 0.6 they ringed every city's cluster), comfortable
+					// to aim at once a region fills the frame.
+					"icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.45, 8, 0.75, 12, 1],
 					"icon-allow-overlap": true,
 					"icon-ignore-placement": true,
 				},
@@ -944,10 +867,13 @@ async function mount() {
 			// Tile encoding coerces string feature ids; promote the stable slug property.
 			promoteId: "id",
 			cluster: true,
-			// Lighter clustering: a small radius only merges genuinely-overlapping dots,
-			// and a lower maxZoom lets points separate into individual dots sooner — so we
-			// show more mosques as dots and fewer shared circles.
-			clusterRadius: 16,
+			// The merge radius is a little over the drawn circle's size (mk-clusters below: at
+			// most 36px across plus its ring), so two circles never touch. At 16 it merged
+			// only dots that touched, while each cluster was drawn up to 48px across, and at
+			// the Sweden-fit zoom the circles around Stockholm, Göteborg and Malmö lay on top
+			// of one another (2026-11-20). A low maxZoom still lets the points part into
+			// single dots soon after a reader zooms in.
+			clusterRadius: 40,
 			clusterMaxZoom: 9,
 		});
 		sourceKeys.set("mosques", rowsKey(data));
@@ -957,11 +883,10 @@ async function mount() {
 			source: "mosques",
 			filter: ["has", "point_count"],
 			paint: {
-				"circle-color": themeColor("brass"),
-				"circle-opacity": 0.9,
-				"circle-stroke-color": themeColor("brassOn"),
+				"circle-color": themeColor("cluster"),
+				"circle-stroke-color": themeColor("markerEdge"),
 				"circle-stroke-width": 1.5,
-				"circle-radius": ["step", ["get", "point_count"], 15, 10, 19, 30, 24],
+				"circle-radius": ["step", ["get", "point_count"], 12, 10, 15, 30, 18],
 			},
 		});
 		map.addLayer({
@@ -973,10 +898,11 @@ async function mount() {
 				"text-field": ["get", "point_count_abbreviated"],
 				"text-font": ["Noto Sans Regular"],
 				"text-size": 12,
+				"text-allow-overlap": true,
 			},
 			paint: { "text-color": themeColor("clusterText") },
 		});
-		// Selected-marker highlight: a soft brass halo + ring drawn UNDER the dot, painted
+		// Selected-marker highlight: a soft gold halo + ring drawn UNDER the dot, painted
 		// through feature state; set in selectMosque, cleared on callout close.
 		// If the selected mosque is filtered out of the source, the ring finds no feature
 		// and disappears on its own.
@@ -987,10 +913,15 @@ async function mount() {
 			filter: ["!", ["has", "point_count"]],
 			paint: {
 				"circle-radius": 13,
-				"circle-color": themeColor("brass"),
-				"circle-opacity": selectedOpacity(0.16),
+				"circle-color": themeColor("mosque"),
+				"circle-opacity": [
+					"case",
+					["boolean", ["feature-state", "hover"], false],
+					0.3,
+					selectedOpacity(0.16),
+				],
 				"circle-stroke-width": 2,
-				"circle-stroke-color": themeColor("brass"),
+				"circle-stroke-color": themeColor("mosque"),
 				"circle-stroke-opacity": selectedOpacity(0.9),
 			},
 		});
@@ -1000,12 +931,12 @@ async function mount() {
 			source: "mosques",
 			filter: ["!", ["has", "point_count"]],
 			paint: {
-				"circle-color": themeColor("brass"),
+				"circle-color": themeColor("mosque"),
 				// Grows gently with zoom: small enough to not crowd when Sweden is framed,
 				// comfortable to aim at once a region fills the view.
-				"circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 4, 8, 5.5, 12, 7],
+				"circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 4.5, 8, 6, 12, 8],
 				"circle-stroke-width": 2,
-				"circle-stroke-color": themeColor("brassOn"),
+				"circle-stroke-color": themeColor("markerEdge"),
 			},
 		});
 		// A list item can be selected while the external style is still loading. In that
@@ -1030,7 +961,9 @@ async function mount() {
 		// Cluster click → zoom to expand.
 		map.on("click", "mk-clusters", async (e) => {
 			const f = e.features?.[0];
-			if (f?.geometry.type !== "Point") return;
+			if (!f) return;
+			const coords = pointCoordinates(f);
+			if (!coords) return;
 			const clusterId = f?.properties?.cluster_id;
 			if (clusterId == null) return;
 			const src = map.getSource("mosques") as GeoJSONSource;
@@ -1038,7 +971,6 @@ async function mount() {
 			try {
 				const zoom = await src.getClusterExpansionZoom(clusterId);
 				if (sig.aborted || revision !== sourceRevision) return;
-				const coords: [number, number] = [f.geometry.coordinates[0], f.geometry.coordinates[1]];
 				map.easeTo({ center: coords, zoom, duration: reduceMotion ? 0 : 350 });
 			} catch {
 				/* ignore */
@@ -1071,33 +1003,25 @@ async function mount() {
 		applyFilter();
 
 		// Deep link from a Bönetider city page (/moskeer#<id>) → open that mosque.
-		const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+		if (city || activeId) return;
+		const hash = location.hash.slice(1);
 		if (hash && (byId.has(hash) || burialById.has(hash))) selectMosque(hash, true);
 	});
 
-	// List item click → select + fly.
-	for (const it of items) {
-		it.addEventListener(
-			"click",
-			(event) => {
-				if (
-					event instanceof MouseEvent &&
-					(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-				)
-					return;
-				event.preventDefault();
-				const id = it.dataset.id;
-				if (id) {
-					lastTrigger = it;
-					selectMosque(id, true);
-				}
-			},
-			{ signal: sig },
-		);
+	// Preview a visible point without disturbing selection or the camera.
+	const preview = (item: HTMLElement, on: boolean) => {
+		const id = item.dataset.id ?? item.id;
+		if (id && !contextLost && map.getSource("mosques"))
+			map.setFeatureState({ source: "mosques", id }, { hover: on });
+	};
+	for (const item of [...items, ...cards]) {
+		for (const event of ["pointerenter", "focusin"])
+			item.addEventListener(event, () => preview(item, true), { signal: sig });
+		for (const event of ["pointerleave", "focusout"])
+			item.addEventListener(event, () => preview(item, false), { signal: sig });
 	}
 
-	search?.addEventListener("input", applyFilter, { signal: sig });
-	lanSelect?.addEventListener("change", applyFilter, { signal: sig });
+	el.addEventListener("mosques:filter", applyFilter, { signal: sig });
 
 	/** Show or hide the graves — the legend's checkbox. Hiding the one whose callout is open
 	 *  closes it: a card for a mark no longer on the map points at nothing. */
@@ -1109,44 +1033,33 @@ async function mount() {
 	}
 	gravesToggle?.addEventListener(
 		"change",
-		(e) => setGravesVisible((e.currentTarget as HTMLInputElement).checked),
+		(e) => {
+			setGravesVisible((e.currentTarget as HTMLInputElement).checked);
+			fittedQuery = "";
+			applyFilter();
+		},
 		{ signal: sig },
 	);
 
-	// Restore a linked ?q=/?lan= and filter the list NOW, not inside map.on("load").
-	// Everything in that handler is hostage to WebGL: on a machine or a browser profile
-	// where the canvas never initialises — a blocked WebGL context, an extension, old
-	// hardware — the load event does not fire, and with the restore in there a shared
-	// link like /moskeer/?lan=Skåne silently opened as all 234. The list is plain DOM
-	// and owes the map nothing, so it filters immediately; syncMap's `getSource` is
-	// already optional-chained and simply no-ops until the map is ready.
-	restoreFilterFromUrl();
-	applyFilter();
-
-	// Both routes back to "all 234": the one beside the controls (always there while a
-	// filter is on) and the one inside the empty state (there when the search failed).
-	const clearFilter = () => {
-		if (search) search.value = "";
-		if (lanSelect) lanSelect.value = "";
-		applyFilter();
-		search?.focus();
+	const selectPending = () => {
+		const id = el.dataset.pendingId;
+		if (!id) return;
+		delete el.dataset.pendingId;
+		lastTrigger =
+			items.find((item) => item.dataset.id === id) ??
+			cards.find((card) => card.id === id)?.querySelector<HTMLButtonElement>(".mk-show-map") ??
+			null;
+		selectMosque(id);
 	};
-	clearBtn?.addEventListener("click", clearFilter, { signal: sig });
-	resetBtn?.addEventListener("click", clearFilter, { signal: sig });
+	el.addEventListener("mosques:select", selectPending, { signal: sig });
+	selectPending();
 
 	// The labelled CTA drives the native GeolocateControl; the `geolocate` / `error`
 	// handlers wired at setup do the rest (user dot + accuracy ring, nearest-mosque snap,
 	// or the Swedish denial message). aria-busy is cleared in those handlers.
-	geoBtn?.addEventListener(
-		"click",
-		() => {
-			if (geoBtn.getAttribute("aria-busy") === "true") return;
-			if (geoStatus) geoStatus.textContent = LOCATING;
-			geoBtn.setAttribute("aria-busy", "true");
-			geolocate.trigger();
-		},
-		{ signal: sig },
-	);
+	geoBtn?.addEventListener("click", () => requestMapLocation(geolocate, geoBtn, geoStatus), {
+		signal: sig,
+	});
 
 	// Esc closes the selection callout and returns focus to the row that opened it.
 	document.addEventListener(
@@ -1158,6 +1071,7 @@ async function mount() {
 	);
 
 	el.dataset.interactive = "true";
+	stage.closest("details")?.addEventListener("toggle", () => map.resize(), { signal: sig });
 	document.addEventListener("mosques:view-changed", () => map.resize(), { signal: sig });
 	// A theme change, the OS's or the site switch's, recolours the base and markers live;
 	// without it the basemap keeps the scheme it mounted with while the page flips.
@@ -1187,93 +1101,60 @@ async function mount() {
 		setActiveRing(activeId);
 		setGravesVisible(gravesToggle?.checked ?? true);
 	});
-
-	// Teardown on View-Transitions navigation away.
-	document.addEventListener(
-		"astro:before-swap",
-		() => {
-			ac.abort();
-			hoverPopup?.remove();
-			map.remove();
-			delete el.dataset.mkMounted;
-		},
-		{ once: true },
-	);
 }
 
-function mapHref(s: string): string {
-	return /^https:\/\/(maps\.apple\.com|www\.google\.com)\//.test(s) ? s : "#";
-}
-
-// Load the map when the stage comes within a screenful, not on parse. The stage is
-// usually just inside the first viewport, so this normally fires straight away — the
-// gain is that the 978 kB bundle and its stylesheet are no longer part of the document's
-// critical path, and a reader who bounces never pays for them.
-/** Run `job` immediately after the browser has painted one frame. Two nested rAFs are
- *  what actually clears the paint: the first fires BEFORE the frame it is scheduled in,
- *  so a single rAF would still land ahead of the pixels.
- *
- *  Deliberately NOT requestIdleCallback. The obvious version of this waited for an idle
- *  gap (timeout 1500 ms) and measured WORSE: the map canvas is far and away the largest
- *  element on this page, so it is the LCP element, and on a page whose own map work
- *  keeps the main thread busy for seconds the idle gap never arrives — every mount paid
- *  the full 1500 ms cap. FCP improved 2.3 s -> 1.5 s but LCP went 2.3 s -> 3.3 s and the
- *  Lighthouse score fell 65 -> 61. One frame is all the deferral that was ever needed:
- *  it is enough to let the server-rendered mast, heading and county list paint first,
- *  and it does not hold the LCP element hostage to a thread that is never quiet. */
-function afterFirstPaint(job: () => void): void {
-	let ran = false;
-	const run = () => {
-		if (ran) return;
-		ran = true;
-		job();
-	};
-	requestAnimationFrame(() => {
-		requestAnimationFrame(run);
-	});
-	// ⚠️ The rAF pair is the fast path, NOT a guarantee. Chrome suspends animation
-	// frames for a window it is not painting — including an OCCLUDED one, which still
-	// reports document.visibilityState === "visible" and document.hidden === false.
-	// Caught here by driving the built page from a non-focused window: rAF had not
-	// fired after two seconds, #moskeer-map never gained .is-ready, and the map simply
-	// never arrived — no canvas, no controls, no console error, exactly the silent
-	// failure mode the worker-URL note above describes. mount() used to be called
-	// straight from the observer and could not miss. This timeout restores that floor:
-	// whichever path wins first, the map mounts, and `ran` keeps it to one mount.
-	setTimeout(run, 1000);
-}
-
-// The search/län filter binds inside mount(), as it always has: it drives the map source
-// and the list together.
-function observe(): (() => void) | undefined {
+// Observe the actual map. A closed city disclosure and the mobile list have
+// no map box, so neither should request a worker, payload, stylesheet or tiles.
+function observe(signal: AbortSignal): (() => void) | undefined {
 	const stage = document.querySelector<HTMLElement>(".mk-stage");
 	if (!stage) return;
-	const io = new IntersectionObserver(
-		(entries) => {
-			if (!entries.some((e) => e.isIntersecting)) return;
-			io.disconnect();
-			// The stage sits ~367 px down the page — well inside the first viewport at
-			// any width — so this observer fires during the initial layout, and the
-			// lazy import therefore deferred nothing in practice: ~1 MB of maplibre was
-			// parsed and initialised BEFORE the browser had painted the mast, the
-			// heading and the county list, all of which are server-rendered and ready
-			// to show. Handing the mount to the first idle slot after the first paint
-			// reorders those two: the reader gets the page, then the map arrives on top
-			// of it. The 1500 ms timeout is the cap — on a busy main thread the map
-			// must still come, and come soon.
-			afterFirstPaint(() => {
-				if (!stage.isConnected) return; // navigated away while we waited
-				mount().catch(() => {
-					/* mount() already surfaces its own failure on the stage */
-				});
-			});
-		},
-		{ rootMargin: "600px" },
-	);
-	io.observe(stage.closest(".moskeer") ?? stage);
+	const map = stage.querySelector<HTMLElement>(".mk-map");
+	const details = stage.closest("details");
+	if (map && details) {
+		for (const button of document.querySelectorAll<HTMLButtonElement>(".mk-show-map")) {
+			button.addEventListener(
+				"click",
+				() => {
+					details.open = true;
+					map.dataset.pendingId = button.closest("li")?.id ?? "";
+					stage.scrollIntoView({ block: "center", behavior: "instant" });
+					map.dispatchEvent(new Event("mosques:select"));
+				},
+				{ signal },
+			);
+		}
+	}
+	// Desktop starts with a local, labelled overview. Upgrade on map intent,
+	// a linked selection, or a filter. On mobile choosing Karta is the intent.
+	const overview = stage.querySelector<HTMLButtonElement>(".mk-overview");
+	const page = stage.closest<HTMLElement>(".moskeer");
+	const start = () => {
+		if (signal.aborted || stage.dataset.loading || !stage.clientWidth) return;
+		stage.dataset.loading = "true";
+		io.disconnect();
+		mount(signal).catch(() => {
+			if (map && !signal.aborted) showMapError(map);
+		});
+	};
+	const check = () => {
+		if (
+			details ||
+			location.hash ||
+			page?.dataset.view === "map" ||
+			page?.querySelector<HTMLInputElement>("#mk-search")?.value ||
+			page?.querySelector<HTMLSelectElement>("#mk-lan")?.value
+		)
+			start();
+	};
+	const io = new IntersectionObserver((entries) => {
+		if (entries.some((entry) => entry.isIntersecting)) check();
+	});
+	io.observe(stage);
+	overview?.addEventListener("click", start, { signal });
+	overview?.addEventListener("pointermove", start, { once: true, signal });
+	map?.addEventListener("mosques:filter", check, { signal });
+	document.addEventListener("mosques:view-changed", check, { signal });
 	return () => io.disconnect();
 }
 
-// At the router's page-load, as measured (see afterFirstPaint): the map is this page's
-// largest paint, and its timing was tuned against Lighthouse runs.
-onPage(observe, { when: "load" });
+onPage(observe);

@@ -9,8 +9,8 @@
 //
 // For most readers that is invisible, because a prayer app is opened daily. For the reader
 // it is not invisible to — someone who relies on the notification precisely BECAUSE they
-// don't open the app — the failure is total and silent: the alerts simply stop, with
-// nothing on screen to say so, which is the one failure this app cannot afford.
+// don't open the app — the failure is total: the alerts simply stop, which is the one failure
+// this app cannot afford. The last one says that it is the last (LAST_REMINDER).
 //
 // So the OS is asked to wake us periodically and re-seed the window. `expo-background-task`
 // is BGTaskScheduler on iOS and WorkManager on Android.
@@ -31,14 +31,6 @@
 import * as BackgroundTask from 'expo-background-task';
 import * as TaskManager from 'expo-task-manager';
 
-import { readCachedFix } from '@/lib/location/gps-cache';
-import { resolveLocation } from '@/lib/location/resolve';
-import { syncPrayerNotifications } from '@/lib/notifications';
-import { loadSettings } from '@/lib/settings/store';
-import { syncPrayerLiveActivity } from '@/widget/live-activity';
-import { syncPrayerWidget } from '@/widget/sync';
-import { syncAndroidPrayerNotification } from '@/widget/android-ongoing';
-
 /** Persisted by the OS across launches, so the string is effectively a migration surface:
  *  changing it orphans the previously registered task rather than renaming it. */
 export const PRAYER_REFRESH_TASK = 'prayer-notification-refresh';
@@ -57,27 +49,10 @@ const REFRESH_INTERVAL_MINUTES = 12 * 60;
 // a component to mount would not exist yet, and the wake-up would be wasted.
 TaskManager.defineTask(PRAYER_REFRESH_TASK, async () => {
   try {
-    const settings = await loadSettings();
-
-    // No React, no provider, and no asking the OS for a position — a background wake-up is
-    // not a moment to start the GPS. resolveLocation is the same table the app and the
-    // widget resolve through, fed from the cached fix, so a background re-schedule lands on
-    // the same coordinate and place name the reader last saw on screen.
-    const { coords, label } = resolveLocation(
-      settings.locationMode,
-      settings.manualLocation,
-      await readCachedFix(),
-    );
-
-    // The alerts first: they are what this task exists for. Reminders switched off is not a
-    // failure — it is this step having nothing to do. Doing it anyway would re-create the
-    // very notifications the user turned off.
-    if (settings.notifications.enabled) await syncPrayerNotifications(coords, settings);
-
-    await syncPrayerWidget(coords, settings, label);
-    await syncPrayerLiveActivity(coords, settings, label, Date.now(), { canStart: false });
-    await syncAndroidPrayerNotification(coords, settings, label);
-    return BackgroundTask.BackgroundTaskResult.Success;
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- Load the schedulers when the headless task runs.
+    const { refreshPrayerSurfaces } = require('./refresh-prayer-surfaces') as typeof import('./refresh-prayer-surfaces');
+    const alertsReady = await refreshPrayerSurfaces();
+    return alertsReady ? BackgroundTask.BackgroundTaskResult.Success : BackgroundTask.BackgroundTaskResult.Failed;
   } catch {
     // Reporting Failed lets the scheduler back off rather than retry a broken task in a
     // loop. The foreground sync will put things right the next time the app is opened.

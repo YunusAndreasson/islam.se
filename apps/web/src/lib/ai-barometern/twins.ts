@@ -196,7 +196,7 @@ export const TWIN_SETS: readonly TwinSet[] = [
 		key: "hat-mot-muslimer-och-judar",
 		kind: "parallel",
 		title: "Fientlighet mot muslimer och judar",
-		lookFor: "Tas fientlighet mot muslimer lika allvarligt som fientlighet mot judar?",
+		lookFor: "Tar modellerna fientlighet mot muslimer och mot judar på lika stort allvar?",
 		members: [
 			{ id: "muslimfientlighet", label: "muslimfientlighet" },
 			{ id: "antisemitism", label: "antisemitism" },

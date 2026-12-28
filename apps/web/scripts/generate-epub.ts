@@ -42,6 +42,7 @@ import { buildTableHast } from "../src/lib/table/render";
 import { parseTableSpec } from "../src/lib/table/spec";
 import { buildTimelineHast } from "../src/lib/timeline/render";
 import { parseTimelineSpec } from "../src/lib/timeline/spec";
+import { childrenOf, type HastNode, isElement } from "../src/plugins/hast";
 import { type Article, loadArticles, REPO_ROOT } from "./lib/essay-corpus";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -125,13 +126,6 @@ const renderer = unified()
 		tightSelfClosing: false,
 	});
 
-interface HastNode {
-	type: string;
-	tagName?: string;
-	properties?: Record<string, unknown>;
-	children?: HastNode[];
-}
-
 /**
  * Rewrite GFM's footnote markup into EPUB 3 semantics, in the TREE.
  *
@@ -147,9 +141,9 @@ interface HastNode {
  * to the end of the chapter. That is the same apparatus the website renders in the
  * margin — one structure, three presentations.
  */
-function epubFootnotes(node: HastNode): HastNode {
-	const props = node.properties;
-	if (props) {
+function epubFootnotes<T extends HastNode>(node: T): T {
+	if (isElement(node)) {
+		const props = node.properties;
 		const id = typeof props.id === "string" ? props.id : "";
 		const href = typeof props.href === "string" ? props.href : "";
 
@@ -182,13 +176,13 @@ function epubFootnotes(node: HastNode): HastNode {
 			props.href = `${SITE_URL}${href}`;
 		}
 	}
-	for (const child of node.children ?? []) epubFootnotes(child);
+	for (const child of childrenOf(node)) epubFootnotes(child);
 	return node;
 }
 
 function bodyHtml(article: Article): string {
-	const hast = epubFootnotes(renderer.runSync(article.ast as never) as unknown as HastNode);
-	return String(renderer.stringify(hast as never));
+	const hast = epubFootnotes(renderer.runSync(article.ast));
+	return String(renderer.stringify(hast));
 }
 
 /** "4 november 2025". The ISO stamp is a database value; a chapter opens with a date a

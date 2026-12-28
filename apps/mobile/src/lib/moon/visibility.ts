@@ -61,12 +61,16 @@ export function hilalVerdict(g: HilalGeometry): HilalVerdict {
   return { band, v, width };
 }
 
-/** Swedish, in the almanac's plain register. No hedging beyond what the criterion earns. */
-export const HILAL_BAND_TEXT: Record<HilalBand, string> = {
-  easy: 'Nymånen bör synas med blotta ögat',
-  naked: 'Nymånen kan skymtas med blotta ögat vid klar horisont',
-  optical: 'Nymånen syns bara med kikare',
-  invisible: 'Nymånen går inte att se härifrån',
+/** Swedish, in the almanac's plain register. No hedging beyond what the criterion earns.
+ *  `short` is the same verdict for the one line under the dial.
+ *
+ *  ⚠️ EVERY FORM SAYS WHAT COULD BE SEEN, NEVER THAT ANYONE SAW IT. The app computes; a month
+ *  begins on a sighting, so »nymånen syntes« would be a report the app cannot make. */
+export const HILAL_BAND_TEXT: Record<HilalBand, { full: string; short: string }> = {
+  easy: { full: 'Nymånen bör synas med blotta ögat', short: 'Nymånen bör synas' },
+  naked: { full: 'Nymånen kan skymtas med blotta ögat vid klar horisont', short: 'Nymånen kan skymtas' },
+  optical: { full: 'Nymånen syns bara med kikare', short: 'Nymånen syns bara med kikare' },
+  invisible: { full: 'Nymånen går inte att se härifrån', short: 'Nymånen syns inte här' },
 };
 
 /**
@@ -76,9 +80,9 @@ export const HILAL_BAND_TEXT: Record<HilalBand, string> = {
  * evening is one where the eye could NOT: it wanted a pair of binoculars. Dropping the band
  * on the way to the past tense turned a qualified verdict into an unqualified sighting.
  */
-export const HILAL_BAND_TEXT_PAST: Record<HilalBand, string> = {
-  easy: 'Månadens nymåne kunde först ses med blotta ögat',
-  naked: 'Månadens nymåne kunde först skymtas med blotta ögat',
-  optical: 'Månadens nymåne gick först att se med kikare',
-  invisible: 'Månadens nymåne gick inte att se härifrån',
+export const HILAL_BAND_TEXT_PAST: Record<HilalBand, { full: string; short: string }> = {
+  easy: { full: 'Månadens nymåne kunde först ses med blotta ögat', short: 'Nymånen kunde ses först' },
+  naked: { full: 'Månadens nymåne kunde först skymtas med blotta ögat', short: 'Nymånen kunde skymtas först' },
+  optical: { full: 'Månadens nymåne gick först att se med kikare', short: 'Nymånen kunde ses med kikare först' },
+  invisible: { full: 'Månadens nymåne gick inte att se härifrån', short: 'Nymånen gick inte att se här' },
 };

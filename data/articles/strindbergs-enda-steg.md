@@ -1,89 +1,73 @@
 ---
 title: "Strindbergs enda steg"
 publishedAt: "2026-03-05T12:00:00.000Z"
-wordCount: 1160
+updatedAt: "2026-12-25T12:00:00.000Z"
+wordCount: 1262
 qualityScore: 8.9
-description: "Han kunde inte sluta vara tacksam. Ockultismen och nervsammanbrotten hör till berättelsen om sommaren 1896, men Strindbergs verkliga kris var en tacksamhet som envist vägrade lyda hans förnuft."
-imageAlt: "Man med rakat huvud sitter i en dunkel vardagsrumssoffa och läser en uppslagen bok, med böcker och en mugg på soffbordet."
-imageCaption: "Han läser i stillheten, före det enda steget."
+description: "August Strindberg plågades av att inte ha någon att tacka. När han väl hade hittat försynen fick en läkare i Ystad läsa vad gästen tyckte om honom."
+imageAlt: "En äldre man med vitt rufsigt hår och svart överrock halkar i en brant, isig kullerstensbacke. Hatten har ramlat av, och ett matbud med turkos ryggväska har kastat sig fram och fångar honom under armarna. Budets cykel ligger bredvid."
+imageCaption: "Ett steg fel i backen, och någon som hann fram."
 category: "Livsfrågor"
 ---
-Han kunde inte sluta vara tacksam. Ockultismen och nervsammanbrotten hör till berättelsen om sommaren 1896, men Strindbergs verkliga kris var en tacksamhet som envist vägrade lyda hans förnuft.
+Sängen var av järn och hade fyra stolpar med mässingskulor, och August Strindberg tyckte att de liknade delar ur en elektricitetsmaskin. Madrassens fjädrar var av koppartråd. Han vågade inte be om en annan säng, eftersom det kunde låta som om han var galen. I stället gick han upp på vinden för att se efter vad som fanns ovanför. Där låg ett nät av järntråd, mitt över sängen, och det skulle naturligtvis dra till sig blixten.
 
-I *Inferno*, mitt i det hans samtida läser som feber, skriver han:
+Huset låg i Ystad och tillhörde lasarettsläkaren Anders Eliasson. Strindberg kom dit i slutet av juli 1896, på flykt från Paris, där han trodde att fiender försökte döda honom med elektricitet. Eliasson hade haft honom som gäst även sommaren innan. Redan första natten av det nya besöket kom Strindberg springande i skjortan genom rosenbuskarna och bultade på köksdörren. Doktorn släppte in honom, förbjöd honom att tala om elektriker med någon och sade åt honom att lägga sig i rummet intill. Innan han somnade, framåt soluppgången, hade han räknat ut att doktorn var ute efter hans recept på guld och tänkte mörda honom för det.
 
-> Jag har nämligen blivit ateist under årens lopp, när jag märkt hur de okända makterna lämnat världen åt dess öde utan att giva ett livstecken ifrån sig. Någon att tacka! Det finnes ingen tillstädes, och min tvungna otacksamhet trycker mig som en börda![^1]
+Så berättar han själv i *Inferno*, där Eliasson bara kallas doktorn. Det plågade honom att han tänkte så: "jag förbannade ödet som bar våld på mina känslor av tacksamhet, så att de urartade till otacksamhet mot en ädelmodig vän".[^1]
 
-Resonemanget är hans eget och det är förnuftigt: makterna har övergett världen, alltså finns det ingen att tacka. Slutsatsen följer. Det som inte följer är smärtan. Hade ateismen varit befrielse borde den ha tagit bort bördan, inte lagt till en ny. Ändå är det just en börda Strindberg beskriver – tyngden hos den som försöker leva som om det vore sant, långt från lättnaden hos den som förstått. Han har avskaffat mottagaren men inte gåvan, rivit adressen men inte brevet.
+## Någon att tacka
 
-*Tvungna*. Otacksamheten är inte slutsats utan ansträngning – något som kräver dagligt underhåll.
+Knappt två år tidigare hade han haft ett annat bekymmer. I romanen är det en novembernatt i Paris. Strindberg har följt sin hustru till tåget och bränt svavel i kaminen på sitt hyresrum tills huden på händerna lossnade. Nu ligger han i sängen, lycklig över att vara av med henne. Bara en sak stör honom:
 
-Olof Lagercrantz hävdade att Strindberg iscensatte *Inferno*-krisen för att utvinna litterär råvara.[^2] Möjligt. Men iscensättningen förklarar inte riktningen. En dramatiker kan dikta vilken kris som helst – ändå faller Strindberg alltid mot samma punkt. Och han kallar det just ett fall: "Det är ju märkvärdigt hur jag nu har från ateismen fallit ner i den fullständigaste vidskepelse."[^3]
+> Jag har nämligen blivit ateist under årens lopp, när jag märkt hur de okända makterna lämnat världen åt dess öde utan att giva ett livstecken ifrån sig. Någon att tacka! Det finnes ingen tillstädes, och min tvungna otacksamhet trycker mig som en börda![^2]
 
-*Ner*. Mot tro. Som om ateismen vore det högre läget – det som krävde kraft att bibehålla – och tron det lägre, det man landade i så snart man släppte taget. Bilden vänder vår karta. Vi föreställer oss att tro förutsätter ett språng: ett beslut att lämna det säkra. Strindberg vittnar om motsatsen. Det var ateismen som krävde språnget. Tron var fallet.
+I verkligheten skildes paret i oktober, utanför varuhuset Printemps.[^3] Det finns vackrare anledningar att vilja tacka Gud än att ha blivit av med sin hustru. Men Strindberg vill tacka innan han tror, och den ordningen är ovanlig. Koranen talar om den omvända:
 
-## Underhållets pris
+> Och då en olycka drabbar er till havs, sviker er de som ni brukade anropa och Han är ert enda [hopp]. Men när Han fört er oskadda i land, vänder ni er ifrån [Honom]; människorna är sannerligen otacksamma.[^4]
 
-Vore ateism ett stadigt tillstånd borde den inte kosta något att upprätthålla. En sanning underhåller sig själv; att jorden kretsar kring solen behöver inte försvaras varje morgon. Strindbergs ateism kräver försvar. Den drivs av viljekraft, och viljekraften har en gräns.
+De ombord ropar när stormen kommer och glömmer när de har fast mark under fötterna. Strindberg hade inte ropat på någon. Han låg redan i land, i sin säng, när han upptäckte att det inte fanns någon att vända sig till.
 
-I *Götiska rummen* syns underhållet: "En kristen fritänkare, kanske; kristen, därför att jag är född av kristen släkt, fritänkare, därför att jag icke kan sluta mig till något erkänt kyrkosamfund."[^4] Varje ord mäter och balanserar. *Inferno* visar att balansen inte håller.
+## Två månars existens
 
-Ellen Key, hans samtida och på många sätt hans motpol, iakttar samma mönster i vidare skala:
+Snart fanns det gott om folk att tacka. Händerna blev så dåliga att han måste till sjukhus, och en landsmaninna gick runt och samlade in pengar bland skandinaverna i Paris. En kväll passerade han café du Cardinal och fick syn på en man som han bara kände till namnet. Strindberg var säker på att mannen hade skänkt pengar och att han undrade vad en sjukhuspatient hade på boulevarden att göra. "Tiggare! Det är rätta ordet", skriver han, och rodnande gick han tillbaka till sjukhuset.[^5]
 
-> Mycket fromma kristnas barn bli fritänkare, mycket fria fritänkares barn kristna. Orsaken är öppendaglig.[^5]
+I mars 1895 trycktes ett upprop om hjälp åt honom i danska, svenska och norska tidningar, undertecknat av bland andra Anders Zorn och Knut Hamsun. Han kände sig förödmjukad. I april kom ett till, med Viktor Rydbergs och Verner von Heidenstams namn, och det gav femtonhundra kronor. I oktober var pengarna slut igen. Då skrev Strindberg till Torsten Hedlund, en tryckerichef i Göteborg, och erbjöd honom en bok om ett nytt världsallt.
 
-Key nöjer sig med samhällsförklaringen: barnet trotsar föräldern. Men förklaringen reder ut en generations rörelse utan att beröra mönstrets riktning. Varför slår pendeln alltid *tillbaka*? Om ateism vore slutgiltig kunskap borde utvecklingen vara rak – varje generation mer sekulär tills religionen dör ut.
+Den 30 oktober tackade han Hedlund för "två månars existens". I samma brev berättade han att han hade varit nära att gå under "men slutligen fått ett bestämdt intryck att någon leder mina öden".[^6] Fem veckor senare bröt han med Hedlund, som hade försökt intressera honom för teosofin: "Alltså, det var min själ Ni ville ha." Någon som ledde hans öden räknade han däremot med i fortsättningen.
 
-Men varken Key, historien eller Strindberg vittnar om något sådant. Pendeln svänger tillbaka, och den svänger därför att den *släpps*.
+## Muhammedanens grundsats
 
-## Gravitationen
+Doktorns hus i Ystad låg runt en fyrkantig gård. Mitt på den stod ett uthus med kupol, en efterbildning av Timur Lenks grav i Samarkand om man får tro Strindberg. En kväll fick doktorn syn på en bönbok på gästens nattduksbord, blev rasande och tog den ifrån honom, och Bibeln med. Ateist var han inte, sade han, men Gud ville inte veta av sådan förtrolighet längre. Själv höll han "på muhammedanens grundsats att ej bedja om någonting annat än att med undergivenhet kunna bära tillvarons börda".[^1]
 
-Vad Strindberg genomlever och Key iakttar bär ett mönster – en kraft som verkar under ytan. Frågan är vad som driver pendeln tillbaka.
+Muslimer har ingen sådan grundsats. När Profeten ﷺ en gång hörde en man be om tålamod sade han: "Du har bett Gud om prövningen. Be honom om välgång."[^7]
 
-Koranen namnger kraften:
+Strindberg var sjuk den sommaren. Psykiatern Johan Cullberg har kallat det en "lindrig form av paranoid psykos",[^8] och det vore orätt att begära tacksamhet av en man som tror att han ska mördas i sömnen. Men boken skrev han året därpå, och då hade han kommit fram till en förklaring. Doktorn hade varit hård, men han hade bara "spelat sin roll som försynen pålagt honom". Därför kunde Strindberg resa utan agg: "Jag skiljes utan bitterhet från min vän bödeln, eftersom han har varit försynens gissel."[^1] Men om doktorn bara var försynens redskap gällde det också när han öppnade köksdörren mitt i natten, och då fanns det inte mycket att tacka Eliasson för.
 
-> Och när nöden drabbar er till havs försvinner alla som ni tillber, utom Han. Men när Han sedan fört er oskadda i land vänder ni er bort. Ja, människan är djupt otacksam.[^6]
+Så långt skulle en muslim nästan kunna följa Strindberg. "Ingenting gott kommer er till del som inte är från Gud", säger Koranen.[^9] Men Profeten ﷺ sade också att den som inte tackar människorna inte tackar Gud.[^10] Al-Khaṭṭābī, som kommenterade hadithen på 900-talet, såg två möjliga förklaringar. Otacksamhet är en vana, och den som är otacksam mot människor är det mot Gud också. Eller så tar Gud inte emot något tack av en människa som förnekar vad andra har gjort för henne.[^11]
 
-I kris anropar människan Gud; i trygghet glömmer hon. Men versen är skarpare än den psykologi den tycks beskriva. Anropet kräver ingen förklaring – det är utgångsläget, den rörelse som sker av sig själv. Det som kräver förklaring är glömskan: den aktiva rörelsen *bort*.
+Strindberg hade ingenting att betala med. Han hade inte ens råd att flytta till hotell. Också för en sådan gäst finns det en hadith. Den som har fått en gåva ska ge något tillbaka om han kan, och kan han inte ska han tala väl om givaren: "Den som gör det har tackat honom, och den som tiger om det har varit otacksam."[^12] En författare borde ha haft goda förutsättningar.
 
-Strindbergs "tvungna otacksamhet" är just denna aktiva rörelse. Han beskriver inte Guds frånvaro utan ansträngningen att leva som om Gud vore frånvarande. Det Koranen kallar otacksamhet kallar Strindberg börda. Orden skiljer sig; erfarenheten är densamma.
+## Ett steg
 
-Den islamiska traditionen kallar utgångsläget *fiṭrah* – den riktning människan skapades med, riktad mot sitt ursprung med ett tyngdlags envisa drag. Profeten ﷺ: "Varje barn föds i enlighet med *fiṭrah*; sedan gör föräldrarna det till jude, kristen eller zoroastrier."[^7] Märk ordvalet: *sedan gör*. Avledningen kräver yttre kraft. Riktningen själv kräver ingenting; den finns redan.
+I december var Strindberg i Lund. En gammal vän, som på 1880-talet hade lett stadens radikala studenter, berättade att de unga numera väntade på en ny religion. Strindberg frågade om han kände till Swedenborg. Nej, sade vännen, men hans mor hade böckerna. Strindberg fick låna dem. "Från ateism till Swedenborg tycks det bara vara ett steg!" skriver han. Några rader längre ner kommer tacket: "Jag hembär tack åt försynen, som sänt mig till denna föraktade småstad för att där försona min skuld och bliva frälst."[^13]
 
-Ibn Qayyim al-Jawziyyah (1292–1350) beskriver vad avledningen lämnar efter sig:
+Steget var verkligen inte långt. Två år efter natten med svavlet hade han någon att tacka, och han tackade till och med för Lund.
 
-> I hjärtat finns en tomhet som inte kan fyllas av annat än närhet till Allah ﷻ, och en sorg som inte kan lyftas av annat än glädjen i att känna Honom, och en oro som inte kan stillas av annat än samling inför Honom.[^8]
+*Inferno* kom ut den 1 november 1897. Två veckor senare satte sig Anders Eliasson och skrev till sin gamle gäst. "Ingen kan tvifla på hvem jag är", skrev han. I boken kommer doktorn hem med blodiga händer och ett foster och säger att de svaga ska dödas. Så hade det inte gått till, enligt brevet. En kvinna hade fått missfall, och Eliasson hade nästa dag visat Strindberg fostret på lasarettet, medan sköterskorna stod bredvid. Allt i boken som rörde honom själv kallade han lögnaktigt. "Hvad har jag gjort?" frågade han. "Hvad du lägger mig till last har jag icke gjort." Brevet blev troligen aldrig skickat.[^14]
 
-Orden ställer en diagnos: hjärtat har en form, och bara en sak passar i den. Strindbergs "tvungna otacksamhet" och Ibn Qayyims "tomhet som inte kan fyllas" rör vid samma erfarenhet – den ene inifrån kampen, den andre med diagnostikens lugn.
+---
 
-Gravitationen är tyst. Den syns inte, känns inte – förrän motståndet upphör. Uppdämt vatten skapas inte av dammens fall; det har legat där hela tiden.
-
-## Det korta avståndet
-
-Dag Hammarskjöld, ett halvsekel efter Strindberg, fångar ögonblicket då motståndet ger vika – utan dramatik, utan sammanbrott, utan feber:
-
-> Jag vet ej vem – eller vad – som ställde frågan. Jag vet ej när den ställdes. Jag minns ej att jag svarade. Men en gång svarade jag ja till någon – eller något.[^9]
-
-Frånvaron av dramatik gör vittnesmålet svårare att avfärda. Strindbergs erfarenhet kan skyllas på sammanbrott; Hammarskjölds kan det inte. Att samma rörelse sker utan sjukdom antyder att krisen inte *skapar* den – den gör den synlig. Det stilla jaet och det febrila fallet är samma gravitation i olika hastigheter.
-
-Stegets korthet är avslöjandet. Lätt var det inte – för Strindberg krävde det allt – men avståndet var aldrig vad vi trodde. Människan har inte riktigt *lämnat*. Hon har bara vänt sig bort.
-
-Oscar Levertin fångade belägenhetens yttersta form: "Verkligheten kan kanske undvara religion, men säkert ej religiositet."[^10] Avskaffa kyrkorna, dogmerna, ritualerna – det låter sig göras. Avskaffa det i människan som tackar, som faller, som inte förmår hålla inne med ropet – det låter sig inte göras. Religiositeten sitter djupare än varje lära. Den är hjärtats riktning.
-
-Koranen fångar det i två ord: *som om*. "Hon fortsätter som om hon aldrig anropat Oss."[^11] Glömskan är en handling, inte ett tillstånd. Människan måste *agera* otacksam – det faller henne inte naturligt.
-
-Strindbergs enda steg var aldrig ett steg framåt. Det var ögonblicket då han slutade ta det ständiga steget bakåt – då bördan att inte tacka blev tyngre än att erkänna den det finns att tacka.
-
-Hans tvungna otacksamhet tryckte honom som en börda. Han lade ner den.
-
-[^1]: August Strindberg, *Inferno* (Stockholm: Bonniers, 1897), kap. XI.
-[^2]: Olof Lagercrantz, *August Strindberg* (Stockholm: Wahlström & Widstrand, 1979).
-[^3]: Strindberg, *Inferno*, kap. XIV.
-[^4]: August Strindberg, *Götiska rummen* (Stockholm: Bonniers, 1904).
-[^5]: Ellen Key, *Lifslinjer*, andra delen (Stockholm: Bonniers, 1903).
-[^6]: Koranen, *al-Isrāʾ* 17:67.
-[^7]: Ṣaḥīḥ al-Bukhārī, Kitāb al-Janāʾiz, nr. 1385; Ṣaḥīḥ Muslim, Kitāb al-Qadar, nr. 2658.
-[^8]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid*.
-[^9]: Dag Hammarskjöld, *Vägmärken* (Stockholm: Bonniers, 1963).
-[^10]: Oscar Levertin, *Diktare och drömmare* (Stockholm: Bonniers, 1898).
-[^11]: Koranen, *Yūnus* 10:12.
+[^1]: August Strindberg, *Inferno* (1897), kap. VII, "Helvetet". Boken skrevs på franska. Citaten följer Eugène Fahlstedts översättning i *Samlade skrifter* 28 (Stockholm: Bonniers, 1914).
+[^2]: Strindberg, *Inferno*, kap. I.
+[^3]: Den 22 oktober 1894. Kommentaren till *Inferno* i August Strindbergs *Samlade Verk* 37 (Stockholm: Norstedts, 1994), s. 328 och 334.
+[^4]: Koranen, al-Isrāʾ 17:67.
+[^5]: Strindberg, *Inferno*, kap. I. Uppropen beskrivs i kommentaren till *Samlade Verk* 37, s. 339.
+[^6]: *August Strindbergs brev* 11, s. 95 och 107, citerade i kommentaren till *Samlade Verk* 37, s. 340.
+[^7]: al-Tirmidhī, *Sunan*, nr 3527, från Muʿādh ibn Jabal. Al-Tirmidhī bedömer hadithen som god (*ḥasan*).
+[^8]: Johan Cullberg, *Skaparkriser. Strindbergs Inferno och Dagermans* (1992), s. 83, citerad i kommentaren till *Samlade Verk* 37. Omdömet gäller juli 1896.
+[^9]: Koranen, an-Naḥl 16:53.
+[^10]: Abū Dāwūd, *Sunan*, nr 4811, och al-Tirmidhī, *Sunan*, nr 1954, från Abū Hurayra. Al-Tirmidhī bedömer den som autentisk (*ṣaḥīḥ*).
+[^11]: al-Khaṭṭābī (d. 998), *Maʿālim al-Sunan*, kommentaren till hadithen hos Abū Dāwūd.
+[^12]: Abū Dāwūd, *Sunan*, nr 4813, från Jābir ibn ʿAbd Allāh.
+[^13]: Strindberg, *Inferno*, kap. XIII.
+[^14]: Brevet är daterat den 16 november 1897 och återges i kommentaren till *Samlade Verk* 37, s. 328–329, efter Nils Ludvig Olsson, "Strindberg på vägen till Inferno", *Svensk Litteraturtidskrift* 1964, s. 64–65.

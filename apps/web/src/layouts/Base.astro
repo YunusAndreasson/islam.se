@@ -6,8 +6,9 @@ import FloatingPlayer from "../components/FloatingPlayer.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import SearchOverlay from "../components/SearchOverlay.astro";
-import { APP_STORE_ID } from "../lib/app";
+import { SMART_APP_BANNER_CONTENT } from "../lib/app";
 import { type FontFace, locate } from "../lib/fonts";
+import { markdownTwinPath } from "../lib/markdown-twin";
 import { articleJsonLd, breadcrumbList, organization, webSite } from "../lib/jsonld";
 import "../styles/tokens.css";
 import "../styles/font-fallbacks.css";
@@ -15,12 +16,11 @@ import "../styles/reset.css";
 import "../styles/typography.css";
 import "../styles/layout.css";
 import "../styles/dialog.css";
-import "../styles/quran-verse.css";
-import "../styles/chart.css";
 import "../styles/editorial.css";
 import { SITE_URL } from "../lib/config";
 
 interface Props {
+	mastLocation?: import("../lib/bonetider/settings").NamedLocation;
 	title: string;
 	description?: string;
 	ogImage?: string;
@@ -44,6 +44,10 @@ interface Props {
 	/** MIME type of the preloaded candidate (e.g. "image/avif"), so the preload
 	 *  matches the right `<source>` in the painted `<picture>`. */
 	preloadImageType?: string;
+	/** A third-party origin the page will fetch from as soon as it is up (the mosque
+	 *  map's tile host), warmed in the head so its DNS, TCP and TLS are done by then.
+	 *  Anonymous mode, as the map's `fetch()` requests are. */
+	preconnect?: string;
 	/** Font files to fetch before the stylesheet asks for them, in order of need.
 	 *
 	 *  A face belongs here when it sets words ABOVE the page's first picture (or the
@@ -98,6 +102,7 @@ const {
 	preloadImageSrcset,
 	preloadImageSizes,
 	preloadImageType,
+	preconnect,
 	preloadFonts = [],
 	articleMeta,
 	ogArticle: ogArticleProp,
@@ -116,6 +121,8 @@ const fontPreloads = preloadFonts.map((entry) => {
 	return { href, media, low };
 });
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+// The page's markdown twin, advertised so an agent reading the HTML finds the cheaper copy.
+const markdownTwin = markdownTwinPath(Astro.url.pathname, articleMeta?.slug);
 const ogImageUrl = ogImage
 	? new URL(ogImage, Astro.site).href
 	: new URL("/og-default.png", Astro.site).href;
@@ -285,10 +292,13 @@ if (articleMeta) {
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		{/* `default`: the status bar keeps its own strip, in ink that can be read on it. It was
+		    `black-translucent`, which lays white figures over the page, and here over the
+		    mast's cream (2026-12-23). */}
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		{/* Native iOS Smart App Banner — a subtle, dismissible nudge in Safari on every
 		    page; the strong in-page promo stays on the prayer surfaces. */}
-		<meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
+		<meta name="apple-itunes-app" content={SMART_APP_BANNER_CONTENT} />
 		{/* The picture first, then the fonts: preloads of one priority are requested in
 		    document order, and the LCP image must not queue behind type. */}
 		{preloadImageSrcset ? (
@@ -299,6 +309,7 @@ if (articleMeta) {
 		{fontPreloads.map(({ href, media, low }) => (
 			<link rel="preload" as="font" type="font/woff2" href={href} crossorigin media={media} fetchpriority={low ? "low" : undefined} />
 		))}
+		{preconnect && <link rel="preconnect" href={preconnect} crossorigin />}
 		{/* <Font> writes each family's @font-face rules; which files to fetch early is
 		    decided above, one file at a time. */}
 		<Font cssVariable="--font-body" />
@@ -351,12 +362,29 @@ if (articleMeta) {
 		<link rel="alternate" type="application/rss+xml" title="islam.se" href="/rss.xml" />
 		<link rel="alternate" type="application/rss+xml" title="islam.se podcast" href="/podcast.xml" />
 
-		<!-- AI / LLM discovery: curated site map + a clean-markdown copy of each essay -->
+		<!-- AI / LLM discovery: curated site map + this page's clean-markdown twin -->
 		<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
-		{articleMeta && <link rel="alternate" type="text/markdown" title={pageTitle} href={`/${articleMeta.slug}.md`} />}
+		{markdownTwin && <link rel="alternate" type="text/markdown" title={pageTitle} href={markdownTwin} />}
 
 		<!-- View Transitions -->
 		<ClientRouter />
+
+		{/* Cloudflare Web Analytics: anonymous visit counts, no cookies, no storage, no
+		    personal data (integritetspolicy.astro says so to the reader; astro.config.ts
+		    allows the beacon in script-src and its report in connect-src). Installed by
+		    hand because Cloudflare's automatic injection does not reach this site. The
+		    token is public by design. The head is identical on every page, so a
+		    ClientRouter swap keeps this element and the beacon counts each navigation
+		    itself through the History API. */}
+		<script>
+			// A local preview or a branch build must never report visits as production.
+			if (location.hostname === "islam.se" || location.hostname === "www.islam.se") {
+				const beacon = document.createElement("script");
+				beacon.dataset.cfBeacon = '{"token": "e6a5b584f5274630b5e6e1800342fabb"}';
+				beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+				document.head.append(beacon);
+			}
+		</script>
 
 		<!-- JSON-LD -->
 		{jsonLdBlocks.map((block) => (
@@ -367,17 +395,25 @@ if (articleMeta) {
 		<a href="#main" class="skip-link">Hoppa till innehållet</a>
 		{/* Reading progress is an essay metaphor — browse pages get no bar. */}
 		{articleMeta && <div class="reading-progress" aria-hidden="true" data-slug={articleMeta.slug} />}
-		<Header {...(mastSectionHref === undefined ? {} : { activeHref: mastSectionHref })} />
+		<div class="page-progress motion-safe" aria-hidden="true"></div>
+		<Header mastLocation={Astro.props.mastLocation} {...(mastSectionHref === undefined ? {} : { activeHref: mastSectionHref })} />
 		<slot />
 		<Footer {...(essaySectionHref === undefined ? {} : { activeHref: essaySectionHref })} />
 		<div class="fixed-actions">
-			{articleMeta && (
-				<button class="share-btn label" type="button" aria-label="Dela essä" data-title={pageTitle} data-url={canonicalUrl.href}>Dela</button>
+			{ogArticle && (
+				<button class="share-btn label" type="button" aria-label={articleMeta ? "Dela essä" : "Dela sidan"} data-title={pageTitle} data-url={canonicalUrl.href}>Dela</button>
 			)}
 			<button class="btn-circle back-to-top" type="button" aria-label="Tillbaka till toppen">
 				<ChevronUp size={20} stroke-width={1.75} />
 			</button>
 		</div>
+		<script>
+			import { initCoverTransition } from "../scripts/cover-transition";
+			import { initPageLoader } from "../scripts/page-loader";
+
+			initPageLoader();
+			initCoverTransition();
+		</script>
 		<script>
 			import { flashText, shareOrCopy } from "../scripts/clipboard";
 			import { onPage } from "../scripts/page";

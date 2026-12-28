@@ -1,59 +1,35 @@
 ---
-// Shared header for every section/index page — Fakta (/vad-ar-islam/), Frågor &
-// svar (/svar/), Essäer (/essaer), Trådar, Tänkare and Kalender — so they all open
-// the same way: one title and one ingress paragraph, nothing else. The title is the
-// page's navigation label (optionally extended, e.g. "Frågor & svar om islam"), so
-// landing on a page instantly confirms which menu entry you followed. The ingress is
-// a slot so each page can weave in its own links. This component owns the shared
-// page opening, including the surrounding main element’s vertical spacing.
-//
-// A section may open with its drawing from the site's series (lib/ritningar.ts). Its
-// size is the opening's, not a box of its own: from the title's top line to the last
-// line of the opening's words (the ingress, and whatever the page adds under it in the
-// `efter` slot — /vad-ar-islam/'s verse), in the column beyond the measure, flush with
-// the canvas's edge the content below ends on, and never under 7rem. Drawing and words
-// then share their top and bottom lines and read as one unit, a short opening gets a
-// small drawing and a long one a large one. A fixed 11rem made the drawing outweigh a
-// one-line ingress (Trådar) and stop halfway down a five-line one, and left a third of
-// /vad-ar-islam/'s opening empty ("consider the size … so it looks balanced, not just
-// added", 2026-09-26). On a phone the drawing stands beside the title, the words under
-// both.
-//
-// Only beside an ingress: a drawing opens a section that opens with words. A tool page
-// (Bönetider, Moskéer) opens on its tool, and there the drawing floated over the tool's
-// first button and pushed the title below where every other section's stands.
-import type { RitningPar } from "../lib/ritningar";
-import Ritning from "./Ritning.astro";
+import type { Crumb } from "../lib/jsonld";
+import Breadcrumb from "./Breadcrumb.astro";
+import Kicker from "./Kicker.astro";
 
 interface Props {
-	title: string;
-	ritning?: RitningPar;
+	/** The title as text; a page whose title carries markup (a model's logo) fills the
+	 *  `title` slot instead. */
+	title?: string;
+	sectionHeading?: boolean;
+	/** The trail to this page; the last crumb is the page itself. */
+	crumbs?: Crumb[];
+	/** For a script or a section that names the page by its title. */
+	titleId?: string;
+	/** The kind of page, over its title, as an essay's ämne. */
+	kicker?: string;
+	kickerHref?: string;
 }
 
-const { title, ritning } = Astro.props;
+const { title, sectionHeading, crumbs, titleId, kicker, kickerHref } = Astro.props;
 const ingress = Astro.slots.has("default");
 const efter = Astro.slots.has("efter");
-const medRitning = ritning !== undefined && ingress;
+const meta = Astro.slots.has("meta");
 ---
 
-<header class:list={["page-head", medRitning && "page-head--ritning"]}>
-	<h1 class="page-head-title">{title}</h1>
+<header class:list={["page-head", sectionHeading && "page-head--section"]}>
+	{crumbs && <Breadcrumb items={crumbs} />}
+	{kicker && <Kicker href={kickerHref} class="page-head-kicker">{kicker}</Kicker>}
+	<h1 class="page-head-title" id={titleId}>{Astro.slots.has("title") ? <slot name="title" /> : title}</h1>
+	{meta && <p class="meta-line page-head-meta"><slot name="meta" /></p>}
 	{ingress && <p class="lead lead--page"><slot /></p>}
 	{efter && <div class="page-head-efter"><slot name="efter" /></div>}
-	{
-		medRitning && (
-			<div class="page-head-ritning">
-				{/* `sizes`: the column, the most the drawing can be painted at. */}
-				<Ritning
-					{...ritning}
-					fyll
-					hojd={[4.5, 18]}
-					bredd={[7.5, 28]}
-					sizes="(min-width: 79rem) 31rem, (min-width: 48rem) calc(100vw - 49rem), 7.5rem"
-				/>
-			</div>
-		)
-	}
 </header>
 
 <style>
@@ -63,58 +39,39 @@ const medRitning = ritning !== undefined && ingress;
 
 	.page-head-title {
 		margin: 0;
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
 
-	/* A phone: the drawing beside the title, the title standing on its foot line, the
-	   words across the whole width under both. */
-	.page-head--ritning {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		grid-template-areas:
-			"titel ritning"
-			"ingress ingress"
-			"efter efter";
-		column-gap: var(--space-unit);
-		align-items: end;
+	/* The kicker stands a half step over the title it names, as over an essay's. */
+	.page-head :global(.page-head-kicker) {
+		margin: 0 0 var(--space-half);
 	}
 
-	.page-head--ritning .page-head-title {
-		grid-area: titel;
+	/* A meta line belongs to the title above it: tabular figures, so a date or a count
+	   that a script refreshes keeps its width. */
+	.page-head-meta {
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 
-	.page-head--ritning :global(.lead--page) {
-		grid-area: ingress;
+	/* Keep the title and introduction close, with a larger break before the
+	   collection. The reading width keeps long introductions off the margins. */
+	.page-head--section {
+		margin-block-end: var(--space-unit);
 	}
 
-	.page-head-efter {
-		grid-area: efter;
+	.page-head--section .page-head-title {
+		font-size: var(--title-cover-long);
+		line-height: 1.1;
 	}
 
-	.page-head-ritning {
-		grid-area: ritning;
+	.lead--page {
+		--lead-margin: var(--space-half) 0 0;
 	}
 
-	/* Beside the words: the measure, then the drawing's column to the canvas's edge (at
-	   least 8rem, so a narrow window takes it from the measure, not from the drawing).
-	   The cell spans every row of the opening and the drawing fills it (Ritning `fyll`)
-	   without adding height; the last row takes any height the 7rem floor adds. */
-	@media (width >= 48rem) {
-		.page-head--ritning {
-			grid-template-columns: minmax(0, var(--content-width)) minmax(8rem, 1fr);
-			grid-template-areas:
-				"titel ritning"
-				"ingress ritning"
-				"efter ritning";
-			grid-template-rows: auto auto 1fr;
-			column-gap: var(--grid-gutter);
-			align-items: start;
-		}
-
-		.page-head-ritning {
-			position: relative;
-			align-self: stretch;
-			min-block-size: 7rem;
+	@media (width < 24rem) {
+		.page-head--section .page-head-title {
+			font-size: var(--step-4);
 		}
 	}
 </style>

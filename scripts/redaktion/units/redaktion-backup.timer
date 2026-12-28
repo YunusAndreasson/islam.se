@@ -1,0 +1,9 @@
+[Unit]
+Description=Redaktionen: nightly copy of the database
+
+[Timer]
+OnCalendar=*-*-* 03:40:00 Europe/Stockholm
+Persistent=true
+
+[Install]
+WantedBy=timers.target

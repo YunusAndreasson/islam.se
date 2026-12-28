@@ -19,7 +19,7 @@ const crumbs = [
 		<h1>Alla orter</h1>
 		{/* The way back to the search, set like the hub's »Alla orter« link that leads here. */}
 		<SectionLink class="directory-search" href="/bonetider/#place-query">Sök efter ort</SectionLink>
-		<TitledSection class="page-section tool-section page-section--first bh2-section" id="bh2-find" title="Välj län">
+		<TitledSection first class="bh2-section" id="bh2-find" title="Välj län">
 			<div class="bt-counties">
 				{counties.map((g) => (
 					<details class="bt-county disclosure">
@@ -52,12 +52,12 @@ const crumbs = [
 	.bt-county summary {
 		align-items: center;
 		gap: var(--space-control);
-		min-height: var(--tap-target);
+		min-block-size: var(--tap-target);
 	}
 
 	/* The count's face and tone come from the shared county-list rule in layout.css. */
 	.bt-county-count {
-		margin-left: auto;
+		margin-inline-start: auto;
 		flex: none;
 	}
 
@@ -70,7 +70,7 @@ const crumbs = [
 	.bt-county-list a {
 		display: flex;
 		align-items: center;
-		min-height: var(--tap-target);
+		min-block-size: var(--tap-target);
 		font-size: var(--step--2);
 	}
 </style>

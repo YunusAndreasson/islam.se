@@ -12,6 +12,15 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		<span class="fp-title label"></span>
 		<input class="fp-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Position" />
 		<span class="fp-time label">0:00</span>
+		{/* What a listener reaches for most, after a sentence missed. On a phone only: beside
+		    a keyboard the arrow keys do it on the slider. */}
+		<button class="fp-back" type="button" aria-label="Tillbaka 15 sekunder">
+			<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+				<path d="M3 3v5h5" />
+				<text x="12" y="15" text-anchor="middle" font-size="8" font-weight="600" fill="currentColor" stroke="none">15</text>
+			</svg>
+		</button>
 		<button class="fp-speed label" type="button" aria-label="Uppspelningshastighet">1×</button>
 		<PodcastSubscribeLinks
 			class="fp-subscribe"
@@ -30,14 +39,17 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		inset: auto 0 0;
 		z-index: 50;
 		background: var(--color-bg);
-		border-top: var(--border-row);
-		padding: 0.5rem var(--safe-right) calc(0.5rem + env(safe-area-inset-bottom, 0px)) var(--safe-left);
-		transform: translateY(100%);
-		transition: transform var(--dur-base) ease;
+		border-block-start: var(--border-row);
+		padding-block: 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+		padding-inline: var(--safe-left) var(--safe-right);
+		translate: 0 100%;
+		transition: translate var(--dur-base) var(--ease-standard);
 	}
 
 	.fp[data-visible] {
-		transform: translateY(0);
+		translate: 0 0;
+		/* Its own group, so it stands still while the page changes (layout.css). */
+		view-transition-name: player;
 	}
 
 	.fp:not([hidden]) {
@@ -48,7 +60,7 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		display: flex;
 		align-items: center;
 		gap: var(--space-control);
-		max-width: var(--content-width);
+		max-inline-size: var(--content-width);
 		margin-inline: auto;
 	}
 
@@ -56,15 +68,15 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: var(--btn-size);
-		height: var(--btn-size);
+		inline-size: var(--btn-size);
+		block-size: var(--btn-size);
 		border: var(--border-row);
 		border-radius: 50%;
 		background: transparent;
 		color: var(--color-accent);
 		cursor: pointer;
 		flex-shrink: 0;
-		transition: border-color var(--dur-fast) ease;
+		transition: border-color var(--dur-fast) var(--ease-standard);
 	}
 
 	.fp-play:hover:not(:disabled) {
@@ -91,7 +103,7 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 
 	.fp-title {
 		flex-shrink: 1;
-		min-width: 0;
+		min-inline-size: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -102,21 +114,20 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 	   property write per tick instead of recomputing a gradient string. */
 	.fp-progress {
 		flex: 1;
-		height: 0.1875rem;
-		-webkit-appearance: none;
+		block-size: var(--tap-target);
 		appearance: none;
 		background: linear-gradient(
 			to right,
 			var(--color-accent) var(--fp-fill, 0%),
 			var(--color-divider) var(--fp-fill, 0%)
-		);
-		border-radius: 0.09375rem;
+		) center / 100% 0.1875rem no-repeat;
+		border-radius: var(--radius-sm);
 		cursor: pointer;
-		min-width: 3rem;
+		min-inline-size: 3rem;
 	}
 
 	.fp-progress::-webkit-slider-thumb {
-		-webkit-appearance: none;
+		appearance: none;
 		width: 0.875rem;
 		height: 0.875rem;
 		border-radius: 50%;
@@ -140,13 +151,15 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 	}
 
 	.fp-time {
+		font-variant-numeric: lining-nums tabular-nums;
 		color: var(--color-muted);
-		min-width: 3em;
+		min-inline-size: 3em;
 		text-align: end;
 		flex-shrink: 0;
 	}
 
 	.fp-speed {
+		min-block-size: var(--tap-target);
 		color: var(--color-muted);
 		background: transparent;
 		border: var(--border-row);
@@ -154,7 +167,7 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		padding: 0.5rem 0.875rem;
 		cursor: pointer;
 		flex-shrink: 0;
-		transition: border-color var(--dur-fast) ease;
+		transition: border-color var(--dur-fast) var(--ease-standard);
 	}
 
 	.fp-speed:hover {
@@ -180,19 +193,11 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		   were --color-muted at 50 % opacity, which composites to ~1.9:1 on the ground —
 		   under WCAG 1.4.11 for a glyph that is the whole control. */
 		color: var(--color-warm);
-		transition: color var(--dur-fast) ease;
+		transition: color var(--dur-fast) var(--ease-standard);
 	}
 
 	.fp-subscribe :global(.fp-sub-link:hover) {
 		color: var(--color-accent);
-	}
-
-	/* Tablets and below hide the subscribe row to keep the player compact;
-	   on phones the title is also hidden (see .fp-title rule further down). */
-	@media (width <= 30rem) {
-		.fp-subscribe {
-			display: none;
-		}
 	}
 
 	.fp-close {
@@ -206,7 +211,7 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		color: var(--color-muted);
 		cursor: pointer;
 		flex-shrink: 0;
-		transition: color var(--dur-fast) ease;
+		transition: color var(--dur-fast) var(--ease-standard);
 	}
 
 	.fp-close:hover {
@@ -220,9 +225,99 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 			--focus-offset: 4px;
 		}
 
+	.fp-back {
+		display: none;
+		place-items: center;
+		inline-size: var(--tap-target);
+		block-size: var(--tap-target);
+		border: 0;
+		background: transparent;
+		color: var(--color-accent);
+		cursor: pointer;
+	}
+
+	/* ON A PHONE the player is a bar at the thumb, as in a music app: what is playing and how
+	   far, and the controls beside it. The line it is sought by is the bar's own top edge. In
+	   one row with a slider the title had no room and was left out, so a reader who had gone
+	   on to another page could not see what was talking (2026-12-23). */
 	@media (width < 48rem) {
+		.fp {
+			border-block-start: 0;
+			padding-block-start: 0;
+			/* Chrome's toolbar slides away from under the bar as the page scrolls. The bar is
+			   built for the tallest inset and moved by the rest, so nothing is laid out again
+			   for each frame of it. */
+			--foot-max: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));
+			padding-block-end: calc(0.5rem + var(--foot-max));
+			inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--foot-max));
+		}
+
+		.fp-inner {
+			display: grid;
+			grid-template:
+				"line line line line line" 1rem
+				"play title back speed close"
+				"play time back speed close" / auto minmax(0, 1fr) auto auto auto;
+			align-items: center;
+			gap: 0;
+			column-gap: 0.25rem;
+		}
+
+		/* A finger's height, half of it over the edge. */
+		.fp-progress {
+			grid-area: line;
+			align-self: start;
+			z-index: 1;
+			margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
+			margin-block-start: calc(var(--tap-target) / -2);
+			border-radius: 0;
+		}
+
+		.fp-play {
+			grid-area: play;
+			margin-inline-end: 0.5rem;
+		}
+
+		.fp-title,
+		.fp-time {
+			line-height: 1.35;
+			text-align: start;
+		}
+
 		.fp-title {
+			grid-area: title;
+			align-self: end;
+			color: var(--color-text);
+			letter-spacing: 0;
+			text-transform: none;
+		}
+
+		.fp-time {
+			grid-area: time;
+			align-self: start;
+		}
+
+		.fp-back {
+			display: grid;
+			grid-area: back;
+		}
+
+		.fp-speed {
+			grid-area: speed;
+			min-inline-size: var(--tap-target);
+			padding-inline: 0.25rem;
+			border: 0;
+		}
+
+		.fp-subscribe {
 			display: none;
+		}
+
+		.fp-close {
+			grid-area: close;
+			inline-size: var(--tap-target);
+			block-size: var(--tap-target);
+			margin-inline-end: -0.75rem;
 		}
 	}
 
@@ -329,7 +424,7 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 
 	// Listen for play requests from triggers (module scope = registered once)
 	document.addEventListener("floating-player:play", (e) => {
-		const { src, title, artwork } = e.detail;
+		const { src, title, artwork, apple, spotify } = e.detail;
 		const p = el();
 		if (!p || !src) return;
 
@@ -363,12 +458,26 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 			playBtn.toggleAttribute("data-playing", on);
 			playBtn.setAttribute("aria-label", on ? "Pausa" : "Spela upp");
 		};
-		const fillBar = (pct: number) => { progress.style.setProperty("--fp-fill", `${pct}%`); };
+		const fillBar = (pct: number) => {
+			progress.value = String(pct);
+			progress.style.setProperty("--fp-fill", `${pct}%`);
+			if (audio?.duration) {
+				progress.setAttribute("aria-valuetext", `${fmt(audio.currentTime)} av ${fmt(audio.duration)}`);
+			} else {
+				progress.removeAttribute("aria-valuetext");
+			}
+		};
 
 		// Reset UI
 		titleEl.textContent = title || "";
+		// The directory links follow what is playing: that episode where the trigger knows
+		// it (episodeLinks), otherwise the show the links were rendered with.
+		for (const link of p.querySelectorAll<HTMLAnchorElement>(".fp-subscribe a[data-platform]")) {
+			link.dataset.showHref ??= link.href;
+			const own = link.dataset.platform === "apple" ? apple : link.dataset.platform === "spotify" ? spotify : undefined;
+			link.href = own || link.dataset.showHref;
+		}
 		timeEl.textContent = "0:00";
-		progress.value = "0";
 		fillBar(0);
 		speedBtn.textContent = "1×";
 		playBtn.disabled = false;
@@ -378,12 +487,12 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		audio.addEventListener("loadedmetadata", () => {
 			timeEl.textContent = fmt(audio!.duration);
 			setupMedia(title, artwork);
+			fillBar(0);
 			const saved = readStoredJson(storageKey(src)) as { time?: unknown } | null;
 			const time = typeof saved?.time === "number" ? saved.time : 0;
 			if (time > 0 && time < audio!.duration - 1) {
 				audio!.currentTime = time;
 				const pct = (time / audio!.duration) * 100;
-				progress.value = String(pct);
 				fillBar(pct);
 				timeEl.textContent = fmt(time);
 			}
@@ -395,7 +504,6 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 		audio.addEventListener("timeupdate", () => {
 			if (!audio?.duration) return;
 			const pct = (audio.currentTime / audio.duration) * 100;
-			progress.value = String(pct);
 			fillBar(pct);
 			timeEl.textContent = fmt(audio.currentTime);
 			posState();
@@ -423,6 +531,12 @@ import PodcastSubscribeLinks from "./PodcastSubscribeLinks.astro";
 				audio.currentTime = (Number(progress.value) / 100) * audio.duration;
 				fillBar(Number(progress.value));
 			}
+		}, { signal: sig });
+
+		p.querySelector(".fp-back")?.addEventListener("click", () => {
+			if (!audio?.duration) return;
+			audio.currentTime = Math.max(0, audio.currentTime - 15);
+			posState();
 		}, { signal: sig });
 
 		speedBtn.addEventListener("click", () => {

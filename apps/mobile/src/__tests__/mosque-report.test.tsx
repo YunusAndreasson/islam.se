@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import { Alert, type AlertButton } from 'react-native';
+import { HeaderHeightContext } from 'expo-router/react-navigation';
+import { AccessibilityInfo, Alert, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, type AlertButton } from 'react-native';
 
 import MoskeRattelse from '@/app/moske-rattelse';
 import { MosqueCard } from '@/components/map/MosqueCard';
 import { mosqueById } from '@/lib/mosques';
 import { REPORT_ENDPOINT } from '@/lib/mosques/report';
+import { allOfType, oneOfType } from '@/test-utils/rendered';
 import { jsonBodyOf } from '@/test-utils/fetch-body';
 
 // A real record from the vendored dataset — using a fixture would let the test pass while
@@ -58,6 +60,18 @@ describe('mosque correction form', () => {
     await render(<MoskeRattelse />);
     expect(screen.getByText(MOSQUE.name)).toBeTruthy();
     expect(screen.getByText('Rapportera fel')).toBeTruthy();
+  });
+
+  it('cannot carry a report draft to a different mosque if route params change', async () => {
+    const view = await render(<MoskeRattelse />);
+    const draft = await fillValidReport();
+    expect(screen.getByDisplayValue(draft)).toBeTruthy();
+
+    params.mockReturnValue({ id: 'karlshamn-mosken' });
+    await view.rerender(<MoskeRattelse />);
+    expect(screen.getByText(mosqueById('karlshamn-mosken')!.name)).toBeTruthy();
+    expect(screen.queryByDisplayValue(draft)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Skicka rättelse' }).props.accessibilityState.disabled).toBe(true);
   });
 
   // A stale deep link or a mosque dropped between OTA updates must dead-end quietly.
@@ -116,6 +130,34 @@ describe('mosque correction form', () => {
     ).toBe(false);
   });
 
+  it('prevents the server from truncating a pasted email address', async () => {
+    await render(<MoskeRattelse />);
+    await fillValidReport();
+    const email = screen.getByTestId('mosque-report-email');
+    const address = 'a'.repeat(60) + '@' + 'example.'.repeat(17) + 'com';
+    expect(address).toHaveLength(200);
+    await fireEvent.changeText(email, 'b' + address);
+    expect(screen.getByText(/högst 200 tecken/)).toBeTruthy();
+    const submit = () => screen.getByRole('button', { name: 'Skicka rättelse' });
+    expect(submit().props.accessibilityState.disabled).toBe(true);
+    await fireEvent.changeText(email, ` ${address} `);
+    expect(submit().props.accessibilityState.disabled).toBe(false);
+  });
+
+  it('sends only once when two presses arrive before the disabled state commits', async () => {
+    const fetchMock = respond(200, { ok: true, id: 7 });
+    await render(<MoskeRattelse />);
+    await fillValidReport();
+    const submit = allOfType(Pressable).find(
+      button => button.props.accessibilityLabel === 'Skicka rättelse',
+    )!.props.onPress;
+    await act(() => {
+      submit();
+      submit();
+    });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  });
+
   it('posts the report and confirms it in the app', async () => {
     const fetchMock = respond(200, { ok: true, id: 7 });
     await render(<MoskeRattelse />);
@@ -139,7 +181,7 @@ describe('mosque correction form', () => {
     expect(screen.queryByRole('button', { name: 'Skicka rättelse' })).toBeNull();
   });
 
-  // THE PROMISE THIS GUARDS: Om appen says "Din plats lämnar aldrig enheten." MosqueCard
+  // THE PROMISE THIS GUARDS: The app says "Din plats lämnar aldrig telefonen." MosqueCard
   // holds userCoords for its distance readout and hands the mosque to this screen, so
   // leaking a coordinate into the payload would be an easy accident to make and a hard
   // one to notice.
@@ -178,6 +220,10 @@ describe('mosque correction form', () => {
     expect(
       screen.getByRole('button', { name: 'Skicka rättelse' }).props.accessibilityState.disabled,
     ).toBe(false);
+
+    const retry = respond(200, { ok: true, id: 8 });
+    await fireEvent.press(screen.getByRole('button', { name: 'Skicka rättelse' }));
+    await waitFor(() => expect(retry).toHaveBeenCalledTimes(1));
   });
 
   it('reports a dead network as something the user can retry', async () => {
@@ -194,6 +240,63 @@ describe('mosque correction form', () => {
     await waitFor(() => expect(screen.getByText(/Ingen anslutning/)).toBeTruthy());
   });
 
+  describe('for a reader who does not see the screen change', () => {
+    // iOS has no live regions: the failure used to appear above the button without a word.
+    it('says on iOS why a report was not sent', async () => {
+      const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => undefined);
+      respond(429, { ok: false, error: 'rate_limited' });
+      await render(<MoskeRattelse />);
+      await fillValidReport();
+      await fireEvent.press(screen.getByRole('button', { name: 'Skicka rättelse' }));
+      await waitFor(() => expect(say).toHaveBeenCalledWith(expect.stringContaining('senaste timmen'), { queue: true }));
+      say.mockRestore();
+    });
+
+    // Sending replaces the form, the button the reader stood on included.
+    it('moves the reading focus to the thanks', async () => {
+      const move = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => undefined);
+      await render(<MoskeRattelse />);
+      await fillValidReport();
+      await fireEvent.press(screen.getByRole('button', { name: 'Skicka rättelse' }));
+      expect(await screen.findByRole('header', { name: 'Tack' })).toBeTruthy();
+      await waitFor(() => expect(move).toHaveBeenCalledWith(expect.anything(), 'focus'));
+      move.mockRestore();
+    });
+  });
+
+  // The two systems make room for the keyboard in two ways, and each only knows its own.
+  it.each(['ios', 'android'] as const)('keeps the field being typed in above the keyboard on %s', async os => {
+    const real = Platform.OS;
+    Platform.OS = os;
+    try {
+      await render(<MoskeRattelse />);
+      expect(oneOfType(KeyboardAvoidingView, 'keyboard spacer').props.enabled).toBe(os === 'android');
+      expect(oneOfType(ScrollView, 'form').props.automaticallyAdjustKeyboardInsets).toBe(true);
+      expect(oneOfType(ScrollView, 'form').props.keyboardDismissMode).toBe(os === 'ios' ? 'interactive' : 'on-drag');
+    } finally {
+      Platform.OS = real;
+    }
+  });
+
+  it('counts the native header when it makes room for the keyboard', async () => {
+    await render(<HeaderHeightContext value={88}><MoskeRattelse /></HeaderHeightContext>);
+    expect(oneOfType(KeyboardAvoidingView, 'keyboard spacer').props.keyboardVerticalOffset).toBe(88);
+  });
+
+  it('says why the button is dimmed until something is chosen', async () => {
+    await render(<MoskeRattelse />);
+    expect(screen.getByText('Välj ett alternativ för att kunna skicka.')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Moskén har stängt' }));
+    expect(screen.queryByText('Välj ett alternativ för att kunna skicka.')).toBeNull();
+  });
+
+  it('offers the reader\'s own address in the e-mail field', async () => {
+    await render(<MoskeRattelse />);
+    expect(screen.getByTestId('mosque-report-email').props).toMatchObject({
+      autoComplete: 'email', textContentType: 'emailAddress',
+    });
+  });
+
   describe('closing with a report half-written', () => {
     it('lets an untouched form close freely, even with a reason picked', async () => {
       await render(<MoskeRattelse />);
@@ -201,6 +304,26 @@ describe('mosque correction form', () => {
       await fireEvent.press(screen.getByRole('radio', { name: 'Adressen stämmer inte' }));
       // A reason is one tap to redo; a dialog for it would be in the way.
       expect(closeGuard().holds).toBe(false);
+    });
+
+    // A cold link can leave no route to pop. Back must trigger the guarded
+    // fallback route before the system can move the activity to the background.
+    it('guards Android back on a dirty form opened as a cold deep link', async () => {
+      const history = jest.mocked(router.canGoBack).mockReturnValue(false);
+      const listen = jest.spyOn(BackHandler, 'addEventListener');
+      try {
+        await render(<MoskeRattelse />);
+        expect(listen).not.toHaveBeenCalled();
+        await fillValidReport();
+        const handler = listen.mock.calls.at(-1)?.[1];
+        expect(handler).toBeDefined();
+        await act(() => { expect(handler?.({ type: 'hardwareBackPress', timeStamp: 0 })).toBe(true); });
+        expect(closeGuard().holds).toBe(true);
+        expect(router.replace).toHaveBeenCalledWith('/bonetider');
+      } finally {
+        listen.mockRestore();
+        history.mockReturnValue(true);
+      }
     });
 
     it('asks before throwing typed text away, and closes only on Släng', async () => {
@@ -227,6 +350,33 @@ describe('mosque correction form', () => {
       // …and the guard is down in the same breath, so the close it lets through is not held.
       expect(closeGuard().holds).toBe(false);
       alert.mockRestore();
+    });
+
+    // A send can take fifteen seconds on a poor network. Closed meanwhile, one that then
+    // failed had no screen left to say so on, and the text was gone.
+    it('asks before closing over a report that is still being sent', async () => {
+      let answer!: (response: unknown) => void;
+      (globalThis as { fetch: unknown }).fetch = jest.fn(() => new Promise(resolve => { answer = resolve; }));
+      await render(<MoskeRattelse />);
+      await fireEvent.press(screen.getByRole('radio', { name: 'Moskén har stängt' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Skicka rättelse' }));
+      await waitFor(() => expect(screen.getByText('Skickar…')).toBeTruthy());
+
+      const { holds, onAttempt } = closeGuard();
+      expect(holds).toBe(true);
+      const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+      const repeat = jest.fn();
+      await act(async () => { onAttempt?.({ data: { action: { type: 'GO_BACK' } }, repeat }); });
+      const [title, , buttons] = alert.mock.calls[0] as [string, unknown, AlertButton[]];
+      expect(title).toBe('Rättelsen skickas fortfarande');
+      expect(buttons.map(b => b.text)).toEqual(['Vänta', 'Stäng ändå']);
+      buttons[0]?.onPress?.();
+      expect(repeat).not.toHaveBeenCalled();
+      await act(async () => { buttons[1]?.onPress?.(); });
+      expect(repeat).toHaveBeenCalledTimes(1);
+      expect(closeGuard().holds).toBe(false);
+      alert.mockRestore();
+      await act(async () => { answer({ ok: true, status: 200, json: async () => ({ ok: true, id: 7 }) }); });
     });
 
     it('does not hold the sheet once the report has been sent', async () => {
@@ -268,7 +418,7 @@ describe('MosqueCard report link', () => {
 
     // The id is what the form resolves the record from — routing without it lands on the
     // "kunde inte hittas" dead end.
-    expect(router.push).toHaveBeenCalledWith({
+    expect(router.navigate).toHaveBeenCalledWith({
       pathname: '/moske-rattelse',
       params: { id: MOSQUE_ID },
     });

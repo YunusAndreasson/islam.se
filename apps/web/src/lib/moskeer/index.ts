@@ -7,6 +7,9 @@ import { slugify } from "../bonetider/slug";
 import { SITE_URL } from "../config";
 import { talord } from "../format";
 import { byDistance } from "../geom";
+import { directionsLinks } from "./directions";
+
+export { directionsLinks };
 
 export interface Mosque {
 	readonly id: string;
@@ -27,7 +30,7 @@ export interface Mosque {
 	readonly postalCode?: string;
 }
 
-const MOSQUES = mosquesRaw as unknown as readonly Mosque[];
+const MOSQUES: readonly Mosque[] = mosquesRaw;
 
 export function getMosques(): readonly Mosque[] {
 	return MOSQUES;
@@ -81,7 +84,7 @@ export function mosquesByLan(): LanGroup[] {
 		.map(([lan, mosques]) => ({
 			lan,
 			lanLabel: lanDisplay(lan),
-			mosques: mosques.slice().sort((a, b) => a.name.localeCompare(b.name, "sv")),
+			mosques: mosques.toSorted((a, b) => a.name.localeCompare(b.name, "sv")),
 		}))
 		.sort((a, b) => a.lanLabel.localeCompare(b.lanLabel, "sv"));
 }
@@ -115,7 +118,7 @@ export function mosquesByCity(): MosqueCityGroup[] {
 				kommun: first.kommun,
 				lan: first.lan,
 				lanLabel: lanDisplay(first.lan),
-				mosques: mosques.slice().sort((a, b) => a.name.localeCompare(b.name, "sv")),
+				mosques: mosques.toSorted((a, b) => a.name.localeCompare(b.name, "sv")),
 			};
 		})
 		.sort((a, b) => a.city.localeCompare(b.city, "sv"));
@@ -178,25 +181,6 @@ export function siblingCityGroups(kommun: string, citySlug: string): MosqueCityG
 		.map((slug) => cityBySlug(slug))
 		.filter((g): g is MosqueCityGroup => g !== undefined)
 		.sort((a, b) => a.city.localeCompare(b.city, "sv"));
-}
-
-export interface DirectionsLinks {
-	google: string;
-	apple: string;
-	geo: string;
-}
-
-/** Deep links that open the NATIVE Maps app for turn-by-turn on mobile (and the web map
- *  on desktop). Google's `dir/?api=1` and Apple's `maps.apple.com` both hand off to the
- *  installed app; `geo:` is the Android fallback. */
-export function directionsLinks(m: Pick<Mosque, "lat" | "lng" | "name">): DirectionsLinks {
-	const dest = `${m.lat},${m.lng}`;
-	const q = encodeURIComponent(m.name);
-	return {
-		google: `https://www.google.com/maps/dir/?api=1&destination=${dest}`,
-		apple: `https://maps.apple.com/?daddr=${dest}&q=${q}`,
-		geo: `geo:${dest}?q=${dest}(${q})`,
-	};
 }
 
 /** The address split the Swedish way. The scraped `address` is OpenStreetMap's reverse

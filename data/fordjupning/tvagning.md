@@ -1,11 +1,11 @@
 ---
 title: "Tvagning i islam: wudu, ghusl, tayammum och svensk praxis"
 term: "Tvagning"
-description: "Tvagningen är den mest detaljreglerade av islams vardagshandlingar och den oftast missförstådda. Den återställer ett tillstånd, inte ett utseende: den som just har badat kan behöva göra om den, och den som gjort den kan förlora den av att somna."
+description: "Tvagningen före bönen tar ett par minuter vid ett handfat. Här står stegen, vad som bryter den och vad man gör utan vatten, med nagellack eller med armen i gips."
 seoDescription: "Wudu, ghusl och tayammum: vad Koranen och haditherna säger, hur rättsskolorna skiljer sig åt, och hur reglerna möter svensk rätt och svensk praxis."
-blurb: "Rituell renhet är något annat än hygien, och därför räcker handfatet på jobbet inte alltid"
+blurb: "Även den som just har badat kan behöva tvätta sig före bönen."
 publishedAt: "2026-08-03T00:00:00Z"
-updatedAt: "2026-11-07T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "tvagning islam"
   - "wudu hur gör man"
@@ -22,39 +22,38 @@ about:
     - "https://www.wikidata.org/wiki/Q219466"
 faq:
   - q: "Måste tvagningen göras om inför varje bön?"
-    a: "Nej. Wudu gäller tills något bryter den, till exempel toalettbesök, djup sömn eller tarmgas. Den som fortfarande har sin tvagning i behåll kan be flera böner på den. Att förnya tvagningen inför varje bön är rekommenderat men inte påbjudet."
+    a: "Nej. Wudu gäller tills något bryter den, till exempel ett toalettbesök, gaser eller djup sömn. Fram till dess kan man be flera böner på samma tvagning."
   - q: "Räknas en vanlig dusch som tvagning?"
-    a: "Inte i sig. Rituell renhet är en juridisk status, inte ett mått på hur ren kroppen är. En nyduschad person utan wudu får inte be. Utförs duschen däremot med avsikten att häva stor rituell orenhet, och når vattnet hela kroppen, är den ghusl."
-  - q: "Går det att utföra wudu med nagellack, gelnaglar eller sårförband?"
-    a: "Al-Shafii skiljer redan på 800-talet mellan färgning av huden, som inte hindrar vattnet, och tjocka ämnen som lägger sig som ett skikt. Nagellack och gelnaglar räknas till det senare och behöver avlägsnas. Vid sårförband som inte kan tas bort stryker man i stället över förbandet."
+    a: "Den kan göra det. Om man duschar för att uppnå rituell renhet och vattnet når hela kroppen räknas det som ghusl, och då kan man be direkt. Hanafiter och hanbaliter kräver att man också sköljer munnen och näsan. Enligt hanafiterna behöver man inte ens ha tänkt på bönen."
+  - q: "Går det att utföra wudu med sårförband eller gips?"
+    a: "Ja, förbandet eller gipset får sitta kvar. Man stryker med våt hand över det och tvättar resten."
   - q: "Vad gör den som saknar tillgång till vatten på arbetsplatsen?"
-    a: "Koranen anger tayammum, strykning med ren jord eller damm över ansikte och händer, för den som är sjuk, på resa eller inte finner vatten. I praktiken löser de flesta situationen med ett vanligt tvättställ; det är arbetsplatsens utformning, inte rättsregeln, som avgör."
+    a: "Ett vanligt handfat räcker. Finns det verkligen inget vatten gör man tayammum. Man slår händerna mot ren jord och stryker över ansiktet och händerna."
   - q: "Bryts tvagningen av att skaka hand med någon av motsatt kön?"
-    a: "Här är rättsskolorna oense. Al-Shafii menade att all hudkontakt bryter wudu, Abu Hanifa att den inte gör det, medan Malik och Ahmad ibn Hanbal krävde att beröringen skedde med begär. Oenigheten är gammal, och källorna redovisar den med namn."
+    a: "Det beror på rättsskola. Enligt shafiiterna bryts wudu av all hudkontakt mellan man och kvinna som inte är nära släkt, enligt hanafiterna inte alls. Malikiter och hanbaliter säger att den bara bryts om beröringen sker med begär, och det gör inte ett handslag."
 sources:
   - name: "Koranen 5:6 (Knut Bernströms översättning)"
     url: "https://quran.com/5/6?translations=48"
   - name: "Koranen 9:28 (Knut Bernströms översättning)"
     url: "https://quran.com/9/28?translations=48"
+  - name: "Sahih al-Bukhari, böckerna om wudu, ghusl och tayammum, nr 60, 96, 137, 157, 159, 201, 248, 334, 338, 344 och 347"
+  - name: "Sahih Muslim, boken om renhet, nr 234 och 277, och boken om menstruation, nr 330, 331 och 335"
+  - name: "Sunan Abi Dawud, boken om renhet, nr 135, 200, 334, 336–338 och 354; Sunan al-Tirmidhi nr 107"
+  - name: "Ibn Rushd, Bidayat al-mujtahid wa-nihayat al-muqtasid 1:15–79, kitab al-wudu, al-ghusl och al-tayammum"
+  - name: "Ibn Qudama al-Maqdisi, al-Mughni, kitab al-tahara (avsnitten om wudu, ghusl och tayammum)"
+  - name: "al-Marghinani, al-Hidaya fi sharh Bidayat al-mubtadi, kitab al-tahara"
+  - name: "al-Shafii, al-Umm 1:44 (om det som hindrar vattnet)"
+  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab 1:564 och al-Minhaj sharh Sahih Muslim 4:66"
+  - name: "Ibn al-Jawzi, Talbis Iblis, avsnittet om tvivel vid tvagning och bön"
+  - name: "Is wiping over thin socks permissible?, IslamQA nr 228222"
+    url: "https://islamqa.info/en/answers/228222"
+  - name: "Ruling on wiping over thin socks, Islamweb fatwa nr 201088"
+    url: "https://islamweb.net/en/fatwa/201088/ruling-on-wiping-over-thin-socks"
+  - name: "OCD – tvångssyndrom, 1177"
+    url: "https://www.1177.se/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/angest/ocd--tvangssyndrom/"
+  - name: "Ahmad ibn Fadlan, Risala, om rus vid Volga"
   - name: "Förvaltningsrätten i Malmö, mål 7680-19, dom 2020-09-11 (Bromölla) – Sveriges Domstolar"
     url: "https://www.domstol.se/nyheter/2020/09/forvaltningsratten-upphaver-bromolla-kommuns-beslut-om-forbud-mot-bon-pa-arbetstid/"
-  - name: "AD 2018 nr 51, dom 2018-08-15 – Arbetsdomstolen"
-    url: "https://arbetsdomstolen.se/sv/meddelade-domar/arkiverade-domar/2018/2018-08-15-ad-2018-nr-51/"
-  - name: "Trossamfund – antal betjänade, officiell statistik 2024 – MUCF"
-    url: "https://www.mucf.se/rapporter-och-statistik/trossamfund-antal-betjanade"
-  - name: "SOSFS 2015:10 om basal hygien i vård och omsorg – Socialstyrelsen"
-    url: "https://www.socialstyrelsen.se/kunskapsstod-och-regler/regler-och-riktlinjer/foreskrifter-och-allmanna-rad/konsoliderade-foreskrifter/201510-om-basal-hygien-i-vard-och-omsorg/"
-  - name: "Religion och hälsa – Vårdhandboken (Inera), godkänd 2022-08-24"
-    url: "https://www.vardhandboken.se/arbetssatt-och-ansvar/bemotande-i-vard-och-omsorg/bemotande-i-vard-och-omsorg-transkulturellt-perspektiv/religion-och-halsa/"
-  - name: "Georg August Wallin, Första resa från Cairo till Arabiska öknen i april 1845 (utg. 1853) – Projekt Runeberg"
-    url: "https://runeberg.org/wga1resa/"
-  - name: "Ibn Rushd, Bidayat al-mujtahid wa-nihayat al-muqtasid, kitab al-tahara och kitab al-wudu"
-  - name: "Ibn Qudama al-Maqdisi, al-Mughni, kitab al-tahara (avsnitten om wudu, ghusl och tayammum)"
-  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab, bab sifat al-ghusl"
-  - name: "al-Marghinani, al-Hidaya fi sharh Bidayat al-mubtadi, kitab al-tahara"
-  - name: "al-Shafii, al-Umm, kitab al-tahara (avsnitten om vad som hindrar vattnet och om tayammum)"
-  - name: "Marion Holmes Katz, Body of Text: The Emergence of the Sunni Law of Ritual Purity (SUNY Press, 2002)"
-  - name: "Simon Sorgenfrei, Islam i Sverige – de första 1300 åren (Myndigheten för stöd till trossamfund, 2018)"
   - name: "Bild: tvagningsfontänen vid Gazi Husrev-begs moské i Sarajevo, november 2011. Foto Milan Suvajac, Wikimedia Commons, licens CC BY-SA 4.0"
     url: "https://commons.wikimedia.org/wiki/File:Sarajevo_Begova-Dzamija_2011-11-08.jpg"
 related:
@@ -63,161 +62,180 @@ related:
   - "sa-ber-man-steg-for-steg"
   - "islams-fem-pelare"
   - "sunni-och-shia"
+  - "far-man-be-med-nagellack"
+  - "ar-det-haram-att-farga-haret"
 essays:
   - "bannlyst-och-renad"
   - "nattbonens-ansikte"
   - "kompassnalens-moske"
-imageAlt: "Tvagningsrummet i en moské före fredagsbönen: män sitter på låga pallar vid en lång kaklad ränna med mässingskranar och tvättar armar och fötter, och ljus från ett frostat fönster faller längs det våta kaklet."
+imageAlt: "I ett kaklat tvättrum står en ung man med ena foten i handfatet och tvättar den under kranen, med byxbenet uppkavlat och en strumpa på elementet. I spegeln syns dörren, där en annan student med hörlurar om halsen just har kommit in och ler brett."
 ---
 
-**Tvagning** är den rituella rening en muslim utför före [bönen](/fordjupning/bonen/), och den finns i tre former: wudu, den lilla tvagningen av händer, mun, näsa, ansikte, underarmar, huvud och fötter; ghusl, tvättningen av hela kroppen; och tayammum, strykningen med ren jord när vatten saknas eller inte kan användas. Alla tre står i en enda mening i Koranens femte sura, vers 6.
+**Tvagning** kallas det när muslimer tvättar sig med vatten för att få be [bönen](/fordjupning/bonen/). Den vanliga kallas *wudu* och omfattar ansiktet, armarna, huvudet och fötterna. Efter samlag, utlösning eller mens tvättar man i stället hela kroppen, och det heter *ghusl*. Finns det inget vatten kan man stryka jord över ansikte och händer, *tayammum*.
 
-Svenska framställningar av ämnet beskriver ofta tvagningen som hygien med religiös inramning. I den klassiska rättsläran skiljs däremot *hadath*, det rituella tillstånd som tvagningen häver, från *khabath*, den fysiska smutsen. En nyduschad person utan wudu får inte be. En person som utfört wudu och sedan fått jord på handen får det. Ibn Rushd inleder sitt kapitel om ämnet med just den uppdelningen. Den förklarar också varför två motsatta svenska omdömen om saken bygger på samma missförstånd: både det välvilliga "islam är ju en hygienisk religion" och det avvisande "de tvättar fötterna i handfatet" läser en juridisk statusförändring som en tvättning.
+Wudu handlar inte om hur smutsig man är. Den som just har stigit ut ur duschen kan behöva göra wudu, och den som har gjort wudu och sedan fått jord på händerna får be ändå. Urin, avföring och blod måste däremot tvättas bort från kroppen, kläderna och platsen där man ber, men det är en annan sorts rening än wudu.[^1] En wudu gäller tills den bryts av något bestämt, till exempel ett toalettbesök eller en natts sömn. När profeten Muhammed hade intagit Mecka bad han flera böner på samma wudu. Umar, som senare blev kalif, påpekade att Muhammed inte brukade göra så. "Det var med avsikt, Umar", svarade Muhammed.[^2]
 
-Tvagningen är omstridd på två sätt. Inom rättsläran gäller striden vad som egentligen är obligatoriskt: rättsskolorna är öppet oense om avsikten är ett villkor, om beröring mellan könen bryter reningen och om fötterna ska tvättas eller strykas. I samhället gäller den utrymme och tid. I Sverige har frågan avgjorts i förvaltningsrätt och i Arbetsdomstolen, den regleras indirekt av Arbetsmiljöverkets föreskrifter om personalutrymmen och av Socialstyrelsens hygienregler, och den syns i bygglovshandlingar för varje ny moské.
+Wudu behövs också för att hålla i ett exemplar av Koranen, enligt alla fyra rättsskolorna, och enligt de flesta lärda för att vandra runt Kaba. Att läsa Koranen ur minnet går bra utan.[^3]
 
-## Vad tvagning, wudu, ghusl och tahara betyder
+## Så gör man wudu
 
-Den arabiska roten *t-h-r* har grundbetydelsen att vara ren, och av den bildas *tahara*, rättslärans samlingsterm för hela ämnet. Under tahara ryms fyra skilda handlingar. Wudu är den lilla tvagningen. Ghusl kommer av verbet *ghasala*, att tvätta, och avser tvättningen av hela kroppen. Istinja är rengöringen med vatten efter toalettbesök. Tayammum går tillbaka på ett verb som betyder att avse eller rikta sig mot något; Ibn Qudama påpekar i al-Mughni att ordet först betydde just detta och sedan i de lärdas språkbruk överfördes till att beteckna strykningen av ansikte och händer med jord.[^1] I svenskt och turkiskt bruk förekommer också *abdest*, ett lånord från persiskan.
+Uthman ibn Affan, den tredje kalifen, bad en gång om ett kärl med vatten och visade hur Muhammed hade gjort sin wudu.[^4] I dag går det till på samma sätt:
 
-Det avgörande begreppsparet är *hadath* och *khabath*. Hadath är ett tillstånd som följer på vissa handlingar och upphör genom tvagning. Det delas i två grader. Den lilla, *hadath asghar*, uppstår av toalettbesök, tarmgas och djup sömn och hävs med wudu. Den stora, *hadath akbar* eller *janaba*, uppstår av samlag och sädesutlösning och hävs med ghusl. Menstruation, *hayd*, och barnsängsblödning, *nifas*, räknas till samma grad. Khabath, ibland kallad *najasa*, är däremot konkret orenhet: urin, avföring, blod, svin. Den avlägsnas genom att tvättas bort från kropp, kläder och plats, och har med tvagningen bara det gemensamt att båda kallas rening.
+1. Ha avsikten att göra wudu och säg *bismillah*, "i Guds namn".
+2. Tvätta händerna till handlederna, tre gånger.
+3. Skölj munnen, dra in vatten i näsan och snyt ut det, tre gånger.
+4. Tvätta ansiktet från hårfästet till hakan och från öra till öra, tre gånger.
+5. Tvätta armarna till och med armbågarna, tre gånger var, höger först.
+6. Stryk med våta händer över hela huvudet och öronen, en gång.
+7. Tvätta fötterna till och med anklarna, tre gånger var, höger först.
 
-Ibn Rushd formulerar uppdelningen så knappt att den kan återges nästan ord för ord: muslimerna är eniga om att den rening lagen föreskriver är av två slag, rening från hadath och rening från khabath, och om att reningen från hadath i sin tur är av tre slag, wudu, ghusl och det som träder i deras ställe, tayammum.[^2]
+Det räcker att tvätta en gång på varje ställe, om vattnet når överallt, och så gjorde Muhammed själv ibland.[^5] Efteråt läser många trosbekännelsen.[^6] Alltihop tar ett par minuter vid ett vanligt handfat.
 
-## Tvagningsversen och haditherna om rening
+De fyra sista stegen står i Koranens femte sura, vers 6:
 
-Ämnets huvudtext är Koranen 5:6, som innehåller alla tre reningsformerna och avslutas med en uttrycklig lättnadsklausul:
+> TROENDE! När ni går till bön, två då ansikte och händer samt armarna upp till armbågarna och stryk med [de våta] händerna över huvudet och [två] fötterna upp till fotknölarna.[^7]
 
-> TROENDE! När ni går till bön, två då ansikte och händer samt armarna upp till armbågarna och stryk med [de våta] händerna över huvudet och [två] fötterna upp till fotknölarna. Och om ni befinner er i ett tillstånd av stor rituell orenhet, skall ni rena er [genom att skölja hela kroppen]. Den som är sjuk eller befinner sig på resa eller som just har förrättat sina behov eller haft beröring med kvinnor och inte kan finna vatten, skall ta ren jord och stryka över ansikte och händer. Gud vill inte lägga på er tunga bördor, men [Han] vill rena er och fullkomna Sin nåd mot er - kanske känner ni tacksamhet.[^3]
+De stegen är nödvändiga enligt alla fyra rättsskolorna. Om resten är skolorna oense, och det får betydelse när man har glömt något eller gjort det i fel ordning. En hanafit som har duschat utan att tänka på bönen har ändå gjort sin wudu. Enligt de andra tre skolorna måste man ha haft tvagningen i tankarna medan man tvättade sig.
 
-Samma regel uppenbarades tidigare i 4:43, i en vers som också förbjuder bön i omtöcknat tillstånd.[^4] Uttrycket "haft beröring med kvinnor", på arabiska *lamastum al-nisa*, är själva den formulering som rättsskolorna sedan skulle strida om. Menstruationen behandlas i 2:222, där texten talar om att hålla sig borta från hustrun under perioden och avslutas med orden att Gud älskar dem som vill rena sig.[^5] I 9:108 prisas den moské där det samlas "män som älskar att rena sig", vilket klassisk exeges knyter till istinja med vatten.[^6] Och 56:79 säger om skriften att "inga andra än de rena skall röra" den. Versen ligger bakom regeln att den som rör vid en mushaf ska ha wudu.[^7]
+```table
+source: Ibn Rushd (d. 1198), Bidayat al-mujtahid 1:15–24; Ibn Qudama (d. 1223), al-Mughni 1:88–102 och 1:161; al-Marghinani (d. 1197), al-Hidaya 1:15–16
+caption: Vad som måste vara med för att en wudu ska gälla.
+note: "Bör" betyder att man följer Muhammeds exempel genom att göra det, men att tvagningen gäller också utan.
+columns: Moment | Hanafiter | Malikiter | Shafiiter | Hanbaliter
+data:
+  Att avse wudu: bör | måste | måste | måste
+  Skölja mun och näsa: bör | bör | bör | måste
+  Stryka över huvudet: minst en fjärdedel | hela | någon del räcker | hela (kvinnor: framtill räcker)
+  Följa ordningen: bör | bör | måste | måste
+  Göra allt utan uppehåll: bör | måste | bör | måste
+  Gnida med handen: bör | måste | bör | bör
+```
 
-Den inre sidan av saken framgår av 74:4. Bernström översätter versen "Och rena ditt hjärta!", trots att det arabiska *thiyabaka* ordagrant betyder "dina kläder".[^8] Han följer där Muhammad Asad, vars kommentar han bygger på, och läser befallningen som en inre rening. Andra svenska översättare återger ordet bokstavligt. Bakom skillnaden ligger en gammal exegetisk strid om huruvida orden gäller tyget eller det inre. I 8:11 möts de två betydelserna i en enda bild, när regnet vid Badr beskrivs som något som samtidigt renar kropparna och bryter Djävulens grepp om sinnena.[^9]
+Versen kan läsas med två olika vokaler i ordet för fötter. Med den ena ska fötterna tvättas, medan den andra kan låta som om de bara ska strykas, som huvudet. Shiamuslimer stryker dem. Men Muhammed tvättade fötterna, och de fyra rättsskolorna är eniga om att man ska göra det.[^8] På en resa kom han en gång ikapp några av sina följeslagare när eftermiddagsbönen hade dragit ut på tiden. De hade bråttom och strök bara över fötterna. Då ropade han så högt han kunde: "Ve hälarna för elden!"[^9]
 
-Haditherna ger både princip och detalj. Från Abu Malik al-Ashari återges orden "renheten är halva tron".[^10] Enligt Ibn Umar tar Gud inte emot bön utan rening, och al-Bukhari har samma sak från Abu Hurayra.[^11] Aisha och Maymuna bint al-Harith har var sin utförlig beskrivning av hur Muhammed utförde ghusl, båda återgivna av al-Bukhari och Muslim, och de skiljer sig i detaljerna: Aisha nämner att han lät fingrarna gå genom håret tills hårbotten var fuktad, Maymuna att han slog handen mot marken eller väggen och att han avböjde handduken och skakade av vattnet med händerna.[^12] När sällskapet enligt Jubayr ibn Mutim diskuterade hur mycket vatten ghusl kräver, svarade Muhammed att det för hans del räckte att ösa tre gånger över huvudet och därefter låta det rinna över resten av kroppen.[^13]
+## Vad bryter wudu?
 
-## Rättsskolorna om tvagningens moment och villkor
+Urin, avföring och gaser bryter wudu enligt alla. Det gör också djup sömn, svimning och berusning. Att nicka till när man sitter gör det i regel inte. Medan de väntade på nattbönen kunde Muhammeds följeslagare sitta så länge att huvudet föll fram, och sedan bad de utan att göra ny wudu.[^10]
 
-Sju frågor återkommer.
+Är man osäker på om wudu har brutits behöver man inte göra om den. En man klagade hos Muhammed över att han ofta tyckte sig känna något under bönen. Han skulle inte avbryta den, löd svaret, "förrän han hör ett ljud eller känner en lukt".[^11]
 
-Den första gäller avsikten, *niyya*. Hos shafiiter, malikiter och hanbaliter är avsikten ett villkor för att tvagningen ska vara giltig. Hanafiterna säger något annat. Al-Marghinani skriver i al-Hidaya: "det rekommenderas att den som utför wudu har för avsikt att rena sig, ty avsikten i wudu är sunna enligt oss".[^14] Enligt hanafitisk rätt kan den som ställer sig under duschen utan en tanke på bönen ändå ha hävt sin orenhet; enligt de tre andra skolorna räcker det inte.
+I fem fall svarar rättsskolorna olika:
 
-Den andra gäller beröring. Al-Shafii läste 4:43 bokstavligt: rör en man vid en kvinna med någon kroppsdel utan skiljande skikt bryts hans wudu, med eller utan begär. Al-Qurtubi återger att al-Shafii själv vacklade när det gällde ett litet barn, en gammal kvinna eller en nära släkting, och att han undantog hår, tand och nagel eftersom de skiljer sig från huden.[^15] Ibn Qudama räknar upp motståndarna vid namn och noterar att Ahmad ibn Hanbal erinrade sig hur medineserna och kufaborna alltid hade räknat en kyss som beröring "ända till slutet, då Abu Hanifa kom bland dem".[^16] Al-Nawawi tillägger att frågan om den *berörda* personens tvagning är omstridd även inom shafiitisk rätt, och att motargumentet hämtas ur en hadith om Muhammed själv: Aisha berättar att hennes hand i mörkret föll på hans fot medan han bad, och han avbröt inte bönen.[^17]
+```table
+source: Ibn Rushd (d. 1198), Bidayat al-mujtahid 1:40–45; Ibn Qudama (d. 1223), al-Mughni 1:131–141
+caption: Bryter det wudu?
+columns: Händelse | Hanafiter | Malikiter | Shafiiter | Hanbaliter
+data:
+  Blod som rinner ur ett sår: ja | nej | nej | ja, om det är mycket
+  Kräkning: ja, om det är mycket | nej | nej | ja, om det är mycket
+  Man och kvinna rör vid varandra: nej | bara med begär | ja, hud mot hud | bara med begär
+  Att röra vid könsorganet: nej | omtvistat | ja | ja
+  Att äta kamelkött: nej | nej | nej | ja
+```
 
-Fötterna, den tredje frågan, hänger på ett enda vokaltecken. I 5:6 kan ordet *arjul* läsas i ackusativ, *arjulakum*, vilket kopplar fötterna till tvättningen, eller i genitiv, *arjulikum*, vilket kopplar dem till strykningen över huvudet. De två läsningarna hör hemma i de kanoniska recitationerna.[^18] Rättsskolorna är ändå eniga: fötterna tvättas. Ibn Abi al-Izz argumenterar i sin kommentar till al-Tahawis trosbekännelse för den läsningen med ett räkneargument: de som fört vidare tvagningen från Muhammed i ord och handling, och som lärde sig den av honom eftersom riten inte var känd i den förislamiska tiden, är fler än de som fört vidare versens ordalydelse.[^19] Det är den traderade handlingen som avgör hur versen ska förstås.
+Frågan om beröring hänger på några ord längre fram i samma vers, "haft beröring med kvinnor". Al-Shafii tog dem bokstavligt. Abu Hanifa menade att det är en omskrivning för samlag. Enligt Malik och Ahmad ibn Hanbal räknas beröringen bara om den sker med lust. En shafiit gör därför ny wudu när han har tagit sin fru i handen, men en hanafit gör det inte.
 
-Den fjärde gäller strykning över fotbeklädnad, *mash*. Att stryka över läderstövlar i stället för att tvätta fötterna är alla eniga om. Om strumpor är de det inte. Ibn Rushd ställer upp partierna: Malik, al-Shafii och Abu Hanifa förbjuder, medan Abu Yusuf, Muhammad al-Shaybani och Sufyan al-Thawri tillåter, och orsaken till oenigheten är dels hur de bedömde traderingarna om att Muhammed strök över strumpor och sandaler, dels om stöveln alls kan tjäna som grund för analogi.[^20] Ibn Qayyim al-Jawziyya sammanfattar praxis i en regel: Muhammed rättade sig efter det tillstånd fötterna befann sig i, och strök när de satt i stöveln och tvättade när de var bara.[^21]
+Att ta i en människa av annan tro påverkar inte tvagningen. Koranen kallar dem som dyrkar annat vid sidan av Gud orena, men al-Nawawi förklarar att det gäller tron och inte kroppen. Allas svett, saliv och tårar är rena, skriver han.[^12] Muhammed och hans följeslagare gjorde wudu med vatten ur en icke-muslimsk kvinnas lädersäckar.[^13]
 
-De två följande frågorna gäller vattnet. Hanafiterna underkänner redan använt vatten, *ma mustamal*, för ny rening, medan malikiter och shafiiter godtar det.[^22] I al-Umm drar al-Shafii en gräns: färgämne som sätter sig i huden hindrar inte vattnet och kräver ingen ny tvagning, men finns det harts eller något tjockt som lägger sig som ett skikt gäller tvagningen av den kroppsdelen inte förrän det avlägsnats.[^23] Dagens svar om nagellack, gelnaglar och sårförband bygger på den regeln.
+## Nagellack, strumpor och förband
 
-Den sjunde frågan gäller sjukdom och skada, och där tillämpas samma resonemang om skikt. När en kroppsdel är förbunden (*jabira* i handböckernas språk, ursprungligen skenan kring ett brutet ben) tvättas det som går att tvätta, och över förbandet stryks med väta i stället. Ibn Qudama redovisar oenigheten om hur långt strykningen får sträcka sig utanför själva skadan och om den förutsätter att det anlagts i renhetstillstånd, men ordningen som sådan är skolorna eniga om: förbandet tas inte av, och tvagningen faller inte bort.[^24] Räcker inte heller det, eller skadar vattnet såret, träder tayammum in, som för den sängliggande kan utföras mot en ren yta. Regeln tänjs inte här, eftersom den sjuke är den förste som nämns i 5:6 bland dem som får bruka jord i stället för vatten. I svensk vård är det de här reglerna som oftast ställs på prov, i mötet med gips, stomi, kateter, sårförband och infarter.
+Vattnet ska nå huden. Redan al-Shafii, som dog år 820, skilde mellan färg som sitter i huden och harts eller något annat tjockt som lägger sig ovanpå. Färgen gör ingenting, men hartset måste bort innan tvagningen gäller.[^14] Av samma skäl går henna bra, medan [nagellack och lösnaglar](/svar/far-man-be-med-nagellack/) ska av.
 
-## Tvagningens historia från 600-talet till moderna vattenledningar
+För den som har läderstövlar på sig finns en lättnad som alla fyra skolorna godtar. Har man gjort wudu innan man tog på dem behöver man inte ta av dem nästa gång, utan det räcker att stryka med våt hand över ovansidan. Det gäller i ett dygn hemma och tre dygn på resa, räknat från det att man första gången behöver göra wudu på nytt. Sedan tvättar man fötterna igen. Malik satte ingen gräns.[^15]
 
-Rituell tvättning före gudstjänst var känd i det senantika Främre Orienten långt före Muhammeds tid, hos judar och hos flera kristna riktningar. Ibn Abi al-Izz påpekar ändå i förbigående att wudu i den form Muhammed lärde ut inte var en känd handling i den förislamiska tiden, och att kunskapen om den kom uteslutande från honom.[^19]
+Strumpor är svårare. Malik godtog dem inte. Det gjorde inte Abu Hanifa heller, men han ska ha ändrat sig, och hanafiterna följer i dag hans två främsta elever. De godtog strumpor som är så tjocka att de står av sig själva och inte släpper igenom ljus.[^16] Hanbaliterna och de flesta shafiiter ställer ungefär samma krav, att man ska kunna gå i strumporna och att foten inte får synas.[^17] Några nutida lärda går längre och godtar också tunna strumpor.[^18]
 
-Att reglerna sedan tog tid att stelna framgår av materialet självt. Marion Holmes Katz har visat hur renhetsrätten växte fram genom tvist under de första århundradena, i samspel mellan rättsteori, politisk makt och folklig praxis.[^25] Ze'ev Maghen har på motsvarande sätt använt striden om beröringsversen som ingång till hur tidiga jurister tänkte om kropp och begär.[^26] Spåren finns kvar i handböckerna: när al-Nawawi konstaterar att bara tre moment i ghusl är obligatoriska medan resten är sunna, refererar han till en diskussion som en gång varit öppen.[^27]
+Ett förband eller gips får sitta kvar. Man tvättar det som går att tvätta och stryker med våt hand över förbandet, hur länge det än behövs.[^19] Regeln förknippas med en man som hade fått ett sår i huvudet av en sten. En natt fick han utlösning i sömnen och behövde tvätta hela kroppen. Hans reskamrater ansåg inte att han kunde slippa, eftersom det fanns vatten. Han badade och dog. "De dödade honom", sade Muhammed när han fick höra det. "Varför frågade de inte, när de inte visste?" Det hade räckt, sade han, att göra tayammum, binda om såret, stryka över förbandet och tvätta resten.[^20]
 
-Praxis satte samtidigt sina egna avtryck i staden. Moskéerna fick gårdsfontäner och tvagningsbänkar, gatorna fick *sabil*-brunnar, och det offentliga badet blev en institution som behandlades rättsligt i handböckerna. Hos al-Qurtubi finns en detalj från 1100-talets Kairouan, hämtad från Ibn al-Arabi: de lärda där hade stenar liggande i jord i sina tvagningsrum, torkade sig med dem och sköljde därefter med vatten.[^28] Samme Ibn al-Arabi avfärdar bestämt uppfattningen att fredagens ghusl skulle vara obligatorisk, med hänvisning till traderingen att den som utför wudu på fredagen har gjort gott och väl medan ghusl är förnämligare.[^29]
+Den som har stomi eller ofrivilligt läcker urin gör ny wudu när bönetiden har börjat och ber sedan, också om det läcker under tiden.[^21]
+
+## Ghusl, den stora tvagningen
+
+Ghusl behövs efter samlag, även utan utlösning, och efter en utlösning, även om den kom i sömnen.[^22] Kvinnor gör ghusl när mensen är slut och när blödningen efter en förlossning har upphört. Innan man har gjort ghusl får man inte be, inte hålla i Koranen och enligt de flesta lärda inte heller läsa ur den.[^23] Före fredagsbönen är ghusl rekommenderad.[^24] Den som blir muslim brukar också göra ghusl. Malikiter och hanbaliter kräver det, shafiiterna rekommenderar det och Abu Hanifa krävde det inte.[^25] När en muslim har dött [tvättas kroppen](/fordjupning/muslimsk-begravning/) av andra.
+
+Muhammeds hustru Aisha berättade hur han gjorde. Han började med händerna och gjorde sedan wudu som inför en bön. Med våta fingrar gned han håret ända in till rötterna. Han hällde tre handfullar vatten över huvudet och lät till sist vattnet rinna över hela kroppen.[^26] Det nödvändiga är att man har avsikten och att vattnet når överallt. En dusch duger alltså. Hanafiter och hanbaliter kräver att man också sköljer munnen och näsan, och malikiter att man gnider med handen där den når.[^27] Efteråt kan man be direkt, utan att göra wudu.[^28]
+
+Umm Salama, en annan av hans hustrur, flätade sitt hår hårt och undrade om hon måste lösa upp flätan varje gång. "Nej, det räcker att du häller tre handfullar vatten över huvudet", svarade han.[^29] När Aisha fick höra att Abdullah ibn Amr sade åt kvinnor att lösa upp håret undrade hon varför han inte bad dem raka av sig det också.[^30] Efter mensen bör man enligt de flesta lärda lösa upp flätorna, men man måste inte.[^31]
+
+Så länge mensen varar ber kvinnan inte och fastar inte, och hon och hennes man avstår från samlag. Fastan tar hon igen, men inte bönerna. En kvinna som hette Muʿadha frågade Aisha varför. "Är du en haruriyya?" undrade Aisha, och syftade på en sekt som krävde att också bönerna skulle tas igen. "Nej, jag bara frågar." Då svarade Aisha att det var så Muhammed hade sagt åt dem att göra.[^32] Egna böner till Gud kan en kvinna be också när hon har mens.
+
+## Tayammum, när det inte finns vatten
+
+Tayammum går fort. Man slår handflatorna mot ren jord, blåser bort det lösa och stryker över ansiktet och händerna. Det är till för den som inte har vatten och för den som skulle bli sjuk eller sämre av att använda det.
+
+Tillåtelsen kom under en resa, när Aisha hade tappat ett halsband. Muhammed stannade för att leta efter det, och alla andra fick stanna med honom, på en plats utan vatten. Folk gick till hennes far Abu Bakr och beklagade sig. Han kom och förebrådde henne, men hon satt stilla, för Muhammed låg och sov med huvudet i hennes knä. På morgonen fanns det ännu inget vatten, och då uppenbarades versen om vad man gör i stället. Halsbandet låg under hennes kamel.[^33]
+
+> Den som är sjuk eller befinner sig på resa eller som just har förrättat sina behov eller haft beröring med kvinnor och inte kan finna vatten, skall ta ren jord och stryka över ansikte och händer. Gud vill inte lägga på er tunga bördor, men [Han] vill rena er och fullkomna Sin nåd mot er - kanske känner ni tacksamhet.[^34]
+
+Ammar ibn Yasir hade behövt ghusl på en resa och inte hittat vatten. Då rullade han sig i dammet som ett djur och bad. När han berättade det slog Muhammed händerna mot marken, blåste på dem och strök över ansiktet och händerna. Det hade räckt så.[^35] Tayammum går till på samma sätt vare sig det ersätter wudu eller ghusl.
+
+Hanbaliter gör som Ammar fick lära sig, ett slag mot marken och strykning till handlederna. Hanafiter och shafiiter gör två slag, ett för ansiktet och ett för armarna, och stryker ända upp till armbågarna. Hos malikiterna finns båda sätten. Shafiiter och hanbaliter kräver jord som dammar, medan malikiter också använder sand och grus och hanafiter också sten.[^36]
+
+Också kylan kan vara skäl nog. Under ett fälttåg vaknade Amr ibn al-As en iskall natt efter en utlösning och var skyldig att tvätta hela kroppen. Han var rädd att det skulle kosta honom livet, gjorde tayammum i stället och ledde bönen på morgonen. Muhammed frågade sedan varför, och Amr påminde om versen som förbjuder människan att ta sitt eget liv. Muhammed skrattade och sade inget mer.[^37]
+
+Så fort det finns vatten gäller inte tayammum längre. Den bön som man redan har bett gäller i regel ändå. För nästa bön gör malikiter och shafiiter en ny tayammum, medan hanafiterna låter den gälla tills något bryter den.[^38]
+
+## Hur mycket vatten behövs?
+
+Muhammed använde en *mudd* vatten till wudu och fyra eller fem till ghusl.[^39] En mudd är ett gammalt rymdmått på mellan en halv och en liter, och så mycket rinner ur en kran på några sekunder. När han hade visat hur man gör, tre gånger på varje ställe, sade han att den som gör mer än så har handlat fel.[^40]
+
+Ändå finns det människor som inte kan sluta. Ibn al-Jawzi skrev på 1100-talet om dem som tvättar sig så länge att de missar bönen. Om den som har läst orden i bönen rätt men inte kan tro att han har gjort det skrev han att det inte finns skäl att göra om något: "Det är en sjukdom."[^41] Den som inte kan sluta tvätta sig kan ha tvångssyndrom, som det finns behandling för.[^42]
+
+## Fontänen på moskégården
+
+I äldre moskéer tvättar man sig ofta på gården, vid en fontän med kranar runt om. Nyare moskéer har tvagningsrum inomhus, med låga kranar och en bänk att sitta på medan man tvättar fötterna.
 
 ![En åttkantig fontän med stenbassäng under ett trätak på pelare, på en stenlagd moskégård med valvbågar; gula höstlöv hänger in i bilden.](../../apps/web/src/assets/images/inline/tvagningsfontan-gazi-husrev-beg-sarajevo-2011.webp "Tvagningsfontänen på gården till Gazi Husrev-begs moské i Sarajevo, november 2011.")
 
-Den moderna vändningen kom med rinnande vatten. Tayammum, som i ökenmiljö varit vardag, blev för de flesta muslimer en undantagsregel för sjukdom och resa. Under 1900-talets senare hälft gjorde arbetskraftsinvandring och flykt tvagningen till en fråga om europeiska personalutrymmen, skolscheman och byggnormer, och därmed till ett ämne för domstolar och myndigheter i länder där ingen tidigare hade behövt tänka på var i en byggnad man tvättar fötterna.
+Hur självklart det var för en muslim att tvätta sig märks hos Ahmad ibn Fadlan, som kom till Volga år 922 som sändebud från Bagdad. Där mötte han ett folk som han kallar *rus*, möjligen från Skandinavien. Så fullkomliga kroppar hade han aldrig sett, skrev han, men deras vanor förfärade honom. De tvättade sig inte efter toalettbesöket, badade inte efter samlag och sköljde inte händerna efter maten.[^43]
 
-## Tvagning i Sverige: arbetsplatser, vård och moskéer
+## Wudu på jobbet i Sverige
 
-Hur många i Sverige som faktiskt utför tvagning dagligen vet ingen. Två slags siffror cirkulerar och mäter olika saker. Myndigheten för ungdoms- och civilsamhällesfrågor redovisar antalet betjänade i statsbidragsberättigade trossamfund, med revisorsintygade uppgifter: för 2024 sammanlagt 203 663 personer i de islamiska samfunden inom Islamiska samarbetsrådet, fördelade på bland andra Förenade islamiska föreningar i Sverige 61 350, Sveriges muslimska förbund 50 479 och Bosniakiska islamiska samfundet 19 440.[^30] Pew Research Centers ofta citerade uppskattning på omkring 810 000, eller 8,1 procent av befolkningen i beräkningen från 2017, mäter i stället muslimsk bakgrund.[^31]
-
-```chart
-type: bars
-unit: personer
-caption: Två mått som ofta ställs mot varandra, men som räknar olika saker.
-source: MUCF, Trossamfund – antal betjänade, officiell statistik 2024; Pew Research Center, beräkning 2017
-note: Det lägre talet är betjänade i de statsbidragsberättigade islamiska samfunden – medlemmar eller regelbundna deltagare, revisorsintygat. Det högre är en uppskattning av hur många som har muslimsk bakgrund, räknad på härkomst. Avståndet mellan dem är avståndet mellan organiserad praktik och härkomst, inte en osäkerhet i mätningen.
-emphasis: Betjänade i islamiska samfund, 2024
-data:
-  Muslimsk bakgrund enligt Pew, 2016: 810000
-  Betjänade i islamiska samfund, 2024: 203663
-```
-
-Den enda svenska domen som direkt träffar frågan kom från Förvaltningsrätten i Malmö. Bromölla kommun hade 2019 antagit en riktlinje om att bön under betald arbetstid inte var tillåten. Rätten upphävde beslutet den 11 september 2020 i mål 7680-19. Rådmannen Henrik Hedberg konstaterade att religionsfriheten i princip inte ger en anställd rätt att avstå från sina arbetsuppgifter. Riktlinjen föll i stället eftersom den var utformad som ett generellt förbud utan utrymme för individuell prövning och därmed stred mot regeringsformen och Europakonventionen.[^32] Eftersom wudu i praktiken föregår varje bön gäller avgörandet också tvagningen.
-
-Arbetsdomstolen prövade två år tidigare en angränsande fråga. I AD 2018 nr 51, meddelad den 15 augusti 2018, hade en arbetsgivare avbrutit rekryteringen av en kvinna sedan hon av religiösa skäl avstått från att ta en manlig företrädare i hand. Domstolen fann att hon utsatts för indirekt diskriminering och tillerkände henne diskrimineringsersättning. Beloppet bestämdes samtidigt återhållsamt: det var ovisst om hon över huvud taget hade fått anställningen, och arbetsgivarens syfte hade varit att behandla kvinnor och män lika snarare än att missgynna henne.[^33] Kopplingen till detta ämne görs sällan i svensk debatt: den norm som ligger under handskakningsvägran är samma fiqh-regel som hos shafiiter gör hudkontakt med motsatt kön till något som bryter wudu.
-
-Praktiskt avgörs saken oftare av byggregler än av rättighetsprövningar. Arbetsmiljöverkets föreskrifter om arbetsplatsens utformning, AFS 2020:1, som trädde i kraft den 1 januari 2021, reglerar personalutrymmen och antalet tvättställ och duschar. Där ett handfat finns är wudu i regel möjligt utan att något behöver byggas om. I vården möts två renhetssystem i samma handfat. Socialstyrelsens föreskrifter om basal hygien, SOSFS 2015:10, kräver att arbetsdräktens ärmar slutar ovanför armbågen och att underarmarna hålls fria från armbandsur, smycken och förband.[^34] Regeln gör wudu enklare, eftersom armarna redan är blottade upp till armbågen, och utesluter samtidigt långärmad klädsel av blygsamhetsskäl. Kravet har veterligen aldrig prövats rättsligt eller behandlats särskilt av Socialstyrelsen i förhållande till religiös klädsel.
-
-Det nationella kunskapsstödet hjälper personalen bara till hälften. Vårdhandbokens avsnitt om religion och hälsa, godkänt 2022 och författat av professor Katarina Hjelm, nämner beröringsregeln med orden "I till exempel Islam får kvinnor inte beröras av män som inte tillhör familjen", och behandlar därtill ramadan och önskemål om vårdare av samma kön.[^35] Den tvagning som regeln hänger ihop med tas däremot inte upp, och inte heller bönen eller omhändertagandet av avlidna. Klädseln är sällan det som väcker frågor på en vårdavdelning. Oftast gäller frågan hur wudu ska gå till med gips, kateter eller sårförband, och svaret finns i reglerna om jabira och tayammum ovan.
-
-Vid livets slut möts systemen igen. Ghusl al-mayyit, [tvagningen av den avlidne](/fordjupning/muslimsk-begravning/), utförs på bårhus eller i moskéns tvagningsrum, medan begravningslagen i 5 kap. 10 § ger en frist på en månad för gravsättning eller kremering, en tid som ligger långt från normen att begrava utan dröjsmål. Inom Kriminalvården, där tillgången till vatten och avskildhet är mest begränsad, sköts frågan av den andliga vården, som bedrivs i samverkan med trossamfunden och där imamer verkar vid sidan av präster, pastorer och diakoner. I moskébyggen är tvagningsrummet en självklar post i handlingarna jämte bönesal, skorum och toaletter, medan tvagningen i de många församlingslokaler som inryms i byggnader avsedda för något helt annat får ordnas med de ytor som råkar finnas.
-
-## Tvagning i nordisk idéhistoria: Ibn Fadlan vid Volga och Wallin i öknen
-
-Kopplingen mellan denna rättsregel och Norden är äldre än de svenska moskéerna och finns belagd i skrift. Muslimsk kontakt med Norden kan spåras till 700-talet, men den äldsta bevarade text där nordbor beskrivs utifrån själva renhetsnormen är en arabisk resenärs berättelse.[^36] Ahmad ibn Fadlan, som 921 och 922 följde en beskickning från Bagdad till volgabulgarerna, mötte vid Volga ett folk han kallar *rus* och beskrev deras morgontvättning i vändningar som avslöjar vilken norm han mätte med. Ett enda kärl vatten bärs runt i huset och används av alla i tur och ordning:[^37]
-
-> Var morgon måste en tjänsteflicka komma med en stor skål vatten och räcka den till sin herre. I den tvättar han ansikte, händer och hår, kammar håret ned i skålen, snyter sig och spottar i den, och lämnar ingen orenhet ogjord i det vattnet. När han är färdig bär flickan skålen till mannen bredvid, som gör som den förre, och hon flyttar den från den ene till den andre tills den gått laget runt i huset.
-> — Ahmad ibn Fadlan, *Risala*
-
-Passagen är en polemisk resenärsskildring, inte etnografi, och identifieringen av rus med skandinaver är omdiskuterad bland forskare. I den mäts nordbon med tahara-normen, och inte omvänt.
-
-Nio sekler senare går blicken åt andra hållet, i en text skriven på svenska. Georg August Wallin, född 1811 i Sund på Åland och alltså finländare med svenska som skriftspråk, reste under 1840-talet sex år i arabvärlden, bad som muslim och besökte Mecka och Medina 1845. I berättelsen om resan från Kairo ut i öknen, utgiven postumt 1853, noterar han att beduinen sällan finner vatten nog att tvätta sig, att månader eller ett helt år kan förflyta mellan två tvagningar och att beduinen då ersätter vattnet med elden och sanden.[^38] Wallin beskriver där, utan att använda termen, den handling rättsläran kallar tayammum. Han lägger också märke till att hans följeslagare under hela resan inte en enda gång förrättade sin bön, och beskriver dem som okunniga om läran och dess ceremonier. Texten präglas av 1800-talets nedlåtande blick och ska läsas som en observation av avståndet mellan norm och praktik, aldrig som en skildring av islamisk praxis.
-
-Någon nordisk tvättsed som skulle motsvara den islamiska rättsregeln finns inte. De äldre kontakter som Simon Sorgenfrei spårar tillbaka till 700-talet har inte lämnat efter sig några texter av det här slaget.
-
-## Vanliga invändningar mot rituell tvagning
-
-Fem invändningar återkommer.
-
-Den första är arbetsmarknadsinvändningen, formulerad bland annat på Göteborgs-Postens ledarsida: arbetsplatser ska inte behöva anpassa lokaler och scheman efter religiösa krav, och om en bön förutsätter tvagning, förflyttning och avskildhet är den ingen paus längre; den är frånvaro. Invändningen pekar på en verklig avvägning, och den svenska rättsutvecklingen ger den delvis rätt. Bromöllaavgörandet slog fast att en anställd inte kan vägra utföra normala arbetsuppgifter. Det som föll var det generella förbudet, alltså att det enskilda fallet aldrig prövades. I Sverige har invändningen hittills stannat på ledarsidorna: varken Arbetsmiljöverket, något fackförbund eller någon namngiven arbetsgivare har tagit ställning till tvagningsutrymmen som en egen fråga under AFS 2020:1. Vad avvägningen kostar i praktiken beror på verksamheten, och wudu tar för de flesta någon minut vid ett befintligt handfat.
-
-Den andra gäller kvinnor. Menstruationen räknas som stor rituell orenhet, och under den tiden får kvinnan varken be eller vandra kring Kaba. Ibn Rushd nämner fyra ting som hindras, al-Qurtubi elva, och enligt Aishas hadith befalldes kvinnorna ta igen fastan men inte bönen.[^39] Just menstruationsreglerna hör enligt Marion Holmes Katz till de mest omtvistade i det tidiga materialet.[^25] Svaret är att hadath är ett tillfälligt tillstånd, ingen egenskap hos personen, och att befrielsen från att ta igen bönerna är en lättnad, inte en utestängning. Fastan tas igen eftersom det rör sig om några dagar om året, medan bönerna efterskänks eftersom det annars kunde bli femtio böner att ta igen. Ordningen går tillbaka på profetens egen anvisning och inte på juristernas bedömning, och därför är den densamma i alla skolor. Att den ändå upplevs som ett utanförskap är en verklig erfarenhet, och den möts bäst med påminnelsen om att dhikr, duʿāʾ och läsning ur minnet står öppna hela tiden.
-
-Den tredje invändningen hämtas ur 9:28, där de som sätter medhjälpare vid Guds sida kallas orena.[^40] Kritiker läser versen så att icke-muslimer skulle vara fysiskt orena, och även Bernströms hakparentes, "på grund av sin avgudadyrkan", är ett tolkningsval. De klassiska rättsskolorna uppfattar *najas* här som en kultisk och andlig kvalitet knuten till versens sammanhang, tillträdet till den heliga moskén, och inte som en fysisk orenhet hos personer. Bokfolkets mat är enligt 5:5 uttryckligen tillåten, och profeten tog emot gäster, åt av deras föda och lånade av dem – vilket vore obegripligt om beröring gjorde en muslim oren.[^41] Invändningen träffar alltså inte den läsning som rättsskolorna faktiskt företräder.
-
-Den fjärde invändningen gäller psykisk hälsa: ett system med exakta villkor för giltighet skapar tvångsmässig noggrannhet. Det är den som tvättar om underarmen en fjärde gång därför att den tredje kändes fel. Ibn al-Jawzi beskrev fenomenet redan på 1100-talet i Talbis Iblis, där han ägnar waswas vid rening ett eget avsnitt.[^42] I modern klinisk litteratur betecknas samma sak som en religiöst inriktad form av tvångssyndrom, där just upprepad partiell tvagning hör till de vanligaste yttringarna. Underlaget är ännu tunt och bygger på små patientgrupper, men riktningen är tydlig nog för att tas på allvar. Rättsläran har egna motmedel: al-Nawawi räknar tre obligatoriska moment i ghusl och kallar resten sunna, och Jubayr ibn Mutims tradering om tre handfullar vatten fungerar som en gräns uppåt.
-
-Den femte invändningen är den vanligaste i svensk offentlighet: att tvagningen slösar vatten, och att fötter tvättas i handfat avsedda för händer. Någon svensk mätning av vattenåtgången vid wudu finns inte, så påståendet kan varken beläggas eller vederläggas empiriskt. Normen går dock att belägga: Jubayr ibn Mutims tre handfullar, och de klassiska handböckerna, som räknar överdrivet vattenbruk som ett fel och inte som en fromhet. Handfatsfrågan är däremot befogad och rör utrustning; den löses med låga tvagningsbänkar, som byggs i varje ny moské och numera även i vissa svenska verksamhetslokaler.
+På jobbet och i skolan får det mesta skötas vid ett vanligt handfat. Vill man slippa lyfta upp foten i det kan man göra wudu hemma på morgonen och sedan stryka över tjocka strumpor. Någon lag som ger rätt till tid för tvagning och bön finns inte. Bromölla kommun förbjöd 2019 sina anställda att be på betald arbetstid, men Förvaltningsrätten i Malmö upphävde beslutet året därpå. Kommunen fick enligt rätten inte förbjuda all bön utan att se till det enskilda fallet. Det stred mot religionsfriheten. Rätten konstaterade också att en anställd i princip inte kan hänvisa till sin tro för att slippa sina vanliga arbetsuppgifter.[^44]
 
 ---
 
-[^1]: Ibn Qudama al-Maqdisi, *al-Mughni*, kitab al-tahara, avsnittet om tayammum.
-[^2]: Ibn Rushd, *Bidayat al-mujtahid wa-nihayat al-muqtasid*, inledningen till kitab al-tahara. Egen översättning från arabiskan.
-[^3]: Koranen, al-Maida 5:6.
-[^4]: Koranen, al-Nisa 4:43.
-[^5]: Koranen, al-Baqara 2:222.
-[^6]: Koranen, al-Tawba 9:108.
-[^7]: Koranen, al-Waqia 56:79.
-[^8]: Koranen, al-Muddaththir 74:4.
-[^9]: Koranen, al-Anfal 8:11.
-[^10]: Sahih Muslim 223.
-[^11]: Sahih Muslim 224; Sahih al-Bukhari 135.
-[^12]: Traderingarna från Aisha och Maymuna bint al-Harith återges av både al-Bukhari och Muslim; här efter Ibn Qudama, *al-Mughni*, avsnittet om ghusl från janaba.
-[^13]: Traderingen från Jubayr ibn Mutim, återgiven av al-Bukhari och Muslim; här efter al-Nawawi, *al-Majmu sharh al-Muhadhdhab*, bab sifat al-ghusl.
-[^14]: al-Marghinani, *al-Hidaya fi sharh Bidayat al-mubtadi*, kitab al-tahara. Egen översättning.
-[^15]: al-Qurtubi, *al-Jami li-ahkam al-Quran*, kommentaren till 4:43. Egen översättning.
-[^16]: Ibn Qudama, *al-Mughni*, avsnittet om vad som bryter wudu. Egen översättning.
-[^17]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab*, avsnittet om beröring.
-[^18]: De två läsningarna av *arjul* redovisas i den klassiska recitationslitteraturen; se Ibn al-Jazari, *al-Nashr fi al-qiraat al-ashr*, samt al-Tabari, *Jami al-bayan*, kommentaren till 5:6.
-[^19]: Ibn Abi al-Izz al-Hanafi, *Sharh al-Aqida al-Tahawiyya*. Egen översättning.
-[^20]: Ibn Rushd, *Bidayat al-mujtahid*, kapitlet om mash. Egen översättning.
-[^21]: Ibn Qayyim al-Jawziyya, *Zad al-maad fi hady khayr al-ibad*, avsnittet om mash över khuffayn. Egen översättning.
-[^22]: al-Marghinani, *al-Hidaya*, avsnittet om al-ma al-mustamal.
-[^23]: al-Shafii, *al-Umm*, kitab al-tahara. Egen översättning.
-[^24]: Ibn Qudama, *al-Mughni*, avsnittet om al-mash ala al-jabira; jämför al-Nawawi, *al-Majmu sharh al-Muhadhdhab*, samma ämne.
-[^25]: Marion Holmes Katz, *Body of Text: The Emergence of the Sunni Law of Ritual Purity*, SUNY Press, 2002.
-[^26]: Ze'ev Maghen, *Virtues of the Flesh: Passion and Purity in Early Islamic Jurisprudence*, Brill, 2005.
-[^27]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab*, bab sifat al-ghusl.
-[^28]: al-Qurtubi, *al-Jami li-ahkam al-Quran*, avsnittet om istinja, som citerar Ibn al-Arabi.
-[^29]: Samma verk, kommentaren till 62:9.
-[^30]: MUCF, officiell statistik "Trossamfund – antal betjänade", uppgifter för 2024.
-[^31]: Pew Research Center, "Europe's Growing Muslim Population", 2017.
-[^32]: Förvaltningsrätten i Malmö, mål 7680-19, dom meddelad 2020-09-11.
-[^33]: AD 2018 nr 51, meddelad 2018-08-15, Diskrimineringsombudsmannen mot Almega Tjänsteföretagen och Semantix Tolkjouren AB.
-[^34]: SOSFS 2015:10 om basal hygien i vård och omsorg, konsoliderad version.
-[^35]: Vårdhandboken, "Religion och hälsa", godkänd 2022-08-24, författare Katarina Hjelm.
-[^36]: Simon Sorgenfrei, *Islam i Sverige – de första 1300 åren*, Myndigheten för stöd till trossamfund, 2018.
-[^37]: Ahmad ibn Fadlan, *Risala*, berättelsen om rus vid Volga 921–922.
-[^38]: Georg August Wallin, *Första resa från Cairo till Arabiska öknen i april 1845*, utgiven postumt 1853.
-[^39]: Ibn Rushd, *Bidayat al-mujtahid*, kapitlet om hayd; al-Qurtubi, *al-Jami li-ahkam al-Quran*, kommentaren till 2:222.
-[^40]: Koranen, al-Tawba 9:28.
-[^41]: Koranen, al-Maida 5:5 om bokfolkets mat; om profetens umgänge med judar och kristna se al-Bukhari, *Sahih*, kitab al-buyu (pantsättningen av rustningen hos en judisk man) och kitab al-atima.
-[^42]: Ibn al-Jawzi, *Talbis Iblis*, avsnittet om waswas vid rening och tvagning.
+[^1]: Ibn Rushd, *Bidayat al-mujtahid* 1:83 och 1:89.
+[^2]: Sahih Muslim nr 277.
+[^3]: Ibn Rushd, *Bidayat al-mujtahid* 1:47–49; Ibn Qudama, *al-Mughni*, kitab al-tahara. Kravet bygger på Koranen, al-Waqia 56:79.
+[^4]: Sahih al-Bukhari nr 159.
+[^5]: Sahih al-Bukhari nr 157.
+[^6]: Sahih Muslim nr 234.
+[^7]: Koranen, al-Maida 5:6. Versen är förkortad vid meningsgräns.
+[^8]: Ibn Rushd, *Bidayat al-mujtahid* 1:21–22.
+[^9]: Sahih al-Bukhari nr 60 och 96, från Abdullah ibn Amr.
+[^10]: Sunan Abi Dawud nr 200. Om sömnen: Ibn Rushd, *Bidayat al-mujtahid* 1:42–43.
+[^11]: Sahih al-Bukhari nr 137.
+[^12]: al-Nawawi, *al-Minhaj sharh Sahih Muslim* 4:66, om Koranen, al-Tawba 9:28.
+[^13]: Ibn Qudama, *al-Mughni* 1:62. Händelsen finns i Sahih al-Bukhari nr 344.
+[^14]: al-Shafii, *al-Umm* 1:44.
+[^15]: Ibn Rushd, *Bidayat al-mujtahid* 1:26–27; Ibn Qudama, *al-Mughni* 1:209.
+[^16]: al-Marghinani, *al-Hidaya* 1:32.
+[^17]: Ibn Qudama, *al-Mughni* 1:215; al-Nawawi, *al-Majmu* 1:564.
+[^18]: IslamQA, svar nr 228222, och Islamweb, fatwa nr 201088, där båda ståndpunkterna redovisas.
+[^19]: Ibn Qudama, *al-Mughni* 1:204; al-Marghinani, *al-Hidaya* 1:32.
+[^20]: Sunan Abi Dawud nr 336, från Jabir, och nr 337, från Ibn Abbas.
+[^21]: al-Marghinani, *al-Hidaya* 1:34. Enligt Malik bryts wudu inte av det som läcker på grund av sjukdom; Ibn Rushd, *Bidayat al-mujtahid* 1:40–41.
+[^22]: Ibn Rushd, *Bidayat al-mujtahid* 1:53–54.
+[^23]: Ibn Rushd, *Bidayat al-mujtahid* 1:55. Efter samlag och utlösning gäller detsamma som under mensen, men då får man fasta.
+[^24]: Sunan Abi Dawud nr 354.
+[^25]: Ibn Qudama, *al-Mughni* 1:152.
+[^26]: Sahih al-Bukhari nr 248.
+[^27]: Ibn Rushd, *Bidayat al-mujtahid* 1:50–52; Ibn Qudama, *al-Mughni* 1:88 och 1:161.
+[^28]: Sunan al-Tirmidhi nr 107, från Aisha.
+[^29]: Sahih Muslim nr 330.
+[^30]: Sahih Muslim nr 331.
+[^31]: Ibn Qudama, *al-Mughni* 1:165–167. Ahmad ibn Hanbal ansåg att flätorna måste lösas upp.
+[^32]: Sahih Muslim nr 335; Ibn Rushd, *Bidayat al-mujtahid* 1:62.
+[^33]: Sahih al-Bukhari nr 334.
+[^34]: Koranen, al-Maida 5:6. Versen är förkortad vid meningsgräns.
+[^35]: Sahih al-Bukhari nr 338 och 347.
+[^36]: Ibn Rushd, *Bidayat al-mujtahid* 1:74–77; Ibn Qudama, *al-Mughni* 1:179.
+[^37]: Sunan Abi Dawud nr 334. Versen är Koranen, al-Nisa 4:29; på arabiska kan den läsas "dräp inte er själva" eller "dräp inte varandra".
+[^38]: Sunan Abi Dawud nr 338; Ibn Rushd, *Bidayat al-mujtahid* 1:79. Hanbaliterna låter samma tayammum räcka för alla böner under en bönetid; Ibn Qudama, *al-Mughni* 1:194.
+[^39]: Sahih al-Bukhari nr 201; Ibn Qudama, *al-Mughni* 1:163.
+[^40]: Sunan Abi Dawud nr 135.
+[^41]: Ibn al-Jawzi, *Talbis Iblis* s. 122 och 124.
+[^42]: 1177, "OCD – tvångssyndrom".
+[^43]: Ibn Fadlan, *Risala* s. 101–103.
+[^44]: Förvaltningsrätten i Malmö, mål 7680-19, dom den 11 september 2020.

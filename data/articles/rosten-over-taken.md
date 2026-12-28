@@ -1,129 +1,86 @@
 ---
 title: "Rösten över taken"
 publishedAt: "2026-02-20T12:00:00.000Z"
-wordCount: 1802
+updatedAt: "2026-12-24T12:00:00.000Z"
+wordCount: 1235
 qualityScore: 8.7
-description: "I en riksdagsmotion från 2024 formulerar Hans Eklind en ovanlig åtskillnad: kyrkklockor är en »oartikulerad ljudsignal«, medan böneutropet innehåller »artikulerade ord med ett religiöst budskap«. Två religiösa ljud i det offentliga rummet ska alltså behandlas olika – för att det ena bär ord."
-imageAlt: "Ensam man i svart rock går längs en regnvåt Stockholmskaj med Stadshusets torn och Riddarholmskyrkans spira i grå fjärran."
-imageCaption: "Tornen står kvar; frågan är vilken röst som får ljuda från dem."
+description: "Böneutropet består av ord, kyrkklockan bara ringer. På den skillnaden vill riksdagsledamöter bygga ett förbud. Profetens följeslagare i Medina kände till den och valde orden."
+imageAlt: "En montör i sele lutar sig ut över räcket högt uppe på en minaret och skruvar fast en högtalare, med en skruv mellan tänderna. Långt nedanför ligger snötäckta hustak och en gata med parkerade bilar."
+imageCaption: "En högtalare sätts upp över taken."
 category: "Samhälle"
 ---
-Kyrkklockor ringer från torn i varje svensk stad, varje söndag, ibland dagligen. Tungt, metalliskt, över 100 decibel.[^1] Ingen riksdagsmotion kräver deras tystnad.
+Hans Eklind har varit församlingsherde och vet vad en kyrkklocka är till för. I sina motioner om böneutrop, och de är många vid det här laget, förklarar han det ändå. Ringningen är "ett ringande ljud som informerar om att något (dop, vigsel, begravning, gudstjänst med eller utan nattvard) påbörjas i en lokal (kyrka)".[^1] Böneutropet är en trosbekännelse, och sådana ska enligt kristdemokraten Eklind inte ropas ut från taken, vem som än ropar. Om en kristen församling ville sätta upp högtalare och ropa "Jesus är vägen, sanningen och livet" skulle den också få nej.[^2]
 
-Böneutropet har hörts offentligt vid en handfull tillfällen, från en enda moské, med polistillstånd och uppmätta ljudnivåer. Det utlöste riksdagsmotioner, rikstäckande nyhetsbevakning och en debatt som aldrig uteblir.[^2]
+Sverigedemokraten Richard Jomshof, som motionerar om samma sak, kallar klockringningen "en oartikulerad ljudsignal". Utropet innehåller däremot "ett religiöst artikulerat budskap i form av trosbekännelsen".[^3]
 
-Skillnaden är inte akustisk. Böneutropet i Växjö mättes och befanns ligga inom tillåtna gränsvärden.[^3] Skillnaden är att det ena ljudet *säger* något.
+Beskrivningen stämmer. *Adhān*, som utropet heter på arabiska, består av ett halvdussin korta satser som upprepas. Gud är störst. Jag vittnar om att ingen gud finns utom Gud. Jag vittnar om att Muhammed är Guds sändebud. Kom till bönen. Kom till framgången. Jomshof tycker sig också höra att någon vill visa "makt och kontroll över ett område", men sådant nämns inte i texten. De lärda har nämnt fyra syften med utropet, skrev al-Nawawī på 1200-talet. Det är ett öppet tecken på islam och ett vittnesbörd om att Gud är en. Det talar om när och var bönen är, och det kallar till gemensam bön.[^4] För de två sista hade det räckt med en klocka.
 
-## Vad motionerna avslöjar
+## En klocka i Medina
 
-Riksdagsmotionerna om böneutrop är talande dokument, framför allt genom *hur* de motiverar kravet. Hans Eklind (KD) formulerar åtskillnaden med en öppenhet som förtjänar att återges:
+Det var också nära att det blev en. De första muslimerna i Medina hade inget utrop, utan samlades och fick uppskatta när det var dags att be. En dag talade de om saken, berättar Ibn Umar. Några ville ha en *nāqūs* som de kristna, andra ett horn som judarna. Umar undrade varför man inte sände ut en man som kunde kalla, och Profeten ﷺ sade: "Bilāl, stå upp och kalla till bön."[^5]
 
-> Kyrkklockors klang i sig utgör en oartikulerad ljudsignal, medan böneutrop (*adhān*) innehåller artikulerade ord med ett religiöst budskap.[^4]
+*Nāqūs* brukar översättas med klocka. I de östliga kyrkorna var det vanliga instrumentet i flera århundraden en avlång träplanka som man slog på med en hammare, och en mer oartikulerad ljudsignal är svår att tänka sig.[^6] Enligt en annan hadith hade Profeten ﷺ redan bestämt att en sådan skulle användas, fast han ogärna ville likna de kristna. Då drömde ʿAbdullāh ibn Zayd att en man i gröna kläder kom förbi med en *nāqūs* i handen.
 
-Två religiösa ljud i det offentliga rummet ska alltså behandlas olika för att det ena *bär ord* medan det andra inte gör det. Richard Jomshof (SD) är lika tydlig: böneutropet är problematiskt som *budskap* snarare än som ljud, närmare bestämt frasen *Allāhu akbar*.[^5]
+> – Guds tjänare, säljer du klockan?
+>
+> – Vad ska du med den till?
+>
+> – Vi ska kalla till bönen med den.
+>
+> – Ska jag inte visa dig något som är bättre än så?[^7]
 
-Ordningslagen, som reglerar böneutrop genom krav på polistillstånd, är blind för innehåll; den hanterar ljudnivåer, inte teologi.[^6] Motionerna försöker införa något den befintliga rättsordningen saknar: en gräns dragen efter vad ljudet *betyder*. Lagstiftaren byggde ett regelverk för decibel; politikerna vill bygga ett för mening.
+Så läste mannen upp utropet för honom, mening för mening. På morgonen gick ʿAbdullāh till Profeten ﷺ, som sade att det var en sann dröm och bad honom lära Bilāl vad han hade hört, eftersom Bilāls röst nådde längre. Umar hörde utropet hemma hos sig och kom ut med manteln släpande efter sig. Han hade drömt samma sak. Drömmen hade inte räckt för att göra orden till regel, påpekar al-Nawawī. Det var Profetens ﷺ godkännande som gjorde det.[^8]
 
-Skillnaden mellan passiva och aktiva religiösa symboler har stöd i europeisk rätt. Europadomstolens stora kammare fastslog samma grundsats i *Lautsi mot Italien*: att ett krucifix i ett klassrum var en "väsentligen passiv symbol" – religiös form utan aktivt tilltal.[^7] Domstolen skyddar krucifixet genom att tömma det: det tåls *för att* det inte längre talar. *Adhān* kan inte få samma skydd, för att tömma det på samma sätt skulle förstöra det inifrån.
+## Härmaren
 
-## Ljudets kropp, ordets själ
+Ord går att svara på. Koranen låter de troende säga "Vi har hört rösten som kallar [oss] till tron"[^9] och talar på ett annat ställe om människor som, "när kallelsen till bön ljuder, hånar och gör narr av den".[^10]
 
-*Adhān* är mer än ljud för att det är mer än signal: utropet är en hopträngd trosbekännelse. *Allāhu akbar* – Gud är störst. *Ashhadu an lā ilāha illā Allāh ﷻ* – jag vittnar att det inte finns någon gud [värdig dyrkan] utom Gud. *Ḥayya ʿalā al-ṣalāh* – kom till bön. Varje fras är ett påstående om verklighetens natur. Det går inte att höra *adhān* utan att höra ett *anspråk*.
+Abū Maḥdhūra från Mecka hörde till de senare. Han var ute med några kamrater när Profeten ﷺ och hans följe var på väg hem från slaget vid Ḥunayn år 630. När någon i följet kallade till bön började ungdomarna härma honom på skämt. De blev hämtade. Vem var det som hade en så stark röst? frågade Profeten ﷺ. De andra pekade på Abū Maḥdhūra och fick gå, men han blev kvar, och Profeten ﷺ lärde honom utropet sats för sats och sade åt honom att ta i. Efteråt fick han en pung med silver. Då bad han att få bli böneutropare i Mecka, och det blev han.[^11]
 
-Koranen befäster bandet mellan rop och tro:
+## Tre minuter och 45 sekunder
 
-> Vår Herre! Vi har hört en utropare kalla till tron med budet: 'Tro på er Herre!' och vi har trott.[^8]
+I maj 2018 fick moskén i Växjö tillstånd att sända ut sitt böneutrop i högtalare på fredagar, mellan klockan 13.00 och 13.03.45.[^12] I Fittja hade man börjat 2013 och i Karlskrona 2017.[^13] Innan Växjö fick sitt tillstånd bad polisen kommunen om riktvärden för bullret. "Vi kommer inte att titta på innehållet i ljuduppspelningarna utan hur ljudnivåerna kan påverka närområdet", förklarade Magnus Rothoff på polisens rättsenhet.[^14]
 
-Lyssnandet förbinder det sagda med den som hör. Reflexen kommer före tanken. Det gör *adhān* teologiskt oersättligt och politiskt provocerande: det *tilltalar* lyssnaren.
+Det är den ordningen motionärerna vill ändra på. För Eklind är frågan "mycket större" än buller, och ett förbud som hans skulle kräva att någon lyssnade efter vad som sägs.
 
-Ibn Taymiyyah (1263–1328) bygger en språkfilosofi på denna grundsats. I *al-Qawāʿid al-Nūrāniyyah* slår han fast:
+Växjös biskop Fredrik Modéus var för utropet, och han hade en annan uppfattning om klockor än motionärerna. "Även kyrkklockor har ett budskap", svarade han på stiftets webbplats, "de kallar till gudstjänst, visar att här finns kristna människor och fungerar lite som en bön för världen." Han varnade också för vad som följer om man förbjuder böneutrop för innehållets skull. Då blir det "orimligt att samtidigt tillåta friluftsgudstjänster, frikyrkliga torgmöten eller luciatåg på offentliga platser".[^12]
 
-> Det väsentliga i talet är dess mening, inte dess ljud.[^9]
+Sju år senare drog en riksdagsledamot samma slutsats, men från andra hållet. Moderaten Jan Ericson föreslog hösten 2025 ett nationellt förbud mot religiös förkunnelse i högtalare på allmän plats, vem som än förkunnar. Kyrkklockorna får fortsätta, eftersom de enligt Ericson inte förkunnar något.[^15] Med en sådan lag får religionen låta så länge den inte säger något.
 
-*Adhān* är främst ett meningsuttryck – ljudet dess bärare, inte dess väsen. I *al-Radd ʿalā al-Manṭiqiyyīn* förtydligas åtskillnaden:
+## Hemma
 
-> Det hörbara ljudet från tjänaren är tjänarens ljud, men det förmedlade talet är Skaparens tal.[^10]
+Det tyngsta skälet mot utropet har ingenting med klockor att göra. Ett torgmöte kan man gå förbi, men en högtalare hörs in i köket. I en av sina motioner citerar Eklind författaren Bassam Al-Baghdady, som kom till Sverige som flykting och har fått höra att böneutropen ska få sådana som han att känna sig hemma. "Sanningen är att vi riskerade våra liv och korsade kontinenter och hav för att vi inte klarade av att vara 'hemma'."[^16]
 
-Böneutroparens röst är mänsklig, vacker eller hes, stark eller svag. Men *adhān* är en dubbel händelse: ett fysiskt ljud som rymmer ett budskap bortom det fysiska. Det är på en gång *ljud* och *tal*, och regelverket är byggt för det ena men saknar redskap för det andra.
+Vad grannarna ska behöva höra är en gammal fråga också bland muslimer. En gång när Profeten ﷺ hade dragit sig undan för bön i moskén läste de andra Koranen med hög röst. Han sköt förhänget åt sidan och sade: "Var och en av er samtalar förtroligt med sin Herre. Besvära därför inte varandra."[^17] Saudiarabiens ministerium för islamiska frågor hänvisade till den hadithen 2021. Då begränsades ljudet i moskéernas utomhushögtalare till en tredjedel av full styrka, och inget annat än utropen fick sändas i dem.[^18]
 
-## Klockans tysta reformation
+Men det är inte ljudstyrkan Al-Baghdady talar om, utan det våld och förtryck han lämnade, och mot de minnena hjälper ingen mätning. När Modéus fick frågan om dem som har flytt från sådant sade han att han förstod den som inte vill bli påmind. Men ett förbud skulle drabba dem som ber här, inte dem som Al-Baghdady flydde från.
 
-Kyrkklockor har sin historia; de har ringt för pest och krig, för döda och nyfödda. De kallades *Guds basuner*.[^11] Svenska kyrkan praktiserar fortfarande *angelusringning* och *själaringning* – klockan som ringer för den döende. Det religiösa skiktet skymtar ännu.
+Eklind har rätt i ännu en sak. Bönen är giltig utan högtalare. *Adhān* ropas inne i moskén även där ingenting hörs på gatan, och de flesta svenska moskéer har, som han påpekar, inte begärt något tillstånd. Men ett utrop som bara hörs inomhus är inget öppet tecken, och det var det syfte som al-Nawawī nämnde först.
 
-Men något har försvunnit: reformationen sopade bort den katolska kyrkans verbala ceremonier kring klockorna. Invigningsriterna avskaffades, de böner som gav varje klocka ett namn och ett uppdrag. Kvar blev ett ljud som signalerar utan att artikulera. Klockan säger varken *vad* den kallar till eller *vem* som kallar – hörbar för örat, obemärkt av medvetandet. Man hör den utan att lyssna, över maten, över samtalet. Den ringer, men den kallar inte.
+## Saleby
 
-Strindberg fångar förvandlingen i *Inferno*:
+I en klockstapel i Saleby i Västergötland hänger Sveriges äldsta daterade kyrkklocka. Den göts 1228 och har en inskrift i runor, på svenska och latin. "Då jag var gjord, då var ett tusen tvåhundra tjugo vintrar och åtta från Guds födelse. AGLA. Hell Maria, full av nåd. Dionysius vare välsignad." Bokstäverna AGLA är en hebreisk skyddsformel. Svenska kyrkan översätter den med "Du, o Gud, är stor i evighet".[^19]
 
-> Dagarna ljuder själaringning från kyrktornet, och liktågen följa tätt på varandra. Livet är dödande ledsamt och dystert.[^12]
-
-Det Strindberg hör är inte ett anspråk utan en *stämning*: dysterhet, tyngd, monotoni. Kontrasten är inte en gradskillnad utan en artskillnad. En kyrkklocka smälter in i ljudlandskapet, för den kräver inte förståelse, bara igenkänning. *Adhān* kräver förståelse – den som hör *Allāhu akbar* och begriper orden kan inte behandla dem som bakgrund. Påståenden kräver ställningstaganden: instämmande, avvisande eller det mer obekväma alternativet att erkänna att man hört något man inte vet vad man ska göra med.
-
-## Den outtalade normen
-
-Det sekulära Sveriges tolerans för religiösa ljud följer ett outtalat mönster: ljud utan tolkningskrav passerar, ljud som bär mening ifrågasätts. Ingen har fattat ett beslut om att religiösa ljud får förekomma i det offentliga så länge de förblir obegripliga. Men det är vad som händer.
-
-Mönstret är inte tillfälligt. Den europeiska sekularismens neutralitet står i skuld till ett protestantiskt arv: inåtvänd, ordlös religiositet som norm.[^13] Det arvet är inte abstrakt – det är just den reformation som fråntog kyrkklockorna deras invigningsriter och verbala ceremonier. Samma rörelse som tystade klockorna formade det offentliga rum som nu finner *adhān* störande. Normen att religiöst ljud bör vara ordlöst är en protestantisk kvarleva, förklädd till neutralitet. Bönen som bes tyst, tron som ryms i hjärtat. Religion som stannar innanför dörren.
-
-Erik Ringmar visar hur den svenska debatten undviker att erkänna denna asymmetri.[^14] Motståndet kläs i neutrala ord: ordningsfrågor, bullernivåer, grannhänsyn. Men ordningsfrågan är redan löst; polistillstånd beviljas och ljudnivåer mäts. Kvar är det som regelverket saknar verktyg att ens namnge: obehaget inför ett religiöst påstående i det offentliga rummet.
-
-Karin Boye drev sambandet mellan tanke och språk till sin spets:
-
-> Tankens kropp är ordet; ordets själ är tanken![^15]
-
-Kyrkklockans ljud är en kropp utan själ – ett tomt kärl som lyssnaren fyller med egna associationer: tradition, barndom, landskap, eller ingenting alls. *Adhāns* ord är kropp *och* själ: ljudet bär en tanke, och tanken gör anspråk på lyssnaren. Det svenska offentliga rummet rymmer religiösa kroppar – byggnader, kläder, ljud – men drar gränsen vid religiösa själar: mening, anspråk, sanning.
-
-## Att höra det man inte vill förstå
-
-Ibn Qayyim al-Jawziyyah (1292–1350) skildrar lyssnandets kraft:
-
-> Lyssnandet är trons budbärare till hjärtat – dess kallare, dess lärare.[^16]
-
-Koranen återkommer till detta:
-
-> Och när ni ropar till bön gör de det till föremål för hån och skämt. Så gör de för att de är människor som inte använder sitt förstånd.[^17]
-
-Den koraniska kritiken skonar dem som inte hör. Den träffar dem som hör och ändå avfärdar utan eftertanke. Ibn Kathīr anför en poetisk rad: "Hur mången har inte klandrat ett sunt ord, när felet låg i hans eget bristande förstånd."[^21]
-
-Det svenska samhället har inte avsakraliserat det religiösa ljudet; det har bara glömt att kyrkklockan en gång också bar mening. Klockorna har genomgått en lång sekularisering: från Guds basuner till stadsatmosfär, från kallelse till kuliss. *Adhān* har inte genomgått den förvandlingen – det har burit samma mening i fjorton århundraden.
-
-Al-Māwardī (974–1058) säger det rakt:
-
-> *Adhān* och *iqāmah*[^18] och församlingsbönen i moskén hör till islams yttre tecken, genom vilka Guds sändebud ﷺ skilde islams land från otrons land.[^19]
-
-*Adhān* är mer än en praktisk kallelse till bön – att ropa *adhān* i det offentliga rummet är att säga: *vi finns här, och vi tillber*. Där, inte i volymen, ligger motståndet.
-
-## En kallelse som inte kan bli bakgrundsljud
-
-Koranen säger vad som ytterst står på spel:
-
-> Det är sannerligen Jag, Allah ﷻ – ingen gud finns utom Jag – dyrka därför Mig och förrätta bönen för att åminnas Mig.[^20]
-
-*Adhān* ska bära detta budskap ut i världen. Den kan inte tystna utan att meningen går förlorad; den kan inte tämjas till kulturellt ljud utan att förvandlas till sin egen motsats.
-
-Sverige har beslutat att tåla religiösa ljud. Det har inte beslutat att tåla religiösa *ord*. Gränsen – mellan klocka och röst, mellan klang och mening, mellan ljud som smälter in och ljud som talar – röjer var den svenska sekularismen faktiskt drar sin linje. Gränsen går inte vid det religiösa. Den går vid det *begripliga*.
-
-Frågan som återstår tillhör den som hellre diskuterar decibel än teologi: om kyrkklockan en dag åter fylldes med ord – om den utropade sin trosbekännelse över taken – skulle den fortfarande vara bara en del av landskapet?
+På nyårsafton 1928, när klockan hade fyllt 700 år, fick den ringa in det nya året i radio. Vad lyssnarna hörde var en oartikulerad ljudsignal.
 
 ---
 
-[^1]: Kyrkklockor kan nå 100–110 dB vid ringning. Se Erik Ringmar, "Muslim Calls to Prayer in the Swedish Welfare State", *Journal of Church and State*, 2019.
-[^2]: Se motion 2024/25:231 (Jomshof, SD) och motion 2024/25:294 (Eklind, KD) i Sveriges riksdag.
-[^3]: "Ljudvolymen från böneutropen i Växjö moské inte för hög", SVT Nyheter, rapportering om kommunens mätningar.
-[^4]: Hans Eklind (KD), motion 2024/25:294, "Förbud mot böneutrop från religiösa byggnader", Sveriges riksdag.
-[^5]: Richard Jomshof (SD), motion 2024/25:231, "Förbud mot böneutrop", Sveriges riksdag.
-[^6]: Böneutrop regleras genom ordningslagen (1993:1617) och kräver polistillstånd som offentlig tillställning. Se "Frågor och svar om böneutrop", SVT Nyheter Småland.
-[^7]: Lautsi mot Italien, Europadomstolen (stora kammaren), 18 mars 2011, ansökan nr 30814/06, § 72.
-[^8]: Koranen, Āl ʿImrān 3:193.
-[^9]: Ibn Taymiyyah, *al-Qawāʿid al-Nūrāniyyah al-Fiqhiyyah*.
-[^10]: Ibn Taymiyyah, *al-Radd ʿalā al-Manṭiqiyyīn*.
-[^11]: Svenska kyrkan betecknar kyrkklockor som redskap för att "sammankalla till gudstjänst" och praktiserar fortfarande angelusringning och själaringning.
-[^12]: August Strindberg, *Inferno* (1897).
-[^13]: Talal Asad, *Formations of the Secular: Christianity, Islam, Modernity*, Stanford University Press, 2003.
-[^14]: Erik Ringmar, "Muslim Calls to Prayer in the Swedish Welfare State", *Journal of Church and State*, 2019.
-[^15]: Karin Boye, *Astarte* (1931).
-[^16]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn* (De vandrandes stationer).
-[^17]: Koranen, al-Māʾidah 5:58.
-[^18]: *Iqāmah* är det andra, kortare böneutropet som reciteras inne i moskén omedelbart före den gemensamma bönen. Till skillnad från *adhān*, som kallar de frånvarande, riktar sig *iqāmah* till dem som redan infunnit sig.
-[^19]: al-Māwardī, *al-Aḥkām al-Sulṭāniyyah*.
-[^20]: Koranen, Ṭā Hā 20:14.
-[^21]: Poetisk rad anförd av Ibn Kathīr i *Tafsīr al-Qurʾān al-ʿAẓīm*. Översättning av författaren.
+[^1]: Hans Eklind (KD), motion 2024/25:294, "Förbud mot böneutrop från religiösa byggnader". Att han har varit församlingsherde nämner han i motion 2020/21:371.
+[^2]: Hans Eklind (KD), motion 2022/23:1533, "Nationellt förbud mot böneutrop från religiösa byggnader".
+[^3]: Richard Jomshof (SD), motion 2024/25:231, "Förbud mot böneutrop".
+[^4]: al-Nawawī, *al-Minhāj Sharḥ Ṣaḥīḥ Muslim* 4:77.
+[^5]: Ṣaḥīḥ al-Bukhārī 604. Översättningen är gjord för den här texten.
+[^6]: Alex Rodriguez Suarez, "The semantron to Western ears: othering through sound", *Byzantine and Modern Greek Studies* 48:2 (2024), s. 235–252.
+[^7]: Sunan Abī Dāwūd 499. De gröna kläderna och Profetens ﷺ ovilja att likna de kristna nämns i Aḥmad ibn Ḥanbals *Musnad* 16477. Översättningen är gjord för den här texten.
+[^8]: al-Nawawī, *al-Minhāj Sharḥ Ṣaḥīḥ Muslim* 4:76.
+[^9]: Koranen, Āl ʿImrān 3:193.
+[^10]: Koranen, al-Māʾidah 5:58.
+[^11]: Sunan al-Nasāʾī 632.
+[^12]: "Vad säger biskopen om böneutrop?", Växjö stift, svenskakyrkan.se, 2018. Där återges också polisens beslut, som gällde i ett år.
+[^13]: I Fittja den 26 april 2013 och i Karlskrona den 17 november 2017, enligt motion 2024/25:231.
+[^14]: "Kommunen sa sitt om böneutrop – en fråga om ljudnivåer", SVT Nyheter Småland, 27 mars 2018.
+[^15]: Jan Ericson (M), motion 2025/26:1739, "Nationellt förbud mot offentlig religiös förkunnelse".
+[^16]: Bassam Al-Baghdady, öppet brev citerat i Hans Eklinds motion 2019/20:211.
+[^17]: Sunan Abī Dāwūd 1334. Översättningen är gjord för den här texten.
+[^18]: "Loudspeakers in mosques used only for Azan and Iqamat", *Gulf News*, 23 maj 2021. Se även "Use of external loudspeakers at mosques to be restricted to Adhan and Iqamat", *Saudi Gazette*, 24 maj 2021.
+[^19]: "Saleby kyrka", Såvare pastorat, svenskakyrkan.se. Uppgiften om radiosändningen kommer från samma sida.

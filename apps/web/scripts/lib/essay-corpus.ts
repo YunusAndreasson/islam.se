@@ -18,29 +18,18 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { Root } from "mdast";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkSmartypants from "remark-smartypants";
 import { unified } from "unified";
 
+import { headlines } from "../../src/lib/headlines";
+import { remarkHeadlineLinks } from "../../src/plugins/remark-headline-links";
+
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(HERE, "../../../..");
 const ARTICLES_DIR = join(REPO_ROOT, "data/articles");
-
-/** Minimal MDAST shape — the generators read .type/.children/.value etc. Defined here
- *  rather than pulling in @types/mdast for two build scripts. */
-export interface MdastNode {
-	type: string;
-	value?: string;
-	children?: MdastNode[];
-	identifier?: string;
-	depth?: number;
-	ordered?: boolean;
-	url?: string;
-	alt?: string;
-	title?: string;
-	lang?: string;
-}
 
 interface ArticleMeta {
 	title: string;
@@ -89,6 +78,7 @@ function essayProcessor() {
 	return unified()
 		.use(remarkParse)
 		.use(remarkGfm)
+		.use(remarkHeadlineLinks)
 		.use(remarkSmartypants, {
 			openingQuotes: { double: "»", single: "’" },
 			closingQuotes: { double: "«", single: "’" },
@@ -99,7 +89,7 @@ function essayProcessor() {
 export interface Article {
 	slug: string;
 	meta: ArticleMeta;
-	ast: MdastNode;
+	ast: Root;
 }
 
 /** Every essay, sorted by filename — the order both books present them in. */
@@ -111,11 +101,12 @@ export function loadArticles(): Article[] {
 		.map((file) => {
 			const raw = readFileSync(join(ARTICLES_DIR, file), "utf-8");
 			const { meta, body } = parseFrontmatter(raw);
+			meta.title = headlines.get(meta.title) ?? meta.title;
 			const tree = processor.parse(body);
 			return {
 				slug: file.replace(".md", ""),
 				meta,
-				ast: processor.runSync(tree) as unknown as MdastNode,
+				ast: processor.runSync(tree) as Root,
 			};
 		});
 }

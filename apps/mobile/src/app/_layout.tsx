@@ -1,28 +1,39 @@
 import * as Sentry from '@sentry/react-native';
+import { useCalendars } from 'expo-localization';
 import { NavigationBar } from 'expo-navigation-bar';
-import { Stack } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { useEffect, useEffectEvent } from 'react';
-import { AppState } from 'react-native';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { AppState, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ErrorScreen } from '@/components/ui/ErrorScreen';
-import { useDisplayZone } from '@/lib/device-zone';
+import { useReporting } from '@/lib/reporting';
+import { useReturnSetup } from '@/lib/analytics/useReturnSetup';
+import { useAppAnalytics } from '@/lib/analytics/useAppAnalytics';
+import { useScreenViews } from '@/lib/analytics/useScreenViews';
+import { updateDeviceClock, useDeviceClockRevision } from '@/lib/device-zone';
+import { alarmKit, prayerDay } from '@/lib/fajr-alarm';
+import { zonePrayerDate } from '@/lib/zone-time';
 import { IntroProvider } from '@/lib/intro-context';
 import { useLocation, LocationProvider } from '@/lib/location/context';
 import { subscribeNotificationRouting } from '@/lib/notification-routing';
 import { registerNotificationRefresh } from '@/lib/notification-refresh';
 import { syncPrayerNotifications } from '@/lib/notifications';
+import { useRemindersFailed } from '@/lib/reminder-failure';
 import type { LatLng } from '@/lib/prayer-times';
 import { notificationSignature, widgetSignature } from '@/lib/settings/compute-signature';
 import { SettingsProvider, useSettings } from '@/lib/settings/context';
+import { WeatherProvider } from '@/lib/weather/useWeather';
 import type { PrayerSettings } from '@/lib/settings/types';
 // Imported for its module-scope side effect as well as the component: the splash must be
 // pinned before the first render, so this import has to land before RootLayout runs. See
 // @/lib/splash for what the gate waits for and, more importantly, what it refuses to.
 import { SplashGate } from '@/lib/splash';
+import { useSentryBreadcrumbs } from '@/lib/useSentryBreadcrumbs';
+import { PrayerShortcutRouting } from '@/widget/PrayerShortcutRouting';
 import { usePrayerActivitySync } from '@/widget/usePrayerActivitySync';
 import { reloadPrayerWidget, syncPrayerWidget } from '@/widget/sync';
 import { useActiveScheme, useColors } from '@/theme/useColors';
@@ -36,6 +47,17 @@ import { useActiveScheme, useColors } from '@/theme/useColors';
 // once per error object. Route params and the concrete path ride along only with
 // sendDefaultPii, which @/lib/sentry keeps off: a route here can carry coordinates.
 export const ErrorBoundary = Sentry.wrapExpoRouterErrorBoundary(ErrorScreen);
+export const unstable_settings = { anchor: 'bonetider' };
+
+function CalendarObserver() {
+  const calendars = useCalendars();
+  const previous = useRef(calendars);
+  useEffect(() => {
+    updateDeviceClock(previous.current !== calendars);
+    previous.current = calendars;
+  }, [calendars]);
+  return null;
+}
 
 // Both system bars, and the window behind them, follow the APP's active scheme rather than
 // the OS's. Mounted inside the SettingsProvider so the user's Utseende override
@@ -103,28 +125,28 @@ function AppSystemBars() {
  * so a cosmetic settings change can't trigger a cancel-and-reschedule of 180 notifications,
  * while the Effect Event always sees the latest committed settings and callback.
  */
-function useForegroundSync(key: string, sync: (settings: PrayerSettings) => void): void {
-  const { settings, loaded } = useSettings();
+function useForegroundSync(key: string, ready: boolean, sync: (settings: PrayerSettings, resumed: boolean) => void): void {
+  const { settings, settingsReady } = useSettings();
   // Folded in for every consumer rather than left to each caller: both the notification
   // window and the widget timeline are cut into DAYS, and which instants those days start
   // at is the zone's answer. A reader who lands in another country has a stale schedule
   // for the same reason a reader who changes calculation method does.
-  const zone = useDisplayZone();
-  const runSync = useEffectEvent(() => {
-    sync(settings);
+  const clockRevision = useDeviceClockRevision();
+  const runSync = useEffectEvent((resumed: boolean) => {
+    sync(settings, resumed);
   });
 
   useEffect(() => {
-    if (!loaded) return;
-    runSync();
+    if (!settingsReady || !ready) return;
+    runSync(false);
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') runSync();
+      if (state === 'active') runSync(true);
     });
     return () => sub.remove();
     // `key` is not read in the body — it IS the dependency, standing in for the
     // settings and coordinates the caller folded into it. Effect Events are deliberately
     // non-reactive and must not be listed as dependencies.
-  }, [loaded, key, zone]);
+  }, [settingsReady, ready, key, clockRevision]);
 }
 
 /** A coordinate as a signature fragment. Full precision: any real move should re-sync,
@@ -135,11 +157,38 @@ const coordKey = (c: LatLng): string => `${c.latitude},${c.longitude}`;
 // location, and refreshes them whenever the app returns to the foreground (so the
 // rolling multi-day window keeps advancing). Renders nothing — it just reacts.
 function NotificationSync() {
-  const { coords } = useLocation();
-  const { settings } = useSettings();
-  useForegroundSync(`${notificationSignature(settings)}|${coordKey(coords)}`, (s) => {
+  const { coords, locationReady } = useLocation();
+  const { settings, settingsReady, update } = useSettings();
+  const alarm = settings.fajrAlarm;
+  const ready = locationReady || (!settings.notifications.enabled && !alarm.daily && !alarm.exception);
+  const refresh = useEffectEvent(() => {
+    if (settingsReady && ready) void syncPrayerNotifications(coords, settings);
+  });
+  useEffect(() => {
+    if (!alarmKit || (!alarm.daily && !alarm.exception)) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const subscription = alarmKit.addListener('onAlarmsChanged', () => {
+      clearTimeout(timer);
+      timer = setTimeout(refresh, 500);
+    });
+    return () => { clearTimeout(timer); subscription.remove(); };
+  }, [alarm]);
+  useForegroundSync(`${notificationSignature(settings)}|${coordKey(coords)}|${JSON.stringify(alarm)}`, ready, (s) => {
+    const once = s.fajrAlarm.exception;
+    if (once && once.day < prayerDay(zonePrayerDate(Date.now(), -1))) {
+      update({ fajrAlarm: { ...s.fajrAlarm, exception: null } });
+      return;
+    }
     void syncPrayerNotifications(coords, s);
   });
+  // A schedule that could not be set gets one more try by itself. After that it is the reader's
+  // (see ReminderTroubleHint and Påminnelser) or the next return to the app.
+  const failed = useRemindersFailed();
+  useEffect(() => {
+    if (!failed) return;
+    const retry = setTimeout(refresh, 30_000);
+    return () => clearTimeout(retry);
+  }, [failed]);
   // And once, the standing request for the OS to do the same while the app is closed —
   // without which the rolling window stops advancing for anyone who does not open the app
   // (see @/lib/notification-refresh). Registration is idempotent and unconditional: the
@@ -159,19 +208,48 @@ function NotificationRouting() {
   return null;
 }
 
+// One Screen Viewed event per route change, named by route file only (see @/lib/analytics).
+// Renders nothing.
+function ScreenViews() {
+  useScreenViews();
+  return null;
+}
+
+// Keep the local reminder recovery bookkeeping independent of optional reporting.
+function OptionalReports() {
+  const { usageSince, diagnostics } = useReporting();
+  return <>
+    {usageSince !== null && <ScreenViews />}
+    {diagnostics && <CrashTrail />}
+  </>;
+}
+
+function CrashTrail() {
+  useSentryBreadcrumbs();
+  return null;
+}
+
+// App Opened (cold/warm, only once the app is really in the foreground), First Open, and
+// the super properties every event carries (see @/lib/analytics/useAppAnalytics). Inside
+// LocationProvider because location_source is one of them. Renders nothing.
+function AppAnalytics() {
+  useAppAnalytics();
+  useReturnSetup();
+  return null;
+}
+
 // Keeps the iOS home-screen widget's prayer timeline in step with the user's settings
-// and location, refreshing on every foreground. WidgetKit advances the five-day
+// and location, refreshing on every foreground. WidgetKit advances the seven-day
 // timeline itself; Android receives a snapshot. Live Activities have their own
 // boundary scheduler below so leaving the app open cannot strand a finished prayer.
 function WidgetSync() {
-  const { coords, label } = useLocation();
+  const { coords, label, locationReady } = useLocation();
   const { settings } = useSettings();
-  useForegroundSync(`${widgetSignature(settings)}|${coordKey(coords)}|${label}`, (s) => {
+  useForegroundSync(`${widgetSignature(settings)}|${coordKey(coords)}|${label}`, locationReady, (s) => {
     void syncPrayerWidget(coords, s, label);
   });
-  // Android's widget is a static render between refreshes (see widget/android-snapshot).
-  // Leaving the app is the moment the reader is most likely to look at it, so re-render it
-  // then from the snapshot it already holds. A no-op on iOS.
+  // The Android countdown ticks in the launcher. Refresh the solar position once
+  // more when the reader returns to the home screen, using the stored schedule.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'background') void reloadPrayerWidget();
@@ -183,28 +261,23 @@ function WidgetSync() {
 
 // Owns foreground entry/expiry boundaries for both native prayer surfaces.
 function PrayerActivitySync() {
-  const { coords, label } = useLocation();
-  const { settings, loaded } = useSettings();
-  usePrayerActivitySync(coords, settings, label, loaded);
+  const { coords, locationReady } = useLocation();
+  const { settings, settingsReady } = useSettings();
+  const cancelling = Platform.OS === 'android' && !settings.notifications.enabled;
+  usePrayerActivitySync(coords, settings, settingsReady && (locationReady || cancelling));
   return null;
 }
 
-// Root layout: a header-less stack, hub-and-spoke. Bönetider (the map) is home; its two
-// floating controls open Qibla and the Settings sheet (which in turn pushes Om) as
-// MODALS over the map, so dismissing any of them returns to the map. Navigation lives on
+// Bönetider is home. Each floating control presents a native sheet over the map.
+// Settings also has a nested stack for its detail screens. Navigation lives on
 // the map itself now (components/nav/MapNav) — there is no global menu overlay.
 // GestureHandlerRootView is required at the very top for the dock's gestures (expo-router
 // does not provide one). SettingsProvider hydrates persisted prayer settings;
 // LocationProvider (nested, since it reads settings) resolves the coordinate to compute for.
 export default function RootLayout() {
-  // Apple Maps-style ONE OS theme axis: the Stack's anti-flash ground, the map
-  // basemap, the dock and the screens all flip with light/dark. The map screen
-  // fills the viewport, so the contentStyle ground only shows during transitions
-  // into the (also-themed) Settings / Qibla sheets.
-  const c = useColors();
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
         <SettingsProvider>
           <IntroProvider>
             {/* Outside LocationProvider on purpose — the splash waits for the two storage
@@ -212,40 +285,14 @@ export default function RootLayout() {
                 for basemap tiles. See @/lib/splash. */}
             <SplashGate />
             <LocationProvider>
-              {/* Opaque paper ground so screen-to-screen transitions never flash the
-                  map through an incoming page. Qibla and the Settings group present as
-                  sheets over the map; everything else keeps the default card transition. */}
-              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.paper } }}>
-                {/* Home. Reached two ways — index.tsx's cold-launch redirect, and
-                    valkommen's router.replace() on finish — and both are "the app
-                    appearing", not one screen sliding over another, so no animation:
-                    the default native-stack push (slide in from the right on iOS) read
-                    as the app visibly opening a second screen on its own first frame. */}
-                <Stack.Screen name="bonetider" options={{ animation: 'none' }} />
-                <Stack.Screen name="qibla" options={{ presentation: 'modal' }} />
-                {/* The map's other instrument. Same presentation as Qibla, from the disc
-                    directly under it — the two are a pair and must behave as one. */}
-                <Stack.Screen name="manen" options={{ presentation: 'modal' }} />
-                <Stack.Screen name="(settings)" options={{ presentation: 'modal', headerShown: false }} />
-                {/* Opened from the mosque detail card on the map, so it presents as a sheet
-                    over it and dismissing returns to the map — same as Qibla and Settings. */}
-                <Stack.Screen name="moske-rattelse" options={{ presentation: 'modal' }} />
-                {/* The introduction covers the app rather than sitting beside it: it runs
-                    before the map has ever been seen, so a card transition revealing the
-                    map underneath would give away the thing it is about to explain. No
-                    swipe-back either — "Hoppa över" is the way out, and a half-dismissed
-                    wizard behind the map is a state nothing else in the app can recover. */}
-                <Stack.Screen
-                  name="valkommen"
-                  options={{
-                    presentation: 'fullScreenModal',
-                    gestureEnabled: false,
-                    animation: 'fade',
-                  }}
-                />
-              </Stack>
+              {/* One forecast for the map and the Väder screen, which are mounted together. */}
+              <WeatherProvider><AppStack /></WeatherProvider>
               <NotificationSync />
+              {Platform.OS === 'ios' && <CalendarObserver />}
               <NotificationRouting />
+              {Platform.OS === 'ios' && <PrayerShortcutRouting />}
+              <AppAnalytics />
+              <OptionalReports />
               <WidgetSync />
               <PrayerActivitySync />
               <AppSystemBars />
@@ -254,5 +301,65 @@ export default function RootLayout() {
         </SettingsProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
+  );
+}
+
+// Read the saved appearance inside SettingsProvider. The native container can
+// be visible between screens, including behind the rounded corners of a sheet.
+function AppStack() {
+  const c = useColors();
+  const base = useActiveScheme() === 'dark' ? DarkTheme : DefaultTheme;
+  const theme = {
+    ...base,
+    colors: { ...base.colors, background: c.paper, card: c.paper },
+  };
+  // Reserve the native toolbar from the first frame, before ModalHeader mounts.
+  const sheet = {
+    presentation: 'modal', headerShown: true, headerTitle: '', headerBackVisible: false,
+    headerShadowVisible: false, headerTintColor: c.ink, headerStyle: { backgroundColor: c.paper },
+  } as const;
+  const [launchScreenAppeared, setLaunchScreenAppeared] = useState(false);
+  return (
+    <ThemeProvider value={theme}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: c.paper },
+          // iOS can present a cold-linked modal over the map anchor as the stack mounts.
+          animation: launchScreenAppeared ? 'default' : 'none',
+        }}
+        screenListeners={launchScreenAppeared ? undefined : ({ navigation }: { navigation: { isFocused: () => boolean } }) => ({
+          transitionEnd: ({ data }) => {
+            if (!data.closing && navigation.isFocused()) setLaunchScreenAppeared(true);
+          },
+        })}
+      >
+        {/* Also used when dismissTo() has to replace the current route. */}
+        <Stack.Screen name="bonetider" options={{ animation: 'none' }} />
+        {/* The cold-launch redirect sits above the bonetider anchor and leaves with
+            dismissTo(), a pop: with the default animation the map slid in from the
+            left on every launch. A popped screen uses its own animation, so none. */}
+        <Stack.Screen name="index" options={{ animation: 'none' }} />
+        {/* An ordinary sheet like the rest. As a form sheet its close button did not answer on
+            iOS and the title sat against the top edge. */}
+        <Stack.Screen name="fajr-larm" options={alarmKit
+          ? { ...sheet, title: 'Nästa Fajr' } : { presentation: 'modal' }} />
+        <Stack.Screen name="qibla" options={{ ...sheet, title: 'Qibla' }} />
+        {/* The map's other instrument. Same presentation as Qibla, from the disc
+            directly under it — the two are a pair and must behave as one. */}
+        <Stack.Screen name="manen" options={{ ...sheet, title: 'Månen' }} />
+        {/* The third disc in that row, and the same presentation as the two above it. */}
+        <Stack.Screen name="vader" options={{ ...sheet, title: 'Väder' }} />
+        <Stack.Screen name="sok-plats" options={{ ...sheet, title: 'Sök ort' }} />
+        <Stack.Screen name="(settings)" options={{ presentation: 'modal' }} />
+        {/* Opened from the mosque detail card on the map, so it presents as a sheet
+            over it and dismissing returns to the map — same as Qibla and Settings. */}
+        <Stack.Screen
+          name="moske-rattelse"
+          dangerouslySingular={(_name, params) => typeof params.id === 'string' ? params.id : ''}
+          options={{ ...sheet, title: 'Rapportera fel' }}
+        />
+      </Stack>
+    </ThemeProvider>
   );
 }

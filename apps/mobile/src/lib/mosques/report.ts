@@ -8,8 +8,8 @@
 // House style follows ../about/index.ts: data plus thin wrappers that never throw. A
 // failed report must surface as a message on the form, never as a red screen.
 //
-// ⚠️ PRIVACY. The payload deliberately carries NO user coordinates. The Om screen promises
-// "Din plats lämnar aldrig enheten", and MosqueCard — which owns the entry point — has
+// ⚠️ PRIVACY. The payload deliberately carries NO user coordinates. The app promises
+// "Din plats lämnar aldrig telefonen", and MosqueCard — which owns the entry point — has
 // `userCoords` right there in scope, so passing them along would be a one-word change that
 // quietly breaks that promise. buildReportPayload takes a Mosque and nothing positional;
 // report.test.ts asserts the absence.
@@ -145,6 +145,8 @@ export function buildReportPayload(
 
 // Same shape as the server's check (functions/api/moske-rattelse.js). Deliberately
 // permissive: the server is the authority, this only spares the user a round trip.
+// The endpoint truncates reporter_email at 200 characters. Reject longer addresses intact.
+const MAX_EMAIL = 200;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type ValidationResult =
@@ -162,18 +164,20 @@ export function validateReport(
     return { ok: false, field: 'description', message: spec.prompt };
   }
   const email = reporterEmail.trim();
+  if (email.length > MAX_EMAIL) {
+    return { ok: false, field: 'email', message: `E-postadressen får vara högst ${MAX_EMAIL} tecken.` };
+  }
   if (email && !EMAIL_PATTERN.test(email)) {
-    return { ok: false, field: 'email', message: 'Kontrollera e-postadressen.' };
+    return { ok: false, field: 'email', message: 'Kontrollera e-postadressen, eller lämna fältet tomt.' };
   }
   return { ok: true };
 }
 
-// Server error codes → what the user reads. Mirrors the ERRORS record in
-// apps/web/src/pages/ratta.astro, so both surfaces speak the same Swedish.
+// Server error codes → what the user reads.
 const ERRORS: Record<string, string> = {
-  bad_mosque: 'Moskén kunde inte identifieras. Stäng och försök igen.',
+  bad_mosque: 'Vi hittar inte moskén. Stäng och öppna den på kartan igen.',
   bad_reason: 'Välj vad som är fel.',
-  description_required: 'Beskriv gärna vad som är fel.',
+  description_required: 'Beskriv vad som är fel.',
   bad_email: 'Kontrollera e-postadressen.',
   rate_limited: 'Du har skickat flera rättelser den senaste timmen. Försök igen senare.',
   server_misconfigured: 'Något gick fel hos oss. Försök igen senare.',
@@ -184,19 +188,13 @@ const GENERIC = 'Något gick fel. Försök igen.';
 
 export type SubmitResult = { ok: true; id: number } | { ok: false; message: string };
 
-/** What functions/api/moske-rattelse.js answers with, on either path. */
-interface ServerReply {
-  ok?: boolean;
-  id?: number;
-  error?: string;
-}
-
 /**
  * POST the report. Resolves with a message rather than rejecting — the form has one place
  * to show a failure and no path here should reach an error boundary.
  *
- * This is the app's only outbound request. Everything else (prayer times, qibla, the
- * mosque dataset) is computed or bundled on device.
+ * Apart from usage statistics (Mixpanel) and crash reports (Sentry), this is the app's only
+ * outbound request. Everything else (prayer times, qibla, the mosque dataset) is computed or
+ * bundled on device.
  */
 export async function submitMosqueReport(payload: ReportPayload): Promise<SubmitResult> {
   // Ask the OS before asking the network. Offline, the fetch below does not fail fast — it
@@ -231,17 +229,24 @@ export async function submitMosqueReport(payload: ReportPayload): Promise<Submit
 
     // A 5xx from the edge can be an HTML error page, so a failed parse is not fatal here —
     // the status already tells us enough to pick a message.
-    let parsed: ServerReply | null = null;
+    let parsed: unknown = null;
     try {
-      parsed = (await res.json()) as ServerReply;
+      parsed = await res.json();
     } catch {
       parsed = null;
     }
 
-    if (res.ok && parsed?.ok) return { ok: true, id: Number(parsed.id) || 0 };
+    if (typeof parsed !== 'object' || parsed === null) return { ok: false, message: GENERIC };
+    if (
+      res.ok && 'ok' in parsed && parsed.ok === true &&
+      'id' in parsed && typeof parsed.id === 'number' && Number.isSafeInteger(parsed.id) && parsed.id > 0
+    ) {
+      return { ok: true, id: parsed.id };
+    }
 
-    const code = parsed?.error;
-    return { ok: false, message: (code && ERRORS[code]) || GENERIC };
+    const code = 'error' in parsed && typeof parsed.error === 'string' ? parsed.error : undefined;
+    const message = code && Object.prototype.hasOwnProperty.call(ERRORS, code) ? ERRORS[code] : undefined;
+    return { ok: false, message: message || GENERIC };
   } catch {
     // Thrown for a dead network, a DNS failure, or our own abort — from the user's side
     // these are one situation: it didn't go through, try again.

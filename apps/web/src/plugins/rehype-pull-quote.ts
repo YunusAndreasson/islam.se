@@ -1,4 +1,4 @@
-import { type HastElement, type HastNode, type HastText, isElement } from "./hast";
+import { childrenOf, type HastElement, type HastNode, isElement, isText } from "./hast";
 
 /**
  * rehype-pull-quote: lifts sentences of an essay out as display pull quotes.
@@ -32,20 +32,15 @@ const BEFORE_PENALTY = 400;
 const normalize = (s: string): string => s.replace(/\s+/g, " ").trim();
 
 function classes(node: HastElement): string[] {
-	const c = node.properties?.className;
+	const c: unknown = node.properties.className;
 	return Array.isArray(c) ? c.map(String) : typeof c === "string" ? c.split(/\s+/) : [];
 }
 
 /** Paragraph text as read, without footnote markers or margin notes. */
 function readText(node: HastNode): string {
-	if (node.type === "text") return (node as HastText).value;
-	if (isElement(node)) {
-		if (node.tagName === "sup" || classes(node).includes("sidenote")) return "";
-		return node.children.map(readText).join("");
-	}
-	return "children" in node && Array.isArray(node.children)
-		? node.children.map(readText).join("")
-		: "";
+	if (isText(node)) return node.value;
+	if (isElement(node) && (node.tagName === "sup" || classes(node).includes("sidenote"))) return "";
+	return childrenOf(node).map(readText).join("");
 }
 
 function pullQuote(text: string): HastElement {
@@ -87,9 +82,10 @@ export function rehypePullQuote() {
 	return (tree: HastNode, file?: PullQuoteFile) => {
 		const raw = file?.data?.astro?.frontmatter?.pullquotes;
 		const quotes = (Array.isArray(raw) ? raw : []).map((q) => normalize(String(q))).filter(Boolean);
-		if (quotes.length === 0 || !("children" in tree && Array.isArray(tree.children))) return;
+		if (quotes.length === 0) return;
+		const children = childrenOf(tree);
 		const where = file?.path ?? "an essay";
-		const blocks = tree.children.filter(isElement);
+		const blocks = children.filter(isElement);
 		const placed = new Map<number, string>();
 
 		for (const quote of quotes) {
@@ -114,7 +110,7 @@ export function rehypePullQuote() {
 
 		for (const [gap, quote] of [...placed].sort((x, y) => y[0] - x[0])) {
 			const before = blocks[gap - 1] as HastElement;
-			tree.children.splice(tree.children.indexOf(before) + 1, 0, pullQuote(quote));
+			children.splice(children.indexOf(before) + 1, 0, pullQuote(quote));
 		}
 	};
 }

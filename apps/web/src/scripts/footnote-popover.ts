@@ -10,12 +10,11 @@ const HONORIFIC_TITLES: Record<string, string> = {
 	saw: "sallallahu alayhi wa sallam – Guds frid och välsignelser vare över honom",
 };
 
-export function initFootnotePopovers(): void {
+export function initFootnotePopovers(signal: AbortSignal): (() => void) | undefined {
 	// Once per page: a second call finds the popover and leaves. Two routes each wired
 	// this until 2026-10, and a fördjupning reached from an essay got two popovers with
 	// one id (found 2026-10-16).
 	if (document.getElementById("fn-popover")) return;
-	const ctrl = new AbortController();
 	const popover = document.createElement("div");
 	popover.className = "fn-popover";
 	popover.id = "fn-popover";
@@ -24,6 +23,7 @@ export function initFootnotePopovers(): void {
 	let hideTimer: ReturnType<typeof setTimeout> | null = null;
 	let describedRef: HTMLElement | null = null;
 	const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+	const card = isTouch ? noteCard() : undefined;
 
 	function positionPopover(anchor: Element) {
 		const rect = anchor.getBoundingClientRect();
@@ -33,12 +33,16 @@ export function initFootnotePopovers(): void {
 		const pad = 12;
 		const gap = 8;
 		let left = rect.left + window.scrollX + rect.width / 2 - popW / 2;
-		left = Math.max(pad, Math.min(left, window.innerWidth - popW - pad));
+		// On mobile the previous note's offset can temporarily widen innerWidth.
+		left = Math.max(pad, Math.min(left, document.documentElement.clientWidth - popW - pad));
 		// Prefer above, then below; keep long notes inside the visible viewport.
 		// CSS caps the height and lets the note itself scroll at enlarged text sizes.
 		const above = rect.top - gap - popH;
 		const preferredTop = above >= pad ? above : rect.bottom + gap;
-		const top = Math.max(pad, Math.min(preferredTop, window.innerHeight - popH - pad));
+		const top = Math.max(
+			pad,
+			Math.min(preferredTop, document.documentElement.clientHeight - popH - pad),
+		);
 		popover.style.top = `${top + window.scrollY}px`;
 		popover.style.left = `${left}px`;
 	}
@@ -122,7 +126,7 @@ export function initFootnotePopovers(): void {
 		(e) => {
 			if ((e.target as HTMLElement).closest("a[data-footnote-ref]")) e.preventDefault();
 		},
-		{ capture: true, signal: ctrl.signal },
+		{ capture: true, signal },
 	);
 
 	// Hover: show on mouseenter, hide on mouseleave (with grace period)
@@ -141,7 +145,7 @@ export function initFootnotePopovers(): void {
 			const hon = target.closest?.<HTMLElement>(".honorific");
 			if (hon) showHonorificPopover(hon);
 		},
-		{ capture: true, signal: ctrl.signal },
+		{ capture: true, signal },
 	);
 
 	document.addEventListener(
@@ -152,7 +156,7 @@ export function initFootnotePopovers(): void {
 			if (target.closest?.("a[data-footnote-ref]") || target.closest?.(".honorific"))
 				scheduleDismiss();
 		},
-		{ capture: true, signal: ctrl.signal },
+		{ capture: true, signal },
 	);
 
 	// Keep popover visible while hovering over it
@@ -173,14 +177,14 @@ export function initFootnotePopovers(): void {
 			const ref = (e.target as HTMLElement).closest?.<HTMLAnchorElement>("a[data-footnote-ref]");
 			if (ref?.matches(":focus-visible")) showPopover(ref);
 		},
-		{ signal: ctrl.signal },
+		{ signal },
 	);
 	document.addEventListener(
 		"focusout",
 		(e) => {
 			if ((e.target as HTMLElement).closest?.("a[data-footnote-ref]")) scheduleDismiss();
 		},
-		{ signal: ctrl.signal },
+		{ signal },
 	);
 
 	// Click: prevent default jump; on touch and keyboard (detail === 0) toggle
@@ -191,6 +195,7 @@ export function initFootnotePopovers(): void {
 			const ref = target.closest<HTMLAnchorElement>("a[data-footnote-ref]");
 			if (ref) {
 				e.preventDefault();
+				if (card?.toggle(ref)) return;
 				if (isTouch || e.detail === 0) {
 					const fnId = ref.getAttribute("href")?.replace("#", "");
 					if (
@@ -221,7 +226,7 @@ export function initFootnotePopovers(): void {
 				dismissPopover();
 			}
 		},
-		{ signal: ctrl.signal },
+		{ signal },
 	);
 
 	document.addEventListener(
@@ -232,17 +237,75 @@ export function initFootnotePopovers(): void {
 				dismissPopover();
 			}
 		},
-		{ capture: true, signal: ctrl.signal },
+		{ capture: true, signal },
 	);
 
-	document.addEventListener(
-		"astro:before-swap",
-		() => {
-			ctrl.abort();
-			if (hideTimer) clearTimeout(hideTimer);
-			dismissPopover();
-			popover.remove();
+	return () => {
+		if (hideTimer) clearTimeout(hideTimer);
+		dismissPopover();
+		popover.remove();
+		card?.remove();
+	};
+}
+
+/**
+ * THE NOTE ON A PHONE: a card at the foot of the screen. The small popover over the marker
+ * lay on the very sentence the note belongs to, in type cut for a margin.
+ *
+ * A `popover`, so the browser owns what closes it: a tap beside it, and on Android the back
+ * gesture, which would otherwise have left the essay. The page behind it can be read and
+ * scrolled on.
+ */
+function noteCard() {
+	const card = document.createElement("div");
+	card.className = "fn-card";
+	card.popover = "auto";
+	card.tabIndex = -1;
+	card.setAttribute("role", "dialog");
+	const text = document.createElement("div");
+	text.className = "fn-card-text";
+	const close = document.createElement("button");
+	close.type = "button";
+	close.className = "fn-card-close";
+	close.setAttribute("aria-label", "Stäng noten");
+	close.innerHTML =
+		'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+	close.addEventListener("click", () => card.hidePopover());
+	card.append(text, close);
+	document.body.append(card);
+
+	let marker: HTMLAnchorElement | undefined;
+	/** The marker whose note the present tap has just closed: a tap on it is »close«. */
+	let closedByTap: HTMLAnchorElement | undefined;
+	card.addEventListener("beforetoggle", (event) => {
+		if ((event as ToggleEvent).newState === "open") return;
+		marker?.removeAttribute("data-note-open");
+		closedByTap = marker;
+		marker = undefined;
+		setTimeout(() => {
+			closedByTap = undefined;
+		}, 350);
+	});
+
+	return {
+		/** Shows a marker's note, or leaves it closed. False if the page has no such note. */
+		toggle(ref: HTMLAnchorElement): boolean {
+			const note = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
+			if (!note) return false;
+			if (closedByTap === ref) return true;
+			const clone = note.cloneNode(true) as HTMLElement;
+			for (const back of clone.querySelectorAll(".data-footnote-backref")) back.remove();
+			text.replaceChildren(...clone.childNodes);
+			card.setAttribute("aria-label", `Not ${ref.textContent?.trim() ?? ""}`);
+			card.showPopover();
+			card.focus({ preventScroll: true });
+			marker = ref;
+			ref.setAttribute("data-note-open", "");
+			// The sentence stays in sight, over the card.
+			const under = ref.getBoundingClientRect().bottom + 32 - (innerHeight - card.offsetHeight);
+			if (under > 0) scrollBy({ top: under });
+			return true;
 		},
-		{ once: true },
-	);
+		remove: () => card.remove(),
+	};
 }

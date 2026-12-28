@@ -20,12 +20,8 @@
 // make one tap behind it. Opening on `På himlen` puts the sky first and the reckoning second,
 // which is the order the religion puts them in.
 //
-// AND IT BEHAVES LIKE THE COMPASS. The same warmth ramp, the same instruction ("Vrid åt
-// höger"), the same single confirming tap at the moment you are on it — because a reader who
-// has found the qibla once already knows how to find the Moon, and being taught a second
-// vocabulary for the same gesture is a cost with nothing bought by it. What differs is only
-// what the words are ABOUT: a Moon under the horizon is a direction you can face and still
-// see nothing, and the screen says so rather than congratulating you.
+// The arc, turn arrows and lock are shared with Qibla. The Moon also needs
+// altitude: matching its azimuth does not mean it is above the horizon.
 //
 // WHAT IS ON THE SURFACE. One instrument, one date, one line about tonight's Moon — and
 // then a door. The almanac this screen can compute is large (moonrise and moonset, the next
@@ -42,21 +38,21 @@
 // sky have drifted far enough for a reader to see it for themselves — the full moon landing
 // outside the white days — it says so as an observation and offers the offset. Which day the
 // month starts on stays where it belongs, with the reader's mosque.
-import { useKeepAwake } from 'expo-keep-awake';
-import { router, useIsFocused } from 'expo-router';
+import { touchTarget } from '@/theme/touch';
+import { AimKeepAwake } from '@/components/ui/AimKeepAwake';
+import { usePendingBack } from '@/components/nav/usePendingBack';
+import { useIsFocused, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
-  BackHandler,
-  Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
   View,
+  type ViewInstance,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MoonAlmanacSheet } from '@/components/moon/MoonAlmanacSheet';
 import { MoonDial, type MoonDialMode } from '@/components/moon/MoonDial';
@@ -64,23 +60,24 @@ import { MoonDisc } from '@/components/moon/MoonDisc';
 import { useMoonInk } from '@/components/moon/moonInk';
 import { MoonNoteRow } from '@/components/moon/MoonNoteRow';
 import { SegmentedChoice } from '@/components/settings/SegmentedChoice';
-import { Icon, type IconName } from '@/components/ui/Icon';
-import { ModalBar } from '@/components/ui/ModalBar';
-import { PlaceHeader } from '@/components/ui/PlaceHeader';
-import { type PillTone, StatusPill } from '@/components/ui/StatusPill';
+import { Icon } from '@/components/ui/Icon';
+import { InstrumentSheet } from '@/components/ui/InstrumentSheet';
+import { StatusPill } from '@/components/ui/StatusPill';
+import { TurnReadout } from '@/components/ui/TurnGuide';
 import { TURN_CUES } from '@/components/ui/turnCues';
-import { type AimStatus, type AimTurn, compassPoint } from '@/lib/aim';
+import { compassPoint, degreesSpoken } from '@/lib/aim';
 import { hapticSuccess } from '@/lib/haptics';
 import {
   formatGregorian,
   formatShortDate,
   HIJRI_MONTHS,
-  hijriMonthLength,
   toHijri,
 } from '@/lib/hijri';
 import { useLocation } from '@/lib/location/context';
-import { lastNewMoon, moonRiseSet, nextLunarEclipse, nextPhases } from '@/lib/moon/ephemeris';
-import { firstVisibleEvening } from '@/lib/moon/hilal';
+import { moonRiseSet, nextLunarEclipse, nextPhases } from '@/lib/moon/ephemeris';
+import { hilalWatch } from '@/lib/moon/hilal-watch';
+import { hilalSky } from '@/lib/weather/hilal-sky';
+import { useWeather } from '@/lib/weather/useWeather';
 import { dayMark, monthRing } from '@/lib/moon/month';
 import { PHASE_NAMES, phaseKey } from '@/lib/moon/phase';
 import { moonFacts, moonNotes } from '@/lib/moon/readout';
@@ -92,10 +89,11 @@ import {
   openSystemSettingsLabel,
 } from '@/lib/system-settings';
 import { useAim } from '@/lib/useAim';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { useSettings } from '@/lib/settings/context';
 import { startOfZoneDay, zoneDayLength, zonePrayerDate } from '@/lib/zone-time';
 import { DIAL_MAX } from '@/theme/dial';
-import { mono, type Palette, space, type } from '@/theme/tokens';
+import { dim, mono, motion, type Palette, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 /** How often the screen's own clock rolls. A minute, rather than the ten the map's nav disc
@@ -112,11 +110,6 @@ const ECLIPSE_WINDOW_DAYS = 120;
  *  carried a permanent row about a thing the reader cannot go outside and look at, which is
  *  the definition of noise on a screen whose whole point is that you can. */
 const DISTANT_ECLIPSE_DAYS = 30;
-
-/** When the crescent question is live: the last days of a month, when the next one is about
- *  to begin, and the first days, when it just did. In between, nobody is looking for a
- *  hilāl, and a forecast for a fortnight away is noise. */
-const HILAL_TAIL_DAYS = 3;
 
 /** What the mode switch occupies under the dial: SegmentedChoice's own 44 dp control plus
  *  the `space.sm` it pads above and below. Subtracted from the instrument's box so the dial
@@ -145,85 +138,17 @@ const MODES = [
  *  away, and the switch says so in plain words. */
 const INITIAL_MODE: MoonDialMode = MODES[0].value;
 
-/** The pill's line: one mark and one banded sentence for whichever state the instrument is
- *  in. Banded is the operative word — this renders into an `accessibilityLiveRegion`, so a
- *  value that moves with the sensor would have TalkBack announcing continuously. The live
- *  degrees live in the caption underneath, which is read on demand. The qibla compass has the
- *  same function, in the same order, with the same three fallbacks; only the target differs.
- *
- *  The Moon adds one state the qibla cannot have: you can be pointing exactly at it and see
- *  nothing, because it is under the horizon. Congratulating the reader there would be the
- *  screen claiming something they can check in one second and find false. */
-function statusLine(
-  mode: MoonDialMode,
-  phaseName: string,
-  status: AimStatus,
-  turn: AimTurn | null,
-  aloft: boolean,
-  noCompass: boolean,
-  permissionDenied: boolean,
-): { icon?: IconName; text: string; tone: PillTone } {
-  // In month mode the pill is not an instrument reading at all — it is what the Moon is
-  // doing tonight, said in the almanac's own words. No glyph: the caller puts a drawing of
-  // the Moon itself there, which says it better than any icon in the set.
-  if (mode === 'month') return { text: phaseName, tone: 'quiet' };
-  // The two "we cannot read a direction" states come FIRST — a lock is only reachable from a
-  // trusted heading, which clears both flags, but a stale one must never be left claiming
-  // you are looking at the Moon over a rose that is merely pointing north. The FACT (where
-  // the Moon stands) is not lost here: it moves to the caption, which is a fact about the sky
-  // over this place and holds whether or not the phone has a compass in it.
-  if (noCompass || permissionDenied) {
-    return { icon: 'compassRose', text: 'Riktningen räknad från norr', tone: 'quiet' };
-  }
-  if (status.aligned) {
-    return aloft
-      ? { icon: 'checkCircle', text: 'Du ser mot månen', tone: 'on' }
-      : { icon: 'checkCircle', text: 'Månen är hitåt – men under horisonten', tone: 'on' };
-  }
-  // "Kalibrera" and then the instruction is the label and the button both. The instruction
-  // alone IS the calibration.
-  if (status.calibrating) return { icon: 'compassCalibration', text: 'Rör telefonen i en åtta', tone: 'neutral' };
-  // Live and permitted, but no reading has arrived yet — the first frames after the switch.
-  // Telling the reader to figure-eight the phone here would be asking them to fix something
-  // that has not gone wrong; useAim's no-event timeout replaces this with the no-compass line
-  // if none ever comes.
-  if (!turn) return { icon: 'navigationArrow', text: 'Söker riktning…', tone: 'neutral' };
-  return { ...TURN_CUES[turn.dir], tone: status.near ? 'near' : 'neutral' };
-}
-
 /** The next lunar eclipse worth a line: one visible from here within the season, or any
  *  eclipse at all once it is close enough to be news. */
 function relevantEclipse(coords: { latitude: number; longitude: number }, now: number) {
   const e = nextLunarEclipse(coords, new Date(now), ECLIPSE_WINDOW_DAYS);
-  if (!e) return null;
-  if (e.visibleHere) return e;
+  if (!e || e.visible) return e;
   return e.peak.getTime() - now <= DISTANT_ECLIPSE_DAYS * 86_400_000 ? e : null;
 }
 
-/** The surfaced crescent alert keeps its decision, date and timing, but drops prose that is
- * better suited to the almanac. The original note remains the accessibility label and the
- * complete text shown in MoonAlmanacSheet. */
-function compactHilalText(text: string): string {
-  return text
-    .replace(/^Månadens nymåne kunde först ses med blotta ögat /, 'Nymåne syntes ')
-    .replace(/^Månadens nymåne kunde först skymtas med blotta ögat /, 'Nymåne skymtades ')
-    .replace(/^Månadens nymåne gick först att se med kikare /, 'Nymåne syntes med kikare ')
-    .replace(/^Månadens nymåne gick inte att se härifrån /, 'Nymåne syntes inte här ')
-    .replace(/^Nymånen bör synas med blotta ögat /, 'Nymåne: blotta ögat ')
-    .replace(/^Nymånen kan skymtas med blotta ögat vid klar horisont /, 'Nymåne: blotta ögat, klar horisont ')
-    .replace(/^Nymånen syns bara med kikare /, 'Nymåne: kikare ')
-    .replace(/^Nymånen går inte att se härifrån /, 'Nymåne: syns inte här ')
-    .replace(/\s+[–-]\s+bäst omkring\s+/, ' · ')
-    .replace(/, (\d+ min efter solnedgången)/, ' · $1');
-}
-
 export default function Manen() {
-  // Finding the Moon is done by holding the phone up and standing still, which the
-  // display-sleep timer reads as "nobody is here" — the same betrayal Qibla refuses. It is
-  // held for the whole screen rather than for `sky` alone: the month ring is also a surface
-  // someone stands and reads, and the hook releases on unmount either way.
-  useKeepAwake();
-  const { coords } = useLocation();
+  const router = useRouter();
+  const { coords, source } = useLocation();
   const { settings } = useSettings();
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -232,15 +157,16 @@ export default function Manen() {
 
   const [mode, setMode] = useState<MoonDialMode>(INITIAL_MODE);
   const [readingAlmanac, setReadingAlmanac] = useState(false);
-  useEffect(() => {
-    if (!readingAlmanac) return;
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      setReadingAlmanac(false);
-      return true;
-    });
-    return () => sub.remove();
-  }, [readingAlmanac]);
-
+  // The row or button that opened the almanac takes a screen reader's focus back. A frame is
+  // not enough: the card is modal and still on screen while it fades out.
+  const almanacDoor = useRef<ViewInstance>(null);
+  const closeAlmanac = () => {
+    setReadingAlmanac(false);
+    setTimeout(() => {
+      if (almanacDoor.current) AccessibilityInfo.sendAccessibilityEvent(almanacDoor.current, 'focus');
+    }, motion.quick * 2);
+  };
+  usePendingBack(readingAlmanac, closeAlmanac);
 
   const now = useCoarseNow(TICK_MS, focused);
   const sky = useMoonSky(coords, now);
@@ -251,12 +177,9 @@ export default function Manen() {
 
   // The instrument — the same one the qibla compass runs on, aimed at the Moon's azimuth
   // instead of at Mecca. Only in sky mode and only while focused: the magnetometer has no
-  // business running behind the month ring. `request` follows the mode because opening this
-  // screen ON the sky IS the explicit intent that justifies the permission prompt (the screen
-  // now lands there, so this is the ordinary path, exactly as it is on Qibla) — and flipping
-  // back to `Månaden` must not leave a prompt owed for an instrument nobody is looking at.
+  // business running behind the month ring.
   //
-  // ⚠️ AND THE PROMPT WAITS FOR A GESTURE — `request: false`, always, on this screen.
+  // ⚠️ THE PROMPT WAITS FOR A GESTURE, always, on this screen.
   // lib/location/context's rule is that the OS location dialog may only be raised from an
   // explicit one, and that file carries its own scar about a version which fired it from a
   // mount. Qibla is allowed to prompt because opening it IS the request; landing here is not
@@ -269,6 +192,7 @@ export default function Manen() {
   // pressed: `På himlen`, or the offer the refused state grows below. It is a call and not a
   // flag because Android grants TWO refusals — a boolean would be already-true on the second
   // press, re-run nothing, and leave the reader pressing a dead button.
+  const aiming = focused && mode === 'sky' && !readingAlmanac;
   const {
     status,
     turn,
@@ -280,22 +204,11 @@ export default function Manen() {
     rotation,
     prox,
   } = useAim({
-      active: focused && mode === 'sky',
-      request: false,
+      active: aiming,
       bearing: sky.azimuth,
     });
-  // The rose may only turn against the phone when there is a heading worth turning against.
-  // Otherwise it stays north-up and the pill says so — the honest fallback, and the only
-  // state an emulator or a tablet without a magnetometer can ever show.
-  // ⚠️ `hasReading` IS LOAD-BEARING HERE. `status.calibrating` is false in the COLD state too
-  // — AIM_COLD is all-false — so a gate built on it alone reads "nothing read yet" as "read
-  // and trusted", which is the opposite of the `reliable` flag this replaced. The visible
-  // effect: leave sky mode and come back, and the rose swings to the pre-blur heading on the
-  // first frame while the pill underneath still says "Söker riktning…". `hasReading` survives
-  // a blur (it is a fact about the DEVICE), so returning keeps the rose where it was and a
-  // genuinely cold start still leaves it north-up.
-  const live =
-    mode === 'sky' && hasReading && !noCompass && !permissionDenied && !status.calibrating;
+  // A past reading can outlive a blur. Only a fresh, trusted turn gets a sight.
+  const liveTurn = aiming && !noCompass && !permissionDenied && !status.calibrating ? turn : null;
 
   // ⚠️ SIZED FROM THE WINDOW, NOT FROM THE BOX IT IS GIVEN. Qibla measures its own band and
   // clamps the dial to it, and this screen did the same — which works only while the band is
@@ -335,23 +248,11 @@ export default function Manen() {
     const riseSet = moonRiseSet(coords, new Date(dayStart), zoneDayLength(dayStart));
     const phases = nextPhases(new Date(dayStart));
 
-    // Which day of the arithmetic month the coming full moon lands on. The white days are
+    // Which day of the calendar's month the coming full moon lands on. The white days are
     // 13–15, so this is the comparison a reader can make by stepping outside.
     const fullMoonHijriDay = phases.full
       ? toHijri(zonePrayerDate(phases.full.getTime()), settings.hijriOffset).day
       : null;
-
-    // The crescent, only when someone would be asking about one — and asking about WHICH.
-    // At the end of a month the next conjunction is this month's boundary, so the line is a
-    // forecast. At the start of one the boundary is behind us, and the useful line is the
-    // evening the crescent already in the sky first became visible from here. Anywhere in
-    // between, nobody is looking for a hilāl and the row is noise.
-    const monthLength = hijriMonthLength(hijri.year, hijri.month);
-    const when: 'coming' | 'past' | null =
-      hijri.day > monthLength - HILAL_TAIL_DAYS ? 'coming' : hijri.day <= HILAL_TAIL_DAYS ? 'past' : null;
-    const conjunction =
-      when === 'coming' ? phases.newMoon : when === 'past' ? lastNewMoon(new Date(dayStart)) : null;
-    const found = conjunction ? firstVisibleEvening(coords, conjunction) : null;
 
     return {
       hijri,
@@ -361,33 +262,43 @@ export default function Manen() {
       nextFull: phases.full,
       nextNew: phases.newMoon,
       fullMoonHijriDay,
-      hilal: found && when ? { ...found, when } : null,
+      // Only when someone would be asking about a crescent — see lib/moon/hilal-watch.
+      hilal: hilalWatch(coords, dayStart, settings.hijriOffset),
       eclipse: relevantEclipse(coords, dayStart),
     };
   }, [dayStart, latitude, longitude, settings.hijriOffset]);
 
   // The sentences themselves are string building over what the almanac already found, so this
   // half is free and may follow the finer clock.
+  // The one thing the ephemeris cannot know about a crescent evening is the cloud over it.
+  // The same national forecast the map and Väder share; nothing is fetched for this.
+  const forecast = useWeather(settings.showWeather && source !== 'default', focused, coords);
+  const crescentSky = hilalSky(forecast, almanac.hilal, now)?.sky;
+
   const notes = useMemo(
     () =>
       moonNotes({
         ...almanac,
+        now,
+        hilalSky: crescentSky,
         hijriMonth: almanac.hijri.month,
         illumination: sky.illumination,
         waxing: sky.waxing,
         time: formatTime,
         date: formatShortDate,
       }),
-    [almanac, sky.illumination, sky.waxing],
+    [almanac, now, crescentSky, sky.illumination, sky.waxing],
   );
 
   // Keep the readout calm when several lunar events coincide. A new-moon day can otherwise
   // show moonrise, the crescent forecast, a calendar drift and an eclipse beneath the dial —
   // all true, but all competing for the same small space. One primary row is enough on the
-  // surface; the almanac remains the complete reference behind one tap.
+  // surface; the almanac remains the complete reference behind one tap. The crescent goes
+  // first: it is on for a few evenings a month, and the calendar row can wait a day.
   const surfaced = useMemo(() => {
     const candidates = notes.filter((n) => n.tier !== 'almanac');
     const primary =
+      candidates.find((n) => n.section === 'Nymånen') ??
       candidates.find((n) => n.action) ??
       candidates.find((n) => n.tier === 'alert') ??
       candidates.find((n) => n.tier === 'tonight');
@@ -402,7 +313,7 @@ export default function Manen() {
     // Hijri control was several sections below the fold — a door that named its room and
     // then opened onto the hallway.
     router.push('/(settings)/installningar?fokus=appen');
-  }, []);
+  }, [router]);
   const openAlmanac = useCallback(() => {
     setReadingAlmanac(true);
   }, []);
@@ -419,7 +330,7 @@ export default function Manen() {
   // caption is therefore secondary noise beside the nymåne message; the compass status and
   // almanac still provide the useful context without another line competing with the dial.
   const isNewMoon = phase === 'new' || sky.illumination < 0.005;
-  // "73 % belyst · 9 dygn" — off the surface, into the almanac. It was the third line of the
+  // "73 % belyst · 9 dygn gammal" — off the surface, into the almanac. It was the third line of the
   // hero block and the two most opaque numbers on the screen: a percentage nobody acts on,
   // and an age in dygn that has to be explained before it means anything. The pill above the
   // date already says what the Moon is doing in the language the almanac uses for it —
@@ -438,53 +349,26 @@ export default function Manen() {
 
   const ring = useMemo(() => monthRing(hijri.year, hijri.month), [hijri.year, hijri.month]);
 
-  // WHERE THE MOON IS — a fact about the sky over this place, true whether or not the phone
-  // has a compass in it. That is why it lives in the caption and not in the pill: the pill
-  // says what the INSTRUMENT is doing, and there are three states in which the instrument has
-  // nothing to say while this line still does.
-  //
-  // It also has to sit outside the live region for a duller reason. The pill is announced
-  // politely, this screen's clock ticks every sixty seconds and the Moon climbs about a
-  // quarter of a degree in that time, so `Math.round(altitude)` rolls over every few minutes —
-  // and the remaining turn moves ten times a second. Either one inside the pill has TalkBack
-  // reading to someone who has not touched anything. Down here it is read on demand.
+  // Altitude is a separate axis from the turn. Keep it with the compass point.
   const aloft = sky.altitude > 0;
   const skyBrief = aloft
     ? `I ${compassPoint(sky.azimuth)} · ${Math.round(sky.altitude)}° upp`
     : `Under horisonten, i ${compassPoint(sky.azimuth)}`;
-  // The remaining turn joins it once there is a heading worth trusting — the same countdown
-  // the qibla readout runs, in the same words, at the same 10 Hz. It changes to a MEASUREMENT
-  // once the lock holds: AIM_ALIGN_RELEASE keeps a lock to 7°, so "5° kvar" printed under
-  // "Du ser mot månen" would be the screen arguing with itself in two adjacent lines.
-  const caption =
-    mode === 'month'
-      ? ''
-      : turn
-        ? `${skyBrief} · ${turn.deg}° ${status.aligned ? 'från månen' : 'kvar'}`
-        : skyBrief;
-  // The SPOKEN form is built from words, never from the printed one: `skyBrief` carries a
-  // degree sign and middots, and a screen reader verbalises those ("mittpunkt", "grader"
-  // — or nothing at all, depending on the engine). Qibla's `factsA11y` spells its units out
-  // for the same reason, and this is the line that has to match it.
   const skySpoken = aloft
-    ? `Månen i ${compassPoint(sky.azimuth)}, ${Math.round(sky.altitude)} grader upp`
+    ? `Månen i ${compassPoint(sky.azimuth)}, ${degreesSpoken(Math.round(sky.altitude))} upp`
     : `Månen under horisonten, i ${compassPoint(sky.azimuth)}`;
-  const captionA11y =
-    mode === 'month'
-      ? undefined
-      : turn
-        ? status.aligned
-          ? `${skySpoken}. ${turn.deg} grader från månen`
-          : `${skySpoken}. ${turn.deg} grader kvar, ${TURN_CUES[turn.dir].spoken}`
-        : skySpoken;
-
-  const line = statusLine(mode, PHASE_NAMES[phase], status, turn, aloft, noCompass, permissionDenied);
+  const turnSpoken = liveTurn && (status.aligned
+    ? `${degreesSpoken(liveTurn.deg)} från månen`
+    : `${degreesSpoken(liveTurn.deg)} kvar, ${TURN_CUES[liveTurn.dir].spoken}`);
+  const lockLabel = aloft ? 'Du ser mot månen' : 'Månen är hitåt, men under horisonten';
+  const bearing = Math.round(sky.azimuth) % 360;
+  const showPosition = mode === 'sky' && (!isNewMoon || !aloft);
 
   // THE WAY OUT OF THE ONE STATE THIS SCREEN CAN FIX. Without the location permission the dial
   // cannot turn with the phone, and the screen says so — but a sentence naming a remedy the
   // reader cannot reach is only half of one, and this mode is now the one they land in. Which
   // offer depends on whether the OS would still listen: `canAskAgain` means the dialog is ours
-  // to raise (arming `request` does exactly that, from a real gesture), and once it is false
+  // to raise (`askPermission` does exactly that, from a real gesture), and once it is false
   // the system settings are all that is left. Nothing is added to the healthy screen — this
   // exists only in the state that needs it, exactly as Qibla's does.
   const permissionEscape =
@@ -493,18 +377,18 @@ export default function Manen() {
         <Pressable
           onPress={askPermission}
           accessibilityRole="button"
-          accessibilityLabel="Tillåt platsåtkomst så att kompassen kan vrida ratten"
-          style={({ pressed }) => [styles.link, pressed && styles.pressed]}
+          accessibilityLabel="Tillåt platsåtkomst för kompassen"
+          style={({ pressed }) => [styles.link, pressed && dim.pressed]}
         >
           <Text style={styles.linkText}>Tillåt platsåtkomst</Text>
-          <Icon name="place" size={18} color={c.accent} />
+          <Icon name="myLocation" size={18} color={c.accent} />
         </Pressable>
       ) : (
         <Pressable
           onPress={openSystemSettings}
           accessibilityRole="button"
           accessibilityLabel={openSystemSettingsA11yLabel('plats')}
-          style={({ pressed }) => [styles.link, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.link, pressed && dim.pressed]}
         >
           <Text style={styles.linkText}>{openSystemSettingsLabel()}</Text>
           <Icon name="externalLink" size={18} color={c.accent} />
@@ -514,31 +398,15 @@ export default function Manen() {
 
   // ONE confirming tap at the moment you arrive, not a buzz every frame while you hold it —
   // lib/haptics' class 1, an outcome reached, the same call the qibla lock makes. And the
-  // announcement, because the pill's polite live region is honoured on Android only: on iOS
-  // the single moment this mode exists for would otherwise pass in silence for a reader who
-  // cannot see the dial warm.
+  // announcement, which Android reads from the direction cue's live region.
   //
   // The words follow the sky, not the compass. Facing a Moon that has not risen is a real
   // achievement of aim and a real nothing to look at, and the screen has to say both.
-  const wasAligned = useRef(false);
+  const locked = mode === 'sky' && status.aligned;
   useEffect(() => {
-    if (mode !== 'sky' || !status.aligned) {
-      wasAligned.current = false;
-      return;
-    }
-    if (wasAligned.current) return;
-    wasAligned.current = true;
-    hapticSuccess();
-    // ⚠️ NOT ON ANDROID. `accessibilityLiveRegion` is honoured on Android only, and the pill
-    // has just changed to this exact sentence — announcing it here as well has TalkBack say
-    // it twice at the one moment the mode exists for. This call exists for iOS, where the
-    // live region is ignored and the dial itself is hidden from assistive tech.
-    if (Platform.OS !== 'android') {
-      AccessibilityInfo.announceForAccessibility(
-        aloft ? 'Du ser mot månen' : 'Månen är hitåt, men under horisonten',
-      );
-    }
-  }, [mode, status.aligned, aloft]);
+    if (locked) hapticSuccess();
+  }, [locked]);
+  useAnnouncement(locked ? lockLabel : null);
 
   // The other edge worth speaking, and Qibla's twin of it: entering calibration freezes the
   // rose mid-turn. A sighted reader sees that happen; without this a screen-reader user is
@@ -565,14 +433,15 @@ export default function Manen() {
   }, [mode, status.calibrating]);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.safe}>
+      {aiming && hasReading && !permissionDenied && !noCompass ? <AimKeepAwake /> : null}
+      {/* `collapsable`: see ScheduleRow in components/map/DockSchedule. */}
       <View style={styles.background}
+        collapsable={false}
         accessibilityElementsHidden={readingAlmanac}
         importantForAccessibility={readingAlmanac ? 'no-hide-descendants' : 'auto'}
         pointerEvents={readingAlmanac ? 'none' : 'auto'}>
-      <ModalBar variant="close" fallback="/bonetider" />
-      <ScrollView contentContainerStyle={styles.content}>
-      <PlaceHeader title="Månen" what="tiderna" />
+      <InstrumentSheet covered={readingAlmanac} title="Månen" what="tiderna">
 
       {/* THE INSTRUMENT, and the switch that says what it is pointed at, as one block. The
           switch used to head the readout, which left it floating forty points under the dial
@@ -595,7 +464,8 @@ export default function Manen() {
             altitude={sky.altitude}
             rotation={rotation}
             prox={prox}
-            live={live}
+            live={!!liveTurn}
+            direction={status.aligned ? undefined : liveTurn?.dir}
             c={c}
           />
         </View>
@@ -630,37 +500,24 @@ export default function Manen() {
               Moon appear to jump. Reserving the worst case costs a band of air on the short
               days and buys a dial that does not move when the switch above it is pressed. */}
           <View style={styles.statusSlot}>
-            <StatusPill
-              icon={line.icon}
-              // Month mode has no glyph in the set worth using: a drawing of tonight's actual
-              // Moon says "waxing crescent" better than any icon could, and it is the same
-              // drawing the dial above is showing, at 16 dp.
-              leading={
-                line.icon ? undefined : (
-                  <MoonDisc size={16} illumination={sky.illumination} tilt={sky.limbAngle} {...ink} />
-                )
-              }
-              text={line.text}
-              tone={line.tone}
-              c={c}
-            />
-          </View>
-
-          {/* Where the Moon is, and how far there is left to turn. Reserved in BOTH modes so
-              the switch cannot move the dial: see the note on `statusSlot`. Read on demand
-              rather than announced, which is what lets a value that moves at 10 Hz live here
-              at all. */}
-          <View
-            style={[styles.captionSlot, (isNewMoon || mode === 'month') && styles.captionSlotQuiet]}
-            accessible={!isNewMoon && mode !== 'month'}
-            accessibilityRole={!isNewMoon && mode !== 'month' ? 'text' : undefined}
-            accessibilityLabel={!isNewMoon && mode !== 'month' ? captionA11y : undefined}
-          >
-            {!isNewMoon && mode !== 'month' ? (
-              <Text style={styles.caption} numberOfLines={2}>
-                {caption}
+            {mode === 'month' ? (
+              <StatusPill leading={<MoonDisc size={16} illumination={sky.illumination} tilt={sky.limbAngle} {...ink} />}
+                text={PHASE_NAMES[phase]} tone="quiet" c={c} />
+            ) : liveTurn && turnSpoken ? (
+              <TurnReadout compact turn={liveTurn} aligned={status.aligned} near={status.near} c={c}
+                lockLabel={lockLabel}
+                reading={turnSpoken} />
+            ) : noCompass || permissionDenied ? (
+              <Text style={styles.bearing} accessibilityLabel={`Månen ${degreesSpoken(bearing)} från norr`}>
+                {bearing}° från norr
               </Text>
-            ) : null}
+            ) : (
+              <StatusPill icon={status.calibrating ? 'compassCalibration' : 'navigationArrow'}
+                text={status.calibrating ? 'Rör telefonen i en åtta' : 'Söker riktning…'} tone="neutral" c={c} />
+            )}
+          </View>
+          <View style={styles.captionSlot}>
+            {showPosition && <Text style={styles.caption} accessibilityLabel={skySpoken}>{skyBrief}</Text>}
           </View>
 
           {/* The hero stays the DATE in both modes. The switch changes what the instrument is
@@ -671,7 +528,7 @@ export default function Manen() {
             accessibilityRole="button"
             accessibilityLabel={`${hijri.day} ${HIJRI_MONTHS[hijri.month - 1]} ${hijri.year}, ${civilLine}. ${facts}. Öppna kalendern.`}
             accessibilityHint="Öppnar samma kalender som i bönetiderna."
-            style={({ pressed }) => [styles.dateTap, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.dateTap, pressed && dim.pressed]}
           >
             <View style={styles.factsRow}>
               {/* An invisible twin of the calendar glyph on the far side, so the row centres
@@ -702,6 +559,7 @@ export default function Manen() {
           {surfaced.map((note) => (
             <MoonNoteRow
               key={note.text}
+              ref={note.tier === 'tonight' ? almanacDoor : undefined}
               note={note}
               ink={noteInk}
               c={c}
@@ -709,19 +567,23 @@ export default function Manen() {
                 note.action ? openSettings : note.tier === 'tonight' && hasAlmanac ? openAlmanac : undefined
               }
               hint={note.action ? 'Öppnar Inställningar.' : 'Öppnar månens detaljer.'}
-              compactText={note.tier === 'alert' && /nymåne/i.test(note.text) ? compactHilalText(note.text) : undefined}
+              compactText={note.short}
             />
           ))}
-          {permissionEscape}
+          {permissionEscape && <>
+            <Text style={styles.caption}>Kompassen behöver platsåtkomst.</Text>
+            {permissionEscape}
+          </>}
           {/* Only when the rise/set row is missing — a civil day at high latitude can produce
               neither — is the door left with nothing to ride on. */}
           {hasAlmanac && !surfaced.some((n) => n.tier === 'tonight') ? (
             <Pressable
+              ref={almanacDoor}
               onPress={openAlmanac}
               accessibilityRole="button"
               accessibilityLabel="Månens detaljer"
               accessibilityHint="Upp- och nedgång, kommande faser och förmörkelser."
-              style={({ pressed }) => [styles.almanacTap, pressed && styles.pressed]}
+              style={({ pressed }) => [styles.almanacTap, pressed && dim.pressed]}
             >
               <Text style={styles.almanacText}>Månens detaljer</Text>
               <Icon name="chevronRight" size={14} color={c.accent} />
@@ -730,7 +592,7 @@ export default function Manen() {
         </View>
       </View>
 
-      </ScrollView>
+      </InstrumentSheet>
       </View>
       {readingAlmanac ? (
         <MoonAlmanacSheet
@@ -742,11 +604,11 @@ export default function Manen() {
             setReadingAlmanac(false);
             openSettings();
           }}
-          onClose={() => setReadingAlmanac(false)}
+          onClose={closeAlmanac}
           c={c}
         />
       ) : null}
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -757,7 +619,6 @@ function makeStyles(c: Palette) {
     // draws none of them. (qibla.tsx does spread them, because its dial is written inline.)
     safe: { flex: 1, backgroundColor: c.paper },
     background: { flex: 1 },
-    content: { flexGrow: 1 },
 
     // The dial is capped at DIAL_MAX so that it and Qibla's are the same instrument, which
     // on a tall phone leaves a hundred points of slack in this band whatever is done with
@@ -781,6 +642,9 @@ function makeStyles(c: Palette) {
     // between the two bands, and pushed to the OUTSIDE of each, it comes out as air above
     // the dial and air under the last row, with an ordinary group seam between them.
     instrument: {
+      // The sky dial’s aim mark extends 13 dp above the face. Keep it clear
+      // of the place name even when large text consumes all flexible space.
+      paddingTop: space.xl,
       flexGrow: 1,
       alignItems: 'center',
       justifyContent: 'flex-end',
@@ -811,21 +675,11 @@ function makeStyles(c: Palette) {
     // Two lines of `callout` plus the pill's own padding and border. See the note at the
     // call site — this height is what stops the dial moving between modes.
     statusSlot: { alignSelf: 'stretch', minHeight: 62, alignItems: 'center', justifyContent: 'center' },
-    // ⚠️ RESERVED IN BOTH MODES, and never conditional on having something to put in it. The
-    // instrument above and this readout share the screen's leftover height, so a row that
-    // exists in one mode and not the other moves the dial every time the switch is pressed —
-    // which is exactly the "moon jumps" the fixed status slot above was written to stop. The
-    // caption has something true to say in both modes anyway (where the Moon is tonight is
-    // not a fact about the compass), so nothing is being padded out with air here.
-    // TWO lines of `caption` (lineHeight 18) plus a little, because the Text inside is allowed
-    // two — and a slot that reserves one is a slot that moves the dial the first time a long
-    // reading wraps. `Under horisonten, i nordväst · 137° kvar` is about 310 dp of mono at
-    // the default size, which clears a 375 pt phone and does not clear a 320 pt one.
-    captionSlot: { alignSelf: 'stretch', minHeight: 40, alignItems: 'center', justifyContent: 'center' },
-    captionSlotQuiet: { minHeight: 8 },
+    bearing: { ...type.headline, ...mono, color: c.ink, textAlign: 'center' },
+    captionSlot: { alignSelf: 'stretch', minHeight: 24, alignItems: 'center', justifyContent: 'center' },
     caption: { ...type.caption, color: c.inkMuted, textAlign: 'center', ...mono },
 
-    dateTap: { minHeight: 44, justifyContent: 'center', alignItems: 'center' },
+    dateTap: { minHeight: touchTarget, justifyContent: 'center', alignItems: 'center' },
     factsBalance: { width: 18 },
     factsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
     dateLine: { ...type.headline, color: c.ink, textAlign: 'center', flexShrink: 1 },
@@ -845,13 +699,12 @@ function makeStyles(c: Palette) {
       flexDirection: 'row',
       alignItems: 'center',
       gap: space.xs,
-      minHeight: 44,
+      minHeight: touchTarget,
       paddingHorizontal: space.sm,
     },
     almanacText: { ...type.callout, fontWeight: '600', color: c.accent },
     // The permission offer. Borrows Qibla's link shape rather than inventing a third.
-    link: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: 44, paddingHorizontal: space.sm },
+    link: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: touchTarget, paddingHorizontal: space.sm },
     linkText: { ...type.bodyStrong, color: c.accent, flexShrink: 1 },
-    pressed: { opacity: 0.6 },
   });
 }

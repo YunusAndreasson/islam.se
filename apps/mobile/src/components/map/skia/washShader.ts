@@ -4,29 +4,54 @@
 // intervals. That is what makes the night physically honest: Malmö in late May only sinks to
 // astronomical twilight (a luminous deep blue, never black) while Kiruna barely dips below
 // the horizon, and the two are joined by a smooth latitude gradient with no boundary line.
-// It also means the wash needs no per-point times texture at all — just the camera and three
-// solar uniforms — so the old grid texture / sentinel fill / polar mask are gone.
+//
+// WHERE along that depression the colour turns is the prayer lines' to say (lib/solar/twilight):
+// the glow begins at Maghrib's line and ends at Shurūq's, and the night's blue takes over at
+// ʿIshāʾ's and leaves at Fajr's. The four depressions come in per latitude (u_edges); how dark the
+// night is remains the sun's own business. No per-point times texture is needed for either.
 //
 // The sun maths mirrors altitudeFrom() in src/lib/solar/sun.ts (NOAA): declination and the
 // equation of time are computed once per date on the CPU and passed in; the per-pixel hour
 // angle → altitude is done here. washShader.test.ts renders this SkSL in CanvasKit and holds
-// every sampled pixel to the TypeScript twin, so an edit that drifts fails there. The colour compositing below (twilight()) is mirrored line
-// for line by washColorAt() in ./washColor.ts — SkSL can't run under Jest, so that TS twin is
-// the tested spec for this shader; keep the two in sync (edit one → mirror it in the other).
+// every sampled pixel to washColorAt() in ./washColor.ts. Keep both in sync.
 //
-// Apple Maps-inspired theming: the wash colour stops are theme-aware (see palette.ts:
-// washStopsLight / washStopsDark). The shader BODY is identical between modes — only the
-// five `half4` colour literals (DAY / DUSK / DAWN / DAWN_WARM / NIGHT) change — so the
-// factory below substitutes them at build time. Callers pick the stops via useActiveScheme.
-import { type RGBA, type WashStops } from '@/lib/solar/palette';
+// Palette uniforms let the same effect serve both themes.
+import type { RGBA, WashStops } from '@/lib/solar/palette';
+import { EDGE_COARSE, EDGE_COARSE_STEP, EDGE_FINE_STEP, EDGE_NODES, EDGE_SPLIT_Y } from '@/lib/solar/twilight';
 
-/** A palette RGBA (rgb 0..255, a 0..1) → an SkSL `half4` literal (rgb 0..1, a 0..1). */
-function sksl(c: RGBA): string {
-  return `half4(${(c[0] / 255).toFixed(5)}, ${(c[1] / 255).toFixed(5)}, ${(c[2] / 255).toFixed(5)}, ${c[3].toFixed(5)})`;
+function shaderColor([r, g, b, a]: RGBA): readonly [number, number, number, number] {
+  // Preserve the precision of the old shader literals.
+  return [
+    Number((r / 255).toFixed(5)),
+    Number((g / 255).toFixed(5)),
+    Number((b / 255).toFixed(5)),
+    Number(a.toFixed(5)),
+  ];
+}
+
+export function washPaletteUniforms(stops: WashStops) {
+  return {
+    C_DAY: shaderColor(stops.DAY),
+    C_DUSK: shaderColor(stops.DUSK_WARM),
+    C_DAWN: shaderColor(stops.DAWN_COOL),
+    C_DAWN_WARM: shaderColor(stops.DAWN_WARM),
+    C_NIGHT: shaderColor(stops.NIGHT),
+  };
+}
+
+/** A SkSL float literal. */
+const lit = (v: number): string => v.toFixed(12);
+
+/** The two nodes either side of `u`, by halving: a runtime effect may only index an array with a
+ *  constant, so the search is written out. Five comparisons per pixel. */
+function edgeLookup(lo: number, hi: number): string {
+  if (hi - lo === 1) return `a = u_edges[${lo}]; b = u_edges[${hi}];`;
+  const mid = (lo + hi) >> 1;
+  return `if (u < ${mid}.0) { ${edgeLookup(lo, mid)} } else { ${edgeLookup(mid, hi)} }`;
 }
 
 /**
- * Build the wash SkSL for a given set of theme stops. Uniforms:
+ * Twilight RuntimeEffect. Uniforms:
  *  - u_worldSize  : 512 · 2^zoom (MapLibre's pixel world size at the camera zoom).
  *  - u_viewport   : canvas size in dp (matches the project()/unproject() space).
  *  - u_center     : camera centre in normalised Mercator (mx, my).
@@ -35,9 +60,10 @@ function sksl(c: RGBA): string {
  *  - u_sinDecl, u_cosDecl : sine and cosine of the date's solar declination — constant for
  *                   the frame, so they are taken once on the CPU, not twice per pixel.
  *  - u_pixelRatio : device pixels per dp, so the dither noise varies per DEVICE pixel.
+ *  - u_edges      : the sun's depression at Maghrib, ʿIshāʾ, Shurūq and Fajr for each of the
+ *                   twilight table's latitudes (lib/solar/twilight).
  */
-export function buildWashSksl(stops: WashStops): string {
-  return `
+export const WASH_SKSL = `
 uniform float u_worldSize;
 uniform float2 u_viewport;
 uniform float2 u_center;
@@ -50,45 +76,44 @@ uniform float u_pixelRatio;
 const float PI = 3.141592653589793;
 const float DEG = 0.017453292519943295;
 
-const half4 C_DAY        = ${sksl(stops.DAY)};
-const half4 C_DUSK       = ${sksl(stops.DUSK_WARM)};
-const half4 C_DAWN       = ${sksl(stops.DAWN_COOL)};
-const half4 C_DAWN_WARM  = ${sksl(stops.DAWN_WARM)};
-const half4 C_NIGHT      = ${sksl(stops.NIGHT)};
+uniform half4 C_DAY;
+uniform half4 C_DUSK;
+uniform half4 C_DAWN;
+uniform half4 C_DAWN_WARM;
+uniform half4 C_NIGHT;
 
-// Twilight colour from the sun's altitude (deg, <0 = below horizon) and hour angle (deg).
-half4 twilight(float altDeg, float haDeg) {
-  if (altDeg >= 0.0) { return C_DAY; }     // sun up → clear basemap (incl. midnight sun)
-  float d = -altDeg;                        // depression below the horizon, degrees
-  // Darkness ramps from just under the horizon and is deep by astronomical twilight (~14°):
-  // a high alpha there is needed to DROWN the warm parchment basemap, otherwise the third of
-  // it that bleeds through muddies the night to a pale grey. The latitude gradient still
-  // reads — Kiruna only reaches a few degrees' depression, so it stays light.
-  float dark = smoothstep(1.0, 14.0, d);
-  // A warm sunset / cool dawn glow peaking in civil twilight and tapering out through
-  // nautical (gone by 10°), fading IN from the horizon so there's no hard line at sunset
-  // and clean blue takes over below.
-  // sin(ha) is +through the evening (sun in the west), − through the morning, ~0 at solar
-  // midnight, so the warm→cool handover is smooth, never a seam.
-  float glow = smoothstep(0.0, 2.0, d) * (1.0 - smoothstep(5.0, 10.0, d));
+uniform float4 u_edges[${EDGE_NODES}];
+
+// The edges at a Mercator y: Maghrib, ʿIshāʾ, Shurūq, Fajr. Keep in sync with edgesAt.
+float4 edgesAt(float my) {
+  float u = my < ${lit(EDGE_SPLIT_Y)}
+    ? ${EDGE_COARSE}.0 + (${lit(EDGE_SPLIT_Y)} - my) / ${lit(EDGE_FINE_STEP)}
+    : ${EDGE_COARSE}.0 - (my - ${lit(EDGE_SPLIT_Y)}) / ${lit(EDGE_COARSE_STEP)};
+  u = clamp(u, 0.0, ${(EDGE_NODES - 1.001).toFixed(3)});
+  float4 a;
+  float4 b;
+  ${edgeLookup(0, EDGE_NODES - 1)}
+  return mix(a, b, fract(u));
+}
+
+// Twilight colour from the sun's depression (deg), hour angle (deg) and the edges there.
+// Keep in sync with washColorAt, where the steps are explained.
+half4 twilight(float d, float haDeg, float4 edges) {
   float warmth = sin(haDeg * DEG);
-  half4 horizon = mix(C_DAWN, C_DUSK, clamp(warmth * 0.5 + 0.5, 0.0, 1.0));
-  // Golden-hour kiss at SUNRISE. The rising sun is warm at the horizon too (golden hour
-  // is symmetric), so on the MORNING side only (warmth < 0 → sun in the east) we bloom a
-  // gold tint in just the lowest few degrees of depression — peaking right at the horizon
-  // and gone by ~4° — fading UP into the cool-blue dawn above it. This gives Shurūq its
-  // own warm signature without warming the whole dawn band, and it is morning-gated so it
-  // never touches the evening (Maghrib stays the hero). The kiss factor rises from just
-  // below the horizon (no hard line at sunrise) and tapers out before nautical twilight.
-  float morning = clamp(-warmth, 0.0, 1.0);
-  float kiss = morning * smoothstep(0.0, 0.5, d) * (1.0 - smoothstep(0.5, 4.0, d));
-  half4 hz = mix(horizon, C_DAWN_WARM, kiss);
-  // Tint only near the horizon (driven by glow); the deep sky stays a clean indigo rather
-  // than muddying toward the horizon colour.
-  half3 rgb = mix(C_NIGHT.rgb, hz.rgb, glow);
-  // Veil alpha: the deepening night, lifted near the horizon so the warm/cool band still
-  // reads while the sky is only lightly dimmed.
-  float a = max(C_NIGHT.a * dark, hz.a * glow);
+  float evening = smoothstep(-0.65, 0.65, warmth);
+  float horizon = mix(edges.z, edges.x, evening);
+  float span = max(mix(edges.w, edges.y, evening) - horizon, 0.3);
+  float x = d - horizon;
+  float rise = clamp((x + 0.1) / 1.1, 0.0, 1.0);
+  if (rise <= 0.0) { return C_DAY; }
+  float glow = rise * (2.0 - rise);
+  float gold = smoothstep(0.0, 0.6, -warmth) * (1.0 - smoothstep(0.25, min(2.6, 0.25 + span * 0.6), x));
+  half4 tint = mix(mix(C_DAWN, C_DUSK, evening), C_DAWN_WARM, gold);
+  float turn = clamp(0.2 * span, 0.25, 0.6);
+  float night = mix(0.42 * smoothstep(0.2, 1.0, x / span), 1.0,
+    smoothstep(span - 0.7 * turn, span + 1.3 * turn, x));
+  half3 rgb = mix(tint.rgb, C_NIGHT.rgb, night);
+  float a = mix(tint.a, C_NIGHT.a, night * (0.4 + 0.6 * smoothstep(4.0, 14.0, d))) * glow;
   return half4(rgb, a);
 }
 
@@ -112,8 +137,9 @@ half4 main(float2 fragCoord) {
   ha = ha - 360.0 * floor((ha + 180.0) / 360.0);    // normalise to [−180, 180)
   float sinAlt = sinLat * u_sinDecl + cosLat * u_cosDecl * cos(ha * DEG);
 
-  // Sun up is decided on the sine; only a pixel in twilight or night pays for the asin.
-  half4 c = sinAlt >= 0.0 ? C_DAY : twilight(asin(max(sinAlt, -1.0)) / DEG, ha);
+  // Full daylight is decided on the sine; only a pixel in twilight or night pays for the asin
+  // and the lookup. 0.06 is 3.4° up, past the earliest a line can be asked to begin its glow.
+  half4 c = sinAlt >= 0.06 ? C_DAY : twilight(-asin(max(sinAlt, -1.0)) / DEG, ha, edgesAt(my));
   // ±0.5/255 ordered dither so the slow twilight ramps don't band on 8-bit output
   // (visible especially in the dark-mode navy night, where the banding lives in the
   // ALPHA ramp — hence alpha is dithered too). Interleaved gradient noise (Jimenez):
@@ -133,4 +159,3 @@ half4 main(float2 fragCoord) {
   return half4(c.rgb * c.a, c.a);
 }
 `;
-}

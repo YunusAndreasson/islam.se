@@ -62,7 +62,7 @@ describe("question bank", () => {
 	});
 
 	it("gives every religious question a classical note, and no other question one", () => {
-		// CLAUDE.md: on a religious question the classical position gets the last word; on a
+		// On a religious question the classical position gets the last word; on a
 		// political question the site takes no position at all.
 		const wrong = QUESTIONS.filter((q) => q.religious !== Boolean(q.classicalNote)).map(
 			(q) => q.id,

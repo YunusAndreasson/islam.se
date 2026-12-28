@@ -1,10 +1,11 @@
 import type { ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { type Palette, radius, shadow, space, type } from '@/theme/tokens';
+import { Button } from '@/components/ui/Button';
+import { type Palette, space, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 // App-wide crash safety net. expo-router wraps the root segment in its <Try>
@@ -33,22 +34,12 @@ export function ErrorScreen({ error, retry }: ErrorBoundaryProps) {
   return (
     <SafeAreaView style={styles.fill}>
       <View style={styles.center}>
-        <Text style={styles.title}>Något gick fel</Text>
-        <Text style={styles.body}>
-          Appen stötte på ett oväntat fel. Försök igen – dina inställningar är kvar.
-        </Text>
+        <Text accessibilityRole="header" style={styles.title}>Något gick fel</Text>
+        <Text style={styles.body}>Dina inställningar är kvar.</Text>
 
         {__DEV__ ? <Text style={styles.detail}>{error.message}</Text> : null}
 
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => {
-            void retry();
-          }}
-          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
-        >
-          <Text style={styles.buttonLabel}>Försök igen</Text>
-        </Pressable>
+        <Button label="Försök igen" style={styles.button} onPress={() => { void retry(); }} />
       </View>
     </SafeAreaView>
   );
@@ -72,16 +63,6 @@ function makeStyles(c: Palette) {
       textAlign: 'center',
       marginTop: space.xs,
     },
-    button: {
-      marginTop: space.lg,
-      paddingHorizontal: space.xxl,
-      paddingVertical: space.md,
-      borderRadius: radius.round,
-      backgroundColor: c.accent,
-      ...shadow.button,
-    },
-    buttonPressed: { backgroundColor: c.accentDeep },
-    // onAccent, not white — legible on the light periwinkle accent in dark mode.
-    buttonLabel: { ...type.bodyStrong, color: c.onAccent },
+    button: { marginTop: space.lg },
   });
 }

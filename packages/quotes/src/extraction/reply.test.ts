@@ -1,6 +1,11 @@
-import type Anthropic from "@anthropic-ai/sdk";
+import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
-import { ExtractionRefusedError, replyText } from "./reply.js";
+import {
+	createExtraction,
+	ExtractionRefusedError,
+	RATE_LIMIT_ATTEMPTS,
+	replyText,
+} from "./reply.js";
 
 function reply(
 	content: unknown[],
@@ -69,5 +74,59 @@ describe("replyText", () => {
 			() => replyText(message),
 			"no text block means no answer, not an empty quote list",
 		).toThrow(/no answer text/);
+	});
+});
+
+describe("createExtraction", () => {
+	const rateLimited = () =>
+		new Anthropic.RateLimitError(429, undefined, "rate limited", new Headers());
+
+	/** A client whose first `failures` calls throw what `fail` makes, then answers. */
+	function client(failures: number, fail: () => Error) {
+		let calls = 0;
+		const answer = reply([{ type: "text", text: json }]);
+		const fake = {
+			messages: {
+				create: async () => {
+					calls++;
+					if (calls <= failures) throw fail();
+					return answer;
+				},
+			},
+		} as unknown as Pick<Anthropic, "messages">;
+		return { fake, answer, calls: () => calls };
+	}
+
+	it("waits out a rate limit in doubling minutes, then returns the answer", async () => {
+		const waits: number[] = [];
+		const { fake, answer, calls } = client(3, rateLimited);
+		const result = await createExtraction(fake, "system", "user", undefined, async (ms) => {
+			waits.push(ms);
+		});
+		expect(result, "the reply after the rate limit lifts is the one returned").toBe(answer);
+		expect(waits, "a batch run's rate limit needs minutes: 1, 2, 4").toEqual([
+			60_000, 120_000, 240_000,
+		]);
+		expect(calls()).toBe(4);
+	});
+
+	it("gives up after the last attempt and throws the rate limit", async () => {
+		const { fake, calls } = client(Number.POSITIVE_INFINITY, rateLimited);
+		await expect(
+			createExtraction(fake, "s", "u", undefined, () => Promise.resolve()),
+		).rejects.toBeInstanceOf(Anthropic.RateLimitError);
+		expect(calls(), "a run must not wait forever on a chunk").toBe(RATE_LIMIT_ATTEMPTS);
+	});
+
+	it("throws any other error at once, without waiting", async () => {
+		const waits: number[] = [];
+		const { fake, calls } = client(1, () => new Error("bad request"));
+		await expect(
+			createExtraction(fake, "s", "u", undefined, async (ms) => {
+				waits.push(ms);
+			}),
+		).rejects.toThrow("bad request");
+		expect(waits, "only a rate limit is worth minutes of waiting").toEqual([]);
+		expect(calls()).toBe(1);
 	});
 });

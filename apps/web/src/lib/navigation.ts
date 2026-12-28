@@ -1,3 +1,4 @@
+import { latest, podcastHeading, publication } from "./editorial";
 export interface NavLink {
 	href: string;
 	label: string;
@@ -35,23 +36,24 @@ export function currentNavHref(
 }
 
 const pages = {
+	latest,
 	home: { href: "/", label: "Hem", sub: "Startsidan." },
 	pillars: {
 		href: "/vad-ar-islam/",
 		label: "Tro och lära",
 		menuSub: "Islams fem pelare och trons sex pelare.",
-		sub: "En introduktion till islam, islams fem pelare och trons sex pelare.",
+		sub: "Islams fem pelare och trons sex pelare.",
 	},
 	svar: {
 		href: "/svar/",
-		label: "Frågor och svar",
+		label: publication.answer,
 		menuSub: "Källbelagda svar på vanliga frågor.",
 		sub: "Svar på vanliga frågor om islam, med hänvisningar till källorna.",
 	},
 	essaer: { href: "/essaer/", label: "Essäer", sub: "Hela arkivet, ordnat efter ämne." },
 	fordjupning: {
 		href: "/fordjupning/",
-		label: "Fördjupning",
+		label: publication.feature,
 		menuSub: "Längre artiklar om islams lära, historia och vardagsliv.",
 		sub: "Längre artiklar om islams lära, historia och vardagsliv, med källor och exempel från Sverige.",
 	},
@@ -63,14 +65,14 @@ const pages = {
 	// alltså redan föräldralöst från sina egna barn; bara menyerna höll det vid liv.
 	//
 	// /essaer/ ÄR ämnesindexet: det grupperar efter ämne, sätter varje amne.framing
-	// som ingress, ankrar varje grupp på #amne-{slug} och har ett Ämnen-filter.
+	// som ingress, ankrar varje grupp på #amne-{slug} och räknar upp dem i raden överst.
 	// /amnen/{slug} står kvar och nås från de rubrikerna, från varje essäs kicker,
 	// från FeatureEssay, från EssayConnections och som sju egna rader i paletten.
 	// /amnen 301:ar till /essaer/ (se customRedirects i astro.config.ts).
 	tradar: {
 		href: "/tradar/",
 		label: "Essäserier",
-		sub: "Essäer som hör ihop, att läsa i ordning.",
+		sub: "Essäer i flera delar, ordnade efter ämne.",
 	},
 	tankare: {
 		href: "/tankare/",
@@ -80,12 +82,12 @@ const pages = {
 	calendar: {
 		href: "/det-islamiska-aret/",
 		label: "Det islamiska året",
-		sub: "Islamiska högtider och fastedagar med datum.",
+		sub: "Datum för islamiska högtider och fastedagar.",
 	},
 	mosqueScreen: {
 		href: "/bonetider/skarm/",
 		label: "Moskéskärm",
-		menuSub: "Dagens tider på storbild i moskéns entré.",
+		menuSub: "Visa bönetiderna på en skärm i moskén.",
 		sub: "Dagens bönetider och iqāma på en skärm i moskén.",
 	},
 	prayerTimes: {
@@ -116,12 +118,12 @@ const pages = {
 		href: "/ai-barometern/",
 		label: "AI-barometern",
 		menuSub: "Så svarar fem AI-modeller på samma frågor.",
-		sub: "Vad ChatGPT, Claude, Gemini, Grok och DeepSeek svarar om klimatet, AI, krig och tro, varje månad.",
+		sub: "Vi jämför svar från ChatGPT, Claude, Gemini, Grok och DeepSeek om bland annat klimat, krig och tro.",
 	},
 	podcast: {
 		href: "/podcast/",
 		label: "Podd",
-		menuSub: "Essäerna inlästa.",
+		menuSub: `${podcastHeading}.`,
 		sub: "Lyssna på essäerna i Apple Podcasts, Spotify eller via RSS.",
 	},
 	about: { href: "/om/", label: "Om islam.se", sub: "Varför vi skriver om islam på svenska." },
@@ -129,7 +131,7 @@ const pages = {
 	ai: {
 		href: "/ai/",
 		label: "För AI-assistenter",
-		sub: "Koppla hela arkivet till din AI-assistent.",
+		sub: "Sök i essäerna med en AI-assistent.",
 	},
 	corrections: { href: "/ratta/", label: "Föreslå en rättelse" },
 	privacy: { href: "/integritetspolicy/", label: "Integritetspolicy" },
@@ -177,7 +179,7 @@ export const MAST_SECTION_LINKS: NavLink[] = [pages.pillars, pages.svar, pages.e
  *  AI-BAROMETERN LEFT THE MAST (2026-11-07): the user found it did not blend there, a
  *  measurement of AI models standing beside a prayer clock and a mosque map, and
  *  wanted it on the front page only. It keeps its room on the front page, the front
- *  page's doorways (HOME_DOORWAYS below), its footer and palette links. It had taken
+ *  page's footer and palette links. It had taken
  *  Podd's place on 2026-09-13; the podcast is still not here either — a listener finds
  *  it beside »Lyssna« on every read essay and in the front page's close.
  *
@@ -188,12 +190,6 @@ export const MAST_SECTION_LINKS: NavLink[] = [pages.pillars, pages.svar, pages.e
  *  palette entry and those promos. */
 export const MAST_UTILITY_LINKS: NavLink[] = [pages.prayerTimes, pages.mosques];
 
-/** The front page's doorways (index.astro), which touch screens and narrow windows get under the
- *  lead essay in place of the mast's inline links. Built FROM the mast arrays, so the two cannot
- *  disagree: the hand-typed row this replaces still listed Podd's old neighbours after
- *  AI-barometern took Podd's place in the mast. AI-barometern is added after them: it left the
- *  mast but stays on the front page, and the doorways' grid is drawn for six (three by two, two
- *  by three on a phone), so five would leave one alone in a row. */
 const PAGE_BY_HREF = new Map<string, (typeof pages)[keyof typeof pages]>(
 	Object.values(pages).map((page) => [page.href, page]),
 );
@@ -211,10 +207,6 @@ export function destinations(hrefs: readonly string[]): PaletteNavLink[] {
 	});
 }
 
-export const HOME_DOORWAYS: PaletteNavLink[] = destinations(
-	[...MAST_SECTION_LINKS, ...MAST_UTILITY_LINKS, pages.aiBarometern].map((link) => link.href),
-);
-
 /** The three destinations of the front page's practical room, one to each third: the
  *  day, the year and the country (PraktisktHome). Named here so the room, the mast and
  *  the footer cannot call one destination two things. »Bönetider under året« is a page
@@ -227,6 +219,7 @@ export const HOME_TOOL_LINKS = {
 } satisfies Record<string, NavLink>;
 
 export const PALETTE_READ_LINKS: PaletteNavLink[] = [
+	pages.latest,
 	{ href: pages.pillars.href, label: pages.pillars.label, sub: pages.pillars.menuSub },
 	{ href: pages.svar.href, label: pages.svar.label, sub: pages.svar.menuSub },
 	{
@@ -262,18 +255,19 @@ export const PALETTE_MINOR_LINKS: NavLink[] = [
 
 export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
 	{
-		heading: "Läs",
+		heading: "Artiklar",
 		links: [
+			pages.latest,
 			pages.pillars,
 			pages.svar,
-			pages.essaer,
 			pages.fordjupning,
-			pages.tradar,
-			pages.tankare,
-			pages.podcast,
 			pages.nyheter,
 			pages.aiBarometern,
 		],
+	},
+	{
+		heading: "Essäer och podd",
+		links: [pages.essaer, pages.tradar, pages.tankare, pages.podcast],
 	},
 	{
 		heading: "Praktiskt",
@@ -284,6 +278,7 @@ export const FOOTER_GROUPS: { heading: string; links: NavLink[] }[] = [
 export const FOOTER_LINKS: NavLink[] = FOOTER_GROUPS.flatMap((group) => group.links);
 
 export const STANDING_PALETTE_PAGES: PalettePageLink[] = [
+	pages.latest,
 	pages.essaer,
 	pages.pillars,
 	pages.svar,

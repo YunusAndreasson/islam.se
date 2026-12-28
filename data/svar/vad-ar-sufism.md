@@ -1,9 +1,9 @@
 ---
-title: "Vad är sufism? Islams mystik och dess gränser"
+title: "Vad är sufism? Vad de lärda godtar och avvisar"
 question: "Vad är sufism?"
-description: "Sufism kallas ofta islams mystik – men ordet saknas i Koranen. Så skiljer klassisk islam själens rening från det som korsar gränsen till bidʿa och shirk."
+description: "Vad sufism är, var ordet kommer ifrån och hur de lärda prövar den mot Koranen och sunna: vad som hör till islam, vad som är nyheter och vad som är avgudadyrkan."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "vad är sufism"
   - "sufism islam"
@@ -14,15 +14,15 @@ keywords:
   - "är sufism tillåtet"
 faq:
   - q: "Är sufism tillåtet i islam?"
-    a: "Det beror på vad som avses. Själens rening, ånger och Guds åminnelse på det sätt profeten lärde ut är helt enkelt islam. Men innovationer (bidʿa) och att åkalla döda eller helgon (shirk) avvisas."
+    a: "Det beror på vad man gör. Ånger, tålamod och åminnelse av Gud så som profeten lärde ut hör till islam. Nya former av gudstjänst avvisas som bidʿa, och att be till döda helgon räknas som shirk, avgudadyrkan."
   - q: "Finns ordet sufism i Koranen?"
-    a: "Nej. Varken tasawwuf eller sufi förekommer i Koranen eller hos de tre första generationerna; orden växte fram under 700- och 800-talen."
+    a: "Nej, varken tasawwuf eller sufi står i Koranen. Orden blev vanliga först efter de tre första generationerna muslimer, även om enstaka lärda sägs ha använt dem redan på 700-talet."
   - q: "Vad är skillnaden mellan sufism och sunniislam?"
-    a: "Sufism är ingen gren av islam och ingen egen lära, utan en samlingsbeteckning på mystiska strömningar. Klassisk islam prövar varje sufisk sed mot Koranen och sunna: det som stämmer är helt enkelt islam, det som saknar grund är bidʿa."
+    a: "Sufism är ingen egen gren av islam vid sidan av sunni och shia. Den är en inriktning på det inre livet, och många sufier är själva sunnimuslimer, men de lärda avvisar bruk som böner till döda helgon och dhikr med dans. Det som sufier gör prövas enligt de lärda mot Koranen och profetens sunna, liksom allt annat."
   - q: "Vad är en tariqa?"
-    a: "En tariqa är en sufisk orden samlad kring en mästare (shaykh) och en kedja av lärare, med egna böneformler (awrād) och former av gemensam dhikr."
+    a: "En tariqa är en sufisk orden, där medlemmarna följer en mästare, shaykh, och har egna böner som de läser varje dag. Ordnarna bildades först på 1100- och 1200-talen och fanns inte på Muhammeds tid."
   - q: "Vad menas med dhikr?"
-    a: "Dhikr är åminnelse av Gud genom att upprepa hans namn och lovprisningar. I den form profeten lärde ut är det dyrkan; nyuppfunna kollektiva former avvisas som bidʿa."
+    a: "Dhikr betyder åminnelse. Man minns Gud med ord som Muhammed lärde ut, till exempel subhānallāh och alhamdulillāh, och det gör alla muslimer. Somliga sufier upprepar i stället bara Guds namn, och det har enligt Ibn Taymiyya inget stöd i Koranen eller sunna."
 sources:
   - name: "Koranen 91:9–10"
     url: "https://quran.com/91/9-10?translations=48"
@@ -30,6 +30,10 @@ sources:
     url: "https://quran.com/6/153?translations=48"
   - name: "Sahīh Muslim 8"
     url: "https://sunnah.com/muslim:8"
+  - name: "Musnad Ahmad 4142"
+  - name: "Ibn Taymiyya, Majmūʿ al-Fatāwā 11:5–18 (om sufierna), 10:556 (om dhikr) och 2:364–368 (om Ibn ʿArabī)"
+  - name: "Ibn Taymiyya, al-Istighātha 1:408"
+  - name: "Ibn al-Qayyim, Madārij as-Sālikīn 2:99 (al-Junayd)"
   - name: "al-ibadah.com – Innovationer (bidʿa)"
     url: "https://al-ibadah.com/troslara/innovationer"
   - name: "al-ibadah.com – Gravdyrkan"
@@ -43,34 +47,50 @@ related:
   - "vad-ar-sunna"
   - "sunni-och-shia"
 essays:
+  - "kaffet-kom-fran-nattbonen"
   - "langtan-heter-angest"
   - "ormboet-i-hjartat"
 ---
 
-**Sufism (arabiska *tasawwuf*) är en samlingsbeteckning på de mystiska, inåtvända strömningar som växt fram inom den muslimska världen – med anspråket att rena själen och dyrka Gud med fullkomlig uppriktighet (*ihsān*).** Det är alltså ingen gren av islam och ingen egen lära, och varken ordet eller den organiserade rörelsen fanns på profeten Muhammeds tid. Klassisk islam godtar därför kärnan, själens rening, men prövar varje sufisk sed mot Koranen och *sunna*, och avvisar det som går över gränsen till otillåten nyhet (*bidʿa*) eller avgudadyrkan (*shirk*).
+**Sufism, på arabiska *tasawwuf*, är den muslimska mystiken.** En sufi försöker genom bön, askes och åminnelse av Gud att rena sitt hjärta och komma Gud nära, ofta under ledning av en mästare. Sufismen är ingen egen gren av islam vid sidan av sunni och shia. De lärda prövar det som sufier gör mot Koranen och sunna. Det som profeten Muhammed lärde ut hör till islam, men nya former av gudstjänst avvisar de, och att be till döda helgon är avgudadyrkan, *shirk*.
 
 ## Var kommer ordet "sufism" ifrån?
 
-Ordet *sufi* förknippas oftast med arabiskans *sūf*, "ull": de tidiga asketerna bar enkla yllekläder som tecken på att de vänt världen ryggen. En andra härledning kopplar det till *safāʾ*, "renhet". Säkert är att ordet inte användes av profeten, hans följeslagare eller de tre första generationerna (*salaf*), och att det inte fanns någon avgränsad rörelse bland dem. Tidiga gestalter som Hasan al-Basrī (d. 728) ägnade sig åt asketism (*zuhd*) och hjärtats rening utan att kalla det något särskilt. Begreppet *tasawwuf* dök upp först under 700- och 800-talen i Basra och Bagdad. Askesen och hjärtats rening är lika gamla som uppenbarelsen; namnet och systemet är en senare påbyggnad.
+Troligen från *sūf*, "ull". Enligt den lärde Ibn Taymiyya (d. 1328) uppstod sufismen bland asketer i Basra i södra Irak, och de kändes igen på sina enkla kläder av ylle. Han går också igenom fyra andra förklaringar till ordet och avvisar dem, de flesta därför att de inte stämmer med arabiskans regler för hur ord bildas.
 
-## Vad är kärnan – att rena själen?
+Yllet väckte tidigt invändningar. När Ibn Sirin i Basra (d. 729) fick höra att somliga valde ull för att likna Jesus svarade han att hans egen profets exempel var honom kärare. Muhammed hade klätt sig också i bomull.
 
-Sufismens uttalade mål är *tazkiyat an-nafs*, själens rening, och *ihsān*, att fullkomna sin dyrkan. Båda är djupt förankrade i uppenbarelsen. Koranen gör reningen till själva skiljelinjen mellan framgång och fördärv:
+Under de tre första generationerna muslimer var ordet inte i allmänt bruk. Asketer fanns däremot redan då, och Hasan al-Basri (d. 728) är den mest kände av dem.
+
+## Vad är sufismens kärna?
+
+Sufierna vill rena själen från sådant som högmod, avund och girighet, och de hänvisar till Koranen:
 
 > Helt visst skall det gå den väl i händer som [i detta liv] strävar efter att rena [sin själ], men den som begraver den [i synd och mörker] skall gå mot fördärvet.
 > — Koranen 91:9–10
 
-Profeten definierade själv *ihsān* i den berömda hadithen om ängeln Jibrīl: "att du dyrkar Gud som om du ser Honom, för även om du inte ser Honom så ser Han dig" (Sahīh Muslim 8). Hit hör ånger (*tawba*), tålamod (*sabr*), tacksamhet och Guds åminnelse (*dhikr*), allt sådant som Koranen prisar.
+Målet är enligt sufierna det som beskrivs i en känd hadith. En främling i vita kläder kom till Muhammed och frågade bland annat vad *ihsān* är, ett ord som ungefär betyder att göra något väl. Svaret blev "att du dyrkar Gud som om du ser Honom, för även om du inte ser Honom så ser Han dig".[^1] Främlingen visade sig vara ängeln Gabriel, som hade kommit för att lära muslimerna deras religion. *Ihsān* är alltså något för alla muslimer, inte bara för sufier.
+
+Vägen dit går genom ånger, tålamod och tacksamhet och framför allt genom *dhikr*, åminnelse av Gud. Alla muslimer minns Gud med de lovprisningar som Muhammed lärde ut. Somliga sufier upprepar bara Guds namn, "Allah, Allah", men det har enligt Ibn Taymiyya inget stöd i Koranen eller sunna.[^2] Al-Junayd i Bagdad (d. 910) räknas av sufierna som en av de främsta. Han sade att ingen duger som ledare utan att kunna Koranen och ha studerat hadither, eftersom sufiernas väg är bunden till Koranen och sunnan.
 
 ## Vad är en sufiorden (tariqa)?
 
-Sufismen är ingen egen rättsskola, och dess seder och strömningar måste prövas var för sig mot Koranen och sunna. Från 1100- och 1200-talen organiserades mystiken i *tarīqa* (plural *turuq*): andliga ordnar samlade kring en mästare (*shaykh*) och en kedja av lärare. Bland de stora finns Qādiriyya (efter ʿAbd al-Qādir al-Jīlānī, d. 1166), Shādhiliyya, Naqshbandiyya och Mevlevi, grundad i kretsen kring poeten Rūmī (d. 1273). Varje orden har sina egna *awrād* (regelbundna böneformler) och ofta gemensam, rytmisk *dhikr* med rörelse, sång eller dans (*samāʿ*). De turkiska "virvlande dervischerna" är det mest kända exemplet. Anslutningen varierar kraftigt mellan länder: i Senegal uppger 92 procent av muslimerna att de tillhör en sufiorden, den högsta andel Pew uppmätte (2012), medan ordnarna på många andra håll bara samlar en liten minoritet. I lärofrågor gick vissa sufier ännu längre: filosofen Ibn ʿArabī (d. 1240) formulerade läran om *wahdat al-wujūd*, "varats enhet", som suddar ut gränsen mellan Skaparen och det skapade och därmed rycker undan grunden för *tawhīd*.
+På 1100- och 1200-talen började sufierna bilda ordnar. En orden heter på arabiska *tarīqa*, "väg". I spetsen står en mästare, *shaykh*, som har lärt av en äldre mästare i en kedja som sägs gå tillbaka till profeten. Lärjungarna får böner att läsa varje dag och möts till gemensam *dhikr*. I somliga ordnar hör sång, musik eller dans till, något som de lärda avvisar. Mest känd för det är Mevlevi, som bildades kring poeten Rumi (d. 1273) i Konya och vars medlemmar kallas virvlande dervischer. Andra stora ordnar är Qadiriyya, Naqshbandiyya, Shadhiliyya och Tijaniyya. Varken Muhammed eller hans följeslagare hade några ordnar.
+
+I Senegal uppgav 92 procent av muslimerna att de tillhörde en orden när Pew Research Center frågade 2012. I Bangladesh var det 26 procent och i Pakistan 17. I de flesta undersökta länder utanför Afrika söder om Sahara var det färre än var tionde.
 
 ## Är sufism tillåtet enligt islam?
 
-Klassisk islam dömer ingen sed efter dess etikett utan efter en enda måttstock: stämmer den med Koranen och profetens *sunna*? Det som gör det – ånger, tålamod, kärlek till Gud, *dhikr* i den form profeten lärde ut – är helt enkelt islam, vare sig man kallar det sufism eller inte. Det som saknar grund hos profeten är *bidʿa*. Det som riktar dyrkan mot andra än Gud, som att åkalla döda helgon, söka hjälp vid gravar (*istighātha*) eller tillskriva en *shaykh* gudomlig makt, är *shirk*, den allvarligaste synden. Enligt Muhammad Sālih al-Munajjid är många av de seder som spritts genom ordnarna antingen *bidʿa* eller *shirk*, bland dem nyuppfunnen *dhikr* och gravdyrkan. Koranen drar själv gränsen:
+Ibn Taymiyya fick frågan på 1300-talet. Somliga fördömer alla sufier, svarade han, och andra anser att de är de bästa människorna näst efter profeterna. Båda har fel. Sufierna anstränger sig att lyda Gud som andra fromma, skrev han, och bland dem finns både de som lyckas, de som misstar sig och de som syndar. Men också grupper med nyheter i religionen och kätterska läror räknar sig dit, tillade han.[^3]
+
+Därför bedöms varje bruk för sig. Det som Muhammed själv lärde ut, som ånger, tålamod och *dhikr*, hör till islam vad man än kallar det. Att dyrka Gud på sätt som Muhammed inte kände till, till exempel *dhikr* med musik och dans, räknas som *bidʿa*, otillåten nyhet. Att be en död shaykh om hjälp är *shirk*, avgudadyrkan. Många sufier invänder att de bara ber helgonet lägga ett gott ord för dem hos Gud. Ibn Taymiyya svarar att profeten inte heller har tillåtit att man ber en död om det. Läran om "varats enhet", som förknippas med Ibn Arabi (d. 1240), kallade han otro, eftersom den suddar ut skillnaden mellan Skaparen och det skapade.
+
+En av följeslagarna berättade att Muhammed en gång drog ett streck och sade att det var Guds väg. Sedan drog han flera streck åt sidorna och sade att de var andra vägar. Därefter läste han:[^4]
 
 > Detta är Min väg, en rak [väg]; följ den och följ inte [andra] vägar; annars kan ni förlora Hans väg ur sikte!
 > — Koranen 6:153
 
-Det betyder inte att hela traditionen avfärdas. Ibn Taymiyya (d. 1328) hyllade tidiga, nyktra asketer som al-Junayd, och hans elev Ibn al-Qayyim skrev *Madārij as-Sālikīn*, där han renar de andliga "stationerna" och förankrar dem i sunnan. Skiljelinjen går alltså inte mellan sufi och icke-sufi, utan mellan profetens väg och allt vid sidan av den. Ingen etikett, hur andlig den än klingar, gör *bidʿa* till *sunna* eller *shirk* till gudsdyrkan.
+[^1]: Sahīh Muslim 8.
+[^2]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:556.
+[^3]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 11:18.
+[^4]: Musnad Ahmad 4142.

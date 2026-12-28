@@ -1,0 +1,385 @@
+@import "tailwindcss" source("../");
+@import "tw-animate-css";
+@import "./shadcn.css";
+
+/* A quiet working surface with one warm sheet on it: the essay, on the site's own paper.
+   Colour means something here and nothing else gets any. Brass says that something waits
+   for the owner. Five pencils, one for each kind of comment, are the same in the margin,
+   in the text and among the lessons. */
+
+@font-face {
+	font-family: "Schibsted Grotesk";
+	src: url("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")
+		format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+/* The site's own files, so that a line is read as a reader will meet it. */
+@font-face {
+	font-family: "Literata";
+	src: url("../../../web/src/assets/fonts/literata-roman.woff2") format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Literata";
+	src: url("../../../web/src/assets/fonts/literata-italic.woff2") format("woff2");
+	font-weight: 300 700;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Literata Display";
+	src: url("../../../web/src/assets/fonts/literata-display.woff2") format("woff2");
+	font-weight: 400 700;
+	font-display: swap;
+}
+
+:root {
+	color-scheme: light dark;
+
+	--background: light-dark(#ffffff, #141718);
+	--foreground: light-dark(#1a1f22, #e9ecec);
+	--card: light-dark(#ffffff, #191d1f);
+	--card-foreground: var(--foreground);
+	--popover: light-dark(#ffffff, #1e2325);
+	--popover-foreground: var(--foreground);
+	--primary: light-dark(#1f2629, #e9ecec);
+	--primary-foreground: light-dark(#ffffff, #141718);
+	--secondary: light-dark(#eef0f0, #262b2d);
+	--secondary-foreground: var(--foreground);
+	--muted: light-dark(#f1f3f3, #212628);
+	--muted-foreground: light-dark(#5f686c, #9ba5a8);
+	--accent: light-dark(#eceeef, #282e30);
+	--accent-foreground: var(--foreground);
+	--destructive: light-dark(#b3261e, #ff8a80);
+	--border: light-dark(#e3e6e7, #2a3032);
+	--input: light-dark(#d3d8da, #394144);
+	--ring: light-dark(#7d898e, #7f8b90);
+	--radius: 0.5rem;
+
+	--sidebar: light-dark(#f7f8f8, #0f1213);
+	--sidebar-foreground: light-dark(#394145, #c3cacc);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: light-dark(#e9ecec, #1e2325);
+	--sidebar-accent-foreground: var(--foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+
+	--canvas: light-dark(#f1f3f3, #0f1213);
+	--waits: light-dark(#b07a1c, #dcab50);
+	--waits-text: light-dark(#85590c, #e2b867);
+
+	--paper: light-dark(#fff6e8, #1d1912);
+	--paper-ink: light-dark(#1a1914, #e8e5e0);
+	--paper-quiet: light-dark(#6c6357, #bdb6aa);
+	--paper-line: light-dark(#e6d9c1, #463d2c);
+
+	--red: light-dark(#b3261e, #ff8a80);
+	--blue: light-dark(#1f4e9e, #8fb8ff);
+	--green: light-dark(#1b6b41, #7ed0a0);
+	--violet: light-dark(#6d3a93, #cfa6f0);
+	--ochre: light-dark(#7a5b00, #e8c559);
+}
+
+@theme inline {
+	--font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+	--font-read: "Literata", Georgia, serif;
+	--font-display: "Literata Display", "Literata", Georgia, serif;
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-canvas: var(--canvas);
+	--color-waits: var(--waits);
+	--color-waits-text: var(--waits-text);
+	--color-paper: var(--paper);
+	--color-paper-ink: var(--paper-ink);
+	--color-paper-quiet: var(--paper-quiet);
+	--color-paper-line: var(--paper-line);
+	--color-good: var(--green);
+	--color-pencil: var(--pencil, var(--muted-foreground));
+
+	--radius-sm: calc(var(--radius) - 3px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 3px);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html {
+		@apply bg-background font-sans text-foreground;
+		font-synthesis: none;
+		scrollbar-color: var(--input) transparent;
+		/* What gets the focus, or is linked to, is not left under the bars at the top and bottom. */
+		scroll-padding-block: 7rem 6rem;
+	}
+	body {
+		@apply text-sm antialiased;
+	}
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+	button:not(:disabled),
+	[role="button"]:not([aria-disabled="true"]),
+	summary {
+		cursor: pointer;
+	}
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+	del {
+		color: var(--red);
+		text-decoration-thickness: 1.5px;
+	}
+	ins {
+		color: var(--green);
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 0.2em;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@utility link {
+	text-decoration: underline;
+	text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+	text-underline-offset: 0.2em;
+
+	&:hover {
+		text-decoration-color: currentColor;
+	}
+}
+
+@utility going {
+	position: fixed;
+	z-index: 60;
+	inset: 0 0 auto;
+	height: 2px;
+	overflow: hidden;
+	/* A page that comes at once shows no line. */
+	animation: going-in 0.2s 0.25s both;
+
+	&::before {
+		position: absolute;
+		inset: 0;
+		background: var(--foreground);
+		animation: going 1.1s ease-in-out infinite;
+		content: "";
+	}
+	@media (prefers-reduced-motion: reduce) {
+		&::before {
+			animation: none;
+		}
+	}
+}
+@keyframes going-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes going {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(100%);
+	}
+}
+
+/* The pencils */
+@layer components {
+	[data-kind="swedish"] {
+		--pencil: var(--red);
+	}
+	[data-kind="position"] {
+		--pencil: var(--blue);
+	}
+	[data-kind="fact"] {
+		--pencil: var(--green);
+	}
+	[data-kind="structure"] {
+		--pencil: var(--violet);
+	}
+	[data-kind="good"] {
+		--pencil: var(--ochre);
+	}
+	[data-kind="rewrite"] {
+		--pencil: var(--foreground);
+	}
+	[data-kind="asked"] {
+		--pencil: var(--waits);
+	}
+}
+::highlight(mark-swedish) {
+	text-decoration: underline wavy light-dark(#c8372e, #ff8a80) 1.5px;
+}
+::highlight(mark-position) {
+	text-decoration: underline light-dark(#1f4e9e, #8fb8ff) 2px;
+}
+::highlight(mark-fact) {
+	text-decoration: underline dashed light-dark(#1b6b41, #7ed0a0) 2px;
+}
+::highlight(mark-structure) {
+	text-decoration: underline double light-dark(#6d3a93, #cfa6f0) 1.5px;
+}
+::highlight(mark-good) {
+	background-color: light-dark(#ffe9a3, #4d3f12);
+}
+::highlight(mark-asked) {
+	text-decoration: underline dotted light-dark(#b07a1c, #dcab50) 2px;
+}
+::highlight(mark-draft),
+::highlight(mark-near) {
+	background-color: light-dark(#f3dfb6, #4a3d22);
+}
+
+/* The essay itself, set as the site sets it. */
+@layer components {
+	.sheet {
+		background: var(--paper);
+		color: var(--paper-ink);
+		font: 400 1.1875rem / 1.62 var(--font-read);
+
+		& > header h1 {
+			font: 500 clamp(2rem, 1.4rem + 2.4vw, 2.9rem) / 1.1 var(--font-display);
+			letter-spacing: -0.01em;
+		}
+		& > header p {
+			margin-block: 1rem 2.5rem;
+			color: var(--paper-quiet);
+			font-size: 1.15rem;
+			line-height: 1.5;
+		}
+		& ::selection {
+			background: light-dark(#ffe08a, #6a5410);
+		}
+	}
+	.prose {
+		hyphens: auto;
+		hyphenate-limit-chars: 7 4 3;
+		text-wrap: pretty;
+
+		& p + p {
+			text-indent: 1.4em;
+		}
+		& a {
+			@apply link;
+		}
+		& h2,
+		& h3 {
+			margin-block: 2.4rem 0.7rem;
+			font: 600 1.35rem / 1.25 var(--font-display);
+		}
+		& blockquote {
+			margin: 1.5rem 0;
+			padding-inline-start: 1.5rem;
+			border-inline-start: 2px solid light-dark(#b8862f, #c89a48);
+		}
+		& hr {
+			width: 6rem;
+			margin: 2.5rem auto;
+			border: 0;
+			border-top: 1px solid var(--paper-quiet);
+		}
+		& ul,
+		& ol {
+			margin-block: 1rem;
+			padding-inline-start: 1.4rem;
+			list-style: disc;
+		}
+		& ol {
+			list-style: decimal;
+		}
+		& pre {
+			margin-block: 1.5rem;
+			padding: 1rem;
+			border: 1px solid var(--paper-line);
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+			font-size: 0.82rem;
+		}
+		& .picture {
+			display: block;
+			margin-block: 1.5rem;
+			padding: 2.5rem 1.5rem;
+			border: 1px solid var(--paper-line);
+			color: var(--paper-quiet);
+			font-size: 0.95rem;
+			text-align: center;
+		}
+		& table {
+			margin-block: 1.5rem;
+			font-size: 0.95rem;
+		}
+		& :is(th, td) {
+			padding: 0.4rem 1.25rem 0.4rem 0;
+			border-bottom: 1px solid var(--paper-line);
+			text-align: start;
+			font-weight: 400;
+		}
+	}
+	.fn {
+		user-select: none;
+		font-size: 0.68em;
+		line-height: 0;
+
+		& a {
+			padding-inline: 0.15em;
+			text-decoration: none;
+		}
+	}
+	.notes {
+		margin-top: 3rem;
+		padding: 1.5rem 0 0 1.4rem;
+		border-top: 1px solid var(--paper-line);
+		color: var(--paper-quiet);
+		font-size: 0.95rem;
+		line-height: 1.5;
+		list-style: decimal;
+		overflow-wrap: anywhere;
+
+		& li + li {
+			margin-top: 0.5rem;
+		}
+		& a {
+			@apply link;
+		}
+	}
+}

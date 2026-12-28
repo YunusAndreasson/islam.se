@@ -27,10 +27,12 @@ function cardSources(): string[] {
 	const files = [
 		"src/lib/og.ts",
 		"src/lib/og-endpoints.ts",
+		"src/lib/share-card.ts",
 		"src/lib/amnen.ts",
 		"src/lib/traditions.ts",
 		"scripts/fonts/SourceSans3-SemiBold.ttf",
 		"scripts/fonts/SourceSans3-Regular.ttf",
+		"scripts/fonts/Literata-Display.ttf",
 		"scripts/fonts/Literata-RegularItalic.ttf",
 		// Installed versions, not semver ranges: a compatible update changes pixels too.
 		"node_modules/satori/package.json",

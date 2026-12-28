@@ -25,7 +25,7 @@
 
 import { cells, dedent, type FigureRow, parseSwedishNumber, tokenize } from "../figure/tokenize";
 
-/** The five forms. Closed on purpose — see DIAGRAMFORMER.md in the article-charts skill.
+/** The five forms. Closed on purpose.
  *  A form that cannot be read in one colour does not belong on this site. */
 const CHART_TYPES = ["bars", "columns", "line", "slope", "stack"] as const;
 type ChartType = (typeof CHART_TYPES)[number];

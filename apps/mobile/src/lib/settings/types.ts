@@ -2,42 +2,26 @@
 // CalculationParameters (see ../prayer-times.ts) but stay framework-agnostic so
 // they can be JSON-serialised straight into storage (see ./store.ts).
 
-/** The 13 adhan calculation-method presets, keyed by their CalculationMethod factory name. */
-export type CalculationMethodKey =
-  | 'MuslimWorldLeague'
-  | 'Egyptian'
-  | 'Karachi'
-  | 'UmmAlQura'
-  | 'Dubai'
-  | 'Qatar'
-  | 'Kuwait'
-  | 'MoonsightingCommittee'
-  | 'Singapore'
-  | 'Turkey'
-  | 'Tehran'
-  | 'NorthAmerica'
-  | 'Other';
+import type { CalculationMethod, CalculationParameters, Coordinates, HighLatitudeRule, PolarCircleResolution } from 'adhan';
+import type { ColorSchemeName } from 'react-native';
 
-export type Madhab = 'shafi' | 'hanafi';
+/** Presets keyed by their adhan factory name. */
+export type CalculationMethodKey = keyof typeof CalculationMethod;
+export type Madhab = CalculationParameters['madhab'];
 
-/** 'auto' resolves to adhan's HighLatitudeRule.recommended(coords) at compute time. */
+/** Persisted spellings stay stable. 'auto' uses adhan's latitude-aware recommendation. */
 export type HighLatitudeRuleKey =
   | 'auto'
-  | 'middleOfTheNight'
-  | 'seventhOfTheNight'
-  | 'twilightAngle';
+  | Uncapitalize<Exclude<keyof typeof HighLatitudeRule, 'recommended'>>;
 
-export type PolarCircleResolutionKey = 'aqrabBalad' | 'aqrabYaum' | 'unresolved';
-
-/** Only meaningful for the MoonsightingCommittee method. */
-export type Shafaq = 'general' | 'ahmer' | 'abyad';
-
-export type Rounding = 'nearest' | 'up' | 'none';
+export type PolarCircleResolutionKey = Uncapitalize<keyof typeof PolarCircleResolution>;
+export type Shafaq = CalculationParameters['shafaq'];
+export type Rounding = CalculationParameters['rounding'];
 
 /** Appearance preference for the whole app (basemap, chrome, screens). `'system'`
  *  follows the OS (Settings → Display) and is the default — Apple Maps-style.
  *  `'light'` / `'dark'` lock the app to one palette regardless of the OS. */
-export type ThemePreference = 'system' | 'light' | 'dark';
+export type ThemePreference = 'system' | NonNullable<ColorSchemeName>;
 
 /**
  * The six computed time slots in chronological order — the five obligatory prayers plus
@@ -61,7 +45,7 @@ export const PRAYER_SLOT_KEYS = [
   'asr',
   'maghrib',
   'isha',
-] as const;
+] as const satisfies readonly (keyof CalculationParameters['adjustments'])[];
 
 /** One of the six computed time slots. `PrayerKey` in ../prayer-times is this type. */
 export type PrayerSlotKey = (typeof PRAYER_SLOT_KEYS)[number];
@@ -78,7 +62,7 @@ export type PerPrayerSlot<T> = Record<PrayerSlotKey, T>;
 export type ObligatoryPrayerKey = Exclude<PrayerSlotKey, 'sunrise'>;
 
 /** The six computed prayer slots plus sunrise, used as adjustment keys. */
-export type PrayerAdjustments = PerPrayerSlot<number>;
+export type PrayerAdjustments = CalculationParameters['adjustments'];
 
 /**
  * Which sound an alert plays.
@@ -99,10 +83,10 @@ export const NOTIFICATION_LEAD_MAX = 60;
 export const HIJRI_OFFSET_MIN = -2;
 export const HIJRI_OFFSET_MAX = 2;
 
-export interface NamedLocation {
+export interface NamedLocation extends Pick<Coordinates, 'latitude' | 'longitude'> {
   name: string;
-  latitude: number;
-  longitude: number;
+  county?: string;
+  population?: number;
 }
 
 export type LocationMode = 'gps' | 'manual';
@@ -137,7 +121,7 @@ export interface NotificationSettings {
    *  Its sound is a SCALAR beside it rather than a seventh slot in the records above.
    *  Widening PerPrayerSlot would have dragged in PRAYER_SLOT_KEYS, all three of its
    *  instantiations, setAllSounds and the literal objects in a dozen tests — for a slot
-   *  that is not a prayer and is not covered by the "Gäller alla" bulk controls anyway.
+   *  that is not a prayer and is not covered by the "Alla fem bönerna" bulk controls anyway.
    *  There is deliberately no `lead`: a warning BEFORE the last third begins is not a thing
    *  anyone wants, and leaving it out is one control fewer to explain. */
   lastThird: boolean;
@@ -153,7 +137,16 @@ export interface NotificationSettings {
   alarmClock: boolean;
 }
 
+export interface FajrAlarmSettings {
+  daily: boolean;
+  lead: number;
+  /** Local prayer date, even if the wake-up crosses midnight. null lead skips one day. */
+  exception: { day: string; lead: number | null } | null;
+}
+
 export interface PrayerSettings {
+  /** Rotated with a deliberate reminder opt-out. Older permission handoffs cannot replay it. */
+  reminderOptOutId?: string;
   calculationMethod: CalculationMethodKey;
   madhab: Madhab;
   highLatitudeRule: HighLatitudeRuleKey;
@@ -163,6 +156,7 @@ export interface PrayerSettings {
   rounding: Rounding;
   /** Day offset applied to the Hijri-date display, to match local moon-sighting. */
   hijriOffset: number;
+  fajrAlarm: FajrAlarmSettings;
   notifications: NotificationSettings;
   locationMode: LocationMode;
   /** Chosen city/coordinate when locationMode is 'manual'. */
@@ -192,6 +186,7 @@ export interface PrayerSettings {
    *  Purely cosmetic in the ./compute-signature sense: it draws no prayer time and reads
    *  none. See src/components/nav/MapNav.tsx. */
   showMoon: boolean;
+  showWeather: boolean;
   /** Show the night's two voluntary landmarks — its midpoint and the start of its last
    *  third — as a separate group under the six prayer rows. Off by default: they are not
    *  prayer times, and a reader who has not asked for them should not have them appear in
@@ -219,6 +214,7 @@ export const DEFAULT_SETTINGS: PrayerSettings = {
   rounding: 'nearest',
   hijriOffset: 0,
   // Off by default: enabling it is what asks the OS for permission.
+  fajrAlarm: { daily: false, lead: 0, exception: null },
   notifications: {
     enabled: false,
     prayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
@@ -246,6 +242,7 @@ export const DEFAULT_SETTINGS: PrayerSettings = {
   showBurialGrounds: true,
   showQibla: true,
   showMoon: true,
+  showWeather: true,
   showNightTimes: false,
   haptics: true,
 };
@@ -280,9 +277,11 @@ const sameValue = (a: unknown, b: unknown): boolean => {
 
 /** Is every preference still at the app's default?
  *
- *  Drives whether "Återställ appens standard" renders at all on Inställningar. An action
+ *  Drives whether "Återställ inställningarna" renders at all on Inställningar. An action
  *  that cannot change anything is better absent than present-and-inert, and absence is
  *  the strongest form of error prevention there is: the one destructive control on the
  *  screen simply isn't on the path of a user who has never changed a setting. Mirrors
  *  the `hasAdjustments` guard behind Beräkning's "Återställ alla". */
-export const isDefaultSettings = (s: PrayerSettings): boolean => sameValue(s, DEFAULT_SETTINGS);
+export function isDefaultSettings({ reminderOptOutId: _optOut, ...preferences }: PrayerSettings): boolean {
+  return sameValue(preferences, DEFAULT_SETTINGS);
+}

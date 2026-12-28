@@ -231,6 +231,14 @@ export const FAMILIES = {
 			style: "normal",
 			range: undefined,
 		},
+		// One weight: the pull quote's. Fetched only by a page that has one.
+		{
+			face: "displayItalic",
+			file: "literata-display-italic.woff2",
+			weight: "400",
+			style: "italic",
+			range: undefined,
+		},
 	],
 	"--font-arabic": [
 		{ face: "arabic", file: "amiri-quran.woff2", weight: "400", style: "normal", range: undefined },

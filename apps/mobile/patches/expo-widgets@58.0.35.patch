@@ -1,0 +1,58 @@
+diff --git a/ios/LiveActivityFactory.swift b/ios/LiveActivityFactory.swift
+index 29e4f1566d188665e301d32bc1ad85640f83e68c..a2a8255292ecfc5d51d7435075003aeeb6fc9a89 100644
+--- a/ios/LiveActivityFactory.swift
++++ b/ios/LiveActivityFactory.swift
+@@ -40,9 +40,10 @@ final class LiveActivityFactory: SharedObject {
+     let activities = Activity<LiveActivityAttributes>.activities
+       // Filter LiveActivity instances for activities that don't match the factory's name.
+       .filter { $0.content.state.name == name }
+-      // A stale activity is still visible and updatable; only ended/dismissed ones are gone.
+-      .filter { $0.activityState == .active || $0.activityState == .stale }
+-      
++      // islam.se: ended countdown banners stay on the Lock Screen until their dismissal date.
++      // Include them so reconciles can remove/replace them without stacking duplicates.
++      .filter { $0.activityState == .active || $0.activityState == .stale || $0.activityState == .ended }
++
+     let activeIDs = Set(activities.map(\.id))
+     instances = instances.filter { activeIDs.contains($0.key) }
+ 
+diff --git a/plugin/build/ios/withWidgetSourceFiles.js b/plugin/build/ios/withWidgetSourceFiles.js
+index a43f48f6ac5697dae18a30e69b76030e1505e0cb..043650cefd1c182947c10e58e35e6c959f986e33 100644
+--- a/plugin/build/ios/withWidgetSourceFiles.js
++++ b/plugin/build/ios/withWidgetSourceFiles.js
+@@ -375,7 +375,14 @@ struct ${widget.name}TimelineProvider: AppIntentTimelineProvider {
+ 
+   func snapshot(for configuration: ${widget.name}ConfigurationAppIntent, in context: Context) async -> ${widget.name}TimelineEntry {
+     let entries = parseTimeline(configuration: configuration)
+-    return entries.first ?? ${widget.name}TimelineEntry(date: Date(), name: "${widget.name}", props: WidgetsLayoutRegistry.initialProps(for: "${widget.name}"), entryIndex: nil, configuration: configuration)
++    let now = Date()
++    if let current = entries.last(where: { $0.date <= now }), current.props?["status"] == nil, current.entryIndex != nil {
++      return current
++    }
++    if context.isPreview && "${widget.name}" == "PrayerTimesWidget" {
++      return ${widget.name}TimelineEntry(date: now, name: "${widget.name}", props: ["gallery": true], entryIndex: nil, configuration: configuration)
++    }
++    return entries.last(where: { $0.date <= now }) ?? ${widget.name}TimelineEntry(date: Date(), name: "${widget.name}", props: WidgetsLayoutRegistry.initialProps(for: "${widget.name}"), entryIndex: nil, configuration: configuration)
+   }
+ 
+   func timeline(for configuration: ${widget.name}ConfigurationAppIntent, in context: Context) async -> Timeline<${widget.name}TimelineEntry> {
+diff --git a/plugin/src/ios/withWidgetSourceFiles.ts b/plugin/src/ios/withWidgetSourceFiles.ts
+index 33a8283dda4344993aac2f42828abce2671a37b8..e1bc65a477865b5e6af0404e08dbd5e224e06e65 100644
+--- a/plugin/src/ios/withWidgetSourceFiles.ts
++++ b/plugin/src/ios/withWidgetSourceFiles.ts
+@@ -409,7 +409,14 @@ struct ${widget.name}TimelineProvider: AppIntentTimelineProvider {
+ 
+   func snapshot(for configuration: ${widget.name}ConfigurationAppIntent, in context: Context) async -> ${widget.name}TimelineEntry {
+     let entries = parseTimeline(configuration: configuration)
+-    return entries.first ?? ${widget.name}TimelineEntry(date: Date(), name: "${widget.name}", props: WidgetsLayoutRegistry.initialProps(for: "${widget.name}"), entryIndex: nil, configuration: configuration)
++    let now = Date()
++    if let current = entries.last(where: { $0.date <= now }), current.props?["status"] == nil, current.entryIndex != nil {
++      return current
++    }
++    if context.isPreview && "${widget.name}" == "PrayerTimesWidget" {
++      return ${widget.name}TimelineEntry(date: now, name: "${widget.name}", props: ["gallery": true], entryIndex: nil, configuration: configuration)
++    }
++    return entries.last(where: { $0.date <= now }) ?? ${widget.name}TimelineEntry(date: Date(), name: "${widget.name}", props: WidgetsLayoutRegistry.initialProps(for: "${widget.name}"), entryIndex: nil, configuration: configuration)
+   }
+ 
+   func timeline(for configuration: ${widget.name}ConfigurationAppIntent, in context: Context) async -> Timeline<${widget.name}TimelineEntry> {

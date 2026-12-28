@@ -7,10 +7,8 @@
 import * as Application from 'expo-application';
 import type { AppleAppStoreEnvironment } from 'expo-application';
 import Constants from 'expo-constants';
-import * as Updates from 'expo-updates';
 import { Linking, Platform } from 'react-native';
 import * as MailComposer from 'expo-mail-composer';
-import * as StoreReview from 'expo-store-review';
 import * as WebBrowser from 'expo-web-browser';
 
 // Reached only through emailSupport() below — the screens never render the address
@@ -20,6 +18,7 @@ const SUPPORT_EMAIL = 'support@islam.se';
 // The project's website — the app is one part of islam.se. Linked from the Om page
 // as the outward "read more about the project" anchor.
 export const ISLAMSE_URL = 'https://islam.se';
+export const PRIVACY_URL = ISLAMSE_URL + '/integritetspolicy/';
 
 // Open-source projects credited on the Om page — linked so each name is plainly
 // a real project, not a stray word.
@@ -33,50 +32,11 @@ export const MAPTILER_URL = 'https://www.maptiler.com/copyright/';
 export const AWS_TERRAIN_URL = 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md';
 
 /**
- * The version of the BINARY the reader installed — not of the JS running inside it.
- *
- * `Constants.expoConfig.version` reads the manifest, and after an OTA that is the UPDATE's
- * manifest: a 1.0.8 binary carrying a 1.0.9 update reports 1.0.9, which is a version that
- * exists in no store and matches nothing the reader can check. It sits two lines above
- * OTA_LABEL, whose entire job is to say exactly what is running, so a number that quietly
- * drifts from the installed app is the one thing this line must not be. expo-application
- * reads it from the bundle itself, where an OTA cannot reach.
- *
- * The manifest stays as the fallback for the one place expo-application has no answer:
- * `expo start`, where there is no installed binary to ask.
+ * Use the installed version even if a downloaded update has a newer manifest.
+ * Fall back to the manifest in development.
  */
 export const APP_VERSION: string =
   Application.nativeApplicationVersion ?? Constants.expoConfig?.version ?? '1.0.0';
-
-/**
- * Short, human-readable label for the JS bundle that's actually running, so the
- * colophon shows precisely what landed: an OTA update (e.g. "OTA 019e7195 · 29
- * maj 2026") or the binary's embedded bundle ("Inbäddad"). On dev builds (`expo
- * start`) the JS is served from Metro — neither an OTA nor the embedded bundle —
- * so we report "Utveckling" for honesty.
- *
- * `Updates.updateId` is null until an OTA has been downloaded and applied; once
- * applied, every subsequent launch returns it. `isEmbeddedLaunch` is true when
- * the binary's baked-in bundle is what booted (no OTA, or OTA on a different
- * runtimeVersion sitting waiting — the case for users on a 1.0.1 binary while a
- * 1.0.2 OTA exists).
- */
-export const OTA_LABEL: string = (() => {
-  if (__DEV__) return 'Utveckling';
-  if (Updates.isEmbeddedLaunch) return 'Inbäddad';
-  const id = Updates.updateId;
-  if (!id) return 'Inbäddad';
-  const short = id.slice(0, 8);
-  const at = Updates.createdAt;
-  if (!at) return `OTA ${short}`;
-  // Swedish short-form date — keep the colophon scannable.
-  const date = new Intl.DateTimeFormat('sv-SE', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(at);
-  return `OTA ${short} · ${date}`;
-})();
 
 /**
  * The colophon's word for a build that is not the App Store's: TestFlight, App Review and
@@ -92,8 +52,7 @@ let storeEnvironment: Promise<string | null> | null = null;
 
 /**
  * storeEnvironmentLabel for the running build, read once per process. iOS only — Android's
- * expo-application has no such call and throws UnavailabilityError — and skipped under Metro,
- * where OTA_LABEL already says »Utveckling«. Never rejects: the colophon must render either way.
+ * expo-application has no such call and throws UnavailabilityError — and skipped under Metro. Never rejects: the colophon must render either way.
  */
 export function readStoreEnvironmentLabel(): Promise<string | null> {
   if (Platform.OS !== 'ios' || __DEV__) return Promise.resolve(null);
@@ -116,12 +75,12 @@ export const FAQ: readonly {
   {
     question: 'Hur räknas bönetiderna ut?',
     answer:
-      'Tiderna beräknas med det öppna biblioteket adhan, som bygger på vedertagna astronomiska metoder. islam.se har inget eget uträkningssystem. Du väljer själv beräkningsmetod (Diyanet är appens standard), madhhab och hur höga breddgrader hanteras under Inställningar.',
+      'Tiderna beräknas med det öppna biblioteket adhan, som bygger på vedertagna astronomiska metoder. islam.se har inget eget uträkningssystem. Under Inställningar → Beräkning väljer du metod (från början Diyanet), rättsskola för ʿAṣr och vad som ska gälla på höga breddgrader.',
   },
   {
     question: 'Stämmer det islamiska datumet?',
     answer:
-      'Datumet följer den aritmetiska Hijri-kalendern, som räknas ut i förväg och alltid ger ett bestämt datum. Det kan därför avvika en dag från officiella besked. Stämmer det inte med din lokala kalender kan du justera det med Hijri-justeringen under Inställningar.',
+      'Datumet följer Umm al-Qura, Saudiarabiens officiella kalender, liksom på islam.se. Den räknas ut i förväg och kan därför skilja sig en dag från när månaden börjar i din moské. Då kan du ändra Hijri-datum under Inställningar.',
   },
   {
     question: 'När börjar ramadan och de stora högtiderna?',
@@ -131,12 +90,12 @@ export const FAQ: readonly {
   {
     question: 'Hur fungerar qibla?',
     answer:
-      'Qibla-vyn visar riktningen till Kaba i Mecka från din plats, beräknad som den kortaste vägen längs jordens yta, och anger fågelvägen dit i kilometer. Saknar enheten kompass visas riktningen räknad från norr.',
+      'Kompassen visar riktningen till Kaba i Mecka från din plats, beräknad som den kortaste vägen längs jordens yta, och anger fågelvägen dit i kilometer. Saknar telefonen kompass visas riktningen räknad från norr.',
   },
   {
-    question: 'Vad visar Månen-vyn?',
+    question: 'Vad visar Månen?',
     answer:
-      'Månen visar månens verkliga fas och hur den lutar sett från just din plats, var i den islamiska månaden vi är, samt månuppgång och månnedgång. Beräkningarna kommer från det öppna biblioteket astronomy-engine. Vyn avgör inte när en månad börjar – månaden börjar när nymånen ses, eller när föregående månad fyllt trettio dagar. Följer din moské ett annat datum justerar du Hijri-datum under Inställningar.',
+      'Här ser du månens fas och hur den lutar sett från just din plats, var i den islamiska månaden vi är, samt månuppgång och månnedgång. Beräkningarna kommer från det öppna biblioteket astronomy-engine. Appen avgör inte när en månad börjar – månaden börjar när nymånen ses, eller när föregående månad fyllt trettio dagar. Följer din moské ett annat datum justerar du Hijri-datum under Inställningar.',
   },
   {
     question: 'Går nymånen att se härifrån?',
@@ -151,27 +110,25 @@ export const FAQ: readonly {
   {
     question: 'Använder appen min plats?',
     answer:
-      'Platsen används bara i din enhet för att räkna ut bönetider och qibla. Appen har inga konton och samlar inte in några uppgifter om dig. Du kan också ange en plats för hand under Inställningar.',
+      'Ja, om du tillåter det. Platsen används för bönetiderna och kompassen, och uträkningen sker på din telefon. Du kan också välja en ort själv under Inställningar. Appen skickar inte dina GPS-koordinater till Mixpanel eller Sentry. Läs mer under Om appen → Integritet.',
   },
   {
-    // The permanent home for the map lesson (bonetider's MapLessonCard, shown once after
-    // onboarding finishes). The intro runs once; this is where the answer lives for
+    // The permanent home for what the first run shows once (the next prayer's line arriving
+    // at the reader's town). The intro runs once; this is where the answer lives for
     // everyone who skipped it, installed the app before it existed, or simply wants to
     // read it again.
     // The prose can describe what a line IS; it cannot say which colour is Maghrib. That
-    // key (components/map/PrayerLegend) used to be rendered in exactly ONE place — inside
-    // MapLessonCard, which shows once per install behind an in-memory flag. Dismiss it and
-    // the key to the app's central graphic was gone for good. It belongs here, behind the
+    // key (components/map/PrayerLegend) is rendered here and nowhere else, behind the
     // question a reader opens to ask precisely this.
     legend: true,
     question: 'Vad betyder linjerna på kartan?',
     answer:
-      'Varje linje är en bön. Maghrib-linjen visar var i landet klockan just nu är exakt Maghrib – den vandrar västerut med jordens rotation, tänds, sveper över kartan och slocknar. Färgtoningen är något annat: solens höjd under horisonten, punkt för punkt. Därför är sommarnatten i söder djupblå men aldrig svart. Norr om den streckade linjen går solen inte ner på sommaren (och inte upp på vintern) – där saknar Fajr och ʿIshāʾ tider, och deras linjer tonar bort. Du hittar hela genomgången under Inställningar → Visa introduktionen igen.',
+      'Varje linje är en bön. Maghrib-linjen visar var i landet Maghrib börjar just nu – den vandrar västerut med jordens rotation, tänds, sveper över kartan och slocknar. Färgtoningen är något annat: solens höjd under horisonten, punkt för punkt. Därför är sommarnatten i söder djupblå men aldrig svart. Norr om den streckade linjen går solen inte ner på sommaren (och inte upp på vintern) – där går Fajr och ʿIshāʾ inte att räkna ut på vanligt sätt, och deras linjer tonar bort. Tryck på en linje för att se var den är i förhållande till dig, eller håll fingret på kartan för att se bönetiderna just där.',
   },
   {
     question: 'Varifrån kommer kartan?',
     answer:
-      'Kartan visas med MapLibre. Kartdatan kommer från MapTiler (med höjdrelief), OpenMapTiles och OpenStreetMap-bidragsgivare. Saknas en MapTiler-nyckel används OpenFreeMap utan kostnad.',
+      'Kartan visas med MapLibre. Kartdatan kommer från MapTiler (med höjdrelief), OpenMapTiles och OpenStreetMaps bidragsgivare.',
   },
 ];
 
@@ -180,22 +137,12 @@ export function openUrl(url: string): void {
   void WebBrowser.openBrowserAsync(url).catch(() => {});
 }
 
-/** Ask for a store rating in-place when the platform offers it (the native review
- *  sheet); otherwise fall back to the store listing. Silent on devices/emulators
- *  without either, never throws. */
+// Review prompts are quota-limited and may silently disappear on a button tap.
 export function rateApp(): void {
-  void (async () => {
-    try {
-      if (await StoreReview.hasAction()) {
-        await StoreReview.requestReview();
-        return;
-      }
-      const url = StoreReview.storeUrl();
-      if (url) await Linking.openURL(url);
-    } catch {
-      // Rating is a nicety — a failed prompt must never disrupt the screen.
-    }
-  })();
+  const url = Platform.OS === 'ios'
+    ? 'https://apps.apple.com/app/id6774383118?action=write-review'
+    : 'https://play.google.com/store/apps/details?id=se.islam.mobile';
+  void Linking.openURL(url).catch(() => openUrl(url));
 }
 
 /** Prefer the native mail composer; fall back to a mailto: link on devices

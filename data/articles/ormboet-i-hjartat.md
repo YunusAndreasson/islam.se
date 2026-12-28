@@ -1,91 +1,79 @@
 ---
 title: "När någon annans lycka gör ont"
 publishedAt: "2025-09-17T12:00:00.000Z"
-wordCount: 1235
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1323
 qualityScore: 8.9
-description: "Varje last betalar sin värd. Girigheten levererar guld, högmodet skänker glans, vreden ger maktkänsla."
+description: "Den avundsjuke får inte det han avundas, även om den andre förlorar det. Något får han ändå ut av det, menade Ibn Taymiyya, ungefär som en patient får ut något av smärtstillande."
 category: "Själen"
+imageAlt: "På en uteservering gömmer sig en man bakom sin tidning och ser över kanten på en annan man, som sitter tillbakalutad några bord bort med ansiktet i solen."
+imageCaption: "Han har inte läst en rad."
 ---
-Varje last betalar sin värd. Girigheten levererar guld, högmodet skänker glans, vreden ger maktkänsla. Listan kan göras längre – frosseriets mättnad, lättjans vila, lustans rus – men mönstret håller: alltid finns en utdelning, något den lastbare kan peka på och säga *detta fick jag*.
+Filologen al-Aṣmaʿī (d. omkring 828) samlade ord och vers hos beduinerna, och en av dem var så gammal att al-Aṣmaʿī måste fråga hur det hade gått till. "Jag slutade avundas", sade mannen, "och så blev jag kvar."[^1]
 
-Avunden ger ingenting.
+Svaret är bevarat hos al-Māwardī, som på 1000-talet skrev en handbok i konsten att leva. Kapitlet om avund är ovanligt lustigt. En man säger till domaren Shurayḥ att han avundas honom hans tålamod med folk som processar. Det har Gud inte låtit dig ha någon nytta av, svarar Shurayḥ, och mig har det inte skadat. Kalifen Muʿāwiya kallar avunden den rättvisaste av alla dåliga egenskaper, eftersom den dödar den avundsjuke innan den har hunnit fram till den avundade.[^1]
 
-Ibn Qayyim (1292–1350) förtätade det till en enda sats: avunden bränner den avundsjuke före den avundade, "så som elden bränner veden".[^1] *Före* – inte vid sidan av, inte som biverkan. Den avundsjuke är sitt eget första offer. Denna fullkomliga meningslöshet gör avunden till något annat än en last bland andra. Det som kostar allt och ger ingenting borde vara lätt att lämna – ändå tar traditionen ingen last allvarligare. Frågan är varför.
+Det komiska är att räkningen aldrig går ihop. Girigbuken får åtminstone sina pengar. Men vad får den människa som önskar att grannen ska bli av med sina?
 
-## Ursynden, två gånger
+## Ett Aftonblad på Grand
 
-Al-Māwardī (974–1058) visade varför:
+Den 28 juni går doktor Glas i Hjalmar Söderbergs roman förbi Grand Hôtel och får syn på Klas Recke, som sitter ensam på trottoaren med en whisky. Han fortsätter några steg, vänder, slår sig ned i närheten och köper ett Aftonblad att gömma sig bakom. Över tidningskanten ser han på Reckes ansikte och tänker att det är det ansiktet han själv borde ha haft. En gång led han bittert av att vara ful. "Nu gör det mig detsamma", skriver han i dagboken.
 
-> Avund var den första synden som begicks mot Allah ﷻ i himlen – det vill säga Iblis' avund mot Adam – och den första synden som begicks mot Allah ﷻ på jorden – det vill säga Adams sons avund mot sin bror, tills han dödade honom.[^2]
+Några stycken längre ned gör det honom inte detsamma längre. När han ser en vacker man känner han "en bitter afund längst inne", och om Recke heter det: "Han är lycklig, och honom afundas jag."[^2]
 
-Före varje lögn, varje våldsdåd, varje överträdelse – avund. Inte en gång utan två, i himlen och på jorden, som om skapelsen behövde lära sig samma läxa dubbelt.
+Inget av det som Glas ser går att ta över. Recke kan inte ge bort sina ljusgrå ögon, ens om han skulle vilja. Al-Māwardī lade märke till att avunden är riktad just så. Den avundsjuke vill att de som har ett företräde ska förlora det, "utan att företrädet övergår till honom".[^3]
 
-I himlen vägrade Iblis falla ned inför Adam: hur kunde en varelse formad av lera föredras framför honom, skapad av eld?[^3] På jorden bar Kain och Abel fram var sitt offer; Abels godtogs, Kains avvisades:
+Men något får han faktiskt ut av det, menar Ibn Taymiyya (d. 1328). Den avundsjuke har ont av att se vad en annan har fått, och när den andre förlorar det går smärtan över. Han liknar en patient som har fått något lindrande medan sjukdomen är kvar. Den andre kan få tillbaka det han förlorade, eller något ännu bättre, eller också drabbar samma lycka någon annan i bekantskapskretsen, och då gör det ont igen.[^4]
 
-> Men hans inre drev honom mot mordet på sin bror och han dödade honom och blev så en av förlorarna.[^4]
+Enligt ett gammalt ord som al-Māwardī citerar var det avund bakom den första synden i himlen, när Iblis inte ville erkänna Adam, och bakom den första på jorden.[^3] Koranen berättar om den senare. Adams två söner hade burit fram var sitt offer, och bara det ena togs emot:
 
-"Hans inre drev honom." Ingen plan, inget beräknat beslut – en kraft inifrån starkare än förnuftet. Och Koranens ordval är kirurgiskt: Kain blev inte bara mördare utan *förlorare*, *min al-khāsirīn*. Mordet kostade mer än det tog – det förstörde mördaren inifrån. Den som tror att avundens pris betalas av den avundade har läst berättelsen bakvänt. I båda fallen, himmel och jord, är det den avundsjuke som förlorar mest.
+> Men den andre, driven av sin [hetsiga] natur, tvekade inte inför brodermordet, och han dödade honom och blev så en av förlorarna.[^5]
 
-Mönstret är detsamma. Iblis ville inte *vara* Adam. Kain ville inte *ha* Abels gåva. Avunden begär inte det den andre äger – den begär att den andre *inte ska äga det*. Häri skiljer den sig från allt annat: girigheten vill att något ska finnas, i min hand; högmodet vill att något ska finnas, min överlägsenhet. Avunden vill att något inte ska finnas alls. Den är ren förnekelse – och det förklarar varför den blev den allra första synden: den enda lasten vars innersta rörelse är att utplåna.
+Hans eget offer blev inte bättre av det. I nästa vers står han med broderns kropp och vet inte vad han ska göra av den, förrän en korp krafsar i jorden och visar honom hur han ska göra.
 
-## Ormboet
+## Leo Kalls motvilja
 
-Viktor Rydberg gav avunden den bild som bäst fångar dess inre logik:
+Leo Kall, kemisten i Karin Boyes *Kallocain*, provar sin sanningsdrog på en man som är försöksperson till yrket, nr 135. Med drogen i blodet säger mannen att han inte orkar mer, och berättar om den gång han var riktigt lycklig, när han som ung gick för att anmäla sig. Efteråt är Kall högdragen mot honom och tycker sig ha goda skäl. Mannen är feg och har låtsats vara modig. Att det fanns ett skäl till har han kommit på först långt senare:
 
-> Svartsjukan är en gruvlig plåga, Rakel. Tacka din Gud, att hon icke hemsökt dig. Hon förvandlar hjärtat till ett ormbo, varur tusen giftiga gaddar framsticka och sarga vårt inre.[^5]
+> […] återigen avund. Den mannen där, mindervärdig på många sätt som han var, talade om ett ögonblick av hög salighet, visserligen förgånget och nästan glömt, men ändå ett ögonblick … Hans korta extatiska vandring till ungdomslägrets propagandakontor den dag han anmälde sig till Frivilliga offertjänsten - ja, den avundades jag honom.[^6]
 
-Inte en ensam orm som bits en gång utan ett helt bo som myllrar – en källa till gift som oupphörligt alstrar nytt. Och gaddarna sargar *vårt inre*: giftet söker inte en fiende utan förtär sin egen värd.
+Kall hade alltså känt av sin avund hela tiden, men under ett annat namn. Han trodde att han hade genomskådat en dålig karaktär.
 
-Strindberg ger oss fallet i realtid. I *Inferno*, mitt i sin parisiska exil 1897:
+Från andra hållet görs samma förväxling varje gång någon påpekar att en sak är orättvist fördelad och får höra att han är avundsjuk. Al-Ghazālī (d. 1111) har ett undantag för sådana fall. Om en människa använder det hon har fått till att så split och skada andra är det tillåtet att önska att hon blir av med det. Han anger också ett sätt att pröva sig själv: om du inte hade någon skada att frukta av henne, skulle hennes välgång då fortfarande bekymra dig?[^7] När det gällde nr 135 hade Kall kunnat svara direkt. Den mannen kunde inte skada någon.
 
-> Svartsjukt mån om min upptäckt, tar jag inga mått och steg för att utsprida den … ursinnig över denna pina, som jag är hågad tillskriva de okända makter vilka i så många år förföljt mig, undviker och försummar jag människors sällskap, ger återbud till bjudningar, stöter vänner ifrån mig. Tystnad och enslighet breda sig omkring mig.[^6]
+Utifrån är avunden inte lättare att se. I Viktor Rydbergs *Den siste Atenaren* sitter den före detta skönheten Myro över sitt vin och pratar med sin rumskamrat om den man som de båda känner och som snart ska gifta sig med en tredje:
 
-Riktningen avslöjar allt. Strindberg misstänker att andra vill stjäla hans upptäckt, men det är han som avskärmas – han stöter bort vännerna, ger återbud, sluter sig. Avunden han kastar utåt slår tillbaka inåt och förtär det den föregav sig skydda. Strindberg *ser* mekanismen – skriver om den med iakttagarens öga – men det hjälper honom inte. Beskrivningen blir en del av sjukdomen. Insikten saknar det enda som kunde göra den verksam: ett val.
+> Svartsjukan är en gruvlig plåga, Rakel. Tacka din Gud, att hon icke hemsökt dig. Hon förvandlar hjärtat till ett ormbo, varur tusen giftiga gaddar framsticka och sarga vårt inre.[^8]
 
-## Det som avundas
+Mannen är far till Rakels barn. Svartsjuka är en annan sak än avund. Den gäller någon som man älskar och har förlorat eller är rädd att förlora, men den går lika bra att dölja. "Jag vet det", säger Rakel, och hon säger det till sig själv.[^8]
 
-Vad riktar sig avunden egentligen mot? Svaret avslöjar dess sista hemlighet.
+## Josefs bröder
 
-Karin Boye, *Kallocain* (1940):
+Al-Ḥasan al-Baṣrī (d. 728) fick en gång frågan om en troende kan vara avundsjuk. Hur kan du ha glömt Josefs bröder? svarade han. Håll det inom dig, så skadar det dig inte, så länge du inte låter det gå ut över någon med handen eller tungan.[^9]
 
-> Återigen avund. Den mannen där, mindervärdig på många sätt som han var, talade om ett ögonblick av hög salighet, visserligen förgånget och nästan glömt, men ändå ett ögonblick … Hans korta extatiska vandring – ja, den avundades jag honom.[^7]
+Ibn Taymiyya, som återger svaret, håller med om att nästan ingen slipper undan. Däremot nöjer han sig inte med att det hålls inne. Han har sett en sorts fromma människor som aldrig skulle förtala den de avundas. Hör de någon annan göra det stämmer de inte in, men de säger heller ingenting om den frånvarandes goda sidor, och när någon berömmer honom blir de tysta. Också de försummar något som de är skyldiga honom, skriver Ibn Taymiyya.[^9]
 
-Inte rikedom, inte befattning, inte makt. Ett *ögonblick av hög salighet* – en upplevelse så flyktig att dess ägare knappt minns den. Boyes berättare lever i en totalitär stat som kontrollerar allt utom detta: den inre upplevelsen. Det är där avunden finner sitt mål.
+Att tävla är något annat. Al-Māwardī räknar det som en dygd, eftersom den tävlande bara vill komma i kapp och inte önskar någon illa.[^3] Nederländskan har skilda ord för de två känslorna, och när psykologer bad folk i Nederländerna, USA och Spanien att berätta om sin avund fanns båda sorterna i alla tre länderna.[^10]
 
-Hjalmar Söderberg fick ned det i sju ord i *Doktor Glas*: "Han är lycklig, och honom afundas jag."[^8]
+"I dag slår jag Abū Bakr, om jag någonsin gör det", tänkte ʿUmar en gång när Profeten ﷺ hade bett om gåvor, och så kom han med hälften av allt han ägde. Abū Bakr kom med alltihop. "Dig tävlar jag aldrig med igen", sade ʿUmar. Ibn Taymiyya har ingenting emot den tävlingen, men han sätter Abū Bakr högre av ett skäl som inte har med summan att göra. Abū Bakr hade inte tittat efter vad någon annan gav.[^11]
 
-Söderbergs skärpa ligger i att han inte ens försöker förklara. Ingen orättvisa behöver ha begåtts, ingen förlust ha drabbat den avundsjuke – bara det outhärdliga faktum att en annan människa äger ett tillstånd man själv saknar. Avunden riktar sig inte mot ägandet utan mot *lyckan*. Och eftersom lycka inte kan överföras återstår bara önskan att den ska upphöra – att ljuset i den andres ögon ska slockna.
+I samma kapitel berättar han om en man som inte tittade efter alls. Tre dagar i rad sade Profeten ﷺ till dem som satt hos honom att en man av paradisets folk strax skulle komma in, och alla tre dagarna kom samme man, med skägget drypande efter tvagningen och sandalerna i vänster hand. En av de unga, ʿAbdallāh ibn ʿAmr, ville veta vad mannen gjorde för att förtjäna det. ʿAbdallāh sade att han hade grälat med sin far och frågade om han fick sova hos mannen i tre nätter. Han såg honom inte stiga upp och be en enda gång före gryningen. Mannen nämnde Guds namn när han vände sig i sängen och sade aldrig annat än gott om folk, och det var allt.
 
-Här sluts cirkeln till al-Māwardīs ursynd. Iblis avundades inte Adams kropp av lera – han avundades Adams rang inför Gud, att vara sedd och föredragen. Kain avundades inte offret. Han avundades Guds blick mot det. Avunden protesterar mot något annat än tingens fördelning: mot att en annan varelse bär ljus.
+När tiden var ute erkände ʿAbdallāh varför han hade kommit. Mer än det du har sett är det inte, sade mannen. ʿAbdallāh hade redan vänt sig om för att gå när han blev tillbakaropad. En sak till fanns det. Mannen bar inte agg till någon muslim, och han avundades inte andra det goda som Gud hade gett dem.
 
-## Mellanrummet
-
-Traditionen nöjer sig inte med diagnos. Al-Māwardī skiljer mellan två väsensskilda rörelser:
-
-> Tävlan är att söka likna de förträffliga utan att tillfoga dem skada, medan avund är riktad mot att skada.[^9]
-
-*Ghibṭah* ser en annans välsignelse och tänker: "Må Allah ﷻ ge mig liknande." *Ḥasad* ser samma välsignelse: "Må den tas ifrån honom." Skillnaden är till art, inte till grad – den ena rymmer skapande, den andra förstörelse. Forskningen bekräftar vad traditionen visste: avunden rymmer verkligen två artskilda rörelser, en som driver framåt, en som söker den andres fall.[^10]
-
-Al-Ḥasan al-Baṣrī (ca. 642–728) erbjöd den avgörande nyansen:
-
-> Det finns ingen bland Adams barn som inte skapats med avund i sig. Men den som varken följer den i ord eller handling – inget [ont] följer av den.[^11]
-
-Inte: undvik avund. Inte: bekämpa avund. Utan: avunden finns i dig redan – den har alltid funnits, den kommer alltid att finnas. Men den behöver inte nå längre än till bröstet.
-
-Mellan impulsen och handlingen ligger ett mellanrum, och i det mellanrummet avgörs allt. Strindberg saknade det. Hans avund drev rakt igenom till handling – han stötte bort vännerna, lät ormboet myllra ostört, blev dess första offer. Han kunde beskriva sjukdomen men inte bryta den. Insikt utan val är bara ett symtom till.
-
-Traditionen befaller ingen att sluta känna. Den befaller att inte lyda. Avunden behöver jämförelsen för att andas – den lever av mätningen, min lycka mot din, mitt värde mot ditt. Den som slutar mäta sig mot andra och börjar mäta sig efter sina löften till Gud tar syret från ormboet. Gaddarna myllrar fortfarande. Men de når inte längre ut.
+"Det är det som har fört dig dit", sade ʿAbdallāh, "och det är det som vi inte klarar."[^12]
 
 ---
 
-[^1]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*.
-[^2]: al-Māwardī, *Adab al-Dunyā wa-l-Dīn*.
-[^3]: Jfr Koranen, Ṣād 38:74–76.
-[^4]: Koranen, al-Māʾidah 5:30.
-[^5]: Viktor Rydberg, *Den siste Atenaren* (1859).
-[^6]: August Strindberg, *Inferno*, kap. I (1897).
-[^7]: Karin Boye, *Kallocain* (1940).
-[^8]: Hjalmar Söderberg, *Doktor Glas* (1905). Stavningen "afundas" återger Söderbergs original.
-[^9]: al-Māwardī, *Adab al-Dunyā wa-l-Dīn*.
-[^10]: Van de Ven, Zeelenberg & Pieters, "Leveling Up and Down: The Experiences of Benign and Malicious Envy," *Emotion* 9, nr. 3 (2009): 419–429.
-[^11]: al-Ḥasan al-Baṣrī, citerad i Ibn al-Jawzī, *Ṣayd al-Khāṭir*.
+[^1]: al-Māwardī, *Adab al-Dunyā wa-l-Dīn* 1:270.
+[^2]: Hjalmar Söderberg, *Doktor Glas* (1905), anteckningen för den 28 juni. Stavningen "afund" är Söderbergs.
+[^3]: al-Māwardī, *Adab al-Dunyā wa-l-Dīn* 1:269–270. Orden om de två första synderna tillskrivs där "en av de äldre".
+[^4]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 10:111–112.
+[^5]: Koranen, al-Māʾidah 5:30. Berättelsen står i 5:27–31.
+[^6]: Karin Boye, *Kallocain* (1940).
+[^7]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, boken om vrede, agg och avund, avsnittet om avundens innebörd och slag.
+[^8]: Viktor Rydberg, *Den siste Atenaren* (1859), slutet av det kapitel som föregår "Likhuset".
+[^9]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 10:124–125.
+[^10]: Niels van de Ven, Marcel Zeelenberg och Rik Pieters, "Leveling Up and Down: The Experiences of Benign and Malicious Envy", *Emotion* 9, nr 3 (2009): 419–429.
+[^11]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 10:116–117. Berättelsen finns också i Abū Dāwūds och al-Tirmidhīs samlingar.
+[^12]: Musnad Aḥmad, nr 12697, berättat av Anas ibn Mālik; återgivet i Ibn Taymiyya, *Majmūʿ al-Fatāwā* 10:118–119, och i Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till 59:9. I en annan version är en mellanman inskjuten i berättarkedjan mellan Anas och al-Zuhrī, och mannen är där Saʿd ibn Abī Waqqāṣ (al-Dhahabī, *Siyar Aʿlām al-Nubalāʾ* 3:75).

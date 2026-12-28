@@ -53,7 +53,13 @@ describe("asrShadow", () => {
 		{ madhab: "hanafi" as const, alt: "hanafiAltDeg" as const },
 	])("agrees with the published $madhab ʿAṣr time", ({ madhab, alt }) => {
 		for (const date of [EQUINOX, MIDSUMMER]) {
-			const times = computePrayerTimes(STOCKHOLM, date, { ...DEFAULT_SETTINGS, madhab });
+			// The published time comes four minutes after the shadow has reached its length
+			// (Diyanet's margin). Muslim World League adds none, so it shows the geometry.
+			const times = computePrayerTimes(STOCKHOLM, date, {
+				...DEFAULT_SETTINGS,
+				calculationMethod: "MuslimWorldLeague",
+				madhab,
+			});
 			const curve = sunDayCurve(STOCKHOLM.latitude, STOCKHOLM.longitude, date);
 			const altAtPublishedAsr = altAt(curve, minuteOnCurve(curve, times.asr));
 			// Within a degree: adhan rounds ʿAṣr to the minute and the sun moves a few

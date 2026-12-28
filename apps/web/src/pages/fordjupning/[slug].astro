@@ -1,12 +1,15 @@
 ---
+import { publication } from "../../lib/editorial";
+import type { InferGetStaticPropsType } from "astro";
 import { getImage } from "astro:assets";
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { getCollection, render } from "astro:content";
 import ArticleBody from "../../components/ArticleBody.astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
 import ArticleMeta from "../../components/ArticleMeta.astro";
 import ArticleSection from "../../components/ArticleSection.astro";
 import DefinitionList from "../../components/DefinitionList.astro";
 import LinkList from "../../components/LinkList.astro";
+import Noter from "../../components/Noter.astro";
 import EssayImage from "../../components/EssayImage.astro";
 import Rattelse from "../../components/Rattelse.astro";
 import SectionLink from "../../components/SectionLink.astro";
@@ -14,9 +17,10 @@ import Base from "../../layouts/Base.astro";
 import { getArticles } from "../../lib/articles";
 import { requireBySlug } from "../../lib/content-refs";
 import { resolveHero } from "../../lib/fordjupning";
-import { readingMinutes } from "../../lib/format";
+import { readingMinutes, swedishQuotes } from "../../lib/format";
 import { figureJsonLd } from "../../lib/inline-images";
 import { articleJsonLd, breadcrumbList, faqPageJsonLd, imageObject } from "../../lib/jsonld";
+import { fordjupningCard } from "../../lib/share-card";
 import { PAGE_HERO_SIZES, PAGE_HERO_WIDTHS } from "../../lib/hero";
 import { pageHeroPreload } from "../../lib/hero-preload";
 import { SITE_URL } from "../../lib/config";
@@ -45,12 +49,7 @@ export async function getStaticPaths() {
 	}));
 }
 
-type FordjupningEntry = CollectionEntry<"fordjupning">;
-interface Props {
-	entry: FordjupningEntry;
-	related: { slug: string; title: string; question: string }[];
-	essays: { slug: string; title: string }[];
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { entry, related, essays } = Astro.props;
 const { data } = entry;
@@ -60,7 +59,7 @@ const relatedItems = related.map((r) => ({ label: r.question, href: `/svar/${r.s
 const essayItems = essays.map((e) => ({ label: e.title, href: `/${e.slug}/` }));
 const sourceItems = data.sources
 	.filter((s) => s.url)
-	.map((s) => ({ label: s.name, ...(s.url === undefined ? {} : { href: s.url }) }));
+	.map((s) => ({ label: swedishQuotes(s.name), ...(s.url === undefined ? {} : { href: s.url }) }));
 
 const hero = await resolveHero(entry);
 // The clean photograph, not the text-laden OG card, is the Article's representative
@@ -85,6 +84,10 @@ if (heroSource) {
 // the notes simply stay at the end of the body, which still reads correctly.
 const hasFootnotes = /^\[\^[^\]]+\]:/m.test(entry.body ?? "");
 
+const card = await fordjupningCard(entry);
+// The photographs set inside the text, each with its licence and credit.
+const figures = await figureJsonLd(entry.body, url, Astro.site);
+
 const crumbs = [
 	{ name: "Hem", url: "/" },
 	{ name: "Fördjupning", url: "/fordjupning/" },
@@ -98,7 +101,7 @@ const jsonLd: Record<string, unknown>[] = [
 		url,
 		publishedAt: data.publishedAt,
 		...(data.updatedAt === undefined ? {} : { updatedAt: data.updatedAt }),
-		image: heroImageObject ?? new URL(`/fordjupning/${entry.id}/og.png`, Astro.site).href,
+		image: heroImageObject ?? figures[0] ?? new URL(card.href, Astro.site).href,
 		// Grounds the page to the global entity so an LLM resolves "Hijab" here to the
 		// same thing Wikidata means by it. Organization.sameAs is still empty site-wide.
 		about: {
@@ -110,16 +113,17 @@ const jsonLd: Record<string, unknown>[] = [
 	}),
 	breadcrumbList(crumbs),
 ];
-if (data.faq.length > 0) jsonLd.push(faqPageJsonLd(data.faq));
-// The photographs set inside the text, each with its licence and credit.
-jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
+// Frontmatter never passes through smartypants; see swedishQuotes.
+const faq = data.faq.map(({ q, a }) => ({ q: swedishQuotes(q), a: swedishQuotes(a) }));
+if (faq.length > 0) jsonLd.push(faqPageJsonLd(faq));
+jsonLd.push(...figures);
 ---
 
 <Base
 	title={`${data.title}`}
 	description={data.seoDescription ?? data.description}
-	ogImage={`/fordjupning/${entry.id}/og.png`}
-	ogImageAlt={data.term}
+	ogImage={card.href}
+	ogImageAlt={card.alt}
 	ogArticle={{
 		publishedAt: data.publishedAt,
 		...(data.updatedAt === undefined ? {} : { updatedAt: data.updatedAt }),
@@ -130,7 +134,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	preloadFonts={[
 		"body",
 		...(heroSource ? [] : (["sans"] as const)),
-		{ face: "display", media: "(min-width: 48rem)" },
+		"display",
 		{ face: "arabic", low: true },
 	]}
 >
@@ -140,22 +144,17 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	    checks that they do. */}
 	<main id="main" class="fordjupning-page reading reading--notes">
 		<article>
-			{/* The essay's header (ArticleHeader): what kind of page this is as the kicker
-			    and the way up, the term, the deck as the standfirst, then the date and how
-			    long the page takes, the longest form on the site. Until 2026-10-16 a
-			    breadcrumb repeated the h1 under itself (»Hem › Fördjupning › Jihad« over
-			    »Jihad«), the date stood above the deck, and the deck was a step smaller
-			    than an essay's. The BreadcrumbList stays in the structured data. */}
+			{/* Keep the short term for navigation and use the headline on the page. */}
 			<ArticleHeader
-				title={data.term}
-				kicker="Fördjupning"
+				title={data.title}
+				kicker={publication.feature}
 				kickerHref="/fordjupning/"
 				kickerClass="article-kicker"
 				lead={data.description}
 				leadClass="article-standfirst"
 				cover
 			>
-				<ArticleMeta
+				<ArticleMeta byline
 					class="label article-meta"
 					publishedAt={data.publishedAt}
 					readingTime={readingMinutes(entry.body ?? "")}
@@ -184,9 +183,9 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 				<Content />
 			</ArticleBody>
 
-			{data.faq.length > 0 && (
+			{faq.length > 0 && (
 				<ArticleSection class="fordjupning-section" id="fordjupning-faq" title="Vanliga frågor">
-					<DefinitionList items={data.faq} />
+					<DefinitionList items={faq} />
 				</ArticleSection>
 			)}
 
@@ -213,13 +212,9 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 			)}
 
 			{/* Reference apparatus closes the page, in a deliberately quieter register: notes
-			    and sources are lookup material, not something to read through. The relocated
-			    footnote block lands in the slot (see the script below); GFM's own note heading
-			    is sr-only and in English, hence a visible one. */}
+			    and sources are lookup material, not something to read through. */}
 			{hasFootnotes && (
-				<ArticleSection class="fordjupning-section fordjupning-apparat" id="fordjupning-noter-rubrik" title="Noter">
-					<div class="fordjupning-noter"></div>
-				</ArticleSection>
+				<Noter class="fordjupning-section fordjupning-apparat" />
 			)}
 
 			{/* Only sources that carry a URL: the full citations are already in the notes,
@@ -240,24 +235,6 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	</main>
 </Base>
 
-<script>
-	// The popovers and the recitation players are ArticleBody's (it wires them for all
-	// three reading templates); what is this page's own is where its notes stand.
-	import { onPage } from "../../scripts/page";
-
-	onPage(() => {
-		// GFM drops the note list at the end of the body, above the FAQ. Move it into
-		// the placeholder so the reference apparatus reads notes → further reading.
-		const footnotes = document.querySelector(".fordjupning-body .footnotes");
-		const slot = document.querySelector(".fordjupning-noter");
-		if (footnotes && slot) {
-			footnotes.classList.remove("footnotes");
-			footnotes.classList.add("footnotes-relocated");
-			slot.append(footnotes);
-		}
-	});
-</script>
-
 <style>
 	.fordjupning-page {
 		margin-block: var(--space-phi);
@@ -266,7 +243,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	/* An essay's header stands a unit under the mast on a phone: one line for all three. */
 	@media (width < 48rem) {
 		.fordjupning-page {
-			margin-top: var(--space-unit);
+			margin-block-start: var(--space-unit);
 		}
 	}
 
@@ -288,7 +265,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	   opening, so each one keeps the shape it was composed in; intrinsic width/height on
 	   the <img> reserves the box, so nothing shifts. */
 	.fordjupning-hero :global(img) {
-		width: 100%;
+		inline-size: 100%;
 	}
 
 	/* Reference apparatus — notes and sources, quieter than the content above it: the
@@ -304,7 +281,7 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	.fordjupning-vidare-grid {
 		display: grid;
 		gap: var(--space-unit) var(--space-phi);
-		margin-top: var(--space-half);
+		margin-block-start: var(--space-half);
 	}
 
 	@media (width >= 40rem) {
@@ -323,16 +300,8 @@ jsonLd.push(...(await figureJsonLd(entry.body, url, Astro.site)));
 	}
 
 
-	/* The relocated block carries .footnotes-relocated, whose own margin-top is 0 and
-	   whose bottom margin is sized for a page end — reclaim it here, the section is
-	   followed by two more. */
-	.fordjupning-noter :global(.footnotes-relocated) {
-		margin-top: var(--space-half);
-		margin-bottom: 0;
-	}
-
 	.fordjupning-back {
-		margin-top: var(--space-phi);
+		margin-block-start: var(--space-phi);
 	}
 
 	/* .heading-anchor is styled once, with .prose, in editorial.css. */

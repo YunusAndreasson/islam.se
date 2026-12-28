@@ -1,131 +1,76 @@
 ---
 title: "En from människa kan vara en dålig ledare"
 publishedAt: "2026-09-05T10:47:11.333Z"
-wordCount: 2379
+updatedAt: "2026-12-25T12:00:00.000Z"
+wordCount: 1221
 qualityScore: 8.7
-description: "Abu Dharr var känd för sin fromhet, men när han bad om ett uppdrag sade Profeten ﷺ nej. Ibn Taymiyya drog slutsatsen att ett ämbete ska gå till den som är kapabel och pålitlig, inte till den frommaste. Samma regel gäller den som röstar bakom draperiet."
+description: "Josef fick ämbetet han bad om, medan Abū Dharr fick nej fast ingen talade sannare än han. Om vad klassiska jurister krävde av den som ska leda, och hur få svenska väljare som kan nämna en kandidat."
 category: "Samhälle"
-imageAlt: "En man i fyrtioårsåldern sitter ensam vid ett bord bakom en vit valskärm i en dunkel vallokal; han håller en penna mot munnen och valsedeln framför honom är ännu oskriven, medan tomma valbås står i skuggan bakom."
-imageCaption: "En dunkel vallokal en eftermiddag i september. Handen vilar, och ingen ser den."
+imageAlt: "En äldre man i vit mössa vilar händerna på sin käpp medan andra mötesdeltagare räcker upp handen."
+imageCaption: "Omröstning på årsmötet. En man låter händerna vila på käppen."
 audioFile: "rosten-ar-ingen-beloning.mp3"
 audioDuration: 952
 ---
-En man går fram till Profeten ﷺ och ber att få ett uppdrag. Han heter Abu Dharr, och bland följeslagarna är han känd för sin askes: den som äger minst, som fastar mest, vars fromhet ingen ifrågasätter. Svaret kommer med en hand lagd på hans axel.
+När Skatteverket anställer en handläggare får myndigheten enligt grundlagen bara gå efter "sakliga grunder, såsom förtjänst och skicklighet".[^1] För att få sitta i riksdagen och bestämma om skatten räcker det att vara svensk medborgare, att någon gång ha bott i landet och att ha fyllt arton.[^2] Om en ledamot duger till uppgiften får väljarna avgöra.
 
-> Abu Dharr, du är svag, och detta är ett anförtrott gods, och på Uppståndelsens dag är det vanära och ånger – utom för den som tar det på rätt sätt och fullgör vad det ålägger honom.[^1]
+De flesta vet inte vem de väljer. Efter valet 2022 kunde 23 procent av väljarna nämna någon som hade kandiderat till riksdagen i deras egen valkrets. Så få hade det aldrig varit sedan valforskarna i Göteborg började fråga. Ungefär lika många hade kryssat ett namn på valsedeln, och av dem kunde 38 procent säga vilket.[^3] Man röstar visserligen på ett parti, med en personröst som tillval,[^4] och krysset får betydelse först när en kandidat har samlat fem procent av partiets röster i valkretsen.[^5] Men det är personerna på listan som sedan ska sitta i riksdagen i fyra år och rösta om lagarna.
 
-Vid ett annat tillfälle går avvisningen längre: han skall inte ha befäl ens över två, och inte förvalta ett faderlöst barns egendom. Skälet är omsorg. Jag önskar dig vad jag önskar mig själv.[^2]
+## Abū Dharr och Khālid
 
-Ingenting i scenen antyder att Abu Dharr gjort något fel. Han får inte höra att han saknar tro, uppriktighet eller mod. Han får höra att han är svag. En av traditionens frommaste människor nekas ett ämbete, och avslaget gäller hans förmåga, inte hans själ. Fromheten är den större saken. Till ett ämbete meriterar den ändå ingen.
+En av Profetens ﷺ följeslagare, Abū Dharr, var känd för hur lite han ägde och för att han alltid sade som det var. En dag frågade han om han inte kunde få ett ämbete. Profeten ﷺ slog honom på axeln med handen och svarade:
 
-## Paragrafen som ingen läser
+> Abū Dharr, du är svag, och det här är något man får sig anförtrott. På uppståndelsens dag blir det till vanära och ånger, utom för den som tog emot det med rätta och gjorde vad han var skyldig.[^6]
 
-Sverige har en mening i sin grundlag som knappast någon har läst, och som ändå bestämmer vad en röst är.
+En annan gång avrådde Profeten ﷺ honom från att ta befälet ens över två personer och från att förvalta ett faderlöst barns pengar. "Jag önskar dig vad jag önskar mig själv", sade han.[^7] Någon ärligare människa än Abū Dharr hade jorden aldrig burit, sade han också.[^8]
 
-> Riksdagen utses genom fria, hemliga och direkta val. Vid sådant val sker röstning på parti med möjlighet för väljarna att lämna särskild personröst.[^3]
+Khālid ibn al-Walīd fick befäl från den dag han blev muslim. Vid ett tillfälle skickades han till stammen Banū Jadhīma för att kalla den till islam. Folket där ville bli muslimer men visste inte hur man sade det, så de ropade att de hade bytt tro. Khālid förstod det inte som att de hade blivit muslimer och lät döda några av dem och ta andra till fånga. En dag gav han order om att var och en skulle döda sin fånge. ʿAbdullāh ibn ʿUmar vägrade och sade att ingen av hans kamrater heller skulle göra det. När de kom tillbaka och berättade vad som hade hänt lyfte Profeten ﷺ handen och sade två gånger: "Gud, jag svär mig fri från det som Khālid har gjort."[^9] Han gav ersättning för de döda och för det som hade tagits. Ändå fick Khālid behålla befälet.
 
-Rösten går på partiet. Människan är ett tillval. Valmyndigheten säger det rent ut: i första hand röstar du alltid på ett parti, sedan kan du välja om du också vill personrösta.[^4] Ordningen ligger i orden själva: först partiet, därefter – om du vill – människan.
+Ibn Taymiyya, jurist i Damaskus i början av 1300-talet, använder de båda männen som exempel i sin bok om styrelsekonsten. Ett ämbete kräver både styrka och pålitlighet, skriver han, och få människor har bådadera. Med styrka menar han förmågan att klara just den uppgiften. En befälhavare behöver mod, en domare kunskap om rättvisan. Abū Dharr var pålitligare än Khālid men kunde inte leda en här.[^10]
 
-Tillvalet används sparsamt. I riksdagsvalet 2018 kryssade 24,06 procent av dem vars röster godkändes; personvalsinslaget hade då funnits i alla allmänna val sedan 1998.[^5] Fyra år senare, i valet 2022, tog två av riksdagens 349 ledamöter sitt mandat på personkryss.[^6]
+## Prästen i Lagerlöfs berättelse
 
-Slöhet förklarar det inte. En personröst räknas först när kandidaten når fem procent av partiets röster i valkretsen, och den som avstår från en spak som nästan aldrig rör sig handlar förnuftigt. Konstruktionen förklarar siffran.
+Khālid handlade mot Banū Jadhīma efter en tolkning, skriver Ibn Taymiyya, men den var fel, och det han gjorde var inte tillåtet. När ʿUmar blev kalif satte han den mildare Abū ʿUbayda i Khālids ställe, och det var riktigt, tycker Ibn Taymiyya, liksom att Khālid dessförinnan hade fått leda. I krig drar man enligt Aḥmad ibn Ḥanbal [hellre ut med en stark syndare](/den-starkaste-tjanaren/) än med en from man som ingenting förmår. Men om någon ska ha hand om pengar måste man framför allt kunna lita på honom, och finns det ingen som både är duktig och pålitlig får man utse flera som kompletterar varandra.[^11]
 
-Men just därför blir slutsatsen hårdare, inte mildare. Ju mindre kryssets betydelse, desto större blir delegationen. Väljaren utser inte en människa – han överlämnar en hel ordnad lista, upprättad av andra i ett urvalsförfarande han inte deltagit i, och han överlämnar den i klump. Han utnämner mer, inte mindre. Det är att räcka över hela adressboken när man blivit ombedd att nämna ett namn.
+Selma Lagerlöf har skrivit om en pålitlig man. I "Silvergruvan" behöver Gustav III pengar till kriget och håller tal från en kyrktrappa i Dalarna. Bönderna säger att de inte är färdiga att svara. Under tiden kan kungen gå in i sakristian och språka med prästen, föreslår de. Där sitter en karl i skinnbyxor med händer nötta av arbete, och kungen tar honom för en bonde och frågar om de har en bra präst i socknen. Han är bra nog, svarar mannen, "en smula självrådig" bara.
 
-Sjuhundra år tidigare hade en jurist i Damaskus beskrivit just den situationen. Ibn Taymiyya bygger sin bok om styrelsekonsten på versen om det anförtrodda godset och läser den som en regel om tillsättning:
+Det är prästen själv. Han är den ende som vet var socknens silver finns, och han är lika fattig som de andra. Fyndet hade redan kostat flera liv och gjort folk till slagskämpar när han kallade till stämma och lät bönderna välja mellan silvret och honom.[^12]
 
-> Styresmännen är Guds ställföreträdare över Hans tjänare – och de är folkets ombud över dem själva. I dem ligger alltså både myndighet och ombudsmannaskap. Och när ett ombud sätter en man att sköta sin uppdragsgivares angelägenheter och därvid förbigår någon som var lämpligare, eller säljer varan för ett pris fastän han finner någon som skulle köpa den för ett bättre – då har han svikit sin uppdragsgivare.[^7]
+En riksdagsledamot är varken präst eller fältherre. Den som arbetar med lagar och pengar behöver vara både kunnig och hederlig.
 
-Invändningen ligger nära: jag röstar ju på ett program, inte på personer. Sant nog, och det hjälper inte. Ett program styr ingenting. Det kan inte underteckna, förhandla, tillsätta eller vägra. Allt sådant gör människor, och ett partiprogram är ett löfte om vad namngivna människor kommer att göra när de sitter med ansvaret. Att ställa sig bakom listan är att räcka över uppdraget. Ett ombud som lämnar bort hela avdelningen i stället för en enda tjänsteman har inte gjort sig fri från något. Han svarar nu för dem alla.
+## Josefs ansökan
 
-## Två pelare, och ingen heter fromhet
+Till skillnad från Abū Dharr fick Josef det han bad om. Han kom direkt från fängelset när han sade till den egyptiske kungen: "Anförtro mig tillsynen över landets förrådshus; jag kommer att vara en god och kunnig förvaltare."[^13] Josef var vacker, och både hans far, hans farfar och hans farfars far var profeter, men det nämnde han inte. Al-Qurṭubī, som levde i Egypten på 1200-talet, lade märke till det.[^14]
 
-Själva versen är kort.
+Ibn Taymiyya ville att ämbeten skulle fördelas efter duglighet och inte efter släktskap. Ingen ska gå före den lämpligaste för att han är släkt eller vän med den som bestämmer eller för att han har betalat för sig. Inte heller ska det spela någon roll om han kommer från samma land eller hör till samma rättsskola eller folk, "som araber, perser, turkar och romare". Ingen får heller förbigås av agg. Den som ändå tillsätter ämbeten på det viset har svikit Gud, hans sändebud och de troende.[^15] Samma tanke finns i den svenska regeringsformen från 1809. Kungen skulle vid befordringar bara se till "förtjänst och skicklighet" och inte till börd.[^16]
 
-> Allah befaller er att återlämna allt ni anförtrotts till dess rättmätiga ägare och att, när ni dömer mellan människor, döma med rättvisa.[^8]
+Ibn Taymiyya skrev för sultanens män, men han räknar in också byhövdingar och befälet för en liten trupp.[^15] Om väljare skriver han inte. Al-Māwardī, som skrev om kalifatet på 1000-talet, ställde krav på dem som utser kalifen. De ska vara redbara, veta nog för att känna igen den som uppfyller villkoren och ha omdöme att ta den lämpligaste.[^17] I ett svenskt riksdagsval räcker det att vara medborgare, ha fyllt arton och någon gång ha varit folkbokförd här.
 
-Uttrycket omfattar varje förtroende, mellan människa och Gud såväl som människor emellan. Ett ämbete är ett sådant gods. Och den som anförtror det åt någon svarar för sitt val.
+En muslim i Sverige kan ha sina egna dåliga skäl att kryssa ett namn. Kandidaten hälsar med salām. Hans föräldrar kommer från samma stad som ens egna. Han sade något vänligt om moskén när ingen annan gjorde det, och han har aldrig missat en fredagsbön. Allt detta är skäl att tycka om honom. Men det visar inte om han kan läsa en budget eller rösta mot sin partiledning när det behövs. Den dugligaste på listan kan vara någon som aldrig har önskat glad eid.
 
-Måtten kommer ur en scen i Koranen där en av Shuaybs döttrar föreslår att Moses skall anställas: "Den bästa du kan ta i din tjänst är en som är stark och pålitlig."[^9] Där finner Ibn Taymiyya ämbetets två pelare: *al-quwwa* och *al-amana*, styrkan och pålitligheten. Och pelarna byter skepnad med varje ämbete.
+## Tyget i packningen
 
-> Styrkan är i varje ämbete av det slag ämbetet kräver. Styrkan i ett militärt befäl går tillbaka på hjärtats mod och på erfarenhet av krig. Styrkan i att döma mellan människor går tillbaka på kunskap om rättvisan och på förmågan att verkställa domarna. Och pålitligheten går tillbaka på gudsfruktan, och på att inte sälja Hans tecken för ett ringa pris.[^10]
+Om ingen duger tar man den bäste som finns, skriver Ibn Taymiyya, och sedan den näst bäste, för varje post för sig. Har man gjort det efter bästa förmåga har man gjort sin plikt, även om de utvalda sedan begår fel.[^18] En väljare kan åtminstone läsa namnen på valsedeln i förväg och ta reda på vilka personerna är.
 
-Det finns alltså ingen duglighet i allmänhet. Det finns bara duglighet för något. Frågan "är han en bra människa" är inte fel, den är fel ställd – den mäter inte det ämbetet mäter. Man frågar efter ärlighet när det är taket som läcker.
-
-Hjalmar Söderberg lät en gammal lärare säga något besläktat: det tillhör inte er att avgöra om en människa hör till de fulla eller de tomma axen, sådant kan en människa aldrig riktigt veta om en annan, det vet bara Gud.[^11] Söderberg menar det som en varning mot att döma. Den klassiska rätten drar en annan slutsats av samma iakttagelse. Eftersom själens tillstånd är stängt för oss, kan det inte vara måttet. Kvar blir det som går att se: dugligheten i arbetet, och pålitlighetens spår – säljer han sina ställningstaganden eller inte. Det syns i vad han gör den dag ingen längre tittar på honom.
-
-Umar ibn al-Khattab bad: "Gud, jag klagar inför Dig över den omoraliskes kraft och den pålitliges oförmåga." Ibn Taymiyya återger frågan som ställdes till Imam Ahmad, om två befälhavare inför ett fälttåg – den ene stark men syndig, den andre from men oduglig:
-
-> Vad den starke syndaren beträffar, så gagnar hans styrka muslimerna och hans synd drabbar honom själv. Och vad den svage fromme beträffar, så gagnar hans fromhet honom själv och hans svaghet drabbar muslimerna. Alltså drar man ut med den starke syndaren.[^12]
-
-Detta är inget allmänt levnadsråd, och Ibn Taymiyya säger det själv: i varje ämbete gäller plikten den som är lämpligast *för just det ämbetet*, och är den starke därtill utan synd är han bättre än båda. Regeln gäller vad en bestämd uppgift kräver; lasten är ingen förtjänst. Men den skär rakt genom väljarens fromhetsinstinkt. Måttet är lämplighet, inte sympati, inte samhörighet, inte vem som talat vänligast om ens egna.
-
-## Vänskap, hemort, härkomst
-
-Ibn Taymiyya räknar sedan upp de grunder som inte får avgöra en tillsättning. Listan är gammal och obehagligt aktuell: att man ger företräde för vänskap, för samstämmighet i hemort, i rättsskola eller i härkomst – arabisk, persisk, turkisk, romersk – eller för en muta i pengar eller förmåner, eller av agg mot den som hade bättre rätt. Över den som gör så faller orden: "Ni som tror, svik inte Gud och Sändebudet, och svik inte det som anförtrotts er, då ni vet bättre."[^13]
-
-Med dagens ord låter listan så här. Han talar väl om oss. Han kommer från samma håll. Han är en av de våra. Ingenting här är främmande eller medeltida. Det är hur människor faktiskt väljer, skrivet av någon som visste det.
-
-Kvar står den invändning varje svensk väljare känner: vad gör man när inget alternativ duger? Regeln är formulerad just för det fallet. *Al-amthal fa'l-amthal.*
-
-> Ibland finns bland dem han förfogar över ingen som verkligen duger för just det ämbetet – då väljer han den bäste, och därnäst den bäste, för varje post efter dess art. Och har han gjort det efter full ansträngning, då har han fullgjort det anförtrodda.[^14]
-
-Kravet är alltså inte att träffa rätt. Kravet är att ha ansträngt sig inom det som fanns. Ansträngningen ligger hos den som läst hela listan innan han vek papperet, inte hos den som kände igen ett namn.
-
-## Men detta var en annan värld
-
-Hela denna lära förutsätter en muslimsk styresman som tillsätter sina underlydande i ett rike byggt på rätten. Ibn Taymiyyas bok vänder sig till en makthavare och lär honom förvalta sitt ämbete. Att lyfta över den på en sekulär väljarkår som utser ett parlament är att läsa in nutiden i en text som handlar om något helt annat. Man kan inte hämta hem en förvaltningslära från 1300-talet och kalla den valvägledning. (Att en muslim alls kan delta i ett sekulärt val har diskuterats bland samtida lärda och besvarats jakande av det stora flertalet; den frågan lämnas här därhän.)
-
-Svaret ligger i skälet till regeln. Vad som bär den är delegering och ansvar, inte ämbetsbärarens tro. Versen om det anförtrodda godset riktar sig till var och en som håller något i förvar. Ordet om herden och hans hjord riktar sig till var och en som har något under sig, och al-Ghazali för det ända ned till den egna kroppen: dina lemmar är din hjord, se därför efter hur du vallar dem.[^15] Regeln kräver alltså inget kalifat. Den binder var och en som håller något som inte är hans.
-
-Traditionen tänkte också på dem som utser. Al-Mawardi inleder sitt verk om styrelseskicket med *ahl al-hall wal-aqd*, de som löser och binder, den krets som utser överhuvudet. Villkoren gäller *dem*: redbarhet, kunskap nog att veta vad ämbetet kräver, omdöme nog att urskilja vem som bäst uppfyller det.[^16] Den klassiska rätten prövade alltså både den som väljs och den som väljer. Det gör ingen allmän rösträtt. Men att ingen prövar villkoret är inte detsamma som att villkoret fallit. Al-Mawardi ställer kraven på dem som utser därför att uppgiften kräver dem, inte därför att någon råkade kontrollera saken. Den allmänna rösträtten tar bort kontrollen, inte kravet – och flyttar därmed prövningen dit ingen kan utföra den åt någon annan. Den som ingen frågar om han vet vad ämbetet kräver får själv se till att veta det. Det är att sitta med valsedeln en kväll i förväg och läsa namn man aldrig hört.
-
-Längst ner på skalan finns ett annat fall. En vanlig församling som byggt sin moské i sitt eget kvarter utser själv sin böneledare, utan sultanens inblandning; blir de oense avgörs det av flertalet.[^17] Det är en böneledare och en enkel utslagsregel, ingenting mer – men det räcker: ett majoritetsbeslut om *tillsättning* finns inne i den klassiska rätten. Att det är något helt annat än ett majoritetsbeslut om vad som är sant hör till en annan text. Rättens källa ligger enligt klassisk uppfattning utanför mänsklig räckvidd; utnämningen är helt överlämnad åt mänskligt omdöme. Just därför ställs man till svars för den.
-
-Hos Selma Lagerlöf kommer en kung till en socken och vill tala med folket. Folket skickar in honom till prästen. Efteråt möter en bonde honom på trappan: har du nu fått tala med vår präst? Ja. Då har du väl också fått svar från oss; vi bad dig gå in och tala vid honom, för att han skulle ge dig svar från oss.[^18] Bönderna hade ställt en människa framför sig och låtit honom bära deras ord. Ingen av dem hade upphört att svara för vad han sade.
-
-Skälet är att delegeringen aldrig omfattar sig själv. Bönderna lämnade bort talandet; de kunde inte lämna bort valet av vem som skulle tala, eftersom det valet var färdigt innan prästen öppnade munnen. Det är därför ett ombud inte kan skjuta ansvaret framför sig: allt han överlämnar överlämnas av honom.
-
-Skalan skiljer sig. Ansvaret gör det inte.
-
-## Bakom draperiet
-
-Det svenska valet är hemligt. Det är en princip, ingen eftergift: ingen får någonsin veta hur du röstade. Draperiet, pennan, kuvertet – hela ordningen är byggd för att göra handlingen ospårbar.
-
-Hos Hjalmar Bergman grubblar en av gestalterna över samvetet. Somliga menar att det är rädsla för straff, men det tror han inte mycket på; snarare är det rädsla att undgå upptäckt.[^19] Om det stämmer återstår ingenting alls i ett bås dit ingen får se in. Ingen hör pennan.
-
-Den klassiska hållningen svarar inte med ännu en granskare. Den säger att människan är ett vittne mot sig själv.[^20] Och att handlingen väger, sedd eller osedd:
-
-> Vi skall ställa upp rättvisande vågar inför Uppståndelsens dag och ingen själ skall lida den minsta orätt. Om det så är något med vikten av ett senapskorn skall Vi ta med det.[^21]
-
-Därav ordet om herden: var och en av er är en herde, och var och en av er är ansvarig för sin hjord.[^22] Abu Hurayra bevarade en varning ur samma kapitel: ni kommer att åtrå makten, och den blir en ånger på Uppståndelsens dag.[^23]
-
-Abu Dharr bad om en börda och blev skonad, och skonandet var en vänlighet – ingen utmärkelse, ingen bekräftelse, ingen tacksamhetsskuld som regleras. En tyngd, och någon lägger den på en annans axlar.
-
-Vart fjärde år är du den som lägger den. Ingen kommer någonsin att veta vad du gjorde bakom draperiet. Det gör handlingen varken lättare eller mindre.
+Abū Dharr dog utan ämbete, i ar-Rabadha ute i öknen. Hans hustru grät för att de inte ägde ett tyg som räckte till att svepa honom i. Då kom några resande förbi, och när de fick höra vem han var skyndade de fram till honom. Han levde ännu och ställde ett villkor. Ingen som hade varit befälhavare, uppsyningsman eller kurir åt makten fick svepa honom. Alla hade varit något av det utom en ung man från Medina. Han hade två plagg i packningen, vävda av garn som hans mor hade spunnit. "Du är den jag vill ha", sade Abū Dharr. "Svep mig."[^19]
 
 ---
 
-[^1]: Sahih Muslim, Kitab al-Imara, nr 1825. Återgiven av an-Nawawi, *Riyad as-salihin*, i kapitlet om förbudet mot att söka ämbete. Övers. från arabiskan.
-[^2]: Sahih Muslim, Kitab al-Imara, nr 1826.
-[^3]: Kungörelse (1974:152) om beslutad ny regeringsform, 3 kap. 1 §.
-[^4]: Valmyndigheten, "Så funkar valsedlar och personröstning".
-[^5]: Valmyndigheten, valresultat för riksdagsvalet 2018. Personvalsinslaget infördes i alla allmänna val från och med 1998, efter försöksverksamhet i vissa kommunalval 1994; se SOU 1999:136, *Personval 1998. En utvärdering av personvalsreformen*.
-[^6]: Valmyndigheten, valresultat för riksdagsvalet 2022.
-[^7]: Ibn Taymiyya, *as-Siyasa ash-shariyya*, kap. 1. Övers. från arabiskan.
-[^8]: Koranen (an-Nisa 4:58).
-[^9]: Koranen (al-Qasas 28:26).
-[^10]: Ibn Taymiyya, *as-Siyasa ash-shariyya*, kap. 2. Övers. från arabiskan.
-[^11]: Hjalmar Söderberg, *Martin Bircks ungdom*.
-[^12]: Ibn Taymiyya, *as-Siyasa ash-shariyya*, kap. 3, där både Umars bön och Imam Ahmads svar återges. Övers. från arabiskan.
-[^13]: Koranen (al-Anfal 8:27); versen anförs av Ibn Taymiyya, *as-Siyasa ash-shariyya*, kap. 1, i uppräkningen av otillåtna grunder för tillsättning.
-[^14]: Ibn Taymiyya, *as-Siyasa ash-shariyya*, kap. 2. Övers. från arabiskan.
-[^15]: al-Ghazali, *Bidayat al-hidaya*, avsnittet om dagens ordning. Övers. från arabiskan.
-[^16]: al-Mawardi, *al-Ahkam as-sultaniyya*, kap. 1, om imamatets tillsättning och villkoren för dem som utser.
-[^17]: al-Mawardi, *al-Ahkam as-sultaniyya*, kapitlet om böneledning. Övers. från arabiskan.
-[^18]: Selma Lagerlöf, *Valda berättelser*.
-[^19]: Hjalmar Bergman, *Eros' begravning*.
-[^20]: Koranen (al-Qiyama 75:14).
-[^21]: Koranen (al-Anbiya 21:47).
-[^22]: Sahih al-Bukhari, nr 7138; Sahih Muslim, nr 1829.
-[^23]: Sahih al-Bukhari, Kitab al-Ahkam, nr 7148.
+[^1]: Regeringsformen, 12 kap. 5 §.
+[^2]: Regeringsformen, 3 kap. 4 §.
+[^3]: *Väljarna och valet 2022*, Göteborgs universitet 2024, kapitel 20, "Kandidaterna", https://gu.se/sites/default/files/2024-05/VoV_kap20.pdf. Andelen som personröstade var 22,5 procent.
+[^4]: Kungörelse (1974:152) om beslutad ny regeringsform, 3 kap. 1 §.
+[^5]: Valmyndigheten, "Så funkar valsedlar och personröstning".
+[^6]: Ṣaḥīḥ Muslim, nr 1825. Översättningarna från arabiska är gjorda för den här texten.
+[^7]: Ṣaḥīḥ Muslim, nr 1826.
+[^8]: Sunan al-Tirmidhī, nr 3801, från ʿAbdullāh ibn ʿAmr. Al-Tirmidhī bedömer hadithen som *ḥasan*.
+[^9]: Ṣaḥīḥ al-Bukhārī, nr 4339. ʿAbdullāh ibn ʿUmar berättar själv.
+[^10]: Ibn Taymiyya, *al-Siyāsa al-sharʿiyya*, andra och tredje kapitlet. Där står också att Profeten ﷺ betalade för de döda och att Khālid handlade efter en tolkning, om än en felaktig sådan.
+[^11]: Ibn Taymiyya, *al-Siyāsa al-sharʿiyya*, tredje kapitlet.
+[^12]: Selma Lagerlöf, "Silvergruvan", i *Valda berättelser*, hos Projekt Gutenberg.
+[^13]: Koranen, Yūsuf 12:55.
+[^14]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 9:216. Han tillägger att Josef fick be om ämbetet därför att ingen annan där kunde sköta det.
+[^15]: Ibn Taymiyya, *al-Siyāsa al-sharʿiyya*, första kapitlet. Han stöder sig på Koranen, al-Anfāl 8:27.
+[^16]: 1809 års regeringsform, 28 §, här efter lydelsen i riksdagens skrivelse nr 27 år 1921.
+[^17]: al-Māwardī, *al-Aḥkām al-sulṭāniyya*, första kapitlet, om dem som utser kalifen.
+[^18]: Ibn Taymiyya, *al-Siyāsa al-sharʿiyya*, andra kapitlet.
+[^19]: *Musnad Aḥmad*, nr 21467. Också hos al-Dhahabī, *Siyar aʿlām al-nubalāʾ* 3:388.

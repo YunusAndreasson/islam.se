@@ -1,51 +1,46 @@
-// The month grid behind the dock's date header — the second half of day navigation.
-//
-// The day stepper in the dock's date crown is for NEARBY days: one tap each. This is for
-// "when is Fajr on the 14th", where stepping would be twelve taps. Together they cover
-// both distances, which is why the plan called for both rather than either alone.
-//
-// Laid out the way the crown is: the Swedish month is the title, on the sheet's leading
-// edge, with the Hijri months it spans quietly under it; the pager is the same stepper pill,
-// at the trailing edge. Today has an outline; the selected date has a filled circle.
-// Moon phases remain equally legible for past and future dates; only past numerals are muted.
-//
-// A modal sheet owns Back, outside-tap dismissal and accessibility focus while open.
-import { useEffect, useMemo, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+// The dock steps by day. Here the reader can swipe by month or open the
+// heading to jump across years. Only a date or “I dag” changes the clock.
+import { type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState } from 'react';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { hapticSelection } from '@/lib/haptics';
-import { HIJRI_MONTHS, SWEDISH_MONTHS, toHijri } from '@/lib/hijri';
+import { formatHijri, HIJRI_MONTHS, SWEDISH_MONTHS, toHijri } from '@/lib/hijri';
 import { relativeDayLabel } from '@/lib/relative-day';
 import { MAX_DAY_OFFSET } from '@/lib/solar/useSolarClock';
-import { addZoneDays, zonePrayerDate, zoneParts } from '@/lib/zone-time';
-import { motion, type Palette, radius, space, type } from '@/theme/tokens';
+import { useAnnouncement } from '@/lib/useAnnouncement';
+import { addZoneDays, getDisplayZone, zonePrayerDate, zoneParts } from '@/lib/zone-time';
+import { dim, motion, type Palette, radius, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
 import { useColors } from '@/theme/useColors';
 import { GlassSurface } from '@/components/ui/GlassSurface';
-import { useCompactLayout } from '@/components/settings/useCompactLayout';
+import { CloseButton } from '@/components/ui/CloseButton';
 import { Icon } from '@/components/ui/Icon';
 import { StepperPill } from '@/components/ui/StepperPill';
 import { almanacTilt, MoonDisc } from '@/components/moon/MoonDisc';
 import { useMoonInk } from '@/components/moon/moonInk';
+import { usePageSwipe } from './usePageSwipe';
 import { moonPhaseAt } from '@/lib/moon/ephemeris';
 
-// Monday-first, as Swedish calendars are. Single letters would be ambiguous (måndag and
-// onsdag both start with m/o pairs that collide), so two letters — the standard Swedish
-// abbreviations without the trailing period a calendar header does not need.
-const WEEKDAYS = ['må', 'ti', 'on', 'to', 'fr', 'lö', 'sö'];
+// Monday first, as in Swedish calendars.
+const WEEKDAYS = ['måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag', 'söndag'];
+// One of seven calendar columns. Not `100 / 7`%: seven of those add up to a hair over 100 in
+// Yoga's float32, and Android then wraps the Sunday cell to the next row.
+const DAY_COLUMN = '14.28%';
 const MOON_PX = 20;
+const DAY_BUBBLE = 32;
 interface Props {
-  /** Stockholm midnight of the day currently on screen. */
+  /** Display-zone midnight of the day currently on screen. */
   dayStart: number;
-  /** Stockholm midnight of the real today — drives the "i dag" ring and the rails. */
+  /** Display-zone midnight of the real today — drives the "i dag" ring and the rails. */
   todayStart: number;
   /** The reader's Hijri adjustment (settings.hijriOffset), so the month line under the
    *  title agrees with the Hijri date the dock prints. */
   hijriOffset?: number;
-  /** Pick a day: any instant inside it. */
+  /** Pick a day at display-zone midnight. */
   onPick: (instant: number) => void;
   onClose: () => void;
 }
@@ -55,9 +50,9 @@ interface Props {
  *  cannot render a month offset by one day — the same pin the rest of the app uses. */
 export interface MonthGrid {
   title: string;
-  /** Stockholm midnight of the 1st. */
+  /** Display-zone midnight of the 1st. */
   first: number;
-  /** Stockholm midnight of the last day. */
+  /** Display-zone midnight of the last day. */
   last: number;
   /** Leading nulls pad the row so the 1st lands under its weekday column; trailing nulls
    *  fill the grid out to {@link GRID_CELLS}, so every month is the same six rows tall. */
@@ -104,8 +99,11 @@ export function monthGrid(anchor: number): MonthGrid {
  *  1st of a 31-day month, +28 lands on the 29th of the SAME month and the pager does
  *  nothing. Stepping off the end of the current month is the only definition that holds
  *  for every month length, February and leap years included. */
-export function adjacentMonth(grid: MonthGrid, delta: 1 | -1): number {
-  return delta === 1 ? addZoneDays(grid.last, 1) : addZoneDays(grid.first, -1);
+export function adjacentMonth(anchor: number, delta: 1 | -1): number {
+  const { y, mo, d } = zoneParts(anchor);
+  if (delta === -1) return addZoneDays(anchor, -d);
+  const daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  return addZoneDays(anchor, daysInMonth - d + 1);
 }
 
 /**
@@ -144,6 +142,9 @@ export function DayPicker({ open = true, onClose, ...rest }: Props & { open?: bo
   const styles = useMemo(() => makeStyles(c), [c]);
   const reduceMotion = useReducedMotion();
   const [present, setPresent] = useState(open);
+  const [year, setYear] = useState<number | null>(null);
+  if (!open && year !== null) setYear(null);
+  const back = () => year === null ? onClose() : setYear(null);
   // Opening is adopted in render (no frame of nothing), and so is closing when there is no
   // fade to wait for; otherwise closing waits out the fade below.
   if (open && !present) setPresent(true);
@@ -156,20 +157,30 @@ export function DayPicker({ open = true, onClose, ...rest }: Props & { open?: bo
   if (!present) return null;
   return (
     // Back during the fade-out must not close it a second time.
-    <Modal transparent visible onRequestClose={open ? onClose : undefined} statusBarTranslucent animationType="none">
-      <View
+    // Without the navigation bar the window was sometimes laid out short of the screen's bottom:
+    // the dimming stopped above the gesture bar, and the calendar stood that much higher.
+    <Modal transparent visible onRequestClose={open ? back : undefined} statusBarTranslucent
+      navigationBarTranslucent={Platform.OS === 'android'} animationType="none">
+      <GestureHandlerRootView
         style={[
           styles.modalRoot,
           { paddingBottom: insets.bottom + space.sm, paddingTop: insets.top + space.sm },
         ]}
       >
-        {open && <DayPickerSheet {...rest} onClose={onClose} />}
-      </View>
+        {/* A browsed month holds midnights in the previous zone after travelling. */}
+        {open && <DayPickerSheet key={getDisplayZone()} {...rest} onClose={onClose} year={year} setYear={setYear} onBack={back} />}
+      </GestureHandlerRootView>
     </Modal>
   );
 }
 
-function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose }: Props) {
+interface SheetProps extends Props {
+  year: number | null;
+  setYear: Dispatch<SetStateAction<number | null>>;
+  onBack: () => void;
+}
+
+function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose, year, setYear, onBack }: SheetProps) {
   const c = useColors();
   // The sheet opens out of the dock and sits in its slot over the map, so its ground is the
   // dock's — the sky-tinted surface every card on the map shares (theme/skyChrome) — not
@@ -177,39 +188,106 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
   // provider and this is exactly `c.surface`.
   const sky = useSkyGlass();
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
-  const compact = useCompactLayout();
+  const { width, height, fontScale } = useWindowDimensions();
+  const bubbleHeight = Math.max(DAY_BUBBLE, Math.ceil(type.lead.fontSize * fontScale * 1.25 + 4));
+  const cellHeight = bubbleHeight + MOON_PX + 2 + space.xs + space.sm;
+  // Four rows of months replace the weekday strip and six rows of dates.
+  const monthHeight = (6 * cellHeight + type.caption.lineHeight * fontScale + 2 * space.sm + StyleSheet.hairlineWidth) / 4;
+  // Reserve room for “September 2026”, the disclosure arrow and a 48dp close
+  // target. Move Today down as a unit before the longest month would wrap.
+  const contentWidth = Math.min(width - 2 * space.md, 520) - 2 * space.md;
+  const compact = contentWidth < 100 + 210 * fontScale;
+  const shortMonths = contentWidth / 3 < 90 * fontScale + 2 * space.sm;
   const ink = useMoonInk();
   const styles = useMemo(() => makeStyles(c), [c]);
   const reduceMotion = useReducedMotion();
   // The month being BROWSED, which drifts away from the selected day as the user pages.
   // Seeded from the viewed day so the sheet opens showing where they already are.
   const [anchor, setAnchor] = useState(dayStart);
+  const pendingAnchor = useRef(dayStart);
   const grid = useMemo(() => monthGrid(anchor), [anchor]);
+  const viewed = zoneParts(grid.first);
+  const today = zoneParts(todayStart);
+  const cells = useMemo(() => grid.cells.map(day => day === null ? null : {
+    hijri: formatHijri(zonePrayerDate(day), hijriOffset),
+    day,
+    label: zoneParts(day).d,
+    phase: moonPhaseAt(new Date(day + 12 * 60 * 60 * 1000)),
+  }), [grid, hijriOffset]);
 
   const minDay = addZoneDays(todayStart, -MAX_DAY_OFFSET);
   const maxDay = addZoneDays(todayStart, MAX_DAY_OFFSET);
 
   // Paging stops exactly where the range does: the adjacent month is reachable when the
   // day immediately outside this one still falls inside the rails.
-  const canPageBack = adjacentMonth(grid, -1) >= minDay;
-  const canPageForward = adjacentMonth(grid, 1) <= maxDay;
+  const canPageBack = grid.first > minDay;
+  const canPageForward = grid.last < maxDay;
   // Pages off the PENDING anchor, not the rendered `grid`. Both look equivalent and are
   // not: re-rendering the sheet (42 cells) over the open dock takes long enough that taps
   // arriving during it are delivered together the moment JS frees, React batches them into
   // one render, and every call in the batch would read the same committed `grid` and ask
   // for the same neighbouring month. Twelve taps on "Nästa månad" paged TWO months
   // (measured on an emulator, 2026-08-25) — and paging a year ahead to find Ramadan is
-  // exactly what this control is for. The updater stays pure: monthGrid is a plain
-  // computation over the anchor, and the rails are re-checked inside it so a burst stops
-  // where the range does instead of running past it.
+  // exactly what this control is for. Check the pending anchor before ticking.
   const monthStep = (delta: 1 | -1): void => {
+    const next = adjacentMonth(pendingAnchor.current, delta);
+    if (next < minDay || next > maxDay) return;
+    pendingAnchor.current = next;
     hapticSelection();
-    setAnchor((prev) => {
-      const next = adjacentMonth(monthGrid(prev), delta);
-      return next < minDay || next > maxDay ? prev : next;
-    });
+    setAnchor(next);
   };
+
+  const min = zoneParts(minDay);
+  const max = zoneParts(maxDay);
+  const step = (delta: 1 | -1) => {
+    if (year === null) return monthStep(delta);
+    if (year + delta < min.y || year + delta > max.y) return;
+    hapticSelection();
+    setYear(y => y === null ? null : Math.max(min.y, Math.min(max.y, y + delta)));
+  };
+  const page = usePageSwipe(step);
+
+  function showMonth(y: number, month: number) {
+    // Count civil dates in UTC, then walk that many local days. Using a UTC
+    // instant directly would open the previous month west of Greenwich.
+    const days = (Date.UTC(y, month - 1, 1) - Date.UTC(viewed.y, viewed.mo - 1, 1)) / 86_400_000;
+    const next = addZoneDays(grid.first, days);
+    pendingAnchor.current = next;
+    setAnchor(next);
+    setYear(null);
+  }
+
+  const title = year === null ? heading(grid.title) : String(year);
+  // The month named in the header is what paging changes. Opening the sheet already reads it,
+  // and a day picked on the way out is not a page turned: hence the day it was OPENED on.
+  const [opened] = useState(dayStart);
+  useAnnouncement(anchor === opened && year === null ? null : title);
+  function pick(day: number) {
+    if (day !== dayStart) hapticSelection();
+    onPick(day);
+  }
+
+  const todayButton = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="I dag"
+      accessibilityHint="Visar dagens bönetider och återgår till aktuell tid."
+      onPress={() => pick(todayStart)}
+      style={({ pressed }) => [styles.todayButton, pressed && dim.pressed]}
+    >
+      <Text style={styles.todayLabel}>I dag</Text>
+    </Pressable>
+  );
+  const caption = (
+    <Text
+      testID="calendar-hijri-caption"
+      style={[styles.hijri, compact && styles.hijriStacked, { minHeight: 2 * type.footnote.lineHeight * fontScale }]}
+      textBreakStrategy="balanced"
+      lineBreakStrategyIOS="push-out"
+    >
+      {year === null ? hijriSpan(grid, hijriOffset) : 'Välj månad'}
+    </Text>
+  );
 
   return (
     <>
@@ -231,109 +309,145 @@ function DayPickerSheet({ dayStart, todayStart, hijriOffset = 0, onPick, onClose
         exiting={reduceMotion ? undefined : FadeOut.duration(motion.fast)}
         style={[styles.wrap, { maxHeight: height - insets.top - insets.bottom - 2 * space.sm }]}
         accessibilityViewIsModal
+        onAccessibilityEscape={onBack}
       >
         <GlassSurface style={styles.sheet} borderRadius={radius.xl} tint={sky.surface}>
-          <ScrollView contentContainerStyle={styles.sheetContent} bounces={false}>
-            <View style={[styles.head, compact && styles.headStacked]}>
-              <View style={[styles.titleBlock, compact && styles.titleBlockStacked]}>
-                <Text style={styles.title} accessibilityRole="header">
-                  {heading(grid.title)}
-                </Text>
-                <Text style={styles.hijri}>
-                  {hijriSpan(grid, hijriOffset)}
-                </Text>
-              </View>
-              <View style={styles.controls}>
-                <StepperPill
-                  onStep={monthStep}
-                  canStepBack={canPageBack}
-                  canStepForward={canPageForward}
-                  backLabel="Föregående månad"
-                  forwardLabel="Nästa månad"
-                />
-                <Pressable
-                  onPress={onClose}
-                  accessibilityRole="button"
-                  accessibilityLabel="Stäng kalendern"
-                  // The disc is 36; the slop takes it to a 44 target on every side but the
-                  // pill's, which is the neighbour it must not steal from.
-                  hitSlop={{ top: 4, bottom: 4, right: 4 }}
-                  style={({ pressed }) => [styles.close, pressed && styles.pressed]}
-                >
-                  <Icon name="close" size={20} color={c.inkMuted} />
-                </Pressable>
-              </View>
+          <View testID="calendar-header" style={styles.head}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={year === null ? `${title}, välj månad och år` : `${year}, visa dagar`}
+              accessibilityState={{ expanded: year !== null }}
+              onPress={() => setYear(year === null ? viewed.y : null)}
+              style={({ pressed }) => [styles.titleBlock, pressed && dim.pressed]}
+            >
+              <Text
+                testID="calendar-month-title"
+                accessibilityLiveRegion="polite"
+                style={styles.title}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+              >
+                {title}
+              </Text>
+              <Icon name="chevronDown" size={22} color={c.accent} style={year !== null && styles.up} />
+            </Pressable>
+            {!compact && todayButton}
+            <CloseButton accessibilityLabel="Stäng kalendern" onPress={onClose} />
+          </View>
+          <ScrollView key={year === null ? 'days' : 'months'} contentContainerStyle={styles.sheetContent} bounces={false}>
+            {compact && caption}
+            <View style={styles.controls}>
+              {compact ? todayButton : caption}
+              <StepperPill
+                onStep={step}
+                canStepBack={year === null ? canPageBack : year > min.y}
+                canStepForward={year === null ? canPageForward : year < max.y}
+                backLabel={year === null ? 'Föregående månad' : 'Föregående år'}
+                forwardLabel={year === null ? 'Nästa månad' : 'Nästa år'}
+              />
             </View>
 
-            <View style={styles.weekRow}>
-              {WEEKDAYS.map((w) => (
-                <Text key={w} style={styles.weekday}>
-                  {w}
-                </Text>
-              ))}
-            </View>
+            {year === null && (
+              <View style={styles.weekRow} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                {WEEKDAYS.map((w) => (
+                  <Text key={w} style={styles.weekday} numberOfLines={1} adjustsFontSizeToFit>
+                    {w.slice(0, 2)}
+                  </Text>
+                ))}
+              </View>
+            )}
 
-            <View style={styles.grid}>
-              {grid.cells.map((day, i) => {
-                if (day == null) {
-                  // Blanks: before the 1st, and after the last out to the fixed six rows.
-                  // Keyed by index because they carry no identity of their own; they are pure
-                  // layout — an empty cell holds the grid's height, nothing more.
-                  // biome-ignore lint/suspicious/noArrayIndexKey: padding cells have no id
-                  return <View key={`pad-${i}`} style={styles.cell} />;
-                }
-                const selected = day === dayStart;
-                const isToday = day === todayStart;
-                const outOfRange = day < minDay || day > maxDay;
-                const label = zoneParts(day).d;
-                const phase = moonPhaseAt(new Date(day + 12 * 60 * 60 * 1000));
-                return (
-                  <Pressable
-                    key={day}
-                    disabled={outOfRange}
-                    onPress={() => {
-                      // Picking one day from the grid is a selection (class 3), like
-                      // PlacePicker's city — the tick lands before the sheet closes.
-                      hapticSelection();
-                      onPick(day);
-                    }}
-                    accessibilityRole="button"
-                    // The spoken label carries the relative day too, so a screen-reader user
-                    // hears "14 — om 12 dagar" rather than a bare number with no anchor.
-                    accessibilityLabel={`${label} ${grid.title}, ${relativeDayLabel(
-                      Math.round((day - todayStart) / 86_400_000),
-                    )}`}
-                    accessibilityState={{ selected, disabled: outOfRange }}
-                    // Distinct cells: expanding hit slop would select neighboring days.
-                    style={({ pressed }) => [styles.cell, pressed && styles.pressed]}
-                  >
-                    <View style={[styles.dayBubble, selected && styles.daySelected]}>
-                      <Text
-                        numberOfLines={1}
-                        adjustsFontSizeToFit
-                        style={[
-                          styles.dayText,
-                          day < todayStart && styles.dayPast,
-                          isToday && styles.dayMarked,
-                          selected && styles.daySelectedText,
-                          outOfRange && styles.off,
-                        ]}
-                      >
-                        {label}
-                      </Text>
-                      {isToday && !selected ? <View pointerEvents="none" style={styles.dayToday} /> : null}
-                    </View>
-                    <MoonDisc
-                      staticIcon
-                      size={MOON_PX}
-                      illumination={phase.illumination}
-                      tilt={almanacTilt(phase.phaseAngle < 180)}
-                      {...ink}
-                    />
-                  </Pressable>
-                );
-              })}
-            </View>
+            <GestureDetector gesture={page.gesture}>
+              <Animated.View testID={year === null ? 'calendar-grid' : 'calendar-months'} style={[styles.grid, page.style]}>
+                {year !== null ? SWEDISH_MONTHS.map((name, i) => {
+                  const month = i + 1;
+                  const selected = year === viewed.y && month === viewed.mo;
+                  const current = year === today.y && month === today.mo;
+                  const disabled = (year === min.y && month < min.mo) || (year === max.y && month > max.mo);
+                  return (
+                    <Pressable
+                      key={name}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${heading(name)} ${year}`}
+                      accessibilityState={{ selected, disabled }}
+                      disabled={disabled}
+                      onPress={() => showMonth(year, month)}
+                      style={({ pressed }) => [
+                        styles.monthCell,
+                        { height: monthHeight },
+                        disabled && styles.off,
+                        pressed && dim.pressed,
+                      ]}
+                    >
+                      <View style={[styles.monthBubble, current && styles.monthToday, selected && styles.daySelected]}>
+                        <Text
+                          style={[styles.monthText, current && styles.dayMarked, selected && styles.daySelectedText]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                        >
+                          {heading(shortMonths ? name.slice(0, 3) : name)}
+                        </Text>
+                      </View>
+                    </Pressable>
+                  );
+                }) : cells.map((cell, i) => {
+                  if (cell === null) {
+                    // Blanks: before the 1st, and after the last out to the fixed six rows.
+                    // Keyed by index because they carry no identity of their own; they are pure
+                    // layout — an empty cell holds the grid's height, nothing more.
+                    // biome-ignore lint/suspicious/noArrayIndexKey: padding cells have no id
+                    return <View key={`pad-${i}`} style={[styles.cell, { height: cellHeight }]} />;
+                  }
+                  const { day, label, phase } = cell;
+                  const selected = day === dayStart;
+                  const isToday = day === todayStart;
+                  const outOfRange = day < minDay || day > maxDay;
+                  return (
+                    <Pressable
+                      key={day}
+                      disabled={outOfRange}
+                      onPress={() => pick(day)}
+                      accessibilityRole="button"
+                      // The spoken label carries the relative day too, so a screen-reader user
+                      // hears "14 — om 12 dagar" rather than a bare number with no anchor.
+                      accessibilityLabel={`${label} ${grid.title}, ${relativeDayLabel(
+                        Math.round((day - todayStart) / 86_400_000),
+                      )}`}
+                      accessibilityValue={{ text: `${WEEKDAYS[i % 7]}, ${cell.hijri}` }}
+                      accessibilityState={{ selected, disabled: outOfRange }}
+                      // Distinct cells: expanding hit slop would select neighboring days.
+                      style={({ pressed }) => [styles.cell, { height: cellHeight }, outOfRange && styles.off, pressed && dim.pressed]}
+                    >
+                      <View style={[styles.dayBubble, { width: bubbleHeight, height: bubbleHeight }, selected && styles.daySelected]}>
+                        <Text
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          style={[
+                            styles.dayText,
+                            isToday && styles.dayMarked,
+                            selected && styles.daySelectedText,
+                          ]}
+                        >
+                          {label}
+                        </Text>
+                        {isToday && !selected ? <View pointerEvents="none" style={styles.dayToday} /> : null}
+                      </View>
+                      {/* The moon is overlapping shapes, and Android fades each of them on its
+                          own, which drew a seam down the middle of every one. */}
+                      <View needsOffscreenAlphaCompositing style={styles.moon}>
+                        <MoonDisc
+                          staticIcon
+                          size={MOON_PX}
+                          illumination={phase.illumination}
+                          tilt={almanacTilt(phase.phaseAngle < 180)}
+                          {...ink}
+                        />
+                      </View>
+                    </Pressable>
+                  );
+                })}
+              </Animated.View>
+            </GestureDetector>
           </ScrollView>
         </GlassSurface>
       </Animated.View>
@@ -348,52 +462,59 @@ function makeStyles(c: Palette) {
     backdrop: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(0,0,0,0.32)' },
     wrap: { width: '100%', maxWidth: 520, alignSelf: 'center' },
     sheet: {
+      flexShrink: 1,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: c.hairline,
     },
-    sheetContent: {
-      padding: space.md,
-      gap: space.sm,
+    sheetContent: { paddingHorizontal: space.sm, paddingBottom: space.sm },
+    head: {
+      flexDirection: 'row', alignItems: 'center', paddingTop: space.sm,
+      paddingStart: space.lg, paddingEnd: space.sm, gap: space.xs,
     },
-    head: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.xs },
-    headStacked: { flexDirection: 'column', alignItems: 'stretch' },
-    titleBlock: { flex: 1, minWidth: 0 },
-    titleBlockStacked: { flex: 0 },
-    controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: space.sm },
-    // The same pair the dock's date crown uses: 18/700 Swedish, 14 muted Hijri under it.
-    title: { fontSize: 18, lineHeight: 24, fontWeight: '700', letterSpacing: 0.1, color: c.ink },
-    hijri: { fontSize: 14, lineHeight: 20, color: c.inkMuted, marginTop: 1 },
-    close: {
-      width: 36,
-      height: 36,
-      borderRadius: radius.round,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: c.paperSunken,
+    titleBlock: { flex: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: space.xs },
+    title: { ...type.headline, flexShrink: 1, color: c.ink, fontVariant: ['tabular-nums'] },
+    up: { transform: [{ rotate: '180deg' }] },
+    todayButton: { flexShrink: 1, minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+    todayLabel: { ...type.bodyStrong, color: c.accent },
+    controls: {
+      flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+      paddingHorizontal: space.sm, gap: space.sm, marginBottom: space.sm,
     },
-    weekRow: { flexDirection: 'row' },
+    hijri: { ...type.footnote, color: c.inkMuted, flexShrink: 1 },
+    hijriStacked: { marginHorizontal: space.sm },
+    weekRow: {
+      flexDirection: 'row', paddingBottom: space.sm, marginBottom: space.sm,
+      borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.hairline,
+    },
     // Seven equal columns; each cell is 1/7 of the row so the grid aligns with the header
     // whatever the screen width.
-    weekday: { ...type.caption, color: c.inkFaint, width: `${100 / 7}%`, textAlign: 'center' },
+    weekday: { ...type.caption, fontWeight: type.label.fontWeight, color: c.inkMuted, width: DAY_COLUMN, textAlign: 'center' },
     grid: { flexDirection: 'row', flexWrap: 'wrap' },
+    monthCell: { width: '33.333333%', justifyContent: 'center', paddingHorizontal: space.xs },
+    monthBubble: {
+      minHeight: 48, alignItems: 'center', justifyContent: 'center',
+      paddingHorizontal: space.xs, borderRadius: radius.round,
+    },
+    monthToday: { borderWidth: 1, borderColor: c.accent },
+    monthText: { ...type.bodyStrong, color: c.ink },
+    moon: { marginTop: space.xs, opacity: 0.76 },
     // Keep the moon close to its date, with more space between calendar rows.
-    cell: { width: `${100 / 7}%`, alignItems: 'center', paddingTop: 2, paddingBottom: 8, paddingHorizontal: 2 },
+    // Padding alone gives empty cells a 10dp height. Entire blank weeks must take
+    // exactly as much room as populated ones, otherwise the pager slides down in February.
+    cell: { width: DAY_COLUMN, alignItems: 'center', paddingTop: 2, paddingBottom: space.sm, paddingHorizontal: 2 },
     dayBubble: {
-      width: 32,
-      height: 32,
+      maxWidth: '100%',
       borderRadius: radius.round,
       alignItems: 'center',
       justifyContent: 'center',
     },
     dayToday: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: radius.round, borderWidth: 1, borderColor: c.accent },
     daySelected: { backgroundColor: c.accent },
-    dayPast: { color: c.inkMuted },
     daySelectedText: { color: c.onAccent, fontWeight: '700' },
     // Let dayBubble center the natural text height. A full-height Text stays top-aligned
     // on iOS, where Android's textAlignVertical has no effect.
-    dayText: { fontSize: type.callout.fontSize, fontWeight: type.callout.fontWeight, width: '100%', includeFontPadding: false, textAlign: 'center', color: c.ink, fontVariant: ['tabular-nums'] },
+    dayText: { fontSize: type.lead.fontSize, fontWeight: '500', width: '100%', includeFontPadding: false, textAlign: 'center', color: c.ink, fontVariant: ['tabular-nums'] },
     dayMarked: { color: c.accent, fontWeight: '700' },
     off: { opacity: 0.3 },
-    pressed: { opacity: 0.6 },
   });
 }

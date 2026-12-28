@@ -1,3 +1,4 @@
+import { readingTimeLabel } from "./editorial";
 // WHERE AN ESSAY STANDS IN AN ESSÄSERIE: its part, the number of parts, and the parts
 // either side of it. A series is a reading order (DESIGN.md, »The Browse Axes«), so the
 // end of an essay offers the next part (EssayConnections) and every count agrees with the
@@ -27,7 +28,7 @@ export function seriesMinutes(parts: readonly { readingTime: number }[]): number
  *  listed (its card, its page, the front page's way on). Four places derived it, and the
  *  front page's had dropped the parts. */
 export function seriesLength(parts: readonly { readingTime: number }[]): string {
-	return `${partsLabel(parts.length)} · lästid ${seriesMinutes(parts)} min`;
+	return `${partsLabel(parts.length)} · ${readingTimeLabel(seriesMinutes(parts))}`;
 }
 
 /** The position of `slug` among a series' published `members`, in the series' own

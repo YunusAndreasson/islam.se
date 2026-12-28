@@ -14,7 +14,7 @@ export const TRADITIONS: Readonly<
 > = {
 	/** `label` heads a side of the dialogue; `singular` says which side one thinker is on. */
 	sunni: { label: "Den klassiska islamiska traditionen", singular: "Klassisk islamisk tradition" },
-	western: { label: "Svenska och västerländska röster", singular: "Svensk och västerländsk röst" },
+	western: { label: "Västerländska tänkare", singular: "Västerländsk tänkare" },
 };
 
 /** Thinkers split by tradition, each side in the order given. */

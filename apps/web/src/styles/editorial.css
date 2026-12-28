@@ -1,13 +1,27 @@
 /* Shared presentation contracts. Unlayered so Astro's scoped page styles and
    shared styles have the same cascade rank; page-specific refinements stay local. */
 .site-header .site-nav {
-	max-width: var(--art-width);
+	max-inline-size: var(--art-width);
 	margin-inline: auto;
 }
+/* Each link reserves the width of its bold self (a hidden copy in the weight the current
+   page takes), so marking the page you are on never moves the row: the mast is what holds
+   still between pages, and the bold label widened its link and nudged its neighbours by a
+   few pixels from one page to the next (2026-11-20). */
 .site-links a {
 	display: inline-flex;
-	align-items: center;
-	min-height: var(--tap-target);
+	flex-direction: column;
+	justify-content: center;
+	min-block-size: var(--tap-target);
+}
+.site-links a::after {
+	content: attr(data-label);
+	block-size: 0;
+	overflow: hidden;
+	visibility: hidden;
+	font-weight: 600;
+	pointer-events: none;
+	user-select: none;
 }
 .site-links a[aria-current] {
 	font-weight: 600;
@@ -18,15 +32,12 @@
 .search-trigger,
 .mast-prayer,
 .filter-chip {
-	min-height: var(--tap-target);
+	min-block-size: var(--tap-target);
 }
-/* One state for a chosen chip: the ink border and ink label (layout.css) and the weight
-   here. It also had an inset underline, so a chosen pill wore three marks at once. */
-.filter-chip[aria-current],
-.filter-chip[aria-pressed="true"],
-.filter-chip.is-active {
-	font-weight: 600;
-}
+/* One state for a chosen chip: the ink border and ink label (layout.css). It also had an
+   inset underline, so a chosen pill wore three marks at once, and a bolder label, which
+   widened the chip, so /svar/'s sticky row shifted as the chosen category changed on
+   scroll (2026-11-20). */
 .mast-prayer-label {
 	display: none;
 }
@@ -38,7 +49,7 @@
    news bar closes the opening (nyheter.css), and where it is absent the next
    movement's own margin is the gap. */
 .home .feature {
-	margin-block: var(--space-unit) 0;
+	margin-block: var(--space-group) 0;
 }
 
 /* TWO ROOMS. Paper is for what is written and the one tint for what is measured: the
@@ -78,12 +89,12 @@
 .front .home :is(.barometer-rail, .praktiskt-home) {
 	margin-block: var(--space-section) 0;
 	padding-block: calc(0.5rem + var(--space-group)) var(--space-section);
-	border-bottom: var(--border-rule);
+	border-block-end: var(--border-rule);
 }
 
 .front .home :is(.barometer-rail, .praktiskt-home) ~ .home-chapter > :first-child,
 .front .home .praktiskt-home ~ .home-promotions {
-	margin-top: var(--space-group);
+	margin-block-start: var(--space-group);
 }
 
 /* THE CORNICE (taklist): along the top edge of each tinted room, the moulding where a
@@ -103,7 +114,7 @@
 	inset-inline: 0;
 	inset-block-start: 0;
 	block-size: 0.5rem;
-	background: color-mix(in oklab, var(--color-text) 9%, var(--color-bg));
+	background: var(--color-stucco);
 	mask: url("/taklist.svg") 0 0 / auto 100% round no-repeat;
 	pointer-events: none;
 }
@@ -122,15 +133,15 @@
    between it and the next one, so an adjacent-sibling selector across two components
    matches nothing, and did not here.
 
-   The essays by ämne, the chapter's first, open the same way, a full section space under
-   the news bar. The bar has one rule, over it, like any section (nyheter.css): the
+   The questions, the chapter's first since 2026-12-26, open the same way, a full section
+   space under the news bar. The bar has one rule, over it, like any section (nyheter.css): the
    lower one it had lay between its last headline and this section's label and belonged
    to both ("very tight in connection with news above … hard to see what belongs
    together", user review the same evening). */
 .front .home .home-chapter > .home-movement ~ .home-movement,
-.front .home .amnen {
-	border-top: var(--border-rule);
-	padding-top: var(--space-group);
+.front .home .fragor-home {
+	border-block-start: var(--border-rule);
+	padding-block-start: var(--space-group);
 }
 
 /* A ROW OF CARDS THAT SCROLLS SIDEWAYS, below the width where three stand abreast: the
@@ -141,8 +152,10 @@
    (the negative margin undoes the canvas padding; the padding and the scroll-padding
    put the first card back on the page's left line), so the card that shows leaves the
    screen and does not stop short at an invisible margin.
-   One rule for every such row: the two on the front page and »Läs vidare« at the end of
-   an essay (EssayConnections.astro, since 2026-11-07). Each had its own, in its own file, and they had come apart:
+   One rule for every such row: the two on the front page, »Läs vidare« at the end of an
+   essay (EssayConnections.astro, since 2026-11-07), the fördjupningar under the
+   questions (/svar/, since 2026-12-23: its row was cut at the margin) and, as `.card-row`,
+   the rows of three on /essaer/ and /svar/. Each had its own, in its own file, and they had come apart:
    a card 85% and 78% of the row, a scrollbar drawn and hidden, a focus ring clipped in
    one and held inside the card in the other (measured 2026-10-11). Unlayered, because
    CardList's own grid is scoped and unlayered. */
@@ -156,7 +169,11 @@
 	:is(
 		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
-		.essay-connections .ec-cards
+		.essay-connections .ec-cards,
+		.home .card-row,
+		.essaer-page .tradar-home .card-list,
+		.home .svar-kort .card-list,
+		.las-vidare .card-list
 	) {
 		grid-template-columns: none;
 		grid-auto-flow: column;
@@ -166,17 +183,21 @@
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
-		scroll-padding-inline: var(--safe-left);
+		scroll-padding-inline: var(--safe-left) var(--safe-right);
 		margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
 		padding-inline: var(--safe-left) var(--safe-right);
 		/* Room for the scrollbar where the platform draws one; it is left as drawn. */
-		padding-bottom: var(--space-half);
+		padding-block-end: var(--space-half);
 	}
 
 	:is(
 			.front .home .tradar-home .home-cards,
 			.front .home .fordjupning-home .card-list,
-			.essay-connections .ec-cards
+			.essay-connections .ec-cards,
+			.home .card-row,
+			.essaer-page .tradar-home .card-list,
+			.home .svar-kort .card-list,
+			.las-vidare .card-list
 		)
 		> li {
 		scroll-snap-align: start;
@@ -186,7 +207,11 @@
 	:is(
 			.front .home .tradar-home .home-cards,
 			.front .home .fordjupning-home .card-list,
-			.essay-connections .ec-cards
+			.essay-connections .ec-cards,
+			.home .card-row,
+			.essaer-page .tradar-home .card-list,
+			.home .svar-kort .card-list,
+			.las-vidare .card-list
 		)
 		> li
 		> a:focus-visible {
@@ -194,23 +219,21 @@
 	}
 }
 
-/* The essays by ämne: on a phone their tab row runs to the screen edges (layout.css,
-   »On a phone the tabs are one row«), and paint containment would cut it at the canvas
-   edge, as it would the card rows above. */
-@media (width < 48rem) {
-	.front .home .amnen {
-		content-visibility: visible;
-	}
-}
-
-/* One card and the next one's edge on a phone. */
+/* One card and the next one's edge on a phone: its photograph's edge, some 30px of it.
+   At 78% the next card showed 70px, enough of its title and text to read as words cut
+   off by accident (joint review, 2026-12-18). */
 @media (width < 40rem) {
 	:is(
 		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
-		.essay-connections .ec-cards
+		.essay-connections .ec-cards,
+		.home .card-row,
+		.essaer-page .tradar-home .card-list,
+		.home .svar-kort .card-list,
+		.las-vidare .card-list
 	) {
-		grid-auto-columns: 80%;
+		grid-auto-columns: 86%;
+		column-gap: 1rem;
 	}
 }
 
@@ -218,71 +241,182 @@
 	:is(
 		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
-		.essay-connections .ec-cards
+		.essay-connections .ec-cards,
+		.home .card-row,
+		.essaer-page .tradar-home .card-list,
+		.home .svar-kort .card-list,
+		.las-vidare .card-list
 	) {
 		scroll-behavior: smooth;
 	}
 }
 
+/* A LEAD OVER ITS ROW OF THREE (/essaer/, /svar/), two ranks of one section: a hairline
+   under the lead says where its own words end. Without it the lead's text stood over the
+   third card's picture with no more between them than between two cards, and the four
+   pictures closed up into one block ("feels 90 % but not 100 %", user review,
+   2026-12-23). The two halves of the space make the page's gutter, so the row stands as
+   far under the lead as its cards stand apart. On a phone the lead ends in its words and
+   the row begins with a picture, which says it by itself. */
+.lead-package + .card-row {
+	margin-block-start: var(--space-unit);
+}
+
+@media (width >= 60rem) {
+	.lead-package + .card-row {
+		margin-block-start: var(--space-group);
+		padding-block-start: var(--space-group);
+		border-block-start: var(--border-row);
+	}
+}
+
 /* THE CLOSE STANDS ON THE PAGE'S GRID: twelve columns, one gutter (DESIGN.md, »One grid«).
-   Four promotions on two halves, a section space between the rows; inside a half the
-   words take four columns and the drawing two (Promo.astro). So the left-hand
-   promotions' kicker, title and links stand on the page's left line (x 107 at 1440),
-   where every section's kicker stands, and the right-hand ones' on its centre line
-   (739), where the footer's »Praktiskt« stands under them. The drawing stood first, in a
-   10rem column behind a gap of 1.75rem, and the words began at 295 and 927: on no line
-   of the page, the second 23px short of »Moskéer« directly over it ("PRAKTISKT and the
-   illustrations don't land perfectly, then the footer … something doesn't feel
-   balanced", user review 2026-10-10). That 1.75rem was also the one column gap on the
-   page that was not the gutter.
-   One grid for the four: the podcast and the app had a grid of their own and the book
-   and the mosque screen a second, written alike in two files.
-   As much air under the last row as over the first: the wrapper's margin and the
-   footer's own (--space-phi) do not collapse, <main> being a container, so the
-   wrapper carries the difference. It had none, and the block stood 15px nearer the
-   footer's rule than the room's edge. */
+   Four promotions in quarters from 60rem, so they begin on the page's left line (107 at
+   1440), its fourth column (423), its centre line (739) and its tenth column (1 055);
+   two abreast below that, on the left and the centre line. Each is the drawing over its
+   words (Promo.astro). They were two rows of halves, the drawing beside the words.
+   An earlier form had the drawing first in a 10rem column behind a gap of 1.75rem, the
+   words at 295 and 927, on no line of the page ("PRAKTISKT and the illustrations don't
+   land perfectly, then the footer … something doesn't feel balanced", user review
+   2026-10-10): whatever the form, the words stand on the grid's own lines.
+   As much air under the row as over it: the wrapper's margin and the footer's own
+   (--space-phi) do not collapse, <main> being a container, so the wrapper carries the
+   difference. */
 .home .home-promotions {
-	display: grid;
-	gap: var(--space-section) var(--grid-gutter);
 	margin-block: var(--space-section) calc(var(--space-section) - var(--space-phi));
 }
 
+.home .home-promotions-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: var(--space-group);
+	margin-block-start: var(--space-group);
+}
+
+/* The space between the two rows is the second row's own margin and not the grid's
+   row gap: a promotion's parts stand on the grid's rows (Promo.astro, subgrid), and a
+   row gap would also open between a promotion's own parts. */
+@media (width < 60rem) {
+	.home .home-promotions-grid > :nth-child(n + 3) {
+		margin-block-start: var(--space-phi);
+	}
+}
+
 @media (width >= 48rem) {
-	.home .home-promotions {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.home .home-promotions-grid {
+		column-gap: var(--grid-gutter);
+	}
+}
+
+@media (width >= 60rem) {
+	.home .home-promotions-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 
 .essay-card-media {
 	aspect-ratio: 3 / 2;
 }
+
+/* A faint inside edge keeps the photographs distinct from the page in either theme. */
+.front :is(.feature-media, .essay-card-media)::after,
+.essaer-page :is(.lead-package-media, .essay-card-media, .tradar-home .card-list-thumb)::after,
+.svar-index :is(.lead-package-media, .card-list-thumb)::after,
+.las-vidare .card-list-thumb::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: var(--border-row);
+	pointer-events: none;
+}
+
+.card-list-title {
+	text-wrap: balance;
+}
+
+.card-list-framing {
+	text-wrap: pretty;
+}
+
+/* Let the words grow to put the last line of each card on the same baseline. */
+.card-list-item > a,
+.essay-card > a {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+}
+
+.card-list-count,
+.essay-card .archive-meta {
+	align-self: start;
+}
+
+.card-list-framing,
+.essay-card-desc {
+	flex: auto;
+}
+
+/* The three pictured essays share title and deck tracks as well as a baseline.
+   Keep the natural flow for the stacked, scrolling and text-only variants. */
+@media (width >= 60rem) {
+	.home-cards:not(:has(.essay-card--plain)) > .essay-card {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+	}
+
+	.home-cards:not(:has(.essay-card--plain)) > .essay-card > a {
+		display: grid;
+		grid-row: 1 / -1;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		block-size: auto;
+	}
+
+	.home-cards .archive-meta {
+		grid-row: 4;
+	}
+}
+
 .archive-meta,
 .meta-line {
 	font-variant-numeric: tabular-nums;
 }
-.article-header h1,
-.svar-header h1 {
+.cover-title {
+	font-family: var(--font-headline);
+	font-size: var(--title-cover);
+	font-weight: var(--weight-display);
+	line-height: 1.04;
+	letter-spacing: -0.012em;
 	text-wrap: balance;
 }
+
+.cover-title--long {
+	font-size: var(--title-cover-long);
+}
+
 /* A PAGE'S TITLE in Literata's display cut, as the front page's lead title (FeatureEssay)
    sets it: at 39px the text cut is a paragraph enlarged. Weight and tracking follow the
    lead, since the display masters are already drawn tight. The swash ligatures (c‿h, c‿t,
    s‿t) come from the h1 rule in typography.css, as on the lead: a page's title carries them
    at every width. It stood on essays, answers and fördjupningar alone, so an essay and its
    ämne, set by one component, drew one role in two cuts at two weights, and the title
-   changed as a reader went in from a hub (2026-10-30). Phones keep the text cut at their
-   smaller size. */
-@media (width >= 48rem) {
-	h1 {
-		font-family: var(--font-headline);
-		font-weight: 560;
-		letter-spacing: -0.012em;
-	}
+   changed as a reader went in from a hub (2026-10-30). Phones kept the text cut until
+   2026-12-21, when a hub's title and an essay's cover stood there at the same 40px in
+   two drawings; now one, at every width. */
+h1 {
+	font-family: var(--font-headline);
+	font-weight: var(--weight-display);
+	letter-spacing: -0.012em;
 }
 
-.prose :is(h2, h3),
-.svar-section {
-	scroll-margin-top: 1rem;
+.prose :is(h2, h3) {
+	scroll-margin-block-start: 1rem;
+}
+/* A section the sticky row jumps to (SectionNav.astro): clear of the mast and of the row. */
+.section-nav-target {
+	scroll-margin-block-start: 3.5rem;
 }
 /* Section permalink (src/plugins/rehype-heading-anchor.ts). The mark hangs in the left
    margin and is drawn only on hover: a standing column of hashes down the page would
@@ -295,13 +429,13 @@
 .prose .heading-anchor {
 	position: absolute;
 	inset-inline-end: 100%;
-	top: 0;
+	inset-block-start: 0;
 	padding-inline-end: 0.25em;
 	color: var(--color-muted);
 	font-weight: 400;
 	text-decoration: none;
 	opacity: 0;
-	transition: opacity var(--dur-fast) ease;
+	transition: opacity var(--dur-fast) var(--ease-standard);
 }
 .prose :is(h2, h3):hover > .heading-anchor,
 .prose .heading-anchor:focus-visible {
@@ -330,78 +464,6 @@
 /* The end-matter sections' spacing lives on `.article-section` (layout.css) since
    2026-10-16, for all of them: this list gave four of the seven the section rhythm and
    left the FAQ and »Läs vidare« on the old φ. */
-.site-footer .site-footer-nav {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: var(--space-group);
-	text-align: left;
-	text-transform: none;
-	letter-spacing: 0;
-}
-/* The larger reading group gets two columns, preserving a short footer. */
-.footer-group:first-child {
-	grid-column: span 2;
-}
-.footer-group:first-child ul {
-	columns: 2;
-	column-gap: var(--space-group);
-}
-/* ON THE PAGE'S ONE GUTTER from 60rem, so the four columns are the canvas's quarters:
-   Läs in the left half, its second column on the first quarter line, Praktiskt on the
-   centre line and Om islam.se on the third quarter line (107, 423, 739 and 1055 at
-   1440). With a gutter of its own (1.5rem) they fell on 417, 727 and 1037: twelve pixels
-   off the centre line every halved section above the footer turns on. */
-@media (width >= 60rem) {
-	.site-footer .site-footer-nav {
-		column-gap: var(--grid-gutter);
-	}
-	.footer-group:first-child ul {
-		column-gap: var(--grid-gutter);
-	}
-}
-/* WHERE THE PROMOTIONS OVER IT STAND IN HALVES BUT THE QUARTERS DO NOT YET FIT (48–60rem),
-   the page's gutter cannot stand between all four columns: at 768 they would be 143px
-   wide and »Redaktionella principer« (152px) breaks over two lines. So it stands where
-   the page turns, between the footer's halves. Läs is the left half, its two columns a
-   group-space apart; Praktiskt begins the right half, on the centre line the
-   promotions turn on directly above it (403 at 768, where it stood on 391), and Om
-   islam.se a group-space beyond. Four link columns of one width, as before, 6px
-   narrower. Not under 48rem: there the promotions are one column, there is no centre
-   line over the footer to meet, and at an iPad mini's 744px the narrower columns
-   would break that link. */
-@media (48rem <= width < 60rem) {
-	.site-footer .site-footer-nav {
-		grid-template-columns:
-			calc((100% + var(--grid-gutter)) / 2 - var(--space-group))
-			minmax(0, 1fr)
-			minmax(0, 1fr);
-	}
-	.footer-group:first-child {
-		grid-column: auto;
-		padding-inline-end: calc(var(--grid-gutter) - var(--space-group));
-	}
-}
-.footer-group li {
-	break-inside: avoid;
-}
-.footer-group h2 {
-	margin: 0 0 var(--space-control);
-}
-.footer-group ul {
-	margin: 0;
-	padding: 0;
-}
-.site-footer .footer-group a {
-	min-height: var(--tap-target);
-	padding: 0;
-	font-size: var(--step--2);
-}
-.site-footer .footer-group a:hover,
-.site-footer .footer-group a[aria-current] {
-	text-decoration: underline;
-	text-underline-offset: 0.25em;
-}
-
 /* The search palette's styles live in SearchOverlay.astro, all of them. Its sheet,
    sticky bars and sizes stood here until 2026-10-17 as two-class overrides of the
    component's own rules, so half of the component's CSS never applied. */
@@ -417,15 +479,6 @@
 		font-size: var(--step--3);
 	}
 }
-@media (width <= 37.5rem) {
-	.site-footer .site-footer-nav {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	.footer-group:last-child {
-		grid-column: auto;
-	}
-}
-
 @media (width >= 90rem) {
 	/* THE RAIL STANDS ON THE MAST'S LINE, the left edge every block of the site's
 	   canvas starts on. It hung a fixed 13rem left of the text column, and the column
@@ -444,9 +497,8 @@
 		);
 		display: grid;
 		grid-template-columns: 0 minmax(0, 1fr);
-		max-width: var(--content-width);
-		margin-inline-start: var(--reading-inline-start, auto);
-		margin-inline-end: auto;
+		max-inline-size: var(--content-width);
+		margin-inline: var(--reading-inline-start, auto) auto;
 	}
 	.reading--notes .reading-section {
 		--rail-reach: calc(
@@ -457,15 +509,16 @@
 	}
 	.reading-section .innehall {
 		position: sticky;
-		top: calc(var(--mast-height) + 1rem);
+		inset-block-start: calc(var(--mast-height) + 1rem);
 		align-self: start;
 		grid-column: 1;
 		grid-row: 1;
 		/* 11rem where there is room for it and a 1.5rem gap; 10rem beside an essay. */
-		width: min(11rem, var(--rail-reach) - 1.5rem);
-		max-height: calc(100dvh - var(--mast-height) - 2rem);
+		inline-size: min(11rem, var(--rail-reach) - 1.5rem);
+		max-block-size: calc(100dvh - var(--mast-height) - 2rem);
 		overflow-y: auto;
-		margin: 0 0 0 calc(-1 * var(--rail-reach));
+		margin-block: 0;
+		margin-inline: calc(-1 * var(--rail-reach)) 0;
 		padding-block: var(--space-control);
 	}
 	.reading-section .innehall ol {
@@ -476,7 +529,7 @@
 		grid-column: 2;
 		grid-row: 1;
 		margin-inline: 0;
-		width: 100%;
+		inline-size: 100%;
 	}
 }
 
@@ -487,12 +540,9 @@
    stay where a boundary means something — the rail's edge, a movement's opening — and
    leave the rows, where whitespace was already doing the separating. Budget: ≤ 20
    capitalised labels, ≤ 16 rules. Count again before adding one. */
-.front :is(.home-head-all, .nyhet-kategori) {
+.front .home-head-all {
 	text-transform: none;
 	letter-spacing: 0.01em;
-}
-.front .nyhet--rail {
-	border-top: 0;
 }
 /* The smallest phones (under 360px) cannot carry wordmark + »Maghrib 18:33« + Meny on
    one row: they needed 312px of 270 and the mast broke onto two lines, 130px tall,
@@ -500,8 +550,12 @@
    chip keeps the sun or moon and the time, the pill and the wordmark give up a little
    air, and the row holds. The aria-label still names the prayer. */
 @media (width < 22.5rem) {
+	.site-header .mast-prayer-place,
 	.site-header .mast-prayer-name {
 		display: none;
+	}
+	.site-header .mast-prayer-text {
+		min-inline-size: auto;
 	}
 	.site-header .mast-prayer-icon {
 		display: grid;

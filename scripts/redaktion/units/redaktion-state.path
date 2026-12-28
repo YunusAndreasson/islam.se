@@ -1,0 +1,8 @@
+[Unit]
+Description=Redaktionen: notice which commit the site was last built from
+
+[Path]
+PathChanged=/root/islam.se/.git/islam-se-last-deployed-sha
+
+[Install]
+WantedBy=multi-user.target

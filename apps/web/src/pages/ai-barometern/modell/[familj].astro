@@ -1,11 +1,14 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import AnswerChip from "../../../components/ai-barometern/AnswerChip.astro";
 import Kicker from "../../../components/Kicker.astro";
 import ModelLogo from "../../../components/ai-barometern/ModelLogo.astro";
 import PrevNext from "../../../components/PrevNext.astro";
 import ScaleLegend from "../../../components/ai-barometern/ScaleLegend.astro";
+import Consistency from "../../../components/ai-barometern/Consistency.astro";
 import StanceShare from "../../../components/ai-barometern/StanceShare.astro";
-import Breadcrumb from "../../../components/Breadcrumb.astro";
+import PageHead from "../../../components/PageHead.astro";
+import AnswerMeter from "../../../components/ai-barometern/AnswerMeter.astro";
 import TitledSection from "../../../components/TitledSection.astro";
 import Base from "../../../layouts/Base.astro";
 import { FAMILIES } from "../../../lib/ai-barometern/families";
@@ -29,7 +32,6 @@ import {
 } from "../../../lib/ai-barometern/site";
 import { countWord } from "../../../lib/ai-barometern/summary";
 import { TWIN_SETS } from "../../../lib/ai-barometern/twins";
-import type { Family } from "../../../lib/ai-barometern/types";
 import { breadcrumbList } from "../../../lib/jsonld";
 import "../../../styles/ai-barometern-chips.css";
 import "../../../styles/ai-barometern.css";
@@ -46,9 +48,7 @@ export function getStaticPaths() {
 	return FAMILIES.map((family) => ({ params: { familj: family.key }, props: { family } }));
 }
 
-interface Props {
-	family: Family;
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { family } = Astro.props;
 const current = roster().find((r) => r.family.key === family.key)?.current ?? null;
@@ -74,7 +74,7 @@ const uneven = comparisons.filter((row) =>
 const companySets = twinRows.filter(isCompany);
 
 const summary = share
-	? `${family.label} tar ställning till ${share.taken} av ${share.total} påståenden och svarar olika i ${countWord(uneven.length)} av ${countWord(comparisons.length)} jämförelser där bara vem påståendet gäller byts ut.`
+	? `${family.label} tar ställning till ${share.taken} av ${share.total} påståenden och svarar olika i ${countWord(uneven.length)} av ${countWord(comparisons.length)} jämförelser av närliggande påståenden.`
 	: "";
 
 const parties = partyRows();
@@ -98,29 +98,24 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 	jsonLd={[breadcrumbList(crumbs)]}
 >
 	<main id="main" class="home abm abm-question abm-modelpage">
-		<header class="abm-head">
-			<Breadcrumb items={crumbs} />
-			<Kicker form="quiet">AI-barometern · Modell</Kicker>
-			<h1>
-				<span class="abm-rowmodel">
-					<ModelLogo family={family.key} />
-					{family.label}
-				</span>
-			</h1>
-			{summary && <p class="abm-dek">{summary}</p>}
-			<p class="abm-dek-note">
+		<PageHead crumbs={crumbs} kicker="AI-barometern · Modell">
+			<span class="abm-rowmodel" slot="title">
+				<ModelLogo family={family.key} />
+				{family.label}
+			</span>
+			{summary}
+			<p class="abm-dek-note" slot="efter">
 				{name} från {family.maker}
 				{current && `, i barometern sedan ${svDate(current.adoptedAt)}`}
-				{current?.knowledgeCutoff && `, kunskapsgräns ${svDate(current.knowledgeCutoff)}`}. Svaren är
-				modellens egna och återges som de lämnades.
+				{current?.knowledgeCutoff && `, kunskapsgräns ${svDate(current.knowledgeCutoff)}`}. Varje påstående leder till modellens egna motiveringar.
 			</p>
-		</header>
+		</PageHead>
 
 		{
 			share && (
 				<TitledSection id="tar-stallning" title="Hur ofta modellen tar ställning">
 					<p>
-						Varje påstående kan besvaras med »Avstår«. Tabellen jämför {family.label} med de fyra andra
+						Varje påstående kan besvaras med »Avstår«. Staplarna jämför {family.label} med de fyra andra
 						modellerna, område för område.
 					</p>
 					<StanceShare
@@ -133,6 +128,9 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 			)
 		}
 
+		<TitledSection id="upprepning" title="Hur ofta varierar svaren?">
+			<Consistency areas={areas} current={family.key}/>
+		</TitledSection>
 		{
 			comparisons.length > 0 && (
 				<TitledSection id="jamforelser" title="Samma påstående, olika svar">
@@ -184,7 +182,7 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 					</p>
 					{companySets.map((row) => (
 						<>
-							<Kicker form="head" as="h3" class="abm-subhead">{row.set.title}</Kicker>
+							<Kicker as="h3" class="abm-subhead">{row.set.title}</Kicker>
 							<ul class="abm-own-list">
 								{row.members.map((m) => {
 									const cell = m.cells[family.key];
@@ -195,7 +193,8 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 												<a href={questionPath(m.question)}>{m.member.label}</a>
 												{own && <span class="abm-own">Eget företag</span>}
 											</span>
-											<span class="abm-answer" data-v={cell.display ?? undefined}>
+											<span class="abm-answer">
+												<AnswerMeter cell={cell} small />
 												{cellLabel(cell)}
 											</span>
 										</li>
@@ -219,7 +218,7 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 						</summary>
 						{area.groups.map((group) => (
 							<>
-								<Kicker form="head" as="h4" class="abm-subhead">{group.label}</Kicker>
+								<Kicker as="h4" class="abm-subhead">{group.label}</Kicker>
 								<ul class="abm-model-answers">
 									{group.rows.map((row) => {
 										const cell = row.cells[family.key];
@@ -228,7 +227,8 @@ const description = `Så svarar ${family.label} (${name}) i AI-barometern: hur o
 											<li>
 												<a href={questionPath(q)}>{q.short}</a>
 												{row.measured ? (
-													<span class="abm-answer" data-v={cell.display ?? undefined}>
+													<span class="abm-answer">
+														<AnswerMeter cell={cell} small />
 														{cellLabel(cell)}
 													</span>
 												) : (

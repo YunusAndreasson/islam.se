@@ -11,7 +11,6 @@
 // has a finished screen. The page is built to make that impossible to miss: one
 // question, then the wall itself with the way to get it onto a television, and only
 // then the refinements — folded away, each one still stating what it currently holds.
-import Breadcrumb from "../../../components/Breadcrumb.astro";
 import JsonScript from "../../../components/JsonScript.astro";
 import PageHead from "../../../components/PageHead.astro";
 import PrayerSettings from "../../../components/bonetider/PrayerSettings.astro";
@@ -65,10 +64,9 @@ const crumbs = [
 	{/* `.home`, not a narrower column: layout.css states the rule outright — every page
 	    shares the 64rem canvas so the frame never changes width between pages. */}
 	<main id="main" class="home bonetider-skarm">
-		<Breadcrumb items={crumbs} />
-		<PageHead title="Moskéskärm">
-			Visa dagens bönetider och era iqāma-tider på en tv i entrén. Välj moské, öppna
-			skärmen på tv:n och låt den stå på.
+		<PageHead title="Moskéskärm" crumbs={crumbs}>
+			Välj moské och öppna länken på en tv i entrén för att visa dagens
+			bönetider och moskéns iqāma-tider.
 		</PageHead>
 
 		{/* Three children, two arrangements. Wide: questions in a left column, the wall
@@ -90,19 +88,17 @@ const crumbs = [
 					aria-describedby="sk-mosque-status"
 				/>
 				<datalist id="sk-mosques"></datalist>
-				{/* What the preview beside it is showing, and why. Empty it says the wall is a
-				    stand-in; with text that matches nothing it says so, because the builder then
-				    quietly keeps the last place it had and the preview looks perfectly plausible. */}
 				<p class="sk-status" id="sk-mosque-status" aria-live="polite"></p>
 
 				<details class="sk-fold sk-fold--manual disclosure disclosure--smooth">
 					<summary>
-						<span class="sk-fold-label">Saknas er moské i listan?</span>
+						<span class="sk-fold-label">Ange ort eller ändra namn</span>
 					</summary>
 					<div class="sk-fold-body">
+						<p class="sk-hint">Om du anger en ort ersätter den vald moské. Väljer du en ny moské fylls namn och plats i på nytt.</p>
 						<label class="sk-field">
 							<span>Ort</span>
-							<input type="search" id="sk-ort" list="sk-orter" placeholder="t.ex. Göteborg" autocomplete="off" />
+							<input type="search" id="sk-ort" aria-describedby="sk-mosque-status" list="sk-orter" placeholder="t.ex. Göteborg" autocomplete="off" />
 							<datalist id="sk-orter"></datalist>
 						</label>
 						<label class="sk-field">
@@ -120,6 +116,23 @@ const crumbs = [
 			{/* The payoff, kept in view. It is the live display page, not a mock-up of it:
 			    what the mosque is looking at while it configures IS the wall. */}
 			<aside class="sk-wall" aria-label="Förhandsvisning och länk">
+				<div class="sk-controls">
+					<label>Visning
+						<select id="sk-view">
+							<option value="karta">Karta</option>
+							<option value="tider">Bönetider</option>
+							<option value="stor">Stor text</option>
+						</select>
+					</label>
+					<label>Förhandsvisning
+						<select id="sk-ratio">
+							<option value="16/9">16:9</option>
+							<option value="4/3">4:3</option>
+							<option value="9/16">Stående</option>
+						</select>
+					</label>
+					<button type="button" class="pill" id="sk-expand">Förstora</button>
+				</div>
 				<div class="sk-preview">
 					<iframe id="sk-frame" title="Förhandsvisning av skärmen" src="/bonetider/skarm/visa/"></iframe>
 				</div>
@@ -128,13 +141,20 @@ const crumbs = [
 				    ONTO the wall — the link gets there by being pasted on whatever drives the
 				    screen, or by casting this tab. The code that IS worth printing lives on
 				    the screen itself, pointing at the app. */}
+				<p class="sk-hint" id="sk-warning" role="status"></p>
+				<p class="sk-hint" id="sk-fit" role="status"></p>
 				<div class="sk-go">
-					<a class="sk-primary" id="sk-open" href="/bonetider/skarm/visa/" target="_blank" rel="noopener">
+					<a class="pill pill--primary sk-primary" id="sk-open" aria-disabled="true" target="_blank" rel="noopener">
 						Öppna skärmen
 					</a>
-					<button type="button" class="sk-secondary" id="sk-copy">Kopiera länk</button>
+					<button type="button" class="pill sk-secondary" id="sk-copy" disabled>Kopiera länk</button>
 				</div>
 				<p class="sk-url" id="sk-url"></p>
+				<details class="sk-fold disclosure">
+					<summary><span class="sk-fold-label">Visa på tv</span></summary>
+					<p class="sk-hint">Kopiera länken till tv:ns webbläsare eller öppna skärmen på en dator och casta fliken. Välj Helskärm. Spara hela länken som bokmärke eller startsida för automatisk öppning när webbläsaren startar.</p>
+					<p class="sk-hint">Kontrollera tv:ns viloläge. Tryck på i eller välj Status för att kontrollera klocka och anslutning. När ni ändrar tiderna behöver tv:n den nya länken.</p>
+				</details>
 			</aside>
 
 			<section class="sk-tune" aria-labelledby="sk-h-tune">
@@ -146,20 +166,25 @@ const crumbs = [
 						<span class="sk-fold-value" id="sk-sum-iqama"></span>
 					</summary>
 					<div class="sk-fold-body">
-						<p class="sk-hint">Minuter efter böneutropet, eller ett klockslag, till exempel 21:00.</p>
+						<p class="sk-hint">Ange 1–180 minuter efter böneutropet eller ett klockslag, till exempel 21:00. Kontrollera fasta tider när årstiden ändras.</p>
 						<div class="sk-iqama">
 							{
 								IQAMA_KEYS.map((key) => (
-									<label class="sk-iq">
-										<span>{iqamaLabels[key]}</span>
-										<input type="text" inputmode="numeric" data-iqama={key} size="5" />
-									</label>
+									<div class="sk-iq">
+										<label for={`sk-mode-${key}`}>{iqamaLabels[key]}</label>
+										<select id={`sk-mode-${key}`} data-mode={key}>
+											<option value="offset">Minuter efter</option>
+											<option value="at">Klockslag</option>
+											<option value="off">Ingen iqāma</option>
+										</select>
+										<input aria-label={`Iqāma för ${iqamaLabels[key]}`} type="text" inputmode="numeric" data-iqama={key} size="5" />
+									</div>
 								))
 							}
 						</div>
 						<label class="sk-field sk-field--short">
-							<span>Bönens längd i minuter</span>
-							<input type="number" id="sk-quiet" min="0" max="60" step="1" size="4" />
+							<span>Bönens längd i minuter (0–60)</span>
+							<input type="number" id="sk-quiet" required min="0" max="60" step="1" size="4" />
 						</label>
 					</div>
 				</details>
@@ -195,6 +220,16 @@ const crumbs = [
 						<PrayerSettings mode="detached" />
 					</div>
 				</details>
+			<details class="sk-fold disclosure">
+					<summary><span class="sk-fold-label">Redigera befintlig skärm</span></summary>
+					<label class="sk-field"><span>Skärmlänk</span><input id="sk-import" type="url" autocomplete="off" /></label>
+					<div class="sk-controls">
+						<button class="pill" type="button" id="sk-load">Läs in länk</button>
+						<button class="pill" type="button" id="sk-reset">Börja om</button>
+					</div>
+					<p id="sk-import-status" role="status" class="sk-hint"></p>
+				</details>
+				<p class="sk-hint" id="sk-draft"></p>
 			</section>
 		</div>
 
@@ -217,7 +252,7 @@ const crumbs = [
 	   at full width a 16:9 preview is 474px tall and pushes the one action below the
 	   fold, which is the opposite of what the page is for. */
 	.sk-wall {
-		max-width: var(--content-width);
+		max-inline-size: var(--content-width);
 	}
 
 	@media (width >= 62rem) {
@@ -241,10 +276,10 @@ const crumbs = [
 		}
 
 		.sk-wall {
-			max-width: none;
+			max-inline-size: none;
 			grid-area: 1 / 2 / span 2;
 			position: sticky;
-			top: calc(var(--mast-height) + 1rem);
+			inset-block-start: calc(var(--mast-height) + 1rem);
 		}
 	}
 
@@ -262,8 +297,8 @@ const crumbs = [
 	}
 
 	.sk-q-input {
-		width: 100%;
-		margin-top: var(--space-control);
+		inline-size: 100%;
+		margin-block-start: var(--space-control);
 		padding: 0.75rem 0.9rem;
 		border: 1px solid var(--color-warm);
 		border-radius: var(--radius-md);
@@ -271,7 +306,7 @@ const crumbs = [
 		color: var(--color-text);
 		font-family: var(--font-heading);
 		/* 16px floor: below it iOS Safari zooms the page on focus. */
-		font-size: max(16px, var(--step-0));
+		font-size: var(--step-0);
 	}
 
 	/* ── Disclosures ──────────────────────────────────────────────────────
@@ -280,7 +315,7 @@ const crumbs = [
 	   nothing on the page admitting it. Hence the value beside every label. */
 	/* The marker and the smooth opening are the site's (layout.css, `.disclosure`). */
 	.sk-fold {
-		border-bottom: var(--border-row);
+		border-block-end: var(--border-row);
 	}
 
 	.sk-fold summary {
@@ -294,7 +329,7 @@ const crumbs = [
 	/* The auto margin, not the chevron's, so the values line up in a column against
 	   the right edge and can be scanned down without reading the labels. */
 	.sk-fold-label {
-		margin-right: auto;
+		margin-inline-end: auto;
 		font-family: var(--font-heading);
 		font-size: var(--step--1);
 		font-weight: 600;
@@ -309,14 +344,14 @@ const crumbs = [
 	}
 
 	.sk-fold-body {
-		padding-bottom: var(--space-unit);
+		padding-block-end: var(--space-unit);
 	}
 
 	/* The escape hatch under the one question reads as an aside, not as a peer of
 	   the refinement rows, so it carries no rule and no value column. */
 	.sk-fold--manual {
-		margin-top: var(--space-control);
-		border-bottom: 0;
+		margin-block-start: var(--space-control);
+		border-block-end: 0;
 	}
 
 	.sk-fold--manual summary {
@@ -327,13 +362,13 @@ const crumbs = [
 	   nothing to hold apart here; open, it only pushed »Finjustera« further from the
 	   question it follows. */
 	.sk-fold--manual .sk-fold-body {
-		padding-bottom: 0;
+		padding-block-end: 0;
 	}
 
 	/* No value column here, so the chevron belongs beside the sentence rather than
 	   out at the right edge on its own. */
 	.sk-fold--manual .sk-fold-label {
-		margin-right: 0;
+		margin-inline-end: 0;
 		font-size: var(--step--2);
 		font-weight: 400;
 		color: var(--color-accent);
@@ -346,7 +381,6 @@ const crumbs = [
 		width: 0.75rem;
 		height: 0.75rem;
 		background: var(--color-muted);
-		-webkit-mask: var(--sk-cross) center / contain no-repeat;
 		mask: var(--sk-cross) center / contain no-repeat;
 		cursor: pointer;
 	}
@@ -394,11 +428,11 @@ const crumbs = [
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
-		min-width: 0;
+		min-inline-size: 0;
 	}
 
 	.sk-field {
-		margin-top: var(--space-control);
+		margin-block-start: var(--space-control);
 	}
 
 	.sk-field > span,
@@ -412,22 +446,21 @@ const crumbs = [
 
 	.sk-field input,
 	.sk-iq input {
-		width: 100%;
+		inline-size: 100%;
 		padding: 0.45rem 0.6rem;
 		border: var(--border-row);
 		border-radius: var(--radius-sm);
 		background: var(--color-bg);
 		color: var(--color-text);
 		font-family: var(--font-heading);
-		/* 16px floor, not a scale step: below it iOS Safari zooms the page on focus. */
-		font-size: 1rem;
+		font-size: var(--input-size);
 		font-variant-numeric: lining-nums tabular-nums;
 	}
 
 	/* A box as wide as its answer. A full-width field for »13:00« or »10« reads as a
 	   request for a sentence; the width is the first thing that says what is wanted. */
 	.sk-field--short input {
-		max-width: 7rem;
+		max-inline-size: 7rem;
 	}
 
 	.sk-hint {
@@ -436,21 +469,70 @@ const crumbs = [
 		color: var(--text-quiet);
 	}
 
-	/* The five on one line, in prayer order — the row the fold's own summary already
-	   prints as »15 · 15 · 15 · 5 · 15 min«. auto-fit broke them three and two, which set
-	   Fajr, Ẓuhr and ʿAṣr apart from the evening as if that grouping meant something. */
-	.sk-iqama {
+	.sk-iq input:invalid, .sk-field input:invalid {
+		border-color: var(--color-text);
+		outline: 1px solid var(--color-text);
+	}
+
+	.sk-controls, .sk-iq {
+		display: flex;
+		flex-flow: row wrap;
+		align-items: center;
+		gap: var(--space-control);
+		margin-block: var(--space-control);
+		font-family: var(--font-heading);
+		font-size: var(--step--1);
+	}
+
+	.sk-controls label {
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 0.5rem;
-		margin-top: var(--space-control);
+		gap: 0.25rem;
+	}
+
+	.sk-controls select, .sk-iq select {
+		border: var(--border-row);
+		border-radius: var(--radius-sm);
+		padding: 0.5rem;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font: inherit;
+	}
+
+	.sk-iq label {
+		flex: 1;
 	}
 
 	.sk-iq input {
-		padding-inline: 0.45rem;
+		inline-size: 5rem;
 	}
 
-	/* PrayerSettings closes with »Aktiva inställningar: Muslim World League · Standard«,
+	.sk-go [aria-disabled="true"], .sk-go button:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+
+	.sk-wall:fullscreen {
+		background: var(--color-bg);
+		overflow: auto;
+		padding: var(--space-control);
+		max-inline-size: none;
+	}
+
+	.sk-wall:fullscreen > :is(.sk-go, .sk-url, details) {
+		display: none;
+	}
+
+	.sk-preview {
+		margin-inline: auto;
+		max-inline-size: calc(76dvh * var(--ratio, 16 / 9));
+		aspect-ratio: var(--ratio, 16 / 9);
+	}
+
+	#sk-warning:empty, #sk-fit:empty, .sk-url:empty {
+		display: none;
+	}
+
+	/* PrayerSettings closes with »Aktiva inställningar: Turkiet (Diyanet) · Standard«,
 	   which is the calculation fold's own summary repeated two lines under it. */
 	.sk-tune :global(.bt-set-summary) {
 		display: none;
@@ -464,13 +546,13 @@ const crumbs = [
 	   from above as the rows' own rules close it below. Written out rather than added as a
 	   class so that this one scoped rule holds the heading's whole look. */
 	.sk-tune {
-		margin-top: var(--space-unit);
+		margin-block-start: var(--space-unit);
 	}
 
 	.sk-tune h2 {
 		margin: 0;
-		padding-bottom: var(--space-control);
-		border-bottom: var(--border-row);
+		padding-block-end: var(--space-control);
+		border-block-end: var(--border-row);
 		font-family: var(--font-heading);
 		font-size: var(--step--3);
 		font-weight: 600;
@@ -485,15 +567,15 @@ const crumbs = [
 
 	/* 16:9, so the preview is the wall and not an approximation of it. */
 	.sk-preview {
-		aspect-ratio: 16 / 9;
+
 		border: var(--border-row);
 		border-radius: var(--radius-md);
 		overflow: hidden;
 	}
 
 	.sk-preview iframe {
-		width: 100%;
-		height: 100%;
+		inline-size: 100%;
+		block-size: 100%;
 		border: 0;
 	}
 
@@ -504,48 +586,28 @@ const crumbs = [
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-control);
-		margin-top: var(--space-unit);
+		margin-block-start: var(--space-unit);
 	}
 
+	/* The page's two actions are the site's pills (layout.css: `.pill`, the primary
+	   `.pill--primary`), drawn a size up because they are the page's whole point; two to
+	   one, so which of the pair is the point needs no saying. */
 	.sk-primary,
 	.sk-secondary {
-		display: flex;
-		align-items: center;
 		justify-content: center;
-		min-height: 3.25rem;
+		min-block-size: 3.25rem;
 		padding: 0 1.5rem;
-		border-radius: var(--radius-pill);
-		font-family: var(--font-heading);
 		font-size: var(--step-0);
 		font-weight: 600;
 		text-align: center;
-		text-decoration: none;
-		cursor: pointer;
 	}
 
-	/* Two to one, so which of the pair is the point needs no saying. */
 	.sk-primary {
 		flex: 2 1 12rem;
-		border: 1px solid var(--color-text);
-		background: var(--color-text);
-		color: var(--color-bg);
-		letter-spacing: 0.01em;
-	}
-
-	.sk-primary:hover {
-		background: var(--color-muted);
-		border-color: var(--color-muted);
 	}
 
 	.sk-secondary {
 		flex: 1 1 9rem;
-		border: 1px solid var(--color-warm);
-		background: transparent;
-		color: var(--color-text);
-	}
-
-	.sk-secondary:hover {
-		border-color: var(--color-text);
 	}
 
 	/* The link itself, for a television that cannot be cast to. A control's distance under

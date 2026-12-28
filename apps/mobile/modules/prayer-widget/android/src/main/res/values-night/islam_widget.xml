@@ -1,0 +1,8 @@
+<resources>
+    <color name="islam_widget_ink">#fff5e3</color>
+    <color name="islam_widget_muted">#e5dfdf</color>
+    <color name="islam_widget_preview_top">#40273d</color>
+    <color name="islam_widget_preview_bottom">#613628</color>
+    <color name="islam_widget_preview_sun">#ffcf7e</color>
+    <color name="islam_widget_preview_glow">#72ffcf7e</color>
+</resources>

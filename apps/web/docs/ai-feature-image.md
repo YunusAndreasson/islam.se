@@ -1,6 +1,5 @@
 # AI feature image
 
-**The working instructions are the `feature-image` skill (`.claude/skills/feature-image/`).**
 This file keeps the earlier briefs and the verdicts that replaced them.
 
 Generated using the built-in image generation tool on 2026-09-26.

@@ -1,57 +1,29 @@
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import { type ReactNode, useMemo, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
-import { motion, radius, space, type } from '@/theme/tokens';
+import { dim, space, type } from '@/theme/tokens';
+import { pressDelay, RowChrome, rowStyles } from '@/components/settings/RowChrome';
+import { AppSwitch } from '@/components/ui/AppSwitch';
 import { Icon } from '@/components/ui/Icon';
+import { useReveal } from '@/components/ui/useReveal';
 import { type SettingsColors, useSettingsColors } from './theme';
 import { useCompactLayout } from './useCompactLayout';
 
-// A collapsible card for advanced settings. Collapsed, it shows its category title
-// plus a one-line SUMMARY of the current value (recognition over recall) — so the
-// user reads the state at a glance and only opens what they need. This is the
-// progressive-disclosure primitive that keeps the settings screen welcoming:
-// essentials stay visible above, everything technical folds away in here.
-//
-// The reveal mirrors the dock's shared-value technique (PrayerDock), but height is
-// MEASURED from the children rather than a fixed constant: the body content is laid
-// out absolutely so it never forces the card open, reports its natural height via
-// onLayout, and the visible body height is animated `open * measuredHeight`. Keeping
-// children mounted (just clipped) means a collapsed group is still hidden from the
-// screen reader but its rows exist — no re-measure flash on first open.
+// A reminder row inside SettingSection. Keep the switch beside the disclosure
+// button so screen readers can focus and operate them independently.
 export function DisclosureGroup({
   title,
   summary,
-  defaultExpanded = false,
+  divider = false,
   toggle,
   children,
 }: {
   title: string;
   summary: string;
-  defaultExpanded?: boolean;
-  /**
-   * Puts the thing's ON/OFF on the HEADER, beside the reveal.
-   *
-   * ⚠️ THE FIX THIS EXISTS FOR. Every alert on Påminnelser used to keep its switch
-   * INSIDE the fold: the collapsed row said "Av", and turning a prayer back on meant
-   * expanding the group and finding a switch labelled "Påminnelse" — two taps and a
-   * hidden control for the most common action on the screen. The row reported a state
-   * it would not let you change.
-   *
-   * The switch is a SIBLING of the header's Pressable, never a child of it: a Pressable
-   * is `accessible` by default and would swallow the switch into its own node, leaving a
-   * screen reader no way to reach it. Two controls, two nodes, two labels.
-   *
-   * When it is off there is no chevron and the header does not expand — a fold whose
-   * body renders nothing for an off alert is a dead affordance. Switch it on and the
-   * chevron appears with the detail behind it.
-   */
-  toggle?: {
+  divider?: boolean;
+  toggle: {
+    disabled?: boolean;
     value: boolean;
     onValueChange: (value: boolean) => void;
     /** Spoken name for the switch alone, e.g. "Påminnelse för Fajr. Gryningsbönen". */
@@ -62,59 +34,57 @@ export function DisclosureGroup({
   const compact = useCompactLayout();
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
-  const reduceMotion = useReducedMotion();
 
-  // An alert that is off has nothing behind its fold, so it gets no fold.
-  const expandable = !toggle || toggle.value;
-  const [expanded, setExpanded] = useState(defaultExpanded);
-  const [contentHeight, setContentHeight] = useState(0);
-  // Seed with a one-line estimate (paddingTop 3 + callout lineHeight 21) so the value
+  // An alert that is off has nothing behind its fold, so it gets no fold — and switching
+  // one off takes its detail away with it: `isExpanded` goes false, so the body closes
+  // rather than being left open over nothing.
+  const expandable = !toggle.disabled && toggle.value;
+  const [expanded, setExpanded] = useState(false);
+  const isExpanded = expanded && expandable;
+  const reveal = useReveal(isExpanded);
+  // Seed with a one-line estimate (paddingTop 2 + caption lineHeight 18) so the value
   // shows immediately on mount; onLayout then snaps it to the true height (e.g. two lines).
-  const [summaryHeight, setSummaryHeight] = useState(24);
+  const [summaryHeight, setSummaryHeight] = useState(20);
 
-  // 0 = collapsed, 1 = expanded. Drives body height, chevron rotation, summary fade.
-  const open = useSharedValue(defaultExpanded ? 1 : 0);
-
-  useEffect(() => {
-    // Switching the alert off takes its detail away with it, so the body closes rather
-    // than being left open over nothing.
-    const target = expanded && expandable ? 1 : 0;
-    open.set(reduceMotion ? target : withTiming(target, { duration: motion.base }));
-  }, [expanded, expandable, reduceMotion, open]);
-
-  // contentHeight is captured by these worklets at render; a layout change re-renders
-  // and reanimated re-evaluates the style with the new height (snaps to fit).
-  const bodyStyle = useAnimatedStyle(() => ({
-    height: open.get() * contentHeight,
-    opacity: open.get(),
-  }));
-  const chevronStyle = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${open.get() * 180}deg` }],
-  }));
+  const chevronStyle = {
+    transform: [{ rotate: isExpanded ? '180deg' : '0deg' }],
+    transitionProperty: 'transform',
+    ...reveal.timing,
+  } as const;
   // The collapsed value sits BELOW the title (a subtitle), so it has the full card
   // width and never truncates to "…" the way a right-aligned same-row value did when
   // the title and a long value (e.g. "Söndag 31 maj · Karesuando") competed for one
   // line. On open it cross-fades AND collapses its height (so it never duplicates the
   // controls below and leaves no gap under the title once expanded).
-  const summaryStyle = useAnimatedStyle(() => ({
-    height: (1 - open.get()) * summaryHeight,
-    opacity: 1 - open.get(),
-  }));
+  //
+  // With NOTHING to say — an alert that is switched off passes an empty summary — it takes
+  // no room either. It used to keep its line: the measured height of an empty Text is still
+  // a line, so an off row stood its label at the top with a blank line under it, and read
+  // as a heading with something missing rather than as a row. Now the label centres in the
+  // row, and the value grows in beneath it when the alert is switched on.
+  const showSummary = !isExpanded && summary !== '';
+  const summaryStyle = {
+    height: showSummary ? summaryHeight : 0,
+    opacity: showSummary ? 1 : 0,
+    transitionProperty: ['height', 'opacity'],
+    ...reveal.timing,
+  };
 
   return (
-    <View style={styles.wrap}>
-      <View style={styles.card}>
-        <View style={styles.headerRow}>
+    <View style={styles.rowGroup}>
+      <RowChrome divider={divider} />
+      <View style={[styles.headerRow, toggle.disabled && dim.disabled]}>
         <Pressable
+          unstable_pressDelay={pressDelay}
           // No haptic: expanding a section is a content reveal, treated like navigation —
           // the animated open/close is the feedback. See the lib/haptics policy.
           onPress={() => setExpanded((v) => !v)}
           disabled={!expandable}
           accessibilityRole="button"
-          accessibilityState={{ expanded }}
+          accessibilityState={{ expanded: isExpanded }}
           accessibilityLabel={summary ? `${title}, ${summary}` : title}
           style={({ pressed }) => [
-            styles.header,
+            rowStyles.row,
             styles.headerGrow,
             pressed && expandable && styles.headerPressed,
           ]}
@@ -142,76 +112,57 @@ export function DisclosureGroup({
           </View>
           {/* A DOWN chevron (rotating to up), not the right-pointing one: › is the
               app-wide "pushes a screen" glyph (muted, 22), so an inline reveal needs
-              its own form — same accent colour still marks it interactive. One glyph
-              family per behaviour keeps the affordances predictable. */}
+              its own form. The same glyph, size and ink as ChoiceRow and the FAQ: one
+              sign in the app for "there is more here". */}
           {expandable ? (
             <Animated.View style={chevronStyle}>
-              <Icon name="chevronDown" size={22} color={colors.accent} />
+              <Icon name="chevronDown" size={20} color={colors.textMuted} />
             </Animated.View>
           ) : null}
         </Pressable>
-        {toggle ? (
-          <View style={styles.headerSwitch}>
-            <Switch
-              value={toggle.value}
-              onValueChange={toggle.onValueChange}
-              accessibilityLabel={toggle.label}
-              trackColor={{ true: colors.accent, false: colors.track }}
-              thumbColor={colors.thumb}
-              ios_backgroundColor={colors.track}
-            />
-          </View>
-        ) : null}
+        <View style={styles.headerSwitch}>
+          <AppSwitch
+            disabled={toggle.disabled}
+            accessibilityState={{ checked: toggle.value, disabled: !!toggle.disabled }}
+            value={toggle.value}
+            onValueChange={toggle.onValueChange}
+            accessibilityLabel={toggle.label}
+          />
         </View>
-
-        <Animated.View
-          style={[styles.body, bodyStyle]}
-          accessibilityElementsHidden={!(expanded && expandable)}
-          importantForAccessibility={expanded && expandable ? 'auto' : 'no-hide-descendants'}
-          pointerEvents={expanded && expandable ? 'auto' : 'none'}
-        >
-          <View
-            style={styles.measure}
-            onLayout={(e) => setContentHeight(e.nativeEvent.layout.height)}
-          >
-            {children}
-          </View>
-        </Animated.View>
       </View>
+
+      <Animated.View
+        style={[styles.body, reveal.body]}
+        accessibilityElementsHidden={!isExpanded}
+        importantForAccessibility={isExpanded ? 'auto' : 'no-hide-descendants'}
+        pointerEvents={isExpanded ? 'auto' : 'none'}
+      >
+        <View
+          style={styles.measure}
+          onLayout={reveal.onLayout}
+        >
+          {children}
+        </View>
+      </Animated.View>
     </View>
   );
 }
 
 function makeStyles(colors: SettingsColors) {
   return StyleSheet.create({
-    wrap: { marginBottom: space.xxl },
-    card: {
-      backgroundColor: colors.card,
-      borderRadius: radius.md,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
-      overflow: 'hidden',
-    },
+    rowGroup: { overflow: 'hidden' },
     headerRow: { flexDirection: 'row', alignItems: 'center' },
     headerGrow: { flex: 1 },
     // Holds the switch off the card's right edge by the same inset the header uses, and
     // keeps the 56 dp row height when the switch is the tallest thing in it.
     headerSwitch: { paddingRight: space.lg, paddingLeft: space.sm, justifyContent: 'center' },
-    header: {
-      minHeight: 56, // touch target — paddingVertical 14 is the 56-min-height math, kept
-      paddingVertical: 14,
-      paddingHorizontal: space.lg,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: space.md,
-    },
     headerPressed: { backgroundColor: colors.accentSoft },
     // The title + its value subtitle, stacked; takes the row's flexible width so the
     // chevron stays pinned right and the value can run the full card width.
     headerText: { flex: 1 },
-    // Mirrors SettingSection's title (type.label) — same design token across both
-    // header types so titled cards visually rhyme.
-    title: { ...type.label, color: colors.textMuted },
+    // A row, not a card header: the name is what the reader scans for, so it is set like
+    // every other row's label and the value under it steps back.
+    title: { ...type.body, color: colors.text },
     summaryWrap: { overflow: 'hidden' },
     // The value preview, left-aligned beneath the title (a subtitle). paddingTop is the
     // title→value gap and rides inside the measured height, so collapsing on open leaves
@@ -219,11 +170,11 @@ function makeStyles(colors: SettingsColors) {
     // Absolutely positioned so its onLayout reports the true natural height regardless of
     // the wrap's animated clip (see the comment at the call-site). paddingTop is the
     // title→value gap (kept literal so the seeded summaryHeight estimate above stays
-    // valid); the rest is type.callout.
-    summary: { ...type.callout, position: 'absolute', left: 0, right: 0, top: 0, paddingTop: 3, color: colors.text },
+    // valid); the rest is type.caption.
+    summary: { ...type.caption, position: 'absolute', left: 0, right: 0, top: 0, paddingTop: 2, color: colors.textMuted },
     body: { overflow: 'hidden' },
     // Absolute so the children's natural height is reported via onLayout without
-    // forcing the (animated) body open. A hairline divides header from content.
+    // forcing the (transitioning) body open. A hairline divides header from content.
     measure: {
       position: 'absolute',
       left: 0,

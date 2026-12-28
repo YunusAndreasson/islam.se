@@ -1,0 +1,36 @@
+baseline,scope,disposition,evidence
+AGENTS.md:6-86,school labels and sources,extended,scripts/check-house-style.py
+AGENTS.md:6-86,quoted motivations,extended,apps/web/src/lib/ai-barometern/gate.test.ts
+AGENTS.md:6-86,doctrinal interpretation,human,CONTRIBUTING.md
+AGENTS.md:99-115,redistribution and privacy,human,AGENTS.md
+AGENTS.md:123-134,common network and sleep calls,partial mobile lint,apps/mobile/eslint.config.js
+apps/mobile/AGENTS.md:24-39,version parity and immutable fingerprints,existing,apps/mobile/scripts/check-runtime.js
+apps/mobile/AGENTS.md:40-47,mirror consistency,extended,.github/workflows/web-ci.yml
+apps/mobile/AGENTS.md:48-52,coverage inclusion and floors,new,apps/mobile/scripts/__tests__/coverage-policy.test.js
+apps/mobile/AGENTS.md:53-55,quality of properties and external anchors,human,experimental bundle removed
+apps/mobile/AGENTS.md:57-69,interaction judgment,human,DESIGN.md
+apps/web/CLAUDE.md:46-54,partial deployment,existing,apps/web/scripts/assert-full-build.mjs
+apps/web/CLAUDE.md:71-95,map fields and duplicate IDs,existing,apps/mobile/scripts/sync-web-data.mjs
+apps/web/CLAUDE.md:71-95,source confirmation and CSV reimport risk,human,experimental bundle removed
+packages/CLAUDE.md:73-80,schema and gate approval,human,AGENTS.md
+packages/CLAUDE.md:81-87,external mocks and database fixtures,conventions only,packages/quotes/src/test-utils/db.ts
+DESIGN.md:128-188,reading measure,extended,apps/web/src/styles/tokens.test.ts
+DESIGN.md:351-419,contrast and palette,existing,apps/web/src/styles/tokens.test.ts
+DESIGN.md:431-443,breakpoints and CSS literals,existing,apps/web/src/styles/house-css.test.ts
+DESIGN.md:479-493,build budgets,existing,apps/web/scripts/assert-page-budgets.mjs
+DESIGN.md:550-576,frame widths and touch token,extended,apps/web/src/styles/tokens.test.ts
+.claude/commands/validate.md,verification,existing,package.json
+.claude/skills/article-charts,source endpoints,converted,scripts/chart-endpoints.json
+.claude/skills/article-charts,chart schema,existing,apps/web/src/lib/chart/spec.ts
+.claude/skills/article-tables,table schema,existing,apps/web/src/lib/table/spec.ts
+.claude/skills/article-tables,figure sources and categories,existing,scripts/check-chart-sources.py
+.claude/skills/article-photographs,render inspection,existing,.claude/skills/article-photographs/scripts/check.py
+.claude/skills/ritning,placement inspection,existing,.claude/skills/ritning/scripts/kolla.mjs
+.claude/skills/feature-image,image processing,existing,.claude/skills/feature-image/scripts/bild.sh
+.claude/skills/language-pass,typography and voice,partial,scripts/check-house-style.py
+.claude/skills/fordjupning-page,spoke ownership,existing,scripts/check-spoke-ownership.py
+.claude/skills/svar-answer-page,quote checks,existing,scripts/check-quran-quotes.py
+.claude/agents,source quality and editorial review,human,experimental bundle removed
+.claude/skills/content-opportunity-discovery,search opportunity selection,human,experimental bundle removed
+.claude/skills/duplicate-intent-audit,query overlap decisions,human,experimental bundle removed
+.claude/skills/traffic-drop-diagnosis,traffic analysis and attribution,human,experimental bundle removed

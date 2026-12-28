@@ -1,19 +1,23 @@
 // Browse / search every Swedish tätort (~2,100 places from the bundled
 // GeoNames-derived dataset).
 //
-// Lifted out of (settings)/byt-plats so the introduction can offer "Välj stad i stället"
-// inline, on a step, without a router push — the wizard owns its own navigation and a
-// picker that pops a route would escape it. The route is now a thin shell around this
-// component; both callers get the same search, the same sorting and the same haptic.
+// Lifted out of (settings)/byt-plats so the introduction can offer the search inline, on a
+// step, without a router push — the wizard owns its own navigation and a picker that pops a
+// route would escape it. The routes are thin shells around this component; every caller gets
+// the same search and the same haptic.
 //
 // Search is normalised so "alm" finds "Älmhult" and "umea" finds "Umeå": the å/ä/ö →
-// a/a/o fold + lower-case happens on both query and place name before comparison. The
-// list is sorted by population descending so the recognisable big places sit at the top
-// when the user just scrolls.
-import { useMemo, useState } from 'react';
+// a/a/o fold + lower-case happens on both query and place name before comparison.
+//
+// The order when nobody has searched: largest town first while no place is chosen, and once
+// one is, that place and then the towns nearest to it. Somebody who changes a chosen place has
+// usually moved, or wants the next town over, and a list by population opened on neighbours
+// that had nothing to do with each other.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   type ListRenderItemInfo,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -21,12 +25,17 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSettingsColors, type SettingsColors } from '@/components/settings/theme';
 import { Icon } from '@/components/ui/Icon';
 import { hapticSelection } from '@/lib/haptics';
-import { PLACES, type SwedishPlace } from '@/lib/places/data';
+import type { SwedishPlace } from '@/lib/places/data';
+import { countyName, getPlaces, haversineKm } from '@/lib/places/nearest';
 import type { NamedLocation } from '@/lib/settings/types';
+import { useAnnouncement } from '@/lib/useAnnouncement';
+import { touchTarget } from '@/theme/touch';
+import { pressDelay } from './RowChrome';
 import { radius, space, type } from '@/theme/tokens';
 
 /** Lower-case + strip combining marks so å/ä/ö match a/a/o for search. */
@@ -34,105 +43,132 @@ function fold(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
+/** Every place by distance from the chosen one, which therefore comes first. */
+function nearestFirst({ latitude, longitude }: NamedLocation): SwedishPlace[] {
+  return getPlaces()
+    .map((place) => ({ place, km: haversineKm(latitude, longitude, place.lat, place.lon) }))
+    .sort((a, b) => a.km - b.km)
+    .map(({ place }) => place);
+}
+
 const NUMBER_FMT = new Intl.NumberFormat('sv-SE');
-const SEARCH_PLACES = PLACES.map((place) => ({
-  place,
-  searchText: `${fold(place.name)} ${fold(place.county)}`,
-}));
+let searchIndex: { place: SwedishPlace; name: string; folded: string; county: string; searchText: string }[] | undefined;
+function searchablePlaces() {
+  return searchIndex ??= getPlaces().map((place) => ({
+    place,
+    name: place.name.toLowerCase(), folded: fold(place.name), county: place.county.toLowerCase(),
+    searchText: fold(place.name + ' ' + place.county),
+  }));
+}
 
 // Fixed list-row metric — must be a constant for FlatList getItemLayout below
 // (not a spacing token). Holds the row at a comfortable two-line height.
 const ROW_HEIGHT = 64;
 // The real vertical pitch between rows: each row also renders a `space.xs`
 // ItemSeparatorComponent beneath it. getItemLayout must measure from pitch, not
-// ROW_HEIGHT, or offsets drift by space.xs·index and the list mis-scrolls / mis-
-// positions the selected city deep in the 2,100-place list.
+// ROW_HEIGHT, or offsets drift by space.xs·index deep in the 2,100-place list.
 const ROW_PITCH = ROW_HEIGHT + space.xs;
 
 const keyFor = (p: { name: string; latitude: number; longitude: number }): string =>
   `${p.name}|${p.latitude}|${p.longitude}`;
 
 interface Props {
+  children?: React.ReactNode;
   /** The place currently stored as `manualLocation`, so its row shows a check. */
   selected: NamedLocation | null;
-  /** A place was tapped. The selection haptic has already fired. */
+  /** A place was tapped. The picker owns feedback for a changed selection. */
   onPick: (place: SwedishPlace) => void;
+  /** One continuous list on the ground it is given (the first run's sheet): no card around
+   *  each town, no count of the whole register, and always the largest towns first, since the
+   *  town it already has may be a fallback nobody chose. Same rows, same pitch, same search. */
+  plain?: boolean;
 }
 
-export function PlacePicker({ selected, onPick }: Props) {
+export function PlacePicker({ selected, onPick, children, plain }: Props) {
+  const places = getPlaces();
   const { width, fontScale } = useWindowDimensions();
+  const { bottom } = useSafeAreaInsets();
   const flexibleRows = fontScale > 1 || width < 360;
   const colors = useSettingsColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const [query, setQuery] = useState('');
+  const listRef = useRef<FlatList<SwedishPlace>>(null);
+  const previousQuery = useRef(query);
+
+  useLayoutEffect(() => {
+    if (previousQuery.current === query) return;
+    previousQuery.current = query;
+    // A new result set must start at its first match, rather than inheriting the
+    // previous list's native scroll offset.
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+  }, [query]);
 
   const selectedKey = selected ? keyFor(selected) : null;
+
+  const browsed = selected && !plain ? nearestFirst(selected) : places;
 
   // The 2,100 places are sorted by population descending in data.ts. The
   // filter is a linear pass + fold-compare — at this size that's well under
   // a frame even on a low-end device, no virtualised index needed.
   const results = useMemo(() => {
-    const q = fold(query.trim());
-    if (!q) return PLACES;
-    return SEARCH_PLACES.filter((entry) => entry.searchText.includes(q)).map((entry) => entry.place);
-  }, [query]);
-
-  // Open on the city that is already chosen. The list is population-sorted, so anyone who
-  // did not pick one of the handful of biggest places had their selection rendered — tinted
-  // row, check mark — hundreds of rows below the fold, with nothing on screen to say so or
-  // to say where. Read only at mount by FlatList, which is the right lifetime: once the
-  // user types, the results are theirs to scroll and re-anchoring would fight them.
-  // Exact because getItemLayout above gives the list a real pitch to count in. FlatList
-  // validates this prop on every render even though it only uses it at mount, so remove it
-  // once search narrows the data. Keeping (say) Stockholm's index 7 against a one-row
-  // result set is invalid and can make native VirtualizedList attempt an out-of-range
-  // initial render while the user is typing.
-  const initialIndex = useMemo(() => {
-    if (!selectedKey) return undefined;
-    const i = PLACES.findIndex(
-      (p) => keyFor({ name: p.name, latitude: p.lat, longitude: p.lon }) === selectedKey,
-    );
-    return i >= 0 ? i : undefined;
-  }, [selectedKey]);
-
-  // Wrapped text needs measured rows. Put the selected city first in this mode so
-  // opening a deep selection does not require guessing hundreds of row heights.
-  const data = useMemo(() => {
-    if (!flexibleRows || query.trim() || initialIndex === undefined || initialIndex === 0) {
-      return results;
+    const raw = query.trim().toLowerCase();
+    const q = fold(raw);
+    if (!q) return browsed;
+    // Stable buckets preserve population order among equally good matches.
+    const groups = Array.from({ length: 8 }, (): SwedishPlace[] => []);
+    for (const { place, name, folded, county, searchText } of searchablePlaces()) {
+      if (folded === q) groups[name === raw ? 0 : 1]!.push(place);
+      else if (folded.startsWith(q)) groups[name.startsWith(raw) ? 2 : 3]!.push(place);
+      else if (folded.includes(q)) groups[name.includes(raw) ? 4 : 5]!.push(place);
+      else if (searchText.includes(q)) {
+        groups[(name + ' ' + county).includes(raw) ? 6 : 7]!.push(place);
+      }
     }
-    const chosen = PLACES[initialIndex]!;
-    return [chosen, ...PLACES.slice(0, initialIndex), ...PLACES.slice(initialIndex + 1)];
-  }, [flexibleRows, query, initialIndex, results]);
+    return groups.flat();
+  }, [query, browsed]);
+
+  const searching = query.trim() !== '';
+  const total = `${NUMBER_FMT.format(places.length)} orter i Sverige`;
+  const status = searching
+    ? results.length === 0 ? 'Hittar ingen ort som heter så. Prova en större ort i närheten.'
+      : `${NUMBER_FMT.format(results.length)} ${results.length === 1 ? 'träff' : 'träffar'}`
+    : plain ? null : selected ? `${total}, närmast ${selected.name} först` : total;
+  // Said when the typing rests, or VoiceOver would queue one count per letter.
+  const [settled, setSettled] = useState<string | null>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(searching ? status : null), 500);
+    return () => clearTimeout(timer);
+  }, [searching, status]);
+  useAnnouncement(settled);
+
+  const pick = (place: SwedishPlace) => {
+    if (keyFor({ name: place.name, latitude: place.lat, longitude: place.lon }) !== selectedKey) hapticSelection();
+    onPick(place);
+  };
+  const onlyMatch = results.length === 1 ? results[0] : undefined;
 
   const renderItem = ({ item }: ListRenderItemInfo<SwedishPlace>): React.ReactElement => {
     const isSelected =
       keyFor({ name: item.name, latitude: item.lat, longitude: item.lon }) === selectedKey;
+    const county = countyName(item.county);
     return (
       <Pressable
-        onPress={() => {
-          // A discrete selection change (same class as OptionGroup) — buzz on the tap,
-          // before the caller navigates or writes.
-          hapticSelection();
-          onPick(item);
-        }}
+        unstable_pressDelay={pressDelay}
+        onPress={() => pick(item)}
         accessibilityRole="button"
-        accessibilityLabel={`${item.name}, ${item.county}`}
+        accessibilityLabel={county ? `${item.name}, ${county}` : item.name}
         accessibilityState={{ selected: isSelected }}
         style={({ pressed }) => [
           styles.row,
+          plain && styles.rowPlain,
           flexibleRows && styles.flexibleRow,
-          isSelected && styles.rowSelected,
-          pressed && styles.rowPressed,
+          isSelected && !plain && styles.rowSelected,
+          pressed && (plain ? styles.rowPlainPressed : styles.rowPressed),
         ]}
       >
         <View style={styles.rowText}>
           <Text style={[styles.rowName, isSelected && styles.rowNameSelected]}>{item.name}</Text>
-          <Text style={styles.rowMeta}>
-            {item.county ? `${item.county} · ` : ''}
-            {/* NBSP keeps the count and its unit together on one line. */}
-            {`${NUMBER_FMT.format(item.population)} inv.`}
-          </Text>
+          {!!county && <Text style={styles.rowMeta}>{county}</Text>}
         </View>
         {isSelected ? <Icon name="check" size={20} color={colors.highlightText} /> : null}
       </Pressable>
@@ -145,21 +181,25 @@ export function PlacePicker({ selected, onPick }: Props) {
         <Icon name="search" size={18} color={colors.textMuted} />
         <TextInput
           style={styles.searchInput}
-          placeholder="Sök stad eller län"
+          placeholder="Sök ort eller län"
           placeholderTextColor={colors.textMuted}
+          cursorColor={colors.accent}
+          selectionHandleColor={colors.accent}
           autoCapitalize="none"
           autoCorrect={false}
           value={query}
           onChangeText={setQuery}
-          returnKeyType="search"
-          accessibilityLabel="Sök stad"
+          enterKeyHint={onlyMatch ? 'go' : 'search'}
+          onSubmitEditing={({ nativeEvent }) => {
+            // The IME can commit a final correction with Return, ahead of the last render.
+            if (onlyMatch && nativeEvent.text === query) pick(onlyMatch);
+          }}
+          accessibilityLabel="Sök ort eller län"
         />
         {query ? (
           <Pressable
             onPress={() => setQuery('')}
-            // 18 pt of glyph: the slop is the whole target. The role was the one missing
-            // from any Pressable in the app — an icon-only control announced as plain text.
-            hitSlop={14}
+            style={({ pressed }) => [styles.clear, pressed && styles.rowPressed]}
             accessibilityRole="button"
             accessibilityLabel="Rensa sökning"
           >
@@ -167,25 +207,25 @@ export function PlacePicker({ selected, onPick }: Props) {
           </Pressable>
         ) : null}
       </View>
-      <Text style={styles.count}>
-        {results.length === PLACES.length
-          ? `${NUMBER_FMT.format(PLACES.length)} platser i Sverige`
-          : `${NUMBER_FMT.format(results.length)} ${results.length === 1 ? 'träff' : 'träffar'}`}
-      </Text>
+      {children}
+      {status && (
+        <Text style={[styles.count, plain && styles.countPlain, searching && results.length === 0 && styles.empty]} accessibilityLiveRegion="polite">
+          {status}
+        </Text>
+      )}
       <FlatList
-        data={data}
+        ref={listRef}
+        data={results}
         keyExtractor={(p) => `${p.name}|${p.lat}|${p.lon}`}
         renderItem={renderItem}
         getItemLayout={flexibleRows ? undefined : (_, index) => ({ length: ROW_PITCH, offset: ROW_PITCH * index, index })}
-        initialScrollIndex={flexibleRows || query ? undefined : initialIndex}
         initialNumToRender={20}
         windowSize={11}
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={styles.listContent}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
-        ListEmptyComponent={() => (
-          <Text style={styles.empty}>Ingen träff. Försök med en annan stavning.</Text>
-        )}
+        contentContainerStyle={{ paddingBottom: space.xxl + bottom }}
+        ItemSeparatorComponent={() => <View style={[styles.separator, plain && styles.separatorPlain]} />}
       />
     </View>
   );
@@ -199,16 +239,15 @@ function makeStyles(colors: SettingsColors) {
       alignItems: 'center',
       gap: space.sm,
       backgroundColor: colors.card,
-      borderRadius: radius.md,
+      borderRadius: radius.lg,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
-      paddingHorizontal: space.md,
-      paddingVertical: space.sm,
+      paddingStart: space.md,
       marginBottom: space.sm,
     },
-    searchInput: { flex: 1, ...type.body, color: colors.text, padding: 0 },
+    searchInput: { flex: 1, ...type.body, minHeight: touchTarget, color: colors.text, padding: 0, paddingEnd: space.sm },
+    clear: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
     count: { ...type.caption, color: colors.textMuted, marginBottom: space.sm, paddingHorizontal: space.xs },
-    listContent: { paddingBottom: space.xxl },
     row: {
       height: ROW_HEIGHT,
       flexDirection: 'row',
@@ -216,11 +255,15 @@ function makeStyles(colors: SettingsColors) {
       gap: space.md,
       paddingHorizontal: space.lg,
       backgroundColor: colors.card,
-      borderRadius: radius.md,
+      borderRadius: radius.lg,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
     },
+    countPlain: { paddingHorizontal: 0 },
     rowSelected: { backgroundColor: colors.highlightSoft, borderColor: colors.highlightText },
+    // Out by its own padding, so the names stand under the sheet's title.
+    rowPlain: { backgroundColor: 'transparent', borderWidth: 0, borderRadius: radius.sm, marginHorizontal: -space.xs, paddingHorizontal: space.xs },
+    rowPlainPressed: { backgroundColor: colors.accentSoft },
     flexibleRow: { height: 'auto', minHeight: ROW_HEIGHT, paddingVertical: space.md },
     rowPressed: { backgroundColor: colors.accentSoft },
     rowText: { flex: 1 },
@@ -228,6 +271,8 @@ function makeStyles(colors: SettingsColors) {
     rowNameSelected: { color: colors.highlightText, fontWeight: '600' },
     rowMeta: { ...type.caption, color: colors.textMuted, marginTop: 2 }, // optical nudge
     separator: { height: space.xs },
-    empty: { color: colors.textMuted, textAlign: 'center', paddingVertical: space.xl },
+    // The same pitch as the cards' gap (getItemLayout counts in it), drawn as a rule.
+    separatorPlain: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, marginTop: (space.xs - StyleSheet.hairlineWidth) / 2, height: (space.xs + StyleSheet.hairlineWidth) / 2 },
+    empty: { ...type.callout, color: colors.text },
   });
 }

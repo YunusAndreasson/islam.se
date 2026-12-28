@@ -1,0 +1,6 @@
+[Unit]
+Description=Redaktionen: show the pages which commit the site was last built from
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/install -D -m 644 /root/islam.se/.git/islam-se-last-deployed-sha /opt/redaktion/state/deployed-sha

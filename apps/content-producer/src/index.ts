@@ -26,7 +26,7 @@ import {
 	parseFrontmatter,
 	slugify,
 } from "@islam-se/orchestrator";
-import { Command } from "commander";
+import { Command, Option } from "commander";
 import { createPatch } from "diff";
 import { config } from "dotenv";
 import type { FordjupningResult } from "./fordjupning-producer.js";
@@ -82,6 +82,28 @@ program
 	.argument("<topic>", "The topic to write about")
 	.option("-q, --quality <score>", "Minimum quality score (1-10)", "7.5")
 	.option("-m, --model <model>", "Model to use (opus|sonnet)", "opus")
+	.option("--codex-model <model>", "Independent essay editor and language auditor", "gpt-6.3-astra")
+	.addOption(
+		new Option("--codex-effort <level>", "Override both passes (defaults high / medium)").choices([
+			"low",
+			"medium",
+			"high",
+			"xhigh",
+			"max",
+		]),
+	)
+	.option("--no-codex", "Skip both Codex passes")
+	.addOption(new Option("--require-codex", "Stop if either Codex pass fails").conflicts("codex"))
+	.addHelpText(
+		"after",
+		`
+The editor receives the draft, brief, research, fact-check and source documents via Codex.
+The language audit receives the essay, house rules and selected past edits.
+Both use the logged-in CLI. CODEX_TIC_MODEL overrides only the language model.
+Use --no-codex for Claude alone, or --no-publish --require-codex for a strict trial.
+Inspect editorial-report.json for review findings, changes and fallbacks.
+`,
+	)
 	.option("-o, --output <dir>", "Output directory", "./output")
 	.option("-r, --revisions <count>", "Max revision attempts", "2")
 	.option(
@@ -127,6 +149,12 @@ program
 
 		const orchestrator = new ContentOrchestrator({
 			outputDir,
+			codex: {
+				enabled: options.codex,
+				required: options.requireCodex,
+				model: options.codexModel,
+				effort: options.codexEffort,
+			},
 			model: options.model as "opus" | "sonnet",
 			qualityThreshold: Number.parseFloat(options.quality),
 			maxRevisions: Number.parseInt(options.revisions, 10),
@@ -145,6 +173,11 @@ program
 			console.log("══════════════════════════════════════════════════════════");
 			console.log("");
 
+			for (const run of result.codexRuns ?? []) {
+				console.log(
+					`Codex ${run.stage} (${run.requested}, ${run.effort}): ${run.status} ${run.error ?? ""} ${run.fallback ?? ""}`,
+				);
+			}
 			if (result.success) {
 				console.log("Status: ✅ SUCCESS");
 				console.log(`Output: ${result.outputDir}`);
@@ -575,6 +608,7 @@ program
 			? (JSON.parse(readFileSync(join(outputDir, "metadata.json"), "utf-8")) as {
 					title?: string;
 					description?: string;
+					codex?: unknown;
 				})
 			: {};
 		const finalMd = readFileSync(finalPath, "utf-8");
@@ -608,6 +642,7 @@ program
 			join(findDataDir(), "pipeline-feedback.jsonl"),
 			`${JSON.stringify({
 				type: "human-edits",
+				codex: meta.codex,
 				harvestedAt: new Date().toISOString(),
 				slug,
 				outputDir,
@@ -1748,6 +1783,8 @@ program
 	.option("--save-draft", "Also save the pre-review draft to a temp file", false)
 	.option("-s, --slug <slug>", "Explicit slug (else derived from the title)")
 	.option("-l, --legacy <path>", "Legacy URL this page replaces (proposes a 301)")
+	.option("-b, --brief <file>", "Markdown file with the editor's notes for this page")
+	.option("-f, --fordjupning <slug>", "The fördjupning on the same subject, so the two agree")
 	.option("--overwrite", "Overwrite an existing data/svar/<slug>.md", false)
 	.action(async (question: string, options) => {
 		const { SvarProducer } = await import("./svar-producer.js");
@@ -1773,6 +1810,8 @@ program
 			saveDraft: options.saveDraft === true,
 			promptFile: join(__prodDir, "..", "prompts", "svar-author.md"),
 			reviewPromptFile: join(__prodDir, "..", "prompts", "svar-review.md"),
+			standardFile: join(__prodDir, "..", "prompts", "svar-standard.md"),
+			houseRulesFile: join(repoRoot, "packages", "orchestrator", "prompts", "house-rules.md"),
 			mcpConfig: join(repoRoot, ".mcp.json"),
 		});
 
@@ -1780,6 +1819,8 @@ program
 			question,
 			slug: options.slug,
 			legacyPath: options.legacy,
+			brief: options.brief ? readFileSync(options.brief, "utf-8") : undefined,
+			fordjupning: options.fordjupning,
 			overwrite: options.overwrite === true,
 		});
 
@@ -1793,6 +1834,7 @@ program
 			);
 			console.log(`   Pass 2 (review): ${res.reviewed ? "✓ applied" : "— skipped/failed"}`);
 			if (res.draftPath) console.log(`   Draft saved: ${res.draftPath}`);
+			console.log("   Still by hand: `essays` in the frontmatter, and a place in SVAR_CATEGORIES");
 			if (res.redirect) {
 				console.log("");
 				console.log("   Add to customRedirects in apps/web/astro.config.ts:");

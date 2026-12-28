@@ -1,0 +1,60 @@
+diff --git a/ios/TextView.swift b/ios/TextView.swift
+--- a/ios/TextView.swift
++++ b/ios/TextView.swift
+@@ -24,6 +24,7 @@
+   @Field public var dateStyle: TextDateStyle?
+   @Field public var timerInterval: ClosedRangeDate?
+   @Field public var countsDown: Bool?
++  @Field public var minutePrecision: Bool = false
+   @Field public var pauseTime: Date?
+ 
+   // Override default frame alignment for text views
+@@ -45,7 +46,14 @@
+   internal func buildText(applyModifiers: Bool = true) -> Text {
+     let text: Text
+ 
+-    if #available(iOS 16.0, tvOS 16.0, *),
++    if props.minutePrecision, let interval = props.timerInterval,
++       let lower = interval.lower, let upper = interval.upper, lower < upper {
++      if #available(iOS 18.0, tvOS 18.0, macOS 15.0, watchOS 11.0, visionOS 2.0, *) {
++        text = Text(.currentDate, format: .timer(countingDownIn: lower..<upper, maxPrecision: .seconds(60)))
++      } else {
++        text = Text(upper, style: .relative)
++      }
++    } else if #available(iOS 16.0, tvOS 16.0, *),
+        let timerInterval = props.timerInterval,
+        let lower = timerInterval.lower,
+        let upper = timerInterval.upper,
+diff --git a/src/swift-ui/Text/index.tsx b/src/swift-ui/Text/index.tsx
+--- a/src/swift-ui/Text/index.tsx
++++ b/src/swift-ui/Text/index.tsx
+@@ -46,6 +46,8 @@
+    * @platform tvos 16.0+
+    */
+   countsDown?: boolean;
++  /** Render a countdown in minutes on iOS 18+, relative time on earlier systems. */
++  minutePrecision?: boolean;
+ 
+   /**
+    * A date at which the timer should appear paused.
+@@ -63,6 +65,8 @@
+   dateStyle?: TextDateStyle;
+   timerInterval?: { lower: number; upper: number };
+   countsDown?: boolean;
++  /** Render a countdown in minutes on iOS 18+, relative time on earlier systems. */
++  minutePrecision?: boolean;
+   pauseTime?: number;
+ };
+ 
+diff --git a/build/swift-ui/Text/index.d.ts b/build/swift-ui/Text/index.d.ts
+--- a/build/swift-ui/Text/index.d.ts
++++ b/build/swift-ui/Text/index.d.ts
+@@ -35,6 +35,8 @@
+      * @platform tvos 16.0+
+      */
+     countsDown?: boolean;
++    /** Render a countdown in minutes on iOS 18+, relative time on earlier systems. */
++    minutePrecision?: boolean;
+     /**
+      * A date at which the timer should appear paused.
+      * @platform ios 16.0+

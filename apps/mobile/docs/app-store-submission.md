@@ -30,7 +30,8 @@ pushes the new title, then Submit for Review.
 - ✅ Listing copy (sv + en-US), categories, 4+ age rating, App Review contact + notes — pushed
 - ✅ **4 screenshots** (1290×2796, `APP_IPHONE_67`) uploaded for both locales
 - ✅ App Privacy → "Data Not Collected", IDFA = No (true for 1.0.2; the app has reported
-  crashes to Sentry since Sept 2026, so the next release declares Crash Data — see below)
+  crashes to Sentry since Sept 2026 and usage events to Mixpanel since Nov 2026, so the next
+  release declares the data types below)
 - ✅ Privacy policy **live** at https://islam.se/integritetspolicy/
 
 ---
@@ -59,39 +60,81 @@ eas metadata:push        # validates, then writes the listing to App Store Conne
 
 App Store Connect → your app → **App Privacy** → Edit.
 
-**Answer (since the app reports crashes to Sentry, Sept 2026):** declare one data type,
-**Diagnostics → Crash Data → App Functionality → Not linked to the user's identity → Not used
-for tracking.** "Data Not Collected" was right for 1.0.2 and stops being right with the first
-release that includes `src/lib/sentry.ts`: Apple counts data a third-party SDK sends off the
-device, and these reports go out without the user choosing to send each one, so the optional-
-disclosure exemption doesn't apply. Update the answer in App Store Connect before submitting
-that release.
+**Answer (Sentry crash reports since Sept 2026, Mixpanel usage events since Nov 2026):**
+declare these data types, each **Not linked to the user's identity** and **Not used for
+tracking**:
+
+| Data type | Purpose | Source |
+|---|---|---|
+| Diagnostics → Crash Data | App Functionality | Sentry reports (`src/lib/sentry.ts`) |
+| Diagnostics → Other Diagnostic Data | App Functionality | Sentry release-health sessions, since Nov 2026 |
+| Usage Data → Product Interaction | Analytics | Mixpanel events (`src/lib/analytics/events.ts`) |
+| Identifiers → Device ID | Analytics, App Functionality | Mixpanel's random anonymous id (Analytics); the Sentry SDK's random installation id on sessions and reports (App Functionality) |
+| Location → Coarse Location | Analytics | Mixpanel derives city/region/country from the request IP |
+
+Usage statistics and diagnostics now start off. Readers can enable and withdraw them
+separately under Inställningar → Om appen → Integritet. Keep the data types disclosed
+because reporting continues automatically after opt-in. Before release, check the published
+privacy policy and App Store Connect responses against the SDK settings, including the
+installation identifiers and IP-derived approximate location.
+
+The website's policy describes these choices since 28 December 2026. Verify the live Swedish policy
+before submitting a build to either store. Keep the distinction between older versions and the new
+defaults while older versions remain in use.
 
 Why nothing else needs declaring:
 
 - **Location** is used only to compute prayer times / qibla **on the device**. It is never
   transmitted to us or to a server, never stored off-device. Under Apple's definition, data that
   never leaves the device is **not "collected."** Crash reports carry no position either:
-  `src/lib/sentry.ts` turns off breadcrumbs, screenshots, the view hierarchy and memory
-  introspection, which is where it could leak, and `sentry.test.ts` fails on the edit that
-  turns any of them back on.
+  `src/lib/sentry.ts` holds breadcrumbs to an allow-list of two kinds (screen changes, by
+  route file name only, and moves between foreground and background), switches every native
+  breadcrumb source off (network, touch, system events), and turns off screenshots, the view
+  hierarchy and memory introspection, which is where it could leak. `sentry.test.ts` and
+  `sentry-breadcrumbs.test.ts` fail on the edit that loosens any of them. Mixpanel events carry no position either (`events.ts` forbids
+  it; the mosque-report event carries only the reason, and `location_source` says only
+  gps/manual/default, never the place). The Coarse Location row above is Mixpanel's own
+  server-side IP geolocation, not the device location.
 - **Crash reports** hold the error, where in the code it happened, the app version and the
-  device's model and OS: Crash Data, nothing more. No user, device name or IP address is
-  attached, Sentry is set not to store the IP it sees, and sessions are off, so a healthy launch
-  sends nothing.
-- **No accounts, no analytics, no advertising, no third-party tracking SDKs.**
-- **Settings** are stored locally (AsyncStorage) and never leave the device.
+  device's model and OS, and the trail before it: which screens (route file names, never
+  params) and when the app went to the background or came back. Crash Data, nothing more.
+  No name, account, device name or IP address is attached, and Sentry is set not to store
+  the IP it sees.
+- **Sessions** (release health, since Nov 2026): each time the app is opened the
+  native SDK sends one session — when it started, how long it ran, whether it ended in a
+  crash, the release. That is Other Diagnostic Data, for the crash-free rate per release. It
+  carries no position, no breadcrumbs and no user. Sessions and reports are keyed by a random
+  installation id the Sentry SDK creates (separate from Mixpanel's), hence App Functionality
+  on the Device ID row. Not linked to identity, not tracking.
+- **Usage events** go to Mixpanel (EU data residency, api-eu.mixpanel.com) under a random
+  anonymous id: no `identify`, no people profile, automatic events off. They are not combined
+  with other companies' data, so they are not "tracking" in Apple's sense. What they hold
+  (Nov 2026): app opens and screens, the introduction's steps and how it ended, the answers to
+  the location and notification permission dialogs and where they were asked, taps on a
+  reminder or the widget, the first prayer reading, reminder and widget offers, and whether a future reminder or widget placement was verified. Setup events retain their observation time across offline retries to the EU endpoint. Session-one and day-seven checkpoints distinguish verified, absent and unknown outcomes. The full list with its properties is
+  `src/lib/analytics/events.ts`.
+- **No accounts, no advertising, no cross-app tracking.**
+- **Settings** are stored locally (Expo's SQLite key-value store). The chosen place, the
+  calculation method and the madhab never leave the device. Since Nov 2026 the usage events
+  carry a few coarse setting STATES, as super properties and event properties: whether
+  reminders are on and the OS lets them through, reminders per day, whether one plays the
+  adhan, how the location is set (gps/manual/default), the install date and how the
+  introduction ended; and on a change under Notiser, which prayer and its new on/off, lead
+  minutes or sound. All of it is enums, counts and booleans about how the app is used, so it
+  stays under Usage Data → Product Interaction, already declared above: nothing new to
+  declare. The policy's »Användningsstatistik« section lists the same.
 
-This matches the in-app promise on the *Om*-screen: *"Din plats lämnar aldrig enheten. Inga konton,
-ingen spårning, ingen reklam."* and the »Felrapporter« section of
+This matches the in-app text on the *Om*-screen: *"Din plats lämnar aldrig enheten. Inga konton,
+ingen reklam och ingen spårning mellan appar. Appen skickar anonym användningsstatistik och
+felrapporter."* and the »Felrapporter« and »Användningsstatistik« sections of
 https://islam.se/integritetspolicy.
 
 **One nuance to be aware of (you do not need to declare it, but know the reasoning):** the map
 fetches tile images from MapTiler / OpenFreeMap. Like any web request, those CDNs see the
 requesting IP. We do not send the user's GPS position to them and the requests aren't used to
-identify or track the user, so they add nothing to the answer above. If a reviewer ever questions
-it, the conservative fallback is to also declare **Coarse Location → App Functionality → Not
-linked to identity → Not used for tracking**.
+identify or track the user. Coarse Location is already declared above (for Mixpanel's IP
+geolocation); if a reviewer questions the tile requests, add **App Functionality** as a second
+purpose on that row.
 
 After answering: set **"Does this app use the Advertising Identifier (IDFA)?" → No.**
 

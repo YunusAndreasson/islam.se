@@ -1,0 +1,114 @@
+---
+// A LONG PAGE'S CONTENTS, as one row of chips that follows the reader down: the themes of
+// /svar/ and the ämnen of /essaer/. Plain anchors, so it works without its script, which
+// marks the section being read. Each target carries `.section-nav-target` (editorial.css),
+// so a jump clears the mast and this row.
+interface Props {
+	/** `id` of the section without the hash. */
+	items: readonly { id: string; label: string }[];
+	label: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<nav class="section-nav" aria-label={label}>
+	<ul>
+		{items.map((item) => (
+			<li>
+				<a href={`#${item.id}`} class="filter-chip label">{item.label}</a>
+			</li>
+		))}
+	</ul>
+</nav>
+
+<script>
+	import { onPage } from "../scripts/page";
+	import { bindSectionNav } from "../scripts/section-nav";
+
+	onPage(() => {
+		const nav = document.querySelector<HTMLElement>(".section-nav");
+		return nav ? bindSectionNav(nav) : undefined;
+	});
+</script>
+
+<style>
+	/* (A sticky section nav was turned down once as too much chrome, against a list half as
+	   long that had no way back to the top.) */
+	.section-nav {
+		/* Published by Header.astro; the fallback is one line of mast plus padding. */
+		--top: var(--mast-height);
+		position: sticky;
+		inset-block-start: var(--top);
+		/* Under the mast (z-index 10), over the rows. */
+		z-index: 9;
+		background: var(--color-bg);
+		margin: 0 0 var(--space-unit);
+		padding-block: 0.55rem;
+
+		/* The mast’s fade separates the pinned row from what passes under it. */
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 100% 0 auto;
+			block-size: 1.25rem;
+			background: linear-gradient(to bottom, var(--color-bg), transparent);
+			pointer-events: none;
+			opacity: 0;
+			transition: opacity var(--dur-fast) var(--ease-standard);
+		}
+	}
+
+	:global(html.page-scrolled) .section-nav::after {
+		opacity: 1;
+	}
+
+	/* The mast slides away on scroll-down, so the row would otherwise pin below a
+	   strip of nothing. */
+	:global(html.mast-hidden) .section-nav {
+		--top: 0px;
+	}
+
+	.section-nav[hidden] {
+		display: none;
+	}
+
+	.section-nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+	}
+
+	/* ONE ROW WHERE THE CHIPS DO NOT FIT ON ONE, scrolling sideways: wrapped, they made two
+	   sticky rows on a tablet and three on a phone, a quarter of its screen. Out to the
+	   screen's edges, as every row that scrolls sideways on the site: a chip that does not
+	   fit leaves the screen and is not cut at an invisible margin. */
+	@media (width < 72rem) {
+		.section-nav {
+			margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
+		}
+
+		.section-nav ul {
+			position: relative;
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+			scroll-snap-type: x proximity;
+			padding-inline: var(--safe-left) var(--safe-right);
+			scroll-padding-inline: var(--safe-left) var(--safe-right);
+		}
+
+		.section-nav .filter-chip {
+			--focus-offset: -2px;
+			white-space: nowrap;
+		}
+
+		.section-nav li {
+			flex: 0 0 auto;
+			scroll-snap-align: start;
+		}
+	}
+</style>

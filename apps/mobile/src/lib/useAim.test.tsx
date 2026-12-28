@@ -10,16 +10,24 @@
 //
 // So this asserts the *call count*, which is the only observable that would have caught it.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, renderHook, waitFor } from '@testing-library/react-native';
 import * as Location from 'expo-location';
-import { Text } from 'react-native';
+import { PermissionStatus } from 'expo-modules-core';
+import { AppState, type AppStateStatus, Text } from 'react-native';
 
-import { useAim } from '@/lib/useAim';
+import { withTiming } from 'react-native-reanimated';
+import { analytics } from '@/lib/analytics';
+import { readLocationPermission, useAim } from '@/lib/useAim';
+
+jest.mock('react-native-reanimated', () => {
+  const actual = jest.requireActual<typeof import('react-native-reanimated')>('react-native-reanimated');
+  return { ...actual, __esModule: true, default: actual.default, withTiming: jest.fn(actual.withTiming) };
+});
 
 /** A minimal consumer: mounts the hook and renders whatever the band says. */
 function Instrument({ bearing, active = true }: { bearing: number; active?: boolean }) {
-  const { status } = useAim({ active, request: false, bearing });
-  return <Text>{status.aligned ? 'aimed' : 'searching'}</Text>;
+  const { status, noCompass } = useAim({ active, bearing });
+  return <Text>{noCompass ? 'no compass' : status.aligned ? 'aimed' : 'searching'}</Text>;
 }
 
 describe('useAim — one sensor, many instruments', () => {
@@ -68,6 +76,132 @@ describe('useAim — one sensor, many instruments', () => {
     });
     expect(view.getByText('aimed')).toBeTruthy();
     expect(view.getByText('searching')).toBeTruthy();
+  });
+
+  it('animates only the visible compass arrow for two home instruments', async () => {
+    const view = await renderHook(() => ({
+      compass: useAim({ active: true, bearing: 60, output: 'arrow' }),
+      moon: useAim({ active: true, bearing: 90, output: 'status' }),
+    }));
+    jest.mocked(withTiming).mockClear();
+    await act(async () => {
+      for (let degree = 1; degree <= 60; degree++) {
+        emit?.({ trueHeading: degree, magHeading: degree, accuracy: 3 });
+      }
+    });
+    expect(view.result.current.compass.status.aligned).toBe(true);
+    expect(view.result.current.moon.status.aligned).toBe(false);
+    expect(withTiming).toHaveBeenCalledTimes(60);
+  });
+
+  it('updates the lock when the target moves while the phone is still', async () => {
+    // A GPS fix or the Moon's movement can change the target between sensor events.
+    // Reopening the watch here would discard calibration and the phone's last heading.
+    const view = await render(<Instrument bearing={0} />);
+    await act(async () => { emit?.({ trueHeading: 0, magHeading: 0, accuracy: 3 }); });
+    expect(view.getByText('aimed')).toBeTruthy();
+
+    await view.rerender(<Instrument bearing={90} />);
+    expect(view.getByText('searching')).toBeTruthy();
+    await act(async () => { emit?.({ trueHeading: 90, magHeading: 90, accuracy: 3 }); });
+    expect(view.getByText('aimed')).toBeTruthy();
+    expect(Location.watchHeadingAsync).toHaveBeenCalledTimes(1);
+    expect(removed).toBe(0);
+  });
+
+  it('withdraws a failed compass reading and restores both instruments on a fresh watch', async () => {
+    // Expo can end the heading stream after its setup promise has resolved. The old
+    // lock stayed on screen and was replayed to the next instrument that opened.
+    function Pair({ second = false }: { second?: boolean }) {
+      return <><Instrument bearing={0} />{second && <Instrument bearing={0} />}</>;
+    }
+    const view = await render(<Pair />);
+    await act(async () => { emit?.({ trueHeading: 0, magHeading: 0, accuracy: 3 }); });
+    expect(view.getByText('aimed')).toBeTruthy();
+    const onError = jest.mocked(Location.watchHeadingAsync).mock.calls[0]?.[1];
+    if (!onError) throw new Error('An ended heading stream must withdraw the last compass lock.');
+    await act(async () => { onError('heading stream ended'); });
+    expect(view.getByText('no compass')).toBeTruthy();
+    expect(view.queryByText('aimed')).toBeNull();
+
+    await view.rerender(<Pair second />);
+    expect(view.queryByText('aimed')).toBeNull();
+    expect(removed).toBe(1);
+    expect(Location.watchHeadingAsync).toHaveBeenCalledTimes(2);
+    await act(async () => { emit?.({ trueHeading: 0, magHeading: 0, accuracy: 3 }); });
+    expect(view.getAllByText('aimed')).toHaveLength(2);
+  });
+
+  it('withdraws the map needle after permission is revoked and waits for a fresh heading on grant', async () => {
+    // The map uses hasReading to draw its arrow. Keeping it through a confirmed
+    // permission loss left the arrow pointing where the phone was facing before blur.
+    const view = await renderHook(({ active }: { active: boolean }) =>
+      useAim({ active, bearing: 90 }), { initialProps: { active: true } });
+    await act(async () => { emit?.({ trueHeading: 90, magHeading: 90, accuracy: 3 }); });
+    expect(view.result.current.hasReading).toBe(true);
+    await view.rerender({ active: false });
+    jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValueOnce({
+      granted: false, canAskAgain: false, status: PermissionStatus.DENIED, expires: 'never',
+    });
+    await view.rerender({ active: true });
+    expect(view.result.current.permissionDenied).toBe(true);
+    expect(view.result.current.hasReading).toBe(false);
+    await view.rerender({ active: false });
+    await view.rerender({ active: true });
+    expect(view.result.current.permissionDenied).toBe(false);
+    expect(view.result.current.hasReading).toBe(false);
+    await act(async () => { emit?.({ trueHeading: 180, magHeading: 180, accuracy: 3 }); });
+    expect(view.result.current.hasReading).toBe(true);
+  });
+
+  it('rechecks permission silently after system settings and drops a stale lock in background', async () => {
+    const initial = AppState.currentState;
+    const listeners = new Set<(state: AppStateStatus) => void>();
+    jest.spyOn(AppState, 'addEventListener').mockImplementationOnce((_, listener) => {
+      listeners.add(listener);
+      return { remove() { listeners.delete(listener); } };
+    });
+    const transition = (state: AppStateStatus) => act(() => {
+      AppState.currentState = state;
+      listeners.forEach(fn => fn(state));
+    });
+    try {
+      AppState.currentState = 'active';
+      jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValueOnce({
+        granted: false, canAskAgain: false, status: PermissionStatus.DENIED, expires: 'never',
+      });
+      const view = await renderHook(() => useAim({ active: true, bearing: 90 }));
+      expect(view.result.current.permissionDenied).toBe(true);
+      await transition('background');
+      await transition('active');
+      expect(view.result.current.permissionDenied).toBe(false);
+      expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+      await act(async () => { emit?.({ trueHeading: 90, magHeading: 90, accuracy: 3 }); });
+      expect(view.result.current.status.aligned).toBe(true);
+      await transition('background');
+      expect(removed).toBe(1);
+      expect(view.result.current.status.aligned).toBe(false);
+      await view.unmount();
+      expect(listeners.size).toBe(0);
+    } finally {
+      AppState.currentState = initial;
+    }
+  });
+
+  it('drops a reading from an opening watch when all instruments leave', async () => {
+    let finish!: (subscription: Location.LocationSubscription) => void;
+    jest.mocked(Location.watchHeadingAsync).mockImplementationOnce(callback => {
+      emit = callback;
+      return new Promise(resolve => { finish = resolve; });
+    });
+    const view = await render(<Instrument bearing={0} />);
+    await act(async () => { emit?.({ trueHeading: 0, magHeading: 0, accuracy: 3 }); });
+    await view.rerender(<Instrument bearing={0} active={false} />);
+    await view.rerender(<Instrument bearing={0} />);
+    await act(async () => { finish({ remove() { removed++; } }); });
+    expect(view.getByText('searching')).toBeTruthy();
+    await view.unmount();
+    expect(removed).toBe(1);
   });
 
   it('keeps the sensor open while any instrument is still listening', async () => {
@@ -160,6 +294,20 @@ describe('useAim — one sensor, many instruments', () => {
     await second.unmount();
   });
 
+  it('ignores callbacks from a closed watch and unavailable headings', async () => {
+    const view = await render(<Instrument bearing={0} />);
+    const [oldHeading, oldError] = jest.mocked(Location.watchHeadingAsync).mock.calls[0]!;
+    await view.rerender(<Instrument bearing={0} active={false} />);
+    await view.rerender(<Instrument bearing={0} />);
+    await act(async () => { oldHeading({ trueHeading: 0, magHeading: 0, accuracy: 3 }); });
+    expect(view.getByText('searching')).toBeTruthy();
+    await act(async () => { emit?.({ trueHeading: -1, magHeading: -1, accuracy: 3 }); });
+    expect(view.getByText('searching')).toBeTruthy();
+    await act(async () => { emit?.({ trueHeading: 0, magHeading: 0, accuracy: 3 }); });
+    await act(async () => { oldError?.('old watch closed'); });
+    expect(view.getByText('aimed')).toBeTruthy();
+  });
+
   it('takes the listener back out when the sensor refuses to open', async () => {
     // A rejected watch used to leave the listener in the shared set for the life of the
     // process: `listeners.size` could never reach 0 again, so the watch a LATER consumer
@@ -201,8 +349,8 @@ describe('useAim — one sensor, many instruments', () => {
       .mockImplementation((async () => ({ status: 'denied', granted: false, canAskAgain: true })) as never);
 
     // Pressed through a real control, the way the screens call it.
-    function Asker() {
-      const { askPermission } = useAim({ active: true, request: false, bearing: 0 });
+    function Asker({ active = true }: { active?: boolean }) {
+      const { askPermission } = useAim({ active, bearing: 0 });
       return (
         <Text accessibilityRole="button" onPress={askPermission}>
           ask
@@ -224,6 +372,36 @@ describe('useAim — one sensor, many instruments', () => {
         expect(jest.mocked(Location.requestForegroundPermissionsAsync)).toHaveBeenCalledTimes(expected),
       );
     }
+    await view.rerender(<Asker active={false} />);
+    await view.rerender(<Asker />);
+    expect(Location.requestForegroundPermissionsAsync).toHaveBeenCalledTimes(3);
+  });
+
+  // Qibla asks for location the moment it opens, with no soft ask, so it is the one
+  // instrument that reports its asks. A visit with the permission already held asked
+  // nothing anyone saw, and must not be counted as an ask.
+  it('reports Qibla\'s asks only while the permission is missing, and the dialog only when it appears', async () => {
+    const track = jest.spyOn(analytics, 'track').mockResolvedValue(undefined);
+    jest.mocked(Location.requestForegroundPermissionsAsync).mockReset();
+    jest
+      .mocked(Location.requestForegroundPermissionsAsync)
+      .mockImplementation((async () => ({ status: 'granted', granted: true, canAskAgain: true })) as never);
+
+    await readLocationPermission(true, 'qibla');
+    expect(track).not.toHaveBeenCalled();
+
+    jest
+      .mocked(Location.getForegroundPermissionsAsync)
+      .mockImplementation((async () => ({ status: 'undetermined', granted: false, canAskAgain: true })) as never);
+    jest
+      .mocked(Location.requestForegroundPermissionsAsync)
+      .mockImplementation((async () => ({ status: 'denied', granted: false, canAskAgain: false })) as never);
+    await readLocationPermission(true, 'qibla');
+    expect(track.mock.calls).toEqual([
+      ['Permission Prompt Shown', { permission: 'location', primed: false, source: 'qibla' }],
+      ['Permission Result', { permission: 'location', granted: false, primed: false, prompted: true, source: 'qibla' }],
+    ]);
+    track.mockRestore();
   });
 
   it('does not open the sensor at all for an inactive instrument', async () => {
@@ -232,5 +410,23 @@ describe('useAim — one sensor, many instruments', () => {
       await Promise.resolve();
     });
     expect(jest.mocked(Location.watchHeadingAsync)).not.toHaveBeenCalled();
+  });
+
+  it.each(['permission', 'sensor'] as const)('ignores a late %s rejection after blur', async (stage) => {
+    let rejectSetup!: (reason: Error) => void;
+    if (stage === 'permission') {
+      jest.mocked(Location.getForegroundPermissionsAsync).mockImplementationOnce(() =>
+        new Promise((_resolve, reject) => { rejectSetup = reject; }));
+    } else {
+      jest.mocked(Location.watchHeadingAsync).mockImplementationOnce(() =>
+        new Promise((_resolve, reject) => { rejectSetup = reject; }));
+    }
+    const view = await render(<Instrument bearing={0} />);
+    await act(async () => {});
+    expect(rejectSetup).toBeDefined();
+    await view.rerender(<Instrument bearing={0} active={false} />);
+    await act(async () => { rejectSetup(new Error('stale setup failed')); });
+    expect(view.getByText('searching')).toBeTruthy();
+    expect(view.queryByText('no compass')).toBeNull();
   });
 });

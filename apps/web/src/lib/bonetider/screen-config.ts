@@ -12,8 +12,9 @@
 //    mosque's iqāma times. The URL is the source of truth; storage is only a fallback
 //    for a bare hash (see readScreenConfig).
 //
-// Only non-default values are written, so the common case stays short:
-//   #ort=goteborg&ortnamn=G%C3%B6teborg&lat=57.70&lon=11.97&namn=Bellevuemosk%C3%A9n
+// Only non-default values are written, and the method (see UNNAMED_METHOD), so the common
+// case stays short:
+//   #metod=Turkey&ort=goteborg&ortnamn=G%C3%B6teborg&lat=57.70&lon=11.97&namn=Bellevuemosk%C3%A9n
 //
 // The coordinates and the ort's display name are BAKED IN rather than resolved from
 // the slug on the screen. places-index.ts pulls in places.ts — 438 kB of GeoNames
@@ -73,6 +74,13 @@ export interface ScreenConfig {
 	settings: PrayerSettings;
 }
 
+/**
+ * The method a link means when it names none. Until 2026-12-25 this was the site's default and
+ * was left out of every link, so the screens already on mosque walls carry no `metod` at all.
+ * They keep the times they were set up with; a new link names its method instead.
+ */
+const UNNAMED_METHOD = "MuslimWorldLeague";
+
 const DEFAULT_IQAMA_OFFSET = 15;
 const DEFAULT_QUIET_MINUTES = 10;
 /** One line, read from across a room. Past this it stops being a notice. */
@@ -110,7 +118,7 @@ function isClockTime(value: string): boolean {
 
 /** Normalises "9:05" to "09:05" so the screen's tabular figures line up. */
 export function normalizeClockTime(value: string): string {
-	const m = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
+	const m = /^(\d{1,2}):(\d{2})$/.exec(value.trim().replace(".", ":"));
 	if (!m) return "";
 	const h = Number(m[1]);
 	const min = Number(m[2]);
@@ -154,6 +162,15 @@ function encodeIqamaRule(rule: IqamaRule): string {
 	return String(Math.round(rule.offset));
 }
 
+function validIqamaTokens(tokens: string[]): boolean {
+	return (
+		tokens.length === IQAMA_KEYS.length &&
+		tokens.every((t) =>
+			t.startsWith("@") ? !!normalizeClockTime(t.slice(1)) : /^\d+$/.test(t) && Number(t) <= 180,
+		)
+	);
+}
+
 function decodeIqamaRule(token: string, fallback: IqamaRule): IqamaRule {
 	if (token.startsWith("@")) {
 		const at = normalizeClockTime(token.slice(1));
@@ -191,7 +208,7 @@ export function encodeScreenConfig(config: ScreenConfig): string {
 
 	const s = config.settings;
 	const ds = DEFAULT_SETTINGS;
-	if (s.calculationMethod !== ds.calculationMethod) p.set(P.method, s.calculationMethod);
+	if (s.calculationMethod !== UNNAMED_METHOD) p.set(P.method, s.calculationMethod);
 	if (s.madhab !== ds.madhab) p.set(P.madhab, s.madhab);
 	if (s.highLatitudeRule !== ds.highLatitudeRule) p.set(P.highLat, s.highLatitudeRule);
 	if (s.polarCircleResolution !== ds.polarCircleResolution) p.set(P.polar, s.polarCircleResolution);
@@ -278,7 +295,13 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 	});
 
 	const coords = coordPair(p.get(P.lat), p.get(P.lon));
-	if (coords === null && (p.get(P.lat) !== null || p.get(P.lon) !== null))
+	if (
+		coords === null &&
+		(p.has(P.lat) ||
+			p.has(P.lon) ||
+			(p.has(P.ort) && p.get(P.ort) !== d.ort) ||
+			(p.has(P.ortName) && p.get(P.ortName) !== d.ortName))
+	)
 		issues.push({
 			key: "lat/lon",
 			reason: "out-of-range",
@@ -307,13 +330,14 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 		notice: notice.slice(0, NOTICE_MAX),
 		quietMinutes: intOrDefault(p.get(P.quiet), d.quietMinutes, 0, 60),
 		settings: sanitizeSettings({
-			calculationMethod: p.get(P.method),
+			// A bare address is nobody's saved screen, and follows the site.
+			calculationMethod: p.get(P.method) ?? (body === "" ? null : UNNAMED_METHOD),
 			madhab: p.get(P.madhab),
 			highLatitudeRule: p.get(P.highLat),
 			polarCircleResolution: p.get(P.polar),
 			shafaq: p.get(P.shafaq),
 			rounding: p.get(P.rounding),
-			hijriOffset: p.get(P.hijri),
+			hijriOffset: intOrDefault(p.get(P.hijri), 0, -2, 2),
 			adjustments: {
 				fajr: adjustAt(0),
 				sunrise: adjustAt(1),
@@ -324,6 +348,39 @@ export function decodeScreenConfig(hash: string): { config: ScreenConfig; issues
 			},
 		}),
 	};
+	// Do not let a partial or corrupt link silently replace a working wall.
+
+	const settings: Record<string, string | number> = {
+		[P.method]: config.settings.calculationMethod,
+		[P.madhab]: config.settings.madhab,
+		[P.highLat]: config.settings.highLatitudeRule,
+		[P.polar]: config.settings.polarCircleResolution,
+		[P.shafaq]: config.settings.shafaq,
+		[P.rounding]: config.settings.rounding,
+		[P.hijri]: config.settings.hijriOffset,
+	};
+	const maxLength: Record<string, number> = { [P.name]: 80, [P.place]: 80, [P.ortName]: 60 };
+	const invalid = (key: string) => {
+		const value = p.get(key) ?? "";
+		if (p.getAll(key).length > 1) return true;
+		if (key === P.now) return false;
+		if (key === "vy") return !["karta", "tider", "stor"].includes(value);
+		if (!Object.values<string>(P).includes(key)) return true;
+		if (key === P.iqama) return !validIqamaTokens(iqamaTokens);
+		if (key === P.jumua) return !config.jumua;
+		if (key === P.quiet) return String(config.quietMinutes) !== p.get(key);
+		if (key === P.adjust)
+			return adjustTokens.length !== 6 || adjustTokens.some((v, i) => String(adjustAt(i)) !== v);
+		if (key in settings) return String(settings[key]) !== p.get(key);
+		if (value.length > (maxLength[key] ?? Infinity)) return true;
+		return key === P.ort && config.ort !== p.get(key);
+	};
+	if ([...p.keys()].some(invalid))
+		issues.push({
+			key: "config",
+			reason: "malformed",
+			message: "Kontrollera inställningarna i skärmlänken.",
+		});
 	return { config, issues };
 }
 
@@ -411,4 +468,9 @@ export function pinnedDriftMinutes(rule: IqamaRule, adhan: Date, timeZone: strin
 	const pinned = resolveIqama(rule, adhan, timeZone);
 	if (pinned === null || Number.isNaN(adhan.getTime())) return null;
 	return Math.round((pinned.getTime() - adhan.getTime()) / 60_000);
+}
+
+export function screenView(hash: string) {
+	const view = new URLSearchParams(hash.replace(/^#/, "")).get("vy");
+	return view === "tider" || view === "stor" ? view : "karta";
 }

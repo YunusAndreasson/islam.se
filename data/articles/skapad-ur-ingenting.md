@@ -1,86 +1,73 @@
 ---
 title: "Strindberg blev ateist, ockultist och alkemist"
 publishedAt: "2026-03-20T12:00:00.000Z"
-wordCount: 1188
+updatedAt: "2026-12-25T12:00:00.000Z"
+wordCount: 1143
 qualityScore: 8.9
-description: "Under åren kring Inferno gick Strindberg från ateism till ockultism, alkemi och Swedenborg, och varje hållning föll ihop av sig själv. Tretton sekler tidigare ställde Koranen frågan i tre korta rader: skapades de ur ingenting, eller är de själva skaparna?"
+description: "Makterna gav Strindberg tecken i form av åska, hundar och pappbitar. Han tvivlade inte längre på att någon fanns där, men om det var en eller flera kunde han inte säga."
 audioFile: "skapad-ur-ingenting.mp3"
 audioDuration: 512
-imageAlt: "Mörk siluett av en man vid en skogssjö om natten som blickar upp mot en stjärnströdd himmel och Vintergatan."
-imageCaption: "En natthimmel över sjön, och frågan om varifrån den kom."
+imageAlt: "En man med glasögon granskar ett guldfärgat korn i en svartnad degel med en pincett."
+imageCaption: "Ett korn som glänser i degeln. En tänkt scen ur alkemins historia."
 category: "Livsfrågor"
 ---
-Först ateismen. Sedan ockultismen, alkemin, spiritismen. Sedan Swedenborg. Under de år som omspänner *Inferno* prövade Strindberg varje hållning han kunde nå – och ingen bar hans vikt.
+Ofixerat guld à la Strindberg heter en laboration från Kemilärarnas resurscentrum vid Stockholms universitet. Man löser järnsulfat, kopparsulfat och salter i vatten, häller i lite ammoniak och väntar tills det flyter tunna flagor på ytan. De ska fiskas upp med ett filterpapper, som man kan behöva värma över en brännare. Enligt handledningen är det järnet som oxiderar, och en del av det man får är alltså rost. Sist på listan över riskabla ämnen står "Guld (om det skulle bildas!)".
 
-"Jag har nämligen blivit ateist under årens lopp, när jag märkt hur de okända makterna lämnat världen åt dess öde utan att giva ett livstecken ifrån sig."[^1] Meningen förtjänar aktning, sann eller ej: den visar vad ateismen kostar den som tar den på allvar. Strindberg ville inte vara ateist. Dit drev honom vad han upplevde som Guds tystnad. Men han kunde inte stanna, för ateismen höll inte ens för hans eget förnuft.
+Receptet är Strindbergs eget. Han skickade det i februari 1905 till studenten Gustav Haldén, med rådet att fånga upp flagorna på vitt postpapper. "Detta liknar guld, måste vara ofixeradt guld", skrev han.[^1] Då hade han hållit på i minst tio år. I *Inferno* berättar han hur han sände prov till en kemist i Rouen, som bevisade motsatsen till vad Strindberg hade kommit fram till. I en vecka visste han inte vad han skulle svara. Sedan bläddrade han i en kemibok från 1830 och hittade en förklaring.[^2] Under de åren slutade han vara ateist, läste ockultister och fann en läromästare i Swedenborg. Guldet höll han fast vid hela tiden.
 
-"Det är ju märkvärdigt hur jag nu har från ateismen fallit ner i den fullständigaste vidskepelse."[^2] Det som kom efter – ockultism, alkemi, Swedenborg – bar inte heller. Varje ny hållning brast inifrån, under sin egen tyngd. Strindberg saknade aldrig tro. Krisen låg i att inget han trodde på bestod sin egen prövning.
+## Makterna
 
-Han hade sökt sin Gud alltifrån barndomen, skrev han, och funnit demonen.[^3] Det var inte en omvändelseberättelse. Det var ett trilemma som levdes.
+Ateismen beskriver han i bokens första kapitel, och den är av ett egendomligt slag: "Jag har nämligen blivit ateist under årens lopp, när jag märkt hur de okända makterna lämnat världen åt dess öde utan att giva ett livstecken ifrån sig."[^3] Det låter mer som en övergiven än som en ateist. Livstecken väntar man bara från någon.
 
-## Tre rader
+Makterna nämns närmare fyrtio gånger i boken, oftare än Gud, och snart hör de av sig överallt. De varnar honom genom en dansk dogg som ligger i en port. De straffar honom genom en boktryckare som kastar om sidorna i hans bok och kräver dubbelt betalt. Vid ett monument nära observatoriet i Paris ligger två pappbitar med talen 207 och 28 på marken, och den som försöker göra guld känner igen atomvikterna för bly och kisel. "Kan man tala om slump", frågar han.[^2]
 
-Tretton sekler före Strindberg restes samma fråga, renare:
+Han brevväxlar vid den här tiden med en teosof, och de blir oense om vilka makterna är. För Strindberg har de uppenbarat sig "såsom en eller flera konkreta, levande, individualiserade personer".[^2] Att det finns någon där tvivlar han inte längre på. Om det är en eller flera lämnar han öppet.
 
-> Har de skapats av ingenting, eller är det de själva som är skaparna? Eller har de skapat himlarna och jorden?[^4]
+## Vem slog mig?
 
-Tre alternativ, tre rader. Antingen uppstod allting ur intet – verkligt *intet*, absolut ingenting, varken kvantfält eller energitillstånd. Eller skapade allting sig självt, vilket förutsätter att det finns innan det finns. Eller finns en Skapare.
+Motgångarna i Paris beskriver han som stryk: "Den osynliges hand är lyftad, och slagen falla tätt på min hjässa."[^2] Ibn Taymiyya (1263–1328) har också skrivit om ett sådant slag, men hos honom är det ett barn som får det. En pojke blir slagen av någon som han inte hinner se. Vem slog mig? frågar han. Säger man att ingen har slagit honom går han inte med på det. Får han höra vem det var gråter han tills den skyldige också har fått ett slag.[^4]
 
-Ibn Kathīr återger hur Jubayr ibn Muṭʿim, vid den tiden polyteist, hade kommit till Profeten ﷺ efter slaget vid Badr för att lösa ut krigsfångar. Under bönen hörde han dessa verser reciteras. "Mitt hjärta höll på att flyga," sade han.[^5] Ingen bevisföring hade föregått ögonblicket. Inga premisser att bedöma, inga mellanled att granska. Bara frågan – och omöjligheten att undvika den. Det hörde, berättar Ibn Kathīr, till det som förde honom till islam.
+Pojken vet två saker utan att ha lärt sig dem, menar Ibn Taymiyya: det som händer har en upphovsman, och en oförrätt ska gottgöras. Det första gäller allt som har blivit till utan att ha funnits förut. Han nämner molnen, regnet, växterna, djuren och oss själva. En vuxen karl kan inte göra sig en tum längre, och ännu mindre kan han ha skapat sig själv. Tanken har han hämtat ur Koranen:
 
-Wittgenstein närmade sig samma punkt tretton sekler senare: "Det mystiska är inte *hur* världen är, utan *att* den är."[^6] Men han stannade vid häpnaden, vid insikten som iakttagelse. Koranen stannar inte. Den ställer kravet: *välj*.
+> Skapades de kanske av en slump? Eller är de själva skaparna? Har de [också] skapat himlarna och jorden? Nej, de är inte säkra på något![^5]
 
-## Vad som brister
+Där översättaren Bernström skriver "av en slump" står det på arabiska närmast "av ingenting". Ibn Kathīr förklarar det så: utan att någon har frambringat dem.[^6]
 
-Strindbergs vandring var inte unik. Varje hållning utom en faller samman under sin egen logik. Ingen yttre motbevisning behövs; den motsäger sig själv.
+Strindberg skulle ha haft svaret på den frågan färdigt. Han skrev inte ens två pappbitar på slumpens konto. I romanen *Götiska rummen* finns principen i klartext, "Av intet blir intet, och allt har en tillräcklig grund", men där är det en greve som talar, utanför ett mentalsjukhus, och det han försvarar är en patients vanföreställning. Mannen tror att det är han som har skrivit brevet i Dreyfusaffären. Om han känner sig skyldig, resonerar greven, måste det finnas en grund för det.[^7] Pojken har rätt i att någon slog honom. Men av det följer inte att varje pappbit på en trottoar är ett brev till den som går förbi.
 
-Panteismen sätter likhetstecken mellan Gud och naturen. En vacker tanke – allt är gudomligt, allt hänger samman. Men om Skaparen *är* skapelsen utplånas skillnaden mellan orsak och verkan. En gud som sammanfaller med universum kan inte förklara universum. Den *är* det som behöver förklaras.
+Alla tycker inte att världen behöver en förklaring. I en radiodebatt i BBC 1948 sade Bertrand Russell till jesuiten Frederick Copleston att varje människa har en mor men att mänskligheten inte har någon. Universum "finns bara där, och det är allt".[^8] Man kan tycka att han vägrar svara på en rimlig fråga, och det tyckte Copleston. Pojken hos Ibn Taymiyya skulle inte ha godtagit det svaret. För honom vore det detsamma som att säga att ingen hade slagit honom.
 
-Deismen erkänner en Skapare men förnekar att denne handlar i världen. Hållningen rymmer en olöslig motsättning: makt nog att frambringa allting, men utan vilja att tala till det skapade. Skapad men aldrig tilltalad – att veta *att* man gjordes men aldrig *varför*. I längden knappast att skilja från att aldrig ha gjorts med avsikt.
+## Lösensumman
 
-Men det är treenigheten som avslöjar sprickan tydligast – just för att den står närmast monoteismen och gör anspråk på att vara den.
+Folket i Mecka visste att Gud hade skapat himlarna och jorden, skriver Ibn Kathīr, och förebråelsen i verserna gäller vad de dyrkade vid sidan av honom.[^6] En av meckaborna var Jubayr ibn Muṭʿim. Efter slaget vid Badr år 624 kom han till Medina för att köpa loss krigsfångar, och vid solnedgången hörde han Profeten ﷺ leda bönen och läsa sura al-Ṭūr. När Profeten ﷺ kom till frågan om vem som har skapat människorna, berättade Jubayr långt senare för sin son, "höll mitt hjärta på att flyga". Det var första gången tron fick fäste hos honom.[^9]
 
-Emanuel Swedenborg uppfattade som barn Gud som en, utan treenighetslära.[^7] Insikten var ren. Barnet som ber behöver inte tre personer för att veta vem det talar med. Som vuxen tvingades han förhålla sig till dogmen och byggde ett helt nytt teologiskt system: treenigheten som tre sidor av en enda gudomlig person – kärlek, vishet, verksamhet.[^8] Han bröt med hela den kristna ortodoxin för att rädda den enhet han aldrig övergivit. Att han behövde uppfinna en ny teologi säger mer om problemets djup än om lösningens hållbarhet.
+Någon ateist hade han aldrig varit, och att det finns en Skapare var ingen nyhet för honom. Det nya kan ha varit hur lite som då blev kvar åt de andra gudarna. Vad hade gudarna hemma i Mecka för betydelse, om de varken hade skapat honom eller himlen? Enligt Ibn Kathīr handlar verserna just om det, om *tawḥīd*, att bara den som ensam har skapat allt ska dyrkas. Jubayr gav sig inte den kvällen. Muslim blev han först senare.[^6]
 
-Strindberg drogs till Swedenborg just för detta – en tänkare som brottades med Guds enhet. Men Swedenborg erbjöd labyrint snarare än utväg. Den systematik som skulle förklara enheten lade till lager på lager av särskiljning, och Strindberg vandrade in utan att finna ut.
+## Svärmoderns fråga
 
-Newton gick en annan väg – tystare, ensam. I *Principia* beskrev han Gud som "ett väsen, evigt, oändligt, absolut fullkomligt" som "styr allting, inte som världens själ utan som Herre över allt."[^9] Han avvisade treenigheten som falsk doktrin, vägrade prästvigning i den anglikanska kyrkan och lade fram sina skarpaste argument för strikt monoteism i skrifter han aldrig publicerade.[^10] Historiens kanske mest inflytelserika naturvetare fann treenigheten osammanhängande – och valde, i tystnad, enheten. Priset var livslång hemlighet: hans teologiska övertygelse nådde allmänheten först långt efter hans död.
+På ett annat ställe jämför Koranen två slavar:
 
-Mönstret upprepas: de som tänkte ärligast nådde längst mot enheten. Men utan uppenbarelse saknade de språket att fullborda den. Newton behöll sin Gud hemlig. Swedenborg begravde sin i systematik. Strindberg gav upp i dunkel.
+> Gud framställer [denna] liknelse: [Här är två män] - den ene har flera herrar som tvistar sinsemellan, och den andre beror av en enda herre. Är deras villkor jämförbara?[^10]
 
-## Svaret i bisatsen
+Ibn Qayyim al-Jawziyya beskriver den förstes ägare som omedgörliga män som behandlar honom illa.[^11] *Inferno* skulle kunna vara den slavens berättelse. Vid sidan av makterna finns där försynen, den Evige och demonen som frestar. Där finns elementarandar och Orfila, författaren till kemiboken, som hade varit död i över fyrtio år. Han och Swedenborg "beskydda, uppmuntra och bestraffa mig". Hösten 1896 sitter Strindberg i pälsmössa i en stuga i Österrike och skriver. Han känner att någon står bakom stolen, och då och då hugger han bakåt med en dalmatisk dolk.[^2]
 
-Strindberg nådde aldrig klarhet. Hans Gud förblev dunkel – mer kraft än person, mer försyn än nåd. Han avslutade *Inferno* med orden: "Intet tvivel mera! Den Evige har talat!"[^11] Men vilken Evig? Vad hade Han sagt? Strindberg bekände underkastelse utan att kunna nämna vid namn det han underkastade sig inför.
+Den 20 november äter han middag hos sin svärmor. När han har kommit hem till sig hörs en åskknall, en enda, utan blixt. Han slår upp Bibeln på måfå och hamnar hos Job, vid frågan om en människa kan låta tordönet ljuda som Gud. "Intet tvivel mera! Den Evige har talat!" Han frågar vad den Evige vill honom. "Intet svar!"
 
-Ändå, sju år senare, i *Götiska rummen*, formulerade han en mening som bär mer än han avsåg:
+På kvällen undrar svärmodern om han hörde.
 
-> Av intet blir intet, och allt har en tillräcklig grund.[^12]
-
-*Av intet blir intet* – alltså är det första alternativet omöjligt: ur ingenting kommer ingenting. *Allt har en tillräcklig grund* – alltså räcker varken slumpen, det opersonliga eller det stumma. Strindberg uttalade tawhids logik med egna ord. Han kände inte igen den.
-
-Ibn Taymiyyah ställde frågan i sin renaste form: det skapade är uppkommet och beroende, till skillnad från Skaparen som är nödvändig i sitt vara – varje tillägg som läggs till för att förklara Hans enhet undergräver den.[^13] Ibn Qayyim sammanfattade det i en sats: Herren ensam skapar, styr och befaller.[^14]
-
-Det är den slutsats förnuftet når när det följer sina egna grunder hela vägen.
-
-*Tawḥīd* – att säga *en* och mena det utan fotnoter. Det är den hållning som inte brister. Ateismen brister vid frågan om grund. Panteismen vid skillnaden mellan orsak och verkan. Deismen vid frågan om mening. Treenigheten vid frågan om inre sammanhang. *Tawḥīd* kvarstår.
-
-Strindberg prövade ateismen: den brast vid hans eget förnuft. Han prövade ockultismen: den brast vid verkligheten. Han prövade Swedenborg: den brast vid sin egen systematik. Varje gång brast hållningen inifrån – inte därför att han förkastade den utan därför att den förkastade sig själv.
-
-I *Inferno* klagade han att de okända makterna lämnat världen utan livstecken. Han letade hela livet. Han letade inte på rätt ställe.
+"Ja!" svarar Strindberg. "Det är egendomligt, åskan vintertid."[^12]
 
 ---
 
-[^1]: August Strindberg, *Inferno* (1897).
-[^2]: August Strindberg, *Inferno*.
-[^3]: August Strindberg, *Inferno*.
-[^4]: Koranen, al-Ṭūr 52:35–36.
-[^5]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*, kommentar till al-Ṭūr 52:35–36.
-[^6]: Ludwig Wittgenstein, *Tractatus Logico-Philosophicus* (1921), 6.44.
-[^7]: Victor Alfred Nilsson, *Sweden*: "As a child, he had the idea of God as one, without any conception of a Trinity."
-[^8]: Emanuel Swedenborg, *Vera Christiana Religio* (*Den sanna kristna religionen*, 1771).
-[^9]: Isaac Newton, *Philosophiæ Naturalis Principia Mathematica*, General Scholium (1713/1726).
-[^10]: Stephen Snobelen, "'God of gods, and Lord of lords': The Theology of Isaac Newton's General Scholium to the Principia," *Osiris* 16 (2001), s. 169–208.
-[^11]: August Strindberg, *Inferno*.
-[^12]: August Strindberg, *Götiska rummen* (1904).
-[^13]: Ibn Taymiyyah, *Darʾ Taʿāruḍ al-ʿAql wa-l-Naql*.
-[^14]: Ibn Qayyim al-Jawziyyah, *Madārij al-Sālikīn*.
+[^1]: Kemilärarnas resurscentrum, Stockholms universitet, "Ofixerat guld á la Strindberg", med brevet till Haldén av den 21 februari 1905 återgivet.
+[^2]: Strindberg, *Inferno*, kap. V–VI och X.
+[^3]: August Strindberg, *Inferno* (1897), kap. I. Boken skrevs på franska; citaten följer Eugène Fahlstedts översättning i *Samlade skrifter* 28 (1914).
+[^4]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 5:358–359.
+[^5]: Koranen, al-Ṭūr 52:35–36.
+[^6]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* 7:436–437, kommentar till 52:35–36.
+[^7]: August Strindberg, *Götiska rummen* (1904). Repliken fälls av greve Max till Ester, som tjänstgör på sjukhuset.
+[^8]: "The universe is just there, and that's all." Debatten om Guds existens sändes i BBC Third Programme den 28 januari 1948.
+[^9]: Ṣaḥīḥ al-Bukhārī, nr 4854 och 4023.
+[^10]: Koranen, al-Zumar 39:29.
+[^11]: Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn* 1:254.
+[^12]: Strindberg, *Inferno*, kap. XI, "Den Evige har talat". Jobs bok 40:8–9.

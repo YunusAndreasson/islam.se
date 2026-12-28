@@ -7,7 +7,7 @@
 // been the thing a later edit quietly forgets to pass.
 //
 // ⚠️ THE FALLBACK IS LOAD-BEARING. Without a provider this returns the plain palette tokens,
-// which is what every surface OFF the map should use — the modal sheets' ModalBar, and the
+// which is what every surface OFF the map should use — the modal sheets' ModalHeader, and the
 // settings screens — because they cover the map rather than float on it, so they have no sky
 // to belong to. It is also what keeps every component test that renders a card on its own
 // rendering exactly the colours it did before.

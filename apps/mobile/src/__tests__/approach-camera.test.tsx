@@ -17,6 +17,8 @@ import type { ReactNode } from 'react';
 import { AppState } from 'react-native';
 
 import Bonetider from '@/app/bonetider';
+import { PrayerDock } from '@/components/map/PrayerDock';
+import { SolarSkiaOverlay } from '@/components/map/skia/SolarSkiaOverlay';
 import { LocationProvider } from '@/lib/location/context';
 import { resetLocationLaunchCountForTests } from '@/lib/location-hint';
 import { APPROACH_MAX_ZOOM } from '@/lib/map/approach';
@@ -26,6 +28,7 @@ import { SettingsProvider } from '@/lib/settings/context';
 import { DEFAULT_SETTINGS } from '@/lib/settings/types';
 import { __resetGridCache } from '@/lib/solar/grid-cache';
 import { zonePrayerDate } from '@/lib/zone-time';
+import { allOfType, oneOfType } from '@/test-utils/rendered';
 
 jest.setTimeout(30_000);
 
@@ -56,7 +59,7 @@ const REAL_TIMER_APIS = [
   'hrtime',
 ] as const;
 
-type CameraCall = { zoom: number; duration: number; padding: { bottom: number } };
+type CameraCall = { center: [number, number]; zoom: number; duration: number; padding: { bottom: number } };
 type CameraSpies = { easeTo: jest.Mock<(stop: CameraCall) => void>; fitBounds: jest.Mock };
 const camera = (): CameraSpies => (Camera as unknown as { __last: CameraSpies }).__last;
 
@@ -134,6 +137,36 @@ describe('the map leaning toward a prayer', () => {
     expect(stop.padding.bottom).toBeGreaterThan(0);
   });
 
+  // When the map has painted before the camera can lean (the order an iPhone reports them
+  // in, and any return to the app after minutes away), the lean is a movement the reader
+  // watches. The next prayer's line used to be simply there while the map moved: it is now
+  // handed the move, to be drawn in over the same time across the frame the move ends on.
+  it('takes the next prayer\'s line along when the lean is seen', async () => {
+    pinTo(TEN_BEFORE_MAGHRIB);
+    await openMap();
+    await act(async () => {
+      await fireEvent(screen.getByTestId('sweden-map'), 'didFinishRenderingMapFully');
+    });
+    await settle(HOME_ZOOM, false);
+
+    const stop = camera().easeTo.mock.calls[0]![0];
+    expect(stop.duration).toBe(2400);
+    const [overlay] = allOfType(SolarSkiaOverlay);
+    const sweep = overlay!.props.leanSweep.get();
+    expect(sweep).toMatchObject({ id: 1, ms: 2400, at: TEN_BEFORE_MAGHRIB });
+    expect(sweep.camera.zoom).toBeCloseTo(stop.zoom, 6);
+  });
+
+  it('opens without a sweep of its own when the lean is not seen', async () => {
+    pinTo(TEN_BEFORE_MAGHRIB);
+    await launchMap();
+    await act(async () => {
+      await fireEvent(screen.getByTestId('sweden-map'), 'didFinishRenderingMapFully');
+    });
+    expect(camera().easeTo.mock.calls[0]![0].duration).toBe(0);
+    expect(allOfType(SolarSkiaOverlay)[0]!.props.leanSweep.get()).toBeNull();
+  });
+
   it('sends the camera nowhere hours from any prayer', async () => {
     pinTo(QUIET_MORNING);
     await launchMap();
@@ -175,6 +208,20 @@ describe('the map leaning toward a prayer', () => {
     expect(camera().easeTo.mock.calls[1]![0].zoom).toBeCloseTo(first, 2);
   });
 
+  // The same two events the other way around, both before the lean could be sent again: seen
+  // six minutes after Ẓuhr, as a map at zoom 5.98 where 4.95 was meant.
+  it('does not take a lean that lands after a re-fit for the new home', async () => {
+    pinTo(TEN_BEFORE_MAGHRIB);
+    await launchMap();
+    const first = camera().easeTo.mock.calls[0]![0].zoom;
+    // One act, so no effect runs between them.
+    await act(async () => {
+      await settle(HOME_ZOOM + 0.02, false);
+      await settle(first, false);
+    });
+    expect(camera().easeTo.mock.lastCall![0].zoom).toBeCloseTo(first + 0.02, 6);
+  });
+
   it('never moves the camera once the reader has', async () => {
     pinTo(TEN_BEFORE_MAGHRIB);
     await launchMap();
@@ -200,6 +247,23 @@ describe('the map leaning toward a prayer', () => {
     // The label promised "visa hela Sverige": the lean must not come straight back.
     expect(screen.queryByLabelText('Återställ kartan – visa hela Sverige')).toBeNull();
     expect(camera().easeTo).toHaveBeenCalledTimes(1); // only the launch lean, before the reset
+  });
+
+  // Choosing a prayer pans the map when the open dock covers the reader's town. That settle has
+  // no finger behind it, and used to be taken for a re-fit: the panned view became home, with
+  // no way back offered and every later lean aimed from the wrong place.
+  it('offers the way back after panning to the town for a chosen prayer', async () => {
+    pinTo(QUIET_MORNING);
+    await launchMap();
+    const dock = () => oneOfType(PrayerDock, 'prayer dock').props;
+    // How far an open dock reaches over the map. Set directly: its layout is not under test.
+    await act(async () => { dock().dockTravel!.set(420); });
+    await act(async () => { dock().onPrayer!({ key: 'asr', at: dock().times.asr.getTime() }); });
+    expect(camera().easeTo).toHaveBeenCalledTimes(1);
+    const latitude = camera().easeTo.mock.calls[0]![0].center[1];
+    await settle(HOME_ZOOM, false, [11.15, latitude - 6, 23.7, latitude + 6]);
+    await fireEvent.press(screen.getByLabelText('Återställ kartan – visa hela Sverige'));
+    expect(camera().fitBounds).toHaveBeenCalledTimes(1);
   });
 
   it('holds still while the reader looks at another day, and leans on the way back', async () => {
@@ -230,7 +294,7 @@ describe('the map leaning toward a prayer', () => {
     pinTo(TEN_BEFORE_MAGHRIB);
     await launchMap();
     await waitFor(() =>
-      expect(screen.getByLabelText('Ingen plats vald – tryck för att välja stad')).toBeTruthy(),
+      expect(screen.getByLabelText('Välj ort. Tiderna gäller Stockholm.')).toBeTruthy(),
     );
     expect(camera().easeTo).not.toHaveBeenCalled();
   });

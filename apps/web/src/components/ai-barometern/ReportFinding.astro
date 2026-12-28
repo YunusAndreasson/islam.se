@@ -1,20 +1,64 @@
 ---
+import { FAMILIES } from "../../lib/ai-barometern/families";
 import type { Finding } from "../../lib/ai-barometern/findings";
+import { findingTitle } from "../../lib/ai-barometern/presentation";
+import { excerptsOf, questionPath, shownScaleCode } from "../../lib/ai-barometern/site";
 import { codeLabel } from "../../lib/ai-barometern/options";
-import { questionPath } from "../../lib/ai-barometern/site";
-import Kicker from "../Kicker.astro";
-import LabelledComparison from "./LabelledComparison.astro";
-interface Props { finding: Finding }
-const { finding: f } = Astro.props;
+import FindingChart from "./FindingChart.astro";
+import ModelLogo from "./ModelLogo.astro";
+interface Props {
+	finding: Finding;
+	number: number;
+}
+const { finding: f, number } = Astro.props;
 ---
 <article class="abm-report-finding">
-	<Kicker form="quiet">{f.area.label}</Kicker>
-	<h3><a href={f.href}>{f.lead}</a></h3>
-	<p class="abm-finding-takeaway">{f.text}</p>
-	<LabelledComparison
-		rows={f.rows.map((row) => ({ label: row.question.short, href: questionPath(row.question), own: row.question.aboutFamily, cells: row.cells }))}
-		caption={`${f.lead}. ${f.text}`}
-		emphasis={f.text}
-	/>
-	{f.classical !== undefined && <p class="abm-sample-note">Som jämförelse: <a href={f.href}>den klassiska hållningen enligt islam.se</a> – {codeLabel(String(f.classical))}.</p>}
+	<header>
+		<p class="abm-finding-area label"><span>{String(number).padStart(2,"0")}</span>{f.area.label}</p>
+		<h3><a href={f.href}>{findingTitle(f)}</a></h3>
+		<p class="abm-finding-takeaway">{f.text}</p>
+		{f.classical !== undefined && <a class="abm-sample-note" href={f.href}>Läs om den klassiska hållningen enligt islam.se</a>}
+	</header>
+	<div class="abm-finding-data">
+		<FindingChart finding={f}/>
+		<details class="disclosure" id={"svar-"+f.rows[0]?.question.id}>
+			<summary>Så motiverade modellerna sina svar</summary>
+			{FAMILIES.map(({key,label},i) => <details class="disclosure replies" name={"replies-"+number} open={i===0}>
+				<summary><ModelLogo family={key}/> {label}</summary>
+				<div class="extracts">{f.rows.map(({question,cells})=>{
+					const {lead,rest}=excerptsOf(question,key,shownScaleCode(cells[key]));
+					const quote=lead ?? rest[0];
+					return <div>
+						<a href={questionPath(question)+"#svar-"+key}>{question.short} →</a>
+						{quote ? <blockquote><strong>{codeLabel(quote.code)}</strong> {quote.text}</blockquote> : <p>Ingen motivering finns.</p>}
+					</div>
+				})}</div>
+			</details>)}
+		</details>
+	</div>
 </article>
+<style>
+	.replies {
+		padding-block: 0.65rem;
+		border-block-start: var(--border-row);
+	}
+	.replies summary {
+		font-weight: 600;
+	}
+	.extracts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		gap: 1.3rem;
+		margin-block: 1rem;
+		font-size: var(--step--2);
+	}
+	.extracts blockquote {
+		margin: 0.65rem 0;
+		font: var(--step--1)/1.5 var(--font-display);
+	}
+	.extracts strong {
+		display: block;
+		font: 600 var(--step--2)/1.6 var(--font-heading);
+		color: var(--color-brass-ink);
+	}
+</style>

@@ -20,7 +20,7 @@ samma roll i meningen: fyra rättsskolor, tre läsningar, två tidpunkter.
 ⚠️ Kategorifällan flaggas PER STYCKE och inte per sida — samma skäl som
 find-chart-candidates.py anger: på sidnivå slog den på 8 av 9 träffar, och »en varning som
 alltid är på är en varning ingen läser«. Notera att fällan här bara är en flagga: en tabell
-FÅR jämföra de fyra rättsskolorna, det är just den formen CLAUDE.md föreskriver. Det är
+FÅR jämföra de fyra rättsskolorna. Det är
 shia och sufism som aldrig får bli en rad. check-chart-sources.py håller den skillnaden.
 """
 

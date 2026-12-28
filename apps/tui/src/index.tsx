@@ -16,7 +16,7 @@ process.stdout.write(enterAltScreen + clearScreen + hideCursor);
 const { waitUntilExit } = render(<App />);
 
 // Clean up on exit
-async function cleanup() {
+function cleanup() {
 	process.stdout.write(showCursor + exitAltScreen);
 }
 

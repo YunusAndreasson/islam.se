@@ -9,10 +9,12 @@ import Motet from "./Motet.astro";
 
 interface Props {
 	slug: string;
+	/** The essays the page's pager already offers (newer, older): not repeated as cards. */
+	exclude?: readonly string[];
 }
 
-const { slug } = Astro.props;
-const { amne, tankare, tradar, related, svar } = await getEssayConnections(slug);
+const { slug, exclude = [] } = Astro.props;
+const { amne, tankare, tradar, related, svar } = await getEssayConnections(slug, 3, exclude);
 
 type ContextRow = {
 	label: string;
@@ -61,6 +63,9 @@ const nextParts = tradar.flatMap((t) =>
 
 // »Läs vidare« as the front page's picture cards when all three have a photograph
 // (lib/related.ts offers pictured essays first); otherwise rows, never a half-pictured row.
+const relatedHeading = amne && related.every((a) => a.category === amne.name)
+	? `Fler essäer om ${amne.omForm}`
+	: "Fler essäer";
 const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 ---
 
@@ -68,11 +73,11 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 	<aside class="essay-connections" aria-label="Läs vidare och sammanhang">
 		{nextParts.map(({ series, next, article }) => (
 			<div class="ec-next">
-				<Kicker form="head" as="h2">Nästa del</Kicker>
+				<Kicker as="h2">Nästa del i serien</Kicker>
 				{article ? (
 					<LeadPackage article={article} label={`Del ${series.part + 1} av ${series.parts} · ${series.title}`} />
 				) : (
-					<a class="ec-next-link" href={`/${next.slug}/`} data-astro-prefetch="viewport">
+					<a class="ec-next-link" href={`/${next.slug}/`} data-page-ahead>
 						<span class="part-ordinal">Del {series.part + 1} av {series.parts} · {series.title}</span>
 						<span class="ec-next-title">{next.title}</span>
 					</a>
@@ -108,13 +113,13 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 			<section class="ec-related" aria-labelledby="ec-related-rubrik">
 				{/* The whole archive is the way on, on the head row as on the front page
 				    (DESIGN.md, »The Essäer Page«: the archive from the end of every essay). */}
-				<HomeHead label="Läs vidare" id="ec-related-rubrik" href="/essaer/" linkLabel="Alla essäer" />
+				<HomeHead label={relatedHeading} id="ec-related-rubrik" href="/essaer/" linkLabel="Alla essäer" />
 				{relatedAsCards ? (
 					<EssayList
 						articles={related}
 						itemVariant="card"
 						class="essay-cards essay-cards--thirds ec-cards"
-						cardSizes="(min-width: 79rem) 24rem, (min-width: 64rem) 30vw, (min-width: 40rem) 42vw, 80vw"
+						cardSizes="(width >= 79rem) 24rem, (width >= 64rem) 30vw, (width >= 40rem) 42vw, 80vw"
 					/>
 				) : (
 					<EssayList articles={related} />
@@ -135,21 +140,21 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 	.essay-connections {
 		--cover-width: min(var(--art-width), 100cqi - 2 * var(--padding-inline));
 		clear: both;
-		width: var(--cover-width);
-		max-width: none;
+		inline-size: var(--cover-width);
+		max-inline-size: none;
 		margin-inline: calc((100% - var(--cover-width)) / 2);
-		margin-top: var(--space-section);
-		padding-top: var(--space-group);
-		border-top: var(--border-rule);
+		margin-block-start: var(--space-section);
+		padding-block-start: var(--space-group);
+		border-block-start: var(--border-rule);
 	}
 
-	/* THE END MATTER'S HEADINGS are kickers in the head form, behind the brass point, as
+	/* THE END MATTER'S HEADINGS are kickers, behind the brass point, as
 	   an answer's and a fördjupning's are: one grammar for the foot of every reading page
 	   (DESIGN.md, »One grammar off the front page«). The kicker brings its own
 	   group-space. Each block after the first opens a section space under the one
 	   before. */
 	.essay-connections > * + * {
-		margin-top: var(--space-section);
+		margin-block-start: var(--space-section);
 	}
 
 	/* NÄSTA DEL, the one thing offered first, in the lead's grammar (LeadPackage): its
@@ -222,7 +227,7 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 	}
 
 	.ec-about :global(.motet) {
-		margin-bottom: 0;
+		margin-block-end: 0;
 	}
 
 	/* In the last third each link is a line of its own: run on with »·« between them, a
@@ -239,22 +244,22 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 
 	@media (width < 64rem) {
 		.ec-about--both .ec-context {
-			margin-top: var(--space-unit);
+			margin-block-start: var(--space-unit);
 		}
 	}
 
 	/* LÄS VIDARE: the head row with the archive as its way on, then three picture cards on
 	   the canvas's thirds, the size the front page sets its cards at. */
 	.ec-related :global(.essay-cards) {
-		margin-bottom: 0;
+		margin-block-end: 0;
 	}
 
 	.ec-related :global(.archive-list) {
-		margin-bottom: 0;
+		margin-block-end: 0;
 	}
 
 	.ec-related :global(.archive-item:last-child) {
-		padding-bottom: 0;
+		padding-block-end: 0;
 	}
 
 	/* The canvas's divisions from 64rem, the line where the lead stands beside its rail. */
@@ -273,7 +278,7 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 		/* The context key opens on the kicker's line beside Mötet, under the same group
 		   space, so the two read as one row. */
 		.ec-about--both .ec-context {
-			padding-top: calc(var(--step--3) * 1.4 + var(--space-group));
+			padding-block-start: calc(var(--step--3) * 1.4 + var(--space-group));
 		}
 	}
 
@@ -296,7 +301,7 @@ const relatedAsCards = related.length > 0 && related.every((a) => a.heroImage);
 
 		.ec-related :global(.archive-list > .archive-item) {
 			padding-block: 0;
-			border-bottom: none;
+			border-block-end: none;
 		}
 	}
 </style>

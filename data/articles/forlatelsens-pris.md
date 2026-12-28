@@ -1,110 +1,79 @@
 ---
 title: "Förlåtelsens pris"
 publishedAt: "2026-01-27T12:00:00.000Z"
-wordCount: 1398
+updatedAt: "2026-12-25T12:00:00.000Z"
+wordCount: 1197
 qualityScore: 8.6
-description: "»Bara förlåt.« Orden ekar genom terapirum och självhjälpsböcker. Någon har gjort dig illa, och rådet är alltid detsamma: släpp det, gå vidare. »För din egen skull.« Förlåtelsen framställs som gratis, en känsla man bara behöver framkalla, lika enkel som att vända blad."
-imageAlt: "Kvinna i svart hijab och abaya sitter i bön på en bönematta i ett dämpat upplyst sovrum."
-imageCaption: "Uppgörelsen med sig själv sker på bönemattan."
+description: "Abū Bakr försörjde en fattig släkting. När släktingen förde vidare ett falskt rykte om hans dotter ʿĀʾisha svor Abū Bakr på att aldrig mer betala. Sedan kom en vers i Koranen."
+imageAlt: "På en lerig skolgård sitter en lärare i grön sjal på huk mellan två pojkar och för deras händer mot varandra. Den ene, med trasig jacka och hål på knät, ser bort. Bakom dem står tre barn i vinterkläder. Ett äter ett äpple, ett annat har tröttnat och går."
+imageCaption: "På skolgården ska man skaka hand på det. Alla är inte övertygade."
 category: "Själen"
 ---
-Bara förlåt.
+ʿĀʾisha hade varit sjuk i en månad när hon en kväll gick ut tillsammans med en släkting till sin far. Kvinnan snubblade på sin mantel och förbannade sin egen son: "Må det gå illa för Misṭaḥ!" ʿĀʾisha tog honom i försvar. Så fick man inte säga om en man som hade varit med i slaget vid Badr. Då gick det upp för den andra att ʿĀʾisha ingenting visste. Misṭaḥ var en av dem som hade fört ett rykte vidare, och ryktet gällde henne.[^1]
 
-Orden ekar genom terapirum och självhjälpsböcker. Någon har gjort dig illa, och rådet är alltid detsamma: släpp det, gå vidare. "För din egen skull." Förlåtelsen framställs som gratis, en känsla man bara behöver framkalla, lika enkel som att vända blad.
+ʿĀʾisha var gift med Profeten ﷺ. På hemvägen från ett fälttåg hade hon blivit efter, och en man som red sist i hären hade hittat henne och lett hennes kamel i kapp de andra. Mer än så hade inte hänt, men i Medina pratade folk. Till slut kom Koranens verser om saken, och de friade henne. "Det var en grupp av era egna som spred det illvilliga förtalet", står det, och var och en av dem ska stå till svars för sin del.[^2] Enligt Ibn Isḥāq blev Misṭaḥ och två andra bestraffade.[^3]
 
-Den som hört orden mitt i sin smärta vet ändå att något skaver. Viljan brister inte. Men receptet gör förlåtelsen billig, som om offrets förlust gick att rycka på axlarna åt.
+Då återstod en fråga om pengar. Misṭaḥ var fattig och levde på ett underhåll från Abū Bakr, ʿĀʾishas far. Nu svor Abū Bakr på att aldrig mer betala något till honom. En vers till blev uppenbarad.
 
-Hjalmar Söderberg vägrade spela med:
+> De av er som åtnjuter en gynnad ställning och lever i välstånd får aldrig vägra att hjälpa sina närmaste och de nödställda och dem som övergett ondskans rike för Guds sak; [har dessa begått fel] skall de förlåta dem och glömma. Eller önskar ni inte att Gud skall ge er Sin förlåtelse?[^4]
 
-> Förlåtelse förutsätter ånger och bättring. Och jag kan varken lova det ena eller det andra.[^1]
+"Jo, vid Gud", sade Abū Bakr, "jag vill att Gud ska förlåta mig." Han började betala igen och svor på att aldrig dra in underhållet.[^5]
 
-Så långt är det ärligt. Men Söderberg stannar vid vägran. Han kan varken förlåta eller förklara varför det är så svårt. Att förstå förlåtelsens natur, och inte bara dess smärta, kräver ett annat språk.
+## Karlarna är nu en gång karlar
 
-## Billig nåd
+Förlåt för din egen skull, brukar det heta. Rådet är vänligt menat och handlar om hur den skadade ska må. ʿĀʾishas mor ville också lindra, medan ryktet fortfarande gick. Ta det inte så hårt, min flicka, sade modern, folk pratar alltid om en vacker kvinna som är älskad av sin man. Efter det samtalet grät ʿĀʾisha tills det blev morgon.[^1]
 
-Teologen Dietrich Bonhoeffer myntade begreppet "billig nåd": nåd utan ånger, utan omvändelse, utan pris.[^2] Hans kritik gällde en kristendom som gjort förlåtelsen till rutin – synda, bekänn, gå vidare. Nåden blev gratis och därmed meningslös. Men Bonhoeffers lösning var att kräva priset av *syndaren* – ånger, omvändelse, ett förändrat liv. Frågan om vad förlåtelsen kostar *den som förlåter* ställde han aldrig.
+Verserna som sedan kom lät annorlunda. De som hade pratat fick höra: "ni anser det vara obetydligheter, men inför Gud är det allvarliga ting."[^6] Först när det var sagt, och när det stod klart vem som hade gjort orätt, blev Abū Bakr ombedd att förlåta. Vad han kände när han betalade Misṭaḥ nästa gång får vi inte veta.
 
-Varningen träffar långt utanför kyrkan. Förlåtelsen har blivit terapi: förlåt för att *du* mår bättre av det. Skadan blir ett psykologiskt problem, inte en moralisk verklighet. Förövaren försvinner ur bilden; kvar står den skadade med uppmaningen att "släppa" sin vrede, som om vreden vore sjukdomen och inte ett rimligt svar på orätt.
+Dagmar Stjärnblom har mer bråttom. I Hjalmar Söderbergs *Den allvarsamma leken* har hon just kommit på att hennes man har en annan, och hon tänker förlåta honom med en gång. "Karlarna är nu en gång karlar", säger hon. Det är hennes man Arvid som inte går med på det. "Förlåtelse förutsätter ånger och bättring", svarar han. "Och jag kan varken lova det ena eller det andra."[^7]
 
-Men om förlåtelse kostar den förlåtande ingenting, vad är den då värd?
+En man i den situationen är inte den bästa läraren i ämnet, men han får visst stöd av al-Qurṭubī (d. 1273). I sin korankommentar stannar denne vid några verser som står alldeles intill varandra. Först berömmer Koranen dem som försvarar sig när de har blivit utsatta för övergrepp, och genast därefter berömmer den dem som förlåter.
 
-## Koranens bokföring
+> Svaret på ett ont [som någon har lidit] är ett motsvarande ont [tillfogat gärningsmannen]; men den som förlåter och söker försoning [med sin fiende] skall få sin lön av Gud; Han är inte vän till dem som begår övergrepp.[^8]
 
-Koranen väljer ett annat språk. Handelns, inte terapins: *qarḍ* (lån), *mīzān* (våg), *ḥisāb* (räkenskap). Krasst, kanske, men det ekonomiska språket bär på en ärlighet som terapin saknar.
+Vilketdera är bäst? Det beror på den andre, menar al-Qurṭubī, som här följer den andalusiske juristen Ibn al-ʿArabī. Om han erkänner och ber om ursäkt är det bättre att förlåta. Om han fortsätter, öppet och utan att skämmas, är det bättre att kräva sin rätt. De första generationerna muslimer tyckte inte om att låta sig förödmjukas, sade Ibrāhīm al-Nakhaʿī, eftersom det bara gav de fräcka mod.[^9]
 
-> Vedergällningen för ett ont skall vara ett ont av motsvarande slag. Men den som visar överseende och gör det rätta skall få sin belöning av Allah.[^3]
+## Utan bot
 
-Först bekräftas rätten till vedergällning: ont mot ont, lika mot lika. Skulden är verklig. Du har en fordran. Sedan, i samma vers: den som avstår, den som visar överseende, belönas av Allah.
+I *Njals saga* slutar en rättegång på Alltinget med att parterna drabbar samman. Någon i hopen kastar ett spjut. Det träffar Ljot, son till hövdingen Hall av Sida, och han dör på fläcken. Vem som kastade får man aldrig veta.
 
-Ibn al-Jawzī spetsade till det: "Hämnd är rättvisa; att förlåta är dygd."[^4] Att aldrig ha haft rätt till hämnd gör det omöjligt att visa dygd genom att avstå. Förlåtelse utan rättvisa bakom sig är tom. Som skolgårdens påtvingade 'vi är vänner igen.'
+När man ska förlikas gäller det att räkna. Dråpen på de båda sidorna kvittas mot varandra, och de som blir över ska betalas i silver. Innan man kommer så långt reser sig Hall.
 
-Koranen går längre. I surat al-Hadid ställs en fråga som klär den moraliska ekonomin i en enda bild:
+> Alla vet hur hårt det har drabbat mig att min son Ljot är död. Många menar nog att han skulle bli den dyraste av dem som har fallit här. Men för förlikningens skull vill jag låta min son ligga utan bot, och ändå ska jag ge dem som är mina motståndare både trygghet och fred.[^10]
 
-> Vem vill vara den som ger Allah ett gott lån som Han skall återbetala dubbelt och därtill ge en frikostig belöning?[^5]
+En sådan rätt att avstå finns också i islamisk lag. Den som av misstag har dödat någon ska betala blodspengar till den dödes närmaste, "om de inte i en anda av försoning avstår från sin rätt".[^11] På arabiska är verbet hämtat från ordet för allmosa. De anhöriga får skänka bort sin fordran, men då måste den först vara deras.
 
-*Qarḍ ḥasan*, ett gott lån till Allah. Offret blir långivaren; den som står i skuld är Allah själv. Offret förlorar ingenting. Det investerar.
+Det gick ett bifallande sorl genom tinget när Hall satte sig. Lite senare får man veta hur det gick. Hela tinget lade ihop till en bot åt honom, åttahundra i silver, lika mycket som för fyra man. De andra på hans sida fick ingenting för sina skador och var mycket missnöjda.[^12] Den som avstår får sällan tillbaka så mycket. I Koranen är det Gud som lovar att betala tillbaka "med mångdubbla värdet".[^13]
 
-Samma logik i surat al-Baqarah: om låntagaren har det svårt, ge anstånd – "men att efterskänka skulden som allmosa är bättre för er, om ni bara visste."[^6] Efterskänkandet erkänner skuldens verklighet. Just därför räknas det som *ṣadaqah*: en gärning av högsta rang.
+## Den bankrutte
 
-## Den andligt bankrutte
+Vad händer då med den som inte kan förlåta, eller som aldrig blir ombedd?
 
-Koranens ekonomiska metaforer når sin mest skakande slutpunkt i en hadith. Profeten ﷺ frågade sina följeslagare:
+Profeten ﷺ frågade en gång sina följeslagare om de visste vem som var bankrutt. Den som varken har pengar eller ägodelar, svarade de.
 
-> "Vet ni vem den bankrutte är?" De svarade: "Den bland oss som varken har pengar eller ägodelar." Han sade: "Den bankrutte i mitt samfund är den som kommer på Domens dag med bön, fasta och allmosor – men som har förolämpat denne, förtalat denne, tagit dennes egendom, spillt dennes blod. Då ges hans goda gärningar till dem han skadat. Och om hans goda gärningar tar slut innan skulden är betald, tas deras synder och läggs på honom."[^7]
+> Den bankrutte i mitt samfund är den som kommer på Uppståndelsens dag med bön, fasta och allmosor, men som har skymfat den ene, förtalat den andre, tagit någons egendom, spillt någons blod och slagit någon. Då får den ene del av hans goda gärningar och den andre del av dem, och om de tar slut innan hans skuld är betald tas av deras synder och läggs på honom, och sedan kastas han i Elden.[^14]
 
-Goda gärningar som valuta – överförbara, mätbara, uttömbara. Ingen fromhet räcker som skydd: bönen, fastan, allmosorna beslagtas till förmån för dem den fromme förorättat. Och när tillgångarna tar slut ärver han sina offers skuldbörda.
+En fordran blir alltså inte bortglömd för att man inte orkar förlåta. För gärningsmannen räcker det inte att göra upp saken med Gud. Al-Nawawī räknar upp vad som krävs för att ångern ska gälla: att man slutar, att man ångrar sig och att man bestämmer sig för att aldrig göra om det. Har man gjort en annan människa illa tillkommer en fjärde sak, att reda ut det med den människan. Pengar lämnar man tillbaka, och för elakt tal får man be den andre om överseende.[^15]
 
-I den islamiska rättsläran har principen ett namn: *ḥuqūq al-ʿibād*, rättigheter mellan människor. Allah förlåter brott mot Sig själv, men brott mot en annan människa kan bara den människan förlåta. Inte terapeuten. Inte samhället. Inte ens Gud. Skulden tillhör offret, och bara offret kan efterskänka den. Det vet den som suttit tyst medan andra förlät i ens ställe. Vissa lärde menar att Allah av Sin barmhärtighet kan ersätta den förorättade ur Sin egen frikostighet, men även i den tolkningen erkänns skulden: den skrivs aldrig av; den betalas.
+Till dem som straffades för ryktet om ʿĀʾisha hörde skalden Ḥassān ibn Thābit. På gamla dagar var han blind. En gång när Masrūq, en lärd från Kufa, kom på besök till ʿĀʾisha satt Ḥassān där och läste upp en dikt till hennes ära. Hon var kysk och sansad och höjd över alla misstankar, hette det, och hon åt aldrig av ovetande kvinnors kött, det vill säga att hon inte förtalade någon. "Men sådan är inte du", sade ʿĀʾisha.
 
-Även den rabbinska traditionen lär att synder mellan människor inte kan försonas på Yom Kippur – bara den förorättade äger rätten att förlåta.[^8] Dostojevskij ställer frågan genom Ivan Karamazov: kan modern förlåta bödeln som torterade hennes barn?
-
-> Barnets plågor har hon inte rätt att förlåta; hon vågar inte förlåta plågoanden, även om barnet självt förlåte honom![^9]
-
-Ivan drar slutsatsen att somliga skulder är för stora – att förlåta dem kränker rättvisan snarare än fullbordar den. Den islamiska hållningen delar premissen att skulden tillhör offret och ingen annan, men vänder slutsatsen: just därför blir offrets val att ändå förlåta det dyraste uttrycket för rättvisa, inte en kränkning av den. Vad som skiljer är inte moralisk känsla utan kosmisk struktur: i Koranens ekonomi försvinner inte offrets uppoffring – den bokförs.
-
-## Blodpriset
-
-Det finns en plats där denna princip inte var teologi utan lag. I det medeltida Norden hade varje människa ett fastställt pris: *wergild*, mansbot, blodpris. Att döda en fri man innebar en konkret, mätbar, juridiskt bindande skuld till den dödes familj.
-
-I Njals saga – det isländska 1200-talets stora berättelse om lag, hämnd och försoning – inträffar ett ögonblick som ger principen kropp.
-
-Hall vid Sidan har förlorat sin son Ljot i striderna. Vid förlikningsförhandlingen reser han sig:
-
-> Alla vet vilken sorg jag lidit genom förlusten av min son Ljot. Många kommer att tycka att han borde värderas högst av alla som fallit här. Men jag vill göra detta för förlikningens skull: jag sätter inget pris på min son.[^10]
-
-Hela blodpriset efterskänker han – ger upp sin lagliga rätt. Alla närvarande förstår vad gesten kostar, för alla vet vad Ljot var värd.
-
-Selma Lagerlöf grep samma logik i *Bannlyst*:
-
-> Det finns skuld på båda sidor, fast skulden på vår sida, på Sigruns och min, är så mycke större, att det måste läggas mycken barmhärtighet och förlåtelse på er vågskål, för att det skall väga jämnt.[^11]
-
-Vågskålen – *mīzān*. Skulden på ena sidan, barmhärtigheten på den andra. Förlåtelsen är inte skuldens försvinnande; den är vikten som läggs på den andra skålen för att vågen ska väga jämnt.
-
-## Den dyraste gåvan
-
-Men avskräcker inte priset? Förlamar det inte den som redan kämpar med att förlåta?
-
-Tvärtom. Det är den billiga förlåtelsen som förlamar. Att säga "bara förlåt" till någon som blivit djupt skadad innebär i praktiken: din förlust var obetydlig. Anspråket på att förlåtelse är enkel förnekar smärtans verklighet. Den som inte lyckas "bara förlåta" bär dubbel skam: skammen över att misslyckas med det alla påstår är lätt. Att ligga vaken och skämmas, inte för det som gjordes, utan för att vreden fortfarande finns kvar.
-
-Koranens ekonomiska språk gör det motsatta: ja, du har lidit. Ja, du har en fordran. Din vrede är berättigad, din rätt till upprättelse är verklig. Och om du ändå väljer att förlåta, om du ändå lägger din fordran i den andra vågskålen, har du gett den dyraste gåvan. Inte för att den var billig, utan för att du visste vad den kostade.
-
-> De bör förlåta och överse. Vill ni inte att Allah skall förlåta er?[^12]
-
-Orden riktas till den som blivit förorättad. Inget tomt "bara förlåt." En påminnelse om ömsesidighet: du själv har skulder. Du själv har behövt, och kommer att behöva, att någon lägger barmhärtighet på din vågskål. Du har själv sagt det du inte kunde ta tillbaka och hoppats att tystnad betydde nåd.
-
-Det svenska ordet *skuld* bär denna sanning i sig. Skuld och skuld: det moraliska och det ekonomiska hänger samman i grunden. Förlåtelse utan vetskap om priset är en tom gest. Men den som vet precis vad fordran var värd, och ändå efterskänker, ger ett gott lån till Allah.
+Masrūq frågade henne varför hon lät mannen komma in. Vilket straff är svårare än att vara blind? svarade hon. Han brukade ju försvara Guds sändebud ﷺ.[^16]
 
 ---
 
-[^1]: Hjalmar Söderberg, *Den allvarsamma leken* (1912).
-[^2]: Dietrich Bonhoeffer, *Efterföljelse* (1937), kap. 1.
-[^3]: Koranen, al-Shūrā 42:40.
-[^4]: Ibn al-Jawzī, *al-Adhkiyāʾ*.
-[^5]: Koranen, al-Ḥadīd 57:11.
-[^6]: Koranen, al-Baqarah 2:280.
-[^7]: Ṣaḥīḥ Muslim, hadith 2581, berättad av Abū Hurayrah.
-[^8]: Mishnah Yoma 8:9.
-[^9]: Fjodor Dostojevskij, *Bröderna Karamazov* (1880), bok V, kap. 4. Översatt från ryska.
-[^10]: *Njals saga*, kap. 145. Översatt från isländska.
-[^11]: Selma Lagerlöf, *Bannlyst* (1918).
-[^12]: Koranen, al-Nūr 24:22.
+[^1]: Ṣaḥīḥ al-Bukhārī, hadith 2661.
+[^2]: Koranen, al-Nūr 24:11.
+[^3]: Ibn Hishām, *al-Sīra al-Nabawiyya*, 2:302.
+[^4]: Koranen, al-Nūr 24:22.
+[^5]: Ṣaḥīḥ al-Bukhārī, hadith 4750.
+[^6]: Koranen, al-Nūr 24:15.
+[^7]: Hjalmar Söderberg, *Den allvarsamma leken* (1912). Stavningen är moderniserad.
+[^8]: Koranen, al-Shūrā 42:40.
+[^9]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, 16:39, kommentar till 42:39.
+[^10]: *Brennu-Njáls saga*, kap. 145. Översatt från isländska.
+[^11]: Koranen, al-Nisāʾ 4:92.
+[^12]: *Brennu-Njáls saga*, kap. 145.
+[^13]: Koranen, al-Ḥadīd 57:11.
+[^14]: Ṣaḥīḥ Muslim, hadith 2581, berättad av Abū Hurayra.
+[^15]: al-Nawawī, *Riyāḍ al-Ṣāliḥīn*, inledningen till kapitlet om ånger.
+[^16]: Ṣaḥīḥ al-Bukhārī, hadith 4146.

@@ -1,4 +1,11 @@
-import { childrenOf, type HastElement, type HastNode, isElement, isText } from "./hast";
+import {
+	childrenOf,
+	type HastChild,
+	type HastElement,
+	type HastNode,
+	isElement,
+	isText,
+} from "./hast";
 
 /**
  * rehype-sidenotes: project each footnote into the margin beside the line that cites it.
@@ -26,10 +33,9 @@ import { childrenOf, type HastElement, type HastNode, isElement, isText } from "
  * <aside> spliced mid-paragraph would split the paragraph in the BUILD, not merely
  * in the browser. `float` blockifies the span, so nothing is lost by using one.
  *
- * ⚠️ SCOPED TO ESSAYS. The markdown processor in astro.config.ts is global: it also
- * renders the 64 svar and 9 fördjupning pages, which deliberately gather their notes
- * into their own "Noter" apparatus section. The path gate below is the only thing
- * keeping sidenotes out of them, and scripts/assert-full-build.mjs asserts it held.
+ * ⚠️ SCOPED BY PATH. The markdown processor in astro.config.ts is global; NOTE_PATHS
+ * below names the corpora whose templates carry `reading--notes`, and the two must agree.
+ * scripts/assert-full-build.mjs checks that they do.
  *
  * The `<section data-footnotes>` is left INTACT. It is the fallback below the
  * breakpoint, the print apparatus, and the source the footnote popover clones from.
@@ -54,10 +60,10 @@ import { childrenOf, type HastElement, type HastNode, isElement, isText } from "
  * not. That asymmetry is what makes this cost an hour instead of a minute.
  */
 
-/** The corpora that render notes in the margin. `data/svar` shares this processor and
- *  is deliberately absent: its 64 pages carry no footnotes at all — they cite through a
- *  `sources:` array in frontmatter — so there is nothing to project and the gate would
- *  only be a lie about what the page does.
+/** The corpora that render notes in the margin. Answers joined on 2026-12-26: the
+ *  newest ones cite in notes, so that the prose need not name a reference in every
+ *  paragraph. An answer without notes (the older ones cite through `sources:` alone)
+ *  is left untouched.
  *
  *  Fördjupning was added 2026-08-20. It looked too dense to work — 46 notes a page
  *  against an essay's 16,6 — but the pages are proportionally longer, so the density
@@ -66,23 +72,23 @@ import { childrenOf, type HastElement, type HastNode, isElement, isText } from "
  *  bare citations ("Koranen, al-Hijr 15:9"). In the margin of a doctrinal page that is
  *  the better object of the two — a reader sees at a glance which claim rests on the
  *  Qurʾān and which on a jurist, without leaving the line. */
-const NOTE_PATHS = ["/data/articles/", "/data/fordjupning/"];
+const NOTE_PATHS = ["/data/articles/", "/data/fordjupning/", "/data/svar/"];
 
 /** GFM's id scheme, both ends of the pair. */
 const FN_ID = /^user-content-fn-(.+)$/;
 
 function hasProp(node: HastElement, key: string): boolean {
-	return node.properties !== undefined && key in node.properties;
+	return key in node.properties;
 }
 
 /** Deep clone, dropping the ↩ backref (it points at a marker, and in the margin the
  *  note is already beside it) and every `id` (the originals stay in the document, so
  *  copying ids would duplicate them). */
-function cloneNote(node: HastNode): HastNode | null {
-	if (!isElement(node)) return structuredClone(node) as HastNode;
+function cloneNote(node: HastChild): HastChild | null {
+	if (!isElement(node)) return structuredClone(node);
 	if (hasProp(node, "dataFootnoteBackref")) return null;
-	const { id: _drop, ...properties } = node.properties ?? {};
-	const children = node.children.map(cloneNote).filter((c): c is HastNode => c !== null);
+	const { id: _drop, ...properties } = node.properties;
+	const children = node.children.map(cloneNote).filter((c) => c !== null);
 	if (node.tagName === "a") showHost(children, properties.href);
 	return {
 		type: "element",
@@ -96,7 +102,7 @@ function cloneNote(node: HastNode): HastNode | null {
  *  in the margin: »svt.se«, not four lines of path at 38 characters a line, which stood
  *  beside the prose like a block of code (2026-10-16). The href is untouched, and the
  *  notes at the foot of the page keep the whole address. */
-function showHost(children: HastNode[], href: unknown): void {
+function showHost(children: HastChild[], href: unknown): void {
 	const first = children[0];
 	if (typeof href !== "string" || !first || !isText(first) || first.value.trim() !== href) return;
 	try {
@@ -107,8 +113,8 @@ function showHost(children: HastNode[], href: unknown): void {
 }
 
 /** The note body, unwrapped from its <li> and its single <p>. */
-function noteContent(li: HastElement): HastNode[] {
-	const cloned = li.children.map(cloneNote).filter((c): c is HastNode => c !== null);
+function noteContent(li: HastElement): HastChild[] {
+	const cloned = li.children.map(cloneNote).filter((c) => c !== null);
 	const elements = cloned.filter(isElement);
 	// The overwhelmingly common shape is one <p>; lift it so the span carries inline
 	// content and the float behaves as a single block. A multi-paragraph note keeps
@@ -118,7 +124,7 @@ function noteContent(li: HastElement): HastNode[] {
 	return cloned;
 }
 
-function sidenote(id: string, content: HastNode[]): HastElement {
+function sidenote(id: string, content: HastChild[]): HastElement {
 	return {
 		type: "element",
 		tagName: "span",
@@ -136,11 +142,11 @@ function sidenote(id: string, content: HastNode[]): HastElement {
 }
 
 /** slug → note body, read from the trailing <section data-footnotes>. */
-function indexNotes(tree: HastNode): Map<string, HastNode[]> {
-	const notes = new Map<string, HastNode[]>();
+function indexNotes(tree: HastNode): Map<string, HastChild[]> {
+	const notes = new Map<string, HastChild[]>();
 	const visit = (node: HastNode): void => {
 		if (isElement(node) && node.tagName === "li") {
-			const id = typeof node.properties?.id === "string" ? node.properties.id : "";
+			const id = typeof node.properties.id === "string" ? node.properties.id : "";
 			const m = FN_ID.exec(id);
 			const noteId = m?.[1];
 			if (noteId) notes.set(noteId, noteContent(node));
@@ -163,7 +169,7 @@ function indexNotes(tree: HastNode): Map<string, HastNode[]> {
  *  stood with no heading at all (2026-10-16). The site's word is »Noter«. */
 function relabelNotes(tree: HastNode): void {
 	const visit = (node: HastNode): void => {
-		if (isElement(node) && node.properties?.id === "footnote-label") {
+		if (isElement(node) && node.properties.id === "footnote-label") {
 			node.children = [{ type: "text", value: "Noter" }];
 			return;
 		}
@@ -177,7 +183,7 @@ function refIdOf(sup: HastElement): string | null {
 	for (const child of sup.children) {
 		if (!isElement(child) || child.tagName !== "a") continue;
 		if (!hasProp(child, "dataFootnoteRef")) continue;
-		const href = typeof child.properties?.href === "string" ? child.properties.href : "";
+		const href = typeof child.properties.href === "string" ? child.properties.href : "";
 		const m = FN_ID.exec(href.replace(/^#/, ""));
 		const noteId = m?.[1];
 		if (noteId) return noteId;
@@ -204,11 +210,11 @@ export function rehypeSidenotes() {
 			return content ? sidenote(id, content) : null;
 		};
 
-		// `inFootnotes` stops the pass from projecting notes that appear inside the
-		// footnote section itself (a note citing another note), which would recurse.
-		// `inList` is a guard, not a fix for anything live: no essay currently puts a
-		// reference inside an <li>, and there the float geometry is wrong — such a
-		// note simply stays at the bottom and keeps its popover.
+		// `blocked` stops the pass from projecting notes that appear inside the footnote
+		// section itself (a note citing another note), which would recurse. References in
+		// a list item are projected like any other: a list's right edge is the column's,
+		// and from 65rem the notes at the foot are hidden, so a skipped one was only
+		// reachable through its popover.
 		const walk = (node: HastNode, blocked: boolean): void => {
 			const children = childrenOf(node);
 			for (let i = 0; i < children.length; i++) {
@@ -227,9 +233,7 @@ export function rehypeSidenotes() {
 					}
 				}
 
-				const blocks =
-					child.tagName === "li" ||
-					(child.tagName === "section" && hasProp(child, "dataFootnotes"));
+				const blocks = child.tagName === "section" && hasProp(child, "dataFootnotes");
 				walk(child, blocked || blocks);
 			}
 		};

@@ -1,5 +1,12 @@
 import { HONORIFICS } from "../lib/honorific";
-import type { HastElement, HastNode, HastText } from "./hast";
+import {
+	childrenOf,
+	type HastChild,
+	type HastElement,
+	type HastNode,
+	isElement,
+	isText,
+} from "./hast";
 
 /**
  * rehype-honorific: wraps Islamic honorific Unicode characters in
@@ -63,21 +70,20 @@ function honorificNode(glyph: string): HastElement {
 	};
 }
 
-function visitText(node: HastText, index: number, parent: HastElement, insert: boolean): void {
-	if (typeof node.value !== "string") return;
-
+/** The text with its honorifics set, or null when it needs none. */
+function splitText(value: string, insert: boolean): HastChild[] | null {
 	TOKEN_RE.lastIndex = 0;
-	if (!TOKEN_RE.test(node.value)) return;
+	if (!TOKEN_RE.test(value)) return null;
 	TOKEN_RE.lastIndex = 0;
 
-	const parts: HastNode[] = [];
+	const parts: HastChild[] = [];
 	let last = 0;
 	let changed = false;
-	let m: RegExpExecArray | null = TOKEN_RE.exec(node.value);
+	let m: RegExpExecArray | null = TOKEN_RE.exec(value);
 
 	while (m !== null) {
 		if (m.index > last) {
-			parts.push({ type: "text", value: node.value.slice(last, m.index) });
+			parts.push({ type: "text", value: value.slice(last, m.index) });
 		}
 		last = m.index + m[0].length;
 
@@ -85,8 +91,8 @@ function visitText(node: HastText, index: number, parent: HastElement, insert: b
 			parts.push(honorificNode(m[1]));
 			changed = true;
 		} else {
-			parts.push({ type: "text", value: m[2] });
-			const rest = node.value.slice(last);
+			parts.push({ type: "text", value: m[2] ?? "" });
+			const rest = value.slice(last);
 			if (insert && !(ALREADY_HONOURED.test(rest) || NAME_FOLLOWERS.test(rest))) {
 				parts.push({ type: "text", value: " " });
 				parts.push(honorificNode(SAW));
@@ -94,32 +100,31 @@ function visitText(node: HastText, index: number, parent: HastElement, insert: b
 			}
 		}
 
-		m = TOKEN_RE.exec(node.value);
+		m = TOKEN_RE.exec(value);
 	}
 
-	if (!changed) return;
+	if (!changed) return null;
 
-	if (last < node.value.length) {
-		parts.push({ type: "text", value: node.value.slice(last) });
+	if (last < value.length) {
+		parts.push({ type: "text", value: value.slice(last) });
 	}
 
-	parent.children.splice(index, 1, ...parts);
+	return parts;
 }
 
 function walk(node: HastNode, insert: boolean): void {
-	if (!("children" in node && node.children)) return;
-
-	for (let i = 0; i < node.children.length; i++) {
-		const child = node.children[i];
+	const children = childrenOf(node);
+	for (let i = 0; i < children.length; i++) {
+		const child = children[i];
 		if (!child) continue;
-		if (child.type === "text") {
-			const before = node.children.length;
-			visitText(child as HastText, i, node as HastElement, insert);
-			i += node.children.length - before;
-		} else if (child.type === "element") {
-			const tag = (child as HastElement).tagName;
-			if (SKIP_TAGS.has(tag)) continue;
-			walk(child, insert && !NO_INSERT_TAGS.has(tag));
+		if (isText(child)) {
+			const parts = splitText(child.value, insert);
+			if (!parts) continue;
+			children.splice(i, 1, ...parts);
+			i += parts.length - 1;
+		} else if (isElement(child)) {
+			if (SKIP_TAGS.has(child.tagName)) continue;
+			walk(child, insert && !NO_INSERT_TAGS.has(child.tagName));
 		}
 	}
 }

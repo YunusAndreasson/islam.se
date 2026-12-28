@@ -1,115 +1,87 @@
 ---
 title: "Arabiskan har nästan sextio ord för kärlek"
 publishedAt: "2026-03-12T12:00:00.000Z"
-wordCount: 1673
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1223
 qualityScore: 8.7
-description: "Hjalmar Söderberg visste att kärleken och drömmen om den är två olika saker, men svenskan gav honom bara ett ord. Ibn Qayyim ordnade de arabiska orden som en läkare ordnar symtom, efter vart de leder den som drabbas."
-imageAlt: "Vitkalkad spiraltrappa fotograferad uppifrån, där trappsteg och ledstång virar sig i allt tätare varv mot ett mörkt centrum."
-imageCaption: "Passionen som klängväxt – den virar sig uppåt i allt trängre varv."
+description: "Ett av orden tog de gamla araberna helst inte i sin mun, och flera av de andra fanns för att man skulle slippa. Om passionen, en slingerväxt och en kvinna i Medina som fick välja."
+imageAlt: "En klängväxt slingrar sig tätt kring en trädstam. Barken har vuxit upp kring rankan."
+imageCaption: "Där rankan håller om stammen har den skurit sig in i barken."
 category: "Själen"
 ---
-Hjalmar Söderberg såg det tydligt: "Den källan heter icke kärleken, utan den heter: drömmen om kärlek."[^1] Men hans språk gav honom inte redskapet att följa insikten till botten. Vad skiljer kärleken från drömmen om den? Söderberg visste att gränsen fanns. Han hade bara ett ord, *kärlek*, som skall täcka allt: förälderns nattliga vaka, den erotiska besattheten, den tysta troheten som överlever årtionden, den gudomliga hängivenheten. Modersmålet tvingar oss att famla i mörker.
+Kalifen al-Maʾmūn frågade en gång sin domare vad passion är. Domaren, Yaḥyā ibn Aktham, gjorde ett försök. Det är ingivelser som kommer över en människa, sade han, så att hjärtat irrar efter dem. Längre kom han inte, för nu hade en annan i sällskapet fått nog. "Tig, Yaḥyā", sade Thumāma ibn Ashras. "Du ska svara på frågor om skilsmässor och om pilgrimer som har fällt en gasell. Det här är vårt område."[^1]
 
-Sexhundra år före Söderberg öppnade den damascenske juristen och teologen Ibn Qayyim al-Jawziyyah (1292–1350) sin bok *Rawḍat al-Muḥibbīn*, De älskandes trädgård, och förtecknade närmare sextio arabiska namn för det vi kallar kärlek.[^2] Inte synonymer. Diagnoser.
+Kalifen bad Thumāma ta vid. Passionen är ett angenämt sällskap, förklarade han, och en härskare vars vägar är dunkla men vars domar gäller, och så höll han på tills kalifen tackade honom och gav honom tusen dinarer.
 
-## Läkaren, inte kartografen
+Berättelsen står i *Rawḍat al-Muḥibbīn*, De älskandes trädgård, av Ibn Qayyim al-Jawziyya (1292–1350) från Damaskus. Han var själv jurist och van att svara på frågor om skilsmässor. Ändå skrev han en hel bok om det som domaren borde ha hållit sig borta från. Ordet som kalifen frågade om är *ʿishq*.
 
-Grekiskan hade fyra ord: *eros*, *philia*, *storge*, *agape*. Den kristne apologeten C. S. Lewis (1898–1963) byggde en hel bok kring dem.[^3] Fler ord än svenskan har, men fortfarande en grov karta. Ibn Qayyims projekt är av ett annat slag: där Lewis ordnar kärleken i fack, undersöker Ibn Qayyim den som läkare. Han frågar inte "vilken sort?" utan "vart leder den?"
+## Femtio, om man räknar
 
-Han motiverar namnrikedomen med en liknelse: tre företeelser föder många ord, det som är farligt som lejonet, det som är nödvändigt som svärdet, det som berör alla som vinet.[^4] Kärleken förenar alla tre.
+Först kommer en lista. Araberna har många ord för sådant som de ofta har i tankarna, skriver Ibn Qayyim. Det kan bero på respekt, som med lejonet och svärdet, eller på oro, som med olyckan, eller på att de tycker om det, som med vinet. Kärleken uppfyller alla tre villkoren och har därför fått närmare sextio namn.[^2] Räknar man efter blir det femtio. Där finns tillgivenhet, begär och längtan, som man kan vänta sig, men också sveda, sorg, vanvett, "den dolda sjukdomen" och två olika ord för sömnlöshet.
 
-Förloppet börjar med *al-maḥabbah*, det breda ordet, och passerar genom *al-ʿalāqah* (anknytning), *al-hawā* (begär), *al-ṣabwah* (ungdomlig hänryckning), *al-shaghaf* (brännande förälskelse), *al-ʿishq* (besatt passion), *al-walah* (förlust av förnuft), innan den slutar i *al-tatayyum*: total underkastelse, en term som bokstavligen betyder att förslavas.[^5]
+En svensk kan känna sig fattig inför en sådan lista. Det behöver man inte göra. År 1930 gav Sven Casper Bring, 88 år gammal, ut *Svenskt ordförråd ordnat i begreppsklasser*, där kärleken har nummer 897. Han fick ihop omkring tvåhundra substantiv, bland dem förtjusningsfeber, hjärteklämma och klockarkärlek.[^3]
 
-## Hjärtats kokning
+Bring ville hjälpa folk att hitta rätt ord. Ibn Qayyim tar orden ett i taget och frågar var de kommer ifrån. *Maḥabba*, det vanliga ordet för kärlek, kan ha att göra med bubblorna på vattnet när det regnar häftigt, och då är kärleken något som kokar och stiger. Det kan också komma från kamelen som har lagt sig och inte går att få upp, eller från ett slags kruka som är så full att inget mer får plats.[^4]
 
-*Maḥabbah* är det vanligaste arabiska ordet för kärlek. Ibn Qayyim ger det fyra konkurrerande härledningar, och var och en avtäcker ett lager:
+## Ordet man gick runt
 
-Ordet kan komma från *ṣafāʾ*, renhet, klarhet. Araberna talar om tändernas *ḥabāb*, deras vita glans: kärlek som rening. Eller från *ḥubāb*, det skum som stiger på vattenytan under häftigt regn – då betyder *maḥabbah* hjärtats kokning, den upprörda svallvågen när det längtar efter den älskade. Eller från *luzūm*, det som sitter fast, som kamelen som lagt sig och vägrar resa sig: den älskande vars hjärta fäst sig vid den älskade och inte rör sig därifrån. Eller från *qalaq*, oro, darrning, som örhängets pendelrörelse i örat – det oupphörliga sökandet.[^6]
+Vid *ʿishq* blir han sträng. Det är "det bittraste och fulaste av de här namnen", skriver han. De gamla araberna höll sig helst ifrån det, och i deras dikter hittar man det knappt. "Det är som om de hade täckt över det och antytt det med de här namnen."[^5] Somliga av de femtio är i så fall omskrivningar. På samma sätt hette vargen gråben bland folk som inte vågade säga varg, och varg var i sin tur från början en omskrivning för ulv.[^6]
 
-Och *maḥabbah* är bara första steget.
+Det var senare diktare som blev förtjusta i *ʿishq*. I Koranen finns ordet inte. Om äkta makar heter det där att Gud "har låtit kärlek och ömhet uppstå" mellan dem,[^7] och det ord som används för kärleken är *mawadda*. En hadith lovar martyrskap åt den som dör av *ʿishq* i kyskhet och tystnad, men den kan inte komma från Profeten ﷺ, slår Ibn Qayyim fast. Den liknar inte hans sätt att tala.[^8]
 
-## Murbräckans botanik
+De flesta har inte heller velat använda ordet om Gud, varken om hans kärlek till människan eller om hennes till honom. Ibn Qayyim återger tre skäl. För det första saknas det stöd i texterna. För det andra betyder *ʿishq* att man älskar till överdrift, och för mycket kan ingen älska Gud. Det tredje skälet är en växt.[^9]
 
-Högre i ordningen: *al-ʿishq*, det ord som närmast svarar mot vårt "passion". Ibn Qayyim spårar ordet till *ʿashaqah*, en klängväxt som slingrar sig kring träd, suger deras sav och till slut dödar dem.[^7] Etymologin *är* diagnosen. Den som drabbats av *ʿishq* har ingen stark kärlek. Han har en parasit.
+## Rankan
 
-Den schweiziske kulturfilosofen Denis de Rougemont (1906–1985) såg samma sak sex sekler senare. I *L'Amour et l'Occident* (1939) blottlägger han att den europeiska passionen, från trubadurerna till Tristan, inte älskar den älskade utan begäret självt. Den kräver hinder för att överleva.[^8] Han hade inte ordet *ʿishq*; det krävdes en hel bok. Men skillnaden ligger inte bara i omfång. De Rougemonts slutsats kommer efter hundratals sidor. Ibn Qayyims diagnos bor i själva ordet: den som säger *ʿishq* uttalar varningen innan erfarenheten börjat.
+Flera språkmän härledde nämligen *ʿishq* ur namnet på en slingerväxt, *ʿashaqa*, som är grön först, gulnar sedan och klänger på träden intill.[^10] Den förändras, och det gör inte Gud.
 
-Ibn Qayyim konstaterar: "Början av *ʿishq* är plåga, dess mitt är sjukdom, dess slut är död."[^9] Det förtjänar varken beröm eller klander som sådant; allt beror på dess föremål.[^10] Men den kärlek som tillkommer Allah ﷻ bär ett annat namn: *maḥabbah* och *ʿubūdiyyah*, den fullkomliga kärleken förenad med fullkomlig underkastelse. Pannan mot mattan, fem gånger om dagen, år efter år. De tidiga generationerna (*salaf*) använde inte ordet *ʿishq* om Skaparen;[^23] de ansåg det för smalt, för sjukligt, alltför bundet till brist. Den *maḥabbah* de föredrog rymmer det som *ʿishq* saknar: stadga, lydnad, vördnad.
+Man kunde tro att den förälskade är trädet, och att passionen har vuxit fast vid honom och håller på att kväva honom. Men de gamla språkmännen tänkte sig att det är han som är rankan. Han klänger, och han gulnar. Hur trädet har det nämns inte.
 
-## Söderbergs Arvid, diagnostiserad
+## Man väljer inte
 
-Ta Arvid Stjärnblom i *Den allvarsamma leken*. Han älskar Lydia och har älskat henne sedan ungdomen. Men hans kärlek tar honom ingenvart; han gifter sig med en annan, lever ett halvt liv. Söderberg skriver:
+Läkarna är eniga, skriver Ibn Qayyim. *ʿIshq* är en sjukdom som liknar melankolin, och man drar den på sig genom att låta tankarna kretsa kring någons behag. Mest drabbar den ungkarlar.[^11] I ett hjärta som är uppriktigt mot Gud får den inget fäste, menar han själv, för den behöver ett tomt hjärta. Aristoteles lär ha tänkt i samma riktning och ansett att det hjälpte att ha ett yrke.[^12]
 
-> Det gick aldrig ett dygn och sällan en timme af dygnets vakna stunder utan att hon då eller då steg upp i hans tanke.[^11]
+Arvid Stjärnblom i Hjalmar Söderbergs *Den allvarsamma leken* är en tjugotvåårig ungkarl som just har tagit sin examen när han blir kär i Lydia Stille. "Jag kan vänta", säger hon till honom en sommarkväll. Han ror därifrån i mörkret med slutna ögon och tycker inte om löftet. "Jag tål inte den tanken att någon går och väntar på mig", säger han till sig själv. På hösten tänker han på henne nästan varje timme, och han misstänker att det är kärleken: "jag är rädd att det inte går för mindre". Han bestämmer sig ändå för att inte söka upp henne utan låta slumpen råda. Lydia gifter sig med en arkeolog som är över femtio. Några år senare förlovar sig Arvid med en annan, och på väg hem från förlovningsfesten säger han till sin kollega Markel att denne nog hade rätt i alla fall när han sade: "Man väljer inte!"[^13]
 
-Söderberg preciserar: "Det värsta var, att han inte riktigt tordes lita på sina egna känslor."[^12]
+Frågan om man väljer eller inte har fått ett eget kapitel hos Ibn Qayyim. Han låter först den ena sidan tala. En man kom till ʿUmar och berättade att han hade sett en kvinna och blivit förälskad, och ʿUmar svarade att det är sådant man inte råder över. Den andra sidan invänder att Koranen klandrar människor för vad de älskar, och det hade den inte gjort om de inte kunde hjälpa det. Sedan dömer Ibn Qayyim i tvisten. Början väljer man, för man väljer att titta, att tänka och att utsätta sig för faran. Fortsättningen väljer man inte. Den som dricker vin gör det frivilligt, men berusningen kommer vare sig han vill eller inte. Om en man som hade lockats av passionen tills han satt fast heter det i några verser:
 
-Svenskan kallar detta kärlek. Ibn Qayyims system har ett finare raster. Arvid befinner sig i en *ʿishq* som aldrig övergått i *mawaddah*. Hans passion saknar den mogna tillgivenhetens stadga, den *luzūm* som inte vacklar, och han pendlar mellan besatthet och handlingsförlamning. Ibn Qayyim: "*ʿIshq* slår inte rot utom i ett tomt hjärta."[^13] Arvids hjärta fylls inte av Lydia; det har tömts på allt annat, och i det vakuumet frodas passionens klängväxt.
+> Han såg ett djup och tog det för en våg,  
+> och när han var mitt ute i det drunknade han.[^14]
 
-## Det som brinner och det som bär
+Arvid hade med den måttstocken hunnit välja åtskilligt innan han kom fram till att man inte väljer.
 
-Där Arvid förlamades av *ʿishq* mötte Strindberg samma kraft från andra hållet, våldsamt och utan styre. I *Inferno*: "Jag älskar henne och hon mig, och vi hata varandra med ett vildsint hat av kärlek."[^14]
+*ʿIshq* är för den skull inte alltid av ondo. Om en man känner passion för sin egen hustru räknar Ibn Qayyim det som en god gärning.[^15] Och en man som skils från sin hustru och inte kan sluta älska henne ska ingen förebrå. Exemplet är Mughīth.
 
-Ibn al-Jawzī (d. 1201), den bagdadiske predikanten som skrev *Dhamm al-Hawā* nära ett sekel före Ibn Qayyim, hade ett exakt ord för detta: *hawā*, rått begär utan riktning, kraft utan form. Han skriver:
+## Barīra
 
-> Begäret är en dold fälla som leder sin ägare i fördärvet. Begäret är ett mörker som skymmer hjärtat från vishetens ljus.[^15]
+Mughīth och Barīra var gifta med varandra och slavar båda två. Barīra blev fri, och en frigiven kvinna fick själv avgöra om hon ville stanna hos en man som fortfarande var slav. Det ville hon inte. Ibn ʿAbbās berättade långt senare att det var som om han ännu såg Mughīth gå efter henne på Medinas gator och gråta så att tårarna rann ned i skägget.
 
-Strindbergs äktenskapskrig, den kärlek som binder utan att bära, är *hawā* utan *ḥubb*, eld utan ljus.
+"Är det inte märkligt", sade Profeten ﷺ till sin farbror al-ʿAbbās, "hur Mughīth älskar Barīra och hur Barīra avskyr Mughīth?" Han frågade henne om hon inte kunde ta honom tillbaka.
 
-Men mitt i *Infernos* kaos:
+"Befaller du mig?" sade Barīra.
 
-> Att älska ett barn är för en man att bliva kvinna, det är att avlägga det manliga, att erfara himlainnevånarnes könlösa kärlek, såsom Swedenborg kallar det.[^16]
+"Jag lägger bara in ett gott ord för honom."
 
-Utan tillgång till orden snuddar Strindberg vid det som Ibn Qayyims system kan namnge: kärlekens förmåga att *förvandla* sin bärare, en rörelse mot *raḥmah*, den barmhärtighet Koranen sammanför med kärleken:
+"Då behöver jag honom inte."[^16]
 
-> Och av Hans tecken är att Han har skapat hustrur åt er av er egen art, så att ni kan finna ro hos dem, och Han har låtit kärlek (*mawaddah*) och barmhärtighet (*raḥmah*) uppstå mellan er. I detta ligger förvisso tecken för människor som tänker.[^17]
-
-Koranens äktenskapliga ideal är passionens motsats: stadig tillgivenhet förenad med medkänsla. I *Barnets århundrade* skriver Ellen Key:
-
-> Det är denna rikedom af samhörighetselement hvilken bevarar kärlekens trohet i inre, ej blott i yttre mening; det är denna själfullhetens vårluft, som håller den sinnliga tjusningen frisk, medan hvarje förhållande mycket snart förbrukat lyckan och lämnat ledan kvar, när endast en sinnlig förälskelse varit kärlekens innehåll.[^18]
-
-Key rör vid just den gräns som arabiskan drar mellan *shaghaf* och *mawaddah*: *ʿishq* utan *ḥubb* leder mot *walah*. Söderberg noterade att det var "Ellen Keys stora lidelse att vilja tvinga världen att älska med den kärlek, som bränner henne själf".[^19] Men Key stötte mot modersmålets gräns: det som hos Ibn Qayyim ryms i ett enda begrepp, *mawaddah*, kräver av Key en hel mening.
-
-Den som säger *ʿishq* varnar redan. Den som säger *mawaddah* lovar redan. Den som säger *tatayyum* vet att gränsen är överskriden.
-
-## Kärlekens tomma hjärta
-
-Ibn Qayyims ordning är teologisk: den mänskliga kärlekens hela spektrum pekar mot ett centrum, kärleken till Allah ﷻ. Inte så att varje form av kärlek leder dit – de flesta leder bort. Men varje sjukdomsbild i hans katalog förutsätter det hälsotillstånd den avviker ifrån. *ʿIshq* är parasitär för att den fäster vid det som inte kan bära den; *hawā* är blind för att den saknar rätt föremål. Att katalogisera sjukdomarna är att teckna, i negativ, den hälsa som bara ett föremål kan ge. Han skriver:
-
-> Det finns inget ljuvare, inget ädlare, inget sötare för hjärtat och själen än kärleken till Allah ﷻ och hängivenheten till Honom allena.[^20]
-
-Annorstädes:
-
-> Det är omöjligt att kärlek till den Högste och *ʿishq* för bilderna någonsin sammanstrålar i ett hjärta – de är motpoler som aldrig möts.[^21]
-
-Ibn al-Jawzī anför Platon med ett ord som fortfarande bränner: "*ʿIshq* är en tom själs rörelse utan tanke."[^22]
-
-Det hjärta som är fullt, fullt av *dhikr*, av närvaro inför Allah ﷻ, det som dröjer kvar på mattan när bönen slutat och världen långsamt återvänder, det hjärtat ger ingen jord åt passionens klängväxt. Men det tomma hjärtat, det som saknar centrum, det som den moderna sekulariteten berömmer sig av att ha befriat från alla dogmer, det hjärtat är värnlöst mot den kärlek som förtär utan att nära, som binder utan att bära.
-
-Ibn Qayyim skilde ut sextio grundämnen. Vi äger ett enda och undrar varför banden brister.
+Ibn Qayyim lägger märke till en sak till. Profeten ﷺ sade inte åt Mughīth att sluta älska henne.[^17]
 
 ---
 
-[^1]: Hjalmar Söderberg, *Doktor Glas* (1905).
-[^2]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn wa-Nuzhat al-Mushtāqīn* (De älskandes trädgård och de längtandes njutning), kap. 1.
-[^3]: C. S. Lewis, *The Four Loves* (1960).
-[^4]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*, kap. 1.
-[^5]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*, kap. 1.
-[^6]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*, kap. 2.
-[^7]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*, kap. 2.
-[^8]: Denis de Rougemont, *L'Amour et l'Occident* (1939).
-[^9]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*, kap. 10.
-[^10]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*, kap. 10.
-[^11]: Hjalmar Söderberg, *Den allvarsamma leken* (1912).
-[^12]: Söderberg, *Den allvarsamma leken*.
-[^13]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ* (Sjukdomen och boten).
-[^14]: August Strindberg, *Inferno* (1897).
-[^15]: Ibn al-Jawzī, *Dhamm al-Hawā* (Klandrandet av begäret).
-[^16]: Strindberg, *Inferno*.
-[^17]: Koranen, al-Rūm 30:21.
-[^18]: Ellen Key, *Barnets århundrade* (1900).
-[^19]: Hjalmar Söderberg, *Vers och varia*.
-[^20]: Ibn Qayyim al-Jawziyyah, *Rawḍat al-Muḥibbīn*.
-[^21]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ*.
-[^22]: Platon, citerad av Ibn al-Jawzī i *Dhamm al-Hawā*.
-[^23]: Senare sufiska poeter – bland dem Ibn al-Fāriḍ (d. 1235) och Jalāl al-Dīn al-Rūmī (d. 1273) – använde *ʿishq* frikostigt om kärleken till Gud. Ibn Taymiyyah och Ibn Qayyim avvisade bruket: *ʿishq* förutsätter brist och beroende hos den älskande, egenskaper som inte kan tillskrivas den troendes relation till Allah ﷻ utan att förvränga den. Det korrekta ordet förblev *maḥabbah*.
+[^1]: Ibn Qayyim al-Jawziyya, *Rawḍat al-Muḥibbīn wa-Nuzhat al-Mushtāqīn* 1:138, kap. 10. Al-Maʾmūn regerade 813–833. En pilgrim får inte jaga.
+[^2]: Ibn Qayyim al-Jawziyya, *Rawḍat al-Muḥibbīn* 1:16, kap. 1.
+[^3]: Sven Casper Bring, *Svenskt ordförråd ordnat i begreppsklasser* (1930), s. 267. Förebilden var Rogets *Thesaurus*, där kärleken har samma nummer. Uppgiften om Brings ålder kommer från Projekt Runeberg.
+[^4]: Ibn Qayyim, *Rawḍat al-Muḥibbīn* 1:16–18, kap. 2. Han nämner åtta härledningar.
+[^5]: Ibn Qayyim, *Rawḍat al-Muḥibbīn* 1:27. Översättningen är gjord för den här texten.
+[^6]: *Svenska Akademiens ordbok*, under *grå* (1 e), om "vidskeplig fruktan att nämna vargens namn"; Elof Hellquist, *Svensk etymologisk ordbok* (1922), under *varg*, "eufemistisk beteckning, som ersatt ulv".
+[^7]: Koranen, al-Rūm 30:21.
+[^8]: Ibn Qayyim, *Rawḍat al-Muḥibbīn* 1:180.
+[^9]: Ibn Qayyim, *Rawḍat al-Muḥibbīn* 1:28–29. Det yttrande som brukar anföras för motsatsen är enligt honom inte belagt.
+[^10]: Ibn Qayyim, *Rawḍat al-Muḥibbīn* 1:28, efter Ibn al-Aʿrābī. Andra nämner ett träd som är grönt, tunnas ut och gulnar. I *Madārij al-Sālikīn* 3:31 är det en gul växt som slingrar sig om träden, "och den förälskade har liknats vid den".
+[^11]: Ibn Qayyim, *Rawḍat al-Muḥibbīn* 1:137, kap. 10.
+[^12]: Det tomma hjärtat: Ibn Qayyim, *al-Dāʾ wa-l-Dawāʾ* 1:212. Yttrandet av Aristoteles återges i *Rawḍat al-Muḥibbīn* 1:138. Där kallas passionen "en okunnighet som träffar ett tomt hjärta, som inte har någon handel eller något hantverk att ägna sig åt".
+[^13]: Hjalmar Söderberg, *Den allvarsamma leken* (1912). Repliken om att man inte väljer är från början Markels.
+[^14]: Ibn Qayyim, *Rawḍat al-Muḥibbīn* 1:142–147, kap. 11. Översättningen av verserna är gjord för den här texten.
+[^15]: Ibn Qayyim, *al-Dāʾ wa-l-Dawāʾ* 1:240.
+[^16]: Ṣaḥīḥ al-Bukhārī, nr 5281–5283. Att Barīra fick välja: nr 5279.
+[^17]: Ibn Qayyim, *Rawḍat al-Muḥibbīn* 1:143.

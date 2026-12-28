@@ -1,108 +1,76 @@
 ---
 title: "Plantera, även om världen går under"
 publishedAt: "2026-05-17T13:16:06.928Z"
-wordCount: 1909
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1001
 qualityScore: 8.5
-description: "Kolonilotterna i Dalen i Enskede hotas av rivning, och i Göteborg ska över tusen lotter bli åretruntboenden. Profeten ﷺ sade att den som håller en planta i handen när Stunden kommer ska plantera den. En trädgård är ett anförtrott gods, inte mark som väntar på något bättre."
+description: "På 1960-talet revs nästan hela koloniområdet i Dalen för ett storsjukhus som aldrig byggdes. Om hadithen om en palmplanta i världens sista stund, och om vem man planterar åt."
 audioFile: "plantan-vid-stunden.mp3"
 audioDuration: 783
-imageAlt: "Utblick genom ett gammalt fönster över en stadsodling i skymning, med ett blommande träd, kolonilotter och hyreshus i bakgrunden."
-imageCaption: "Plantan sätts i jorden trots allt – kolonilotten i kvällsljuset."
+imageAlt: "En äldre man med vitt skägg, keps och lappad blå arbetsjacka står på knä på en bräda i sin kolonilott och trycker ned en sättlök i jorden, alldeles intill en mätpinne med orange band. En rad likadana pinnar går tvärs över landet, och bakom stugorna står en grävmaskin framför nybyggda flerfamiljshus."
+imageCaption: "Mätpinnarna står redan i landet. Han sätter löken ändå."
 category: "Skapelsen"
 ---
-Koloniföreningen Dalen i Enskede har odlats utan avbrott sedan tidigt nittonhundratal. Nu hotas den av rivning för bostadsbygge. I Göteborg planerar staden att omvandla över tusen lotter till åretruntboenden. Köerna till de återstående platserna är tio till tjugo år långa. Sju av tio svenskar oroar sig för klimatet. Färre än två procent av oss har tillgång till en jordbit att vårda.[^1]
+På 1960-talet skulle Stockholm bygga ett storsjukhus i Dalen i Enskede. På platsen låg ett av stadens största koloniområden, anlagt 1911, med 352 lotter. Nästan nio av tio stugor revs. Sedan krympte planerna, och marken låg orörd i sju år innan det till slut byggdes ett mindre sjukhus och ett bostadsområde där.[^1] Under tiden hade man hunnit sätta och ta upp potatis sju gånger.
 
-Sätter man siffrorna bredvid varandra uppstår en motsägelse som vår tid inte vet vad den ska göra med. Vi säger oss frukta naturens omvälvning men river våra trädgårdar. Vi säger oss vilja odla men förvägrar oss själva platsen där det vore möjligt. Förklaringen brukar bli att markpolitiken är trög, att bostadsbristen tvingar fram svåra val. Det är inte fel. Men under det praktiska argumentet ligger en äldre fråga som vår tid har glömt att ställa: vad är egentligen en trädgård? Och varför börjar både Edens berättelse och paradisets bild i Koranen just i en plantering.
+Fyrtiotre lotter blev kvar, och våren 2024 kom ett nytt byggförslag. Den här gången gällde det bara en av dem, men på den ville ett företag bygga lägenheter och garage, och föreningen befarade att ett höghus skulle ta solen från de andra. Föreningen erbjöds en annan yta att odla på, men det var berg, sade ordföranden till SVT.[^2]
 
-## Lindhagens andra ärende
+Ska man sätta ett äppelträd på en sådan plats? Profeten ﷺ har sagt vad man ska göra i ett betydligt värre läge:
 
-Den första svenska koloniföreningen anlades 1895 i Pildammsparken i Malmö. Nio år senare började Anna Lindhagen, sjuksköterska och socialdemokratisk politiker, sin envetna kamp för stadens lotter i Stockholm. Hon hade inspirerats av danska förebilder och fick 1904 Kungliga Djurgårdsförvaltningen att tillåta odling på sina marker. Den första föreningen invigdes året därpå på Söderbrunn, och den finns kvar än i dag.[^1]
+> Om Stunden inträffar och en av er har en planta i sin hand, ska han plantera den om han hinner innan han reser sig.[^3]
 
-Lindhagens motiv brukar förenklas till matberedskap och folkhälsa, men det är att läsa henne ytligt. I hennes egen argumentation återkommer ett annat ord: skönhet. Hon talade om "skönhet och själsrekreation" som lika djupa bevekelsegrunder. Arbetaren skulle få mer än sin potatis: sin trädgård. Tanken var att människan, om hon överhuvudtaget skulle bli något i industristadens skugga, måste ha en bit jord att vårda. Inte att utvinna ur, utan att leva med.
+Stunden är den yttersta dagen. Plantan är en *fasīla*, ett skott av en dadelpalm, och det dröjer flera år innan ett sådant ger några dadlar.
 
-Den moderna debatten om kolonilotter har tappat denna nyans. Argumenten är numera nyttobaserade: självförsörjning, klimatpolitik, beredskap. Det är rimliga skäl. Men de förmår inte förklara varför Lindhagen själv såg trädgården som något *mer* än en resurs. För att finna det svaret måste man söka sig längre tillbaka, och i en annan riktning.
+## Fölet
 
-## Stunden och plantan
+Hadithen brukar citeras för sig, men i al-Bukhārīs samling *al-Adab al-Mufrad* står den mellan två andra texter. Kapitlet handlar om att ta väl hand om det man äger.
 
-I *al-Adab al-Mufrad* finns en hadith som hör till de mest egendomliga i hela traditionen. Anas ibn Mālik berättar att Profeten ﷺ sade:
+Den första är ett barndomsminne. "När någon av oss hade ett sto som fölade slaktade han fölet och sade: Ska jag leva tills jag kan rida på det här?" Men så kom ett brev från kalifen ʿUmar. De skulle ta vara på det som Gud hade gett dem, skrev han, för ännu fanns det tid.[^4]
 
-> Om Stunden inträffar och en av er har en planta i sin hand, så låt honom plantera den om han hinner innan han reser sig.[^2]
+Den andra är ett råd av ʿAbdallāh ibn Salām, som hade varit judisk lärd i Medina innan han blev muslim. Han talar om Dajjāl, den falske Messias, som ska komma före Stunden. Hör du att han har trätt fram medan du håller på med en palmplanta, så gör färdigt i lugn och ro. Folk kommer att leva vidare efter det.[^4] Nästan samma råd tillskrivs rabbinen Jochanan ben Zakkai, som levde under det första århundradet: om du har en planta i handen när någon ropar att Messias är här, plantera den först och gå sedan ut och ta emot honom.[^5]
 
-Stunden, al-Sāʿah, är den yttersta timmen, världens slut. Profeten talar om att fortsätta plantera – varken om dom, bön eller botgöring. Också när skörden är omöjlig, också när det inte längre finns någon morgondag som plantan kan växa in i.
+Mannen med fölet frågade om han själv skulle hinna rida. ʿAbdallāh ibn Salām tänkte på dem som blev kvar.
 
-Miljödebatten rår inte med denna omkullkastning. Vi planterar för att skörda. Vi sparar gärningen för dess utfall. Hadithen säger något annat: handlingen själv är meningen. Det är rörelsen i sig som helgar den lilla gesten att stoppa ner plantan i jorden, oberoende av den frukt som kanske följer. Knäet i jorden, handen som sluter mullen kring en rotklump.
+## Valnötsträdet
 
-Berkeley Institute for Islamic Studies har påpekat parallellen i en judisk tradition om Yochanan ben Zakkai: "Om du har en planta i din hand och man säger dig att Messias har kommit, plantera först plantan och gå sedan för att möta honom."[^3] Båda yttranden vänder upp och ned på nyttotänkandets logik. Men de visar att frågan om utfall ställts åt fel håll. Plantan vid Stunden har ett annat mål än det vanliga. Den är meningsfull därför att den, när frukten uteblir, visar vad den hela tiden varit: ett uttryck för vad människan *är*, snarare än för vad hon hoppas uppnå. Den klassiska kommentarstraditionen har fört fram både den bokstavliga och den principiella läsningen, och i båda landar man i samma slutsats: verket är ett deltagande i något som inte räknas i utkomster.
+August Strindberg planterade ett valnötsträd i Dornach vid Donau dagen efter att hans dotter hade fötts där. I november 1896, två och ett halvt år senare, kommer han tillbaka. Han och hans hustru har skilts åt, och han går omkring vid huset. Dörrposterna målade de tillsammans inför barnets ankomst. Rosorna planterade han själv, och den stora trädgårdsgången rensade han med hacka. "Men valnötsträdet, som jag planterat dagen efter Christines födelse, har försvunnit. 'Livets träd', som man kallade det, är dött."[^6]
 
-## Ett anförtrott gods
+I *Inferno* tar han farväl av huset, floden och rosorna och tröstar sig med att de kanske bara var en dröm. Dottern var med honom då.
 
-Vad är det då för slags deltagande? Koranen ger oss begreppet *amāna*, det anförtrodda godset:
+## En skvätt på botten
 
-> Vi erbjöd himlarna och jorden och bergen förtroendet, men de vägrade att åta sig det och bävade för det, men människan åtog sig det. Hon är ständigt beredd till synd och tanklöshet.[^4]
+Hadithen om plantan har vållat de lärda huvudbry. Ibn Bazīza i Tunis, som skrev på 1200-talet, gav upp: "Gud vet bäst vad som är visdomen i det." Al-Sindī påpekade att ingen kan plantera någonting när det väl har blåsts i basunen, och att det måste vara tecknen på Stunden som avses. Så tänkte även al-Munāwī, som verkade i Kairo omkring år 1600, och han skrev också ut vad han trodde att alltsammans gick ut på:
 
-Människans plats i skapelsen är att hålla något som inte är hennes. Hon är *khalīfa*, ställföreträdare;[^5] ägaren är någon annan. Detta är religionens kärna, snarare än en miljöetik som senare lagts till. Att finnas till som människa är att förvalta det som inte tillhör en, och som man inte kan behålla. Det är att vattna trädet vars frukt någon annan kommer att äta.
+> Någon annan planterade åt dig, och du fick nytta av det. Plantera då åt den som kommer efter dig, så att han får nytta av det, även om det bara är en skvätt kvar av världen.[^7]
 
-Profeten ﷺ skall enligt en känd tradition ha sagt att den som ger liv åt en död jordlapp, den tillhör honom. Klassisk *fiqh* hos al-Māwardī och andra utvecklade ur detta principen om *iḥyāʾ al-mawāt*, att uppodla det öde.[^6] Men aldrig på bekostnad av befintliga rätter, aldrig som privat exploatering. Att bringa liv åt jorden är att medverka i något som har en ägare före dig: Skaparen.
+I dag får hadithen ofta betyda något annat: att handen i jorden är nog och att skörden inte spelar någon roll. Ordalydelsen hindrar ingen från att läsa den så. Men kommentatorerna tänkte sig någon som skulle äta, om så bara en fågel. När en muslim planterar något, sade Profeten ﷺ vid ett annat tillfälle, är allt som äts av det en gåva från honom, också det som fåglarna tar och det som blir stulet.[^8]
 
-Trädgårdsmästaren skiljer sig från jordbrukaren-som-företagare just i detta. Strindberg, som annars inte hade mycket övrigt för religion, skrev i *Röda rummet* en mening som lyser av frånvaron av just denna förståelse:
+## Någon annans mark
 
-> För jordarbetaren finns naturen icke som så; åkern är mat, skogen är ved, sjön ett tvättfat, ängen ost och mjölk – allt är jord utan själ![^7]
+Kolonisterna i Dalen får mindre hjälp av det här än man kunde tro. Al-Munāwī nämner grävda kanaler i samma mening som planterade träd, för världen ska vara beboelig så länge den finns. Då måste hyreshus också räknas. Storsjukhuset på 1960-talet var även det till för dem som skulle komma sedan.
 
-Hans skarpaste invändning mot moderniteten är att den har gjort jorden själlös. Men vad själen är, det vågar han inte säga. Han ser tomheten, inte fullheten.
+Äganderätten talar inte heller för kolonisterna. Enligt en hadith tillhör död jord den som ger den liv, men i fortsättningen heter det att "en orättfärdig rot" inte har någon rätt. En tidig lärd fick frågan om det syftar på en man som planterar på någon annans mark. "Just på honom", svarade han.[^9] I Dalen har odlarna visserligen lov, för de arrenderar marken av staden, men hur mycket de än har grävt och gödslat där blir den inte deras.
 
-## De fyra floderna
+Vad marken ska användas till får alltså avgöras på vanligt sätt, genom att man jämför behovet av bostäder med behovet av jord.
 
-Den islamiska trädgården är ingen tillfällighet. *Chahar bagh*, den fyrdelade trädgården, föddes i persiskt högland och kulminerade i Babur och Shah Jahans Indien. Fyra vattendrag möts i mitten kring en källa eller en paviljong. Fyra delar för fyra väderstreck, fyra årstider, fyra element. I Koranens beskrivning av paradiset rinner fyra floder, av vatten, mjölk, vin och honung, och de möts i samma centrum.[^8]
+## Trehundra palmer
 
-Den persisk-islamiska trädgården är *deltagande* i paradiset. Ingen bild, ingen symbolisk representation. När den troende stiger in i en chahar bagh stiger han in i hela skapelsens ordning, gestaltad i miniatyr. Själva ordet *paradis*, från fornpersiskans *pairi-daeza*, "inhägnad mark", bär detta ursprung.
+Salmān kom från Persien och var slav hos en man i Medina. Han var uppe i en palm och arbetade när han fick höra att Profeten ﷺ hade kommit till trakten, och han skakade så att han trodde att han skulle falla ned på sin ägare. Längre fram kom de överens om vad hans frihet skulle kosta: trehundra palmer, som skulle planteras och ta sig, och därtill fyrtio *ūqiyya* i pengar.
 
-Då blir också hadithen om plantan vid Stunden begriplig. Att plantera är aldrig en isolerad nyttohandling. Att stoppa ner ett frö i jorden är att fortsätta en kosmologi som börjar i Eden och slutar i Jannah, och som mellan dessa båda gränser löper genom varje hand som rör vid mull.
+De andra muslimerna samlade ihop skotten. En gav trettio, en annan tjugo, en tredje tio, var och en vad han hade. Salmān grävde groparna. Sedan kom Profeten ﷺ dit och satte ned skotten med egna händer, ett efter ett, allteftersom de räcktes till honom. "Inte ett enda av dem dog", sade Salmān.[^10] Dadlarna skulle hans förre ägare ha.
 
-## Linné, som nästan såg det
-
-Carl von Linné kom närmast denna förståelse av alla svenskar. Hans Hortus Upsaliensis var i första hand ett systematiskt teologiskt företag. "Gud skapar, Linné ordnar" var devisen, och i den ligger en hel naturalteologi: skapelsens ordning är läsbar för den som odlar den. I *Nemesis Divina* skrev han:
-
-> Gå sachta. De sachtmodige besitta landet.[^9]
-
-Det är en bibelallusion, men den dröjer kvar för att Linné menade den. Han trodde att den som ödmjukt böjde sig över örterna fick lära sig något som ingen biblioteksläsning kunde ge. Detta är det närmaste den protestantiska svenskheten kommer det islamiska trädgårdstänkandet. Men där Linné stannade vid läsningen, vid skapelsens bok som ett tecken att tolka, flyttar den islamiska traditionen steget längre. Trädgården är handling.
-
-Under sitt sammanbrott i Paris noterade Strindberg:
-
-> Paris' underverk, som är okänt för parisarna, Jardin des Plantes, har blivit min egen park. Hela skapelsen samlad inom en inhägnad, Noaks ark, det återvunna paradiset, där jag lustvandrar utan fara mitt ibland vilddjuren: det är en alltför stor lycka.[^10]
-
-Det återvunna paradiset. Han säger det utan att förstå varför han säger det. Strindberg hittar, händelsevis genom krisens väg, fram till en sanning som hans tids sekulariserade svenskhet inte rår med: trädgården är en *inhägnad* och därför ett paradis. Den persiska *pairi-daeza* skulle ha varit hemma där. Men Strindberg har inget språk för det. Några sidor senare berättar han hur valnötsträdet han planterat dagen efter dottern Christines födelse har försvunnit. "Livets träd är dött."[^11] Han vet inte hur det skulle ha levat.
-
-## Vad Dalen försvarar
-
-Åter till kolonilotterna i Dalen, till Göteborgs avvecklingsplaner, till siffrorna om de tio åren i kö. Bostadsbristen är på riktigt. Den som hävdar något annat är ohederlig. Det går inte att avfärda kommunernas dilemma som blott och bart kortsynt; en stad behöver platser där människor kan bo, och varje lott som bevaras är hus som inte byggs. Det vore också ärligast att medge att en kolonilott på fyrtio kvadratmeter aldrig kan göra Sverige självförsörjande. Talen om strategisk infrastruktur är överdrivna. När en koloniförening rivs förlorar vi i första hand något betydligt svårare att försvara än mat, just därför att det inte är en resurs.
-
-En plats där en människa har möjlighet att vara *khalīfa* över en jordtäppa, en rad lökar och en rabatt rabarber. Ibn Khaldūn, fjortonhundratalets största samhällstänkare, formulerade det på sin sirliga arabiska:
-
-> Det enda sättet att äga egendom är genom odling. Det enda sättet till odling är genom rättvisa.[^12]
-
-Att äga, på riktigt och inte juridiskt, kräver att man vårdar. Och att vårda kräver att man inte är ensam herre. Det vet den som stått och sett sin trädgård vissna i en sommar av torka.
-
-Här talar Anna Lindhagen och Profeten ﷺ samma språk över en avgrund av tid och tradition. Den arbetare som Lindhagen ville ge en jordbit behövde den för att komma ihåg att han var någon som kunde plantera. Vinterns potatis var en bisak. Och hadithen om Stunden talar om just detta: att människan i sin sista timme fortfarande är den som planterar. Den som mister den möjligheten har redan upphört att vara fullt ut människa.
-
-## Den hand som räknas
-
-Vi börjar nu kunna se vad den ursprungliga motsägelsen, att vi fruktar klimatet men river våra trädgårdar, egentligen är. Det är en motsägelse i människosyn. Politiken är bara dess yta. Vi tror oss kunna lösa naturens kris med tekniska medel medan vi gör oss av med själva den mänskliga ställningen från vilken naturen kunde vårdas. Den klimatpolitiska konsumenten kan optimera sina utsläpp. Endast trädgårdsmästaren kan älska den jord han står på.
-
-Hadithen vid Stunden gav den hårdaste varianten av denna sanning. Den sade: även om världen slutar i nästa andetag, plantera plantan i din hand. Det utfallsorienterade förnuftet kommer aldrig att förstå denna mening. Det kommer alltid att fråga: varför, om allt ändå tar slut? Men islam svarar att meningen ligger i den fullt mänskliga handen som rör vid jord och sätter ner liv. Utfallet är en biprodukt.
-
-Sverige kan om tio år se tillbaka och konstatera att man rev kolonilotterna i Dalen eller bevarade dem. Vilken självförsörjningsgrad de senare gav är då en mindre fråga. Den större: vilka människor man hade kvar.
+Det kostar 150 kronor om året att stå i kö till en kolonilott i Dalen. Kön är femton till tjugo år lång.[^11]
 
 ---
 
-[^1]: Koloniträdgårdsförbundet, *Kolonirörelsens historia*; Stockholmskällan, profilartikel om Anna Lindhagen. Pildammskolonin i Malmö (1895) var den första kolonilottsföreningen i Sverige; Söderbrunn invigdes 1905 efter Lindhagens initiativ året innan. Aktuella siffror om köer och avveckling: SVT Nyheter och Sveriges Radio, rapportering 2024–2025.
-[^2]: al-Bukhārī, *al-Adab al-Mufrad*, hadith nr. 479; även återgiven i Musnad Aḥmad. Hadithen citeras allmänt i klassiska och samtida kommentarverk.
-[^3]: Avot de-Rabbi Natan B, kap. 31, om Yoḥanan ben Zakkai; jfr Berkeley Institute for Islamic Studies, "Planting a Tree in the End Times."
-[^4]: Koranen, *De sammansvurna* (al-Aḥzāb) 33:72.
-[^5]: Koranen, *Skaparen* (Fāṭir) 35:39.
-[^6]: al-Māwardī, *al-Aḥkām al-Sulṭāniyya*, kap. om *iḥyāʾ al-mawāt*. Originalspråk arabiska.
-[^7]: August Strindberg, *Röda rummet* (1879).
-[^8]: Jfr Koranen, *Muḥammad* 47:15.
-[^9]: Carl von Linné, *Nemesis Divina*; citerad efter Knut Hagbergs utgåva.
-[^10]: August Strindberg, *Inferno*, kap. III. Originalspråk franska, i Strindbergs egen översättning.
-[^11]: Strindberg, *Inferno*, kap. IV.
-[^12]: Ibn Khaldūn, *Muqaddimah*, kapitlet om jordbruk och handel. Originalspråk arabiska.
+[^1]: Koloniföreningen Dalen, dalenkoloni.se, startsidan och sidan "Historia".
+[^2]: SVT Nyheter Stockholm, "Historisk kolonilott i Enskede kan försvinna – vill bygga bostäder", 11 maj 2024.
+[^3]: al-Bukhārī, *al-Adab al-Mufrad*, nr 479, i kapitlet *Bāb iṣṭināʿ al-māl*. Orden "innan han reser sig" följer lydelsen i *Musnad Aḥmad*, nr 12981. I *al-Adab al-Mufrad* står "innan den inträffar".
+[^4]: al-Bukhārī, *al-Adab al-Mufrad*, nr 478 och 480. Kedjan bakom ʿAbdallāh ibn Salāms råd räknas som svag, eftersom en av berättarna är okänd.
+[^5]: Avot de-Rabbi Natan, version B, kap. 31.
+[^6]: August Strindberg, *Inferno* (1897), avsnittet om besöket i Dornach den 26 november, efter den svenska utgåvan hos Projekt Gutenberg. Boken skrevs på franska.
+[^7]: al-Munāwī, *Fayḍ al-Qadīr* 3:30, där också Ibn Bazīza citeras. Al-Sindīs anmärkning står i hans glossor till *Musnad Aḥmad*.
+[^8]: Ṣaḥīḥ Muslim, nr 1552; jfr Ṣaḥīḥ al-Bukhārī, nr 2320.
+[^9]: *Sunan al-Tirmidhī* 3:654–655. Den tillfrågade är Abū l-Walīd al-Ṭayālisī.
+[^10]: *Musnad Aḥmad* 39:144–147, nr 23737. Samma berättelse finns hos Ibn Hishām, *al-Sīra al-Nabawiyya* 1:220–221.
+[^11]: Koloniföreningen Dalen, dalenkoloni.se, sidan "Information kölista", läst i december 2026.

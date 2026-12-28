@@ -12,6 +12,7 @@ import { SITE_URL } from "./src/lib/config";
 import { inlineHashes, widenPolicy } from "./src/lib/csp-site-wide";
 import { variantsOf } from "./src/lib/fonts";
 import { MOSKEER_DATA_DATE } from "./src/lib/moskeer/meta";
+import { hoverWhereItHovers } from "./src/plugins/postcss-hover";
 import { rehypeChart } from "./src/plugins/rehype-chart";
 import { rehypeHeadingAnchor } from "./src/plugins/rehype-heading-anchor";
 import { rehypeHonorific } from "./src/plugins/rehype-honorific";
@@ -25,6 +26,7 @@ import { rehypeSidenotes } from "./src/plugins/rehype-sidenotes";
 import { rehypeTable } from "./src/plugins/rehype-table";
 import { rehypeTimeline } from "./src/plugins/rehype-timeline";
 import { remarkAbbr } from "./src/plugins/remark-abbr";
+import { remarkHeadlineLinks } from "./src/plugins/remark-headline-links";
 
 // remark-smartypants resolves its own `unified` version, whose Plugin type does not
 // nominally match Astro's bundled RemarkPlugin (they are identical at runtime). This
@@ -385,8 +387,8 @@ const customRedirects: [string, string][] = [
 	["/kvinna/abort", "/svar/vad-sager-islam-om-abort/"],
 	["/historia/symboler", "/svar/islams-symboler/"],
 	["/religion/shia", "/svar/sunni-och-shia/"],
-	["/gud/kunskap-om-guds-namn-och-attribut", "/svar/vad-ar-tawhid/"],
-	["/gud/guds-namn", "/svar/vad-ar-tawhid/"],
+	["/gud/kunskap-om-guds-namn-och-attribut", "/svar/vilka-ar-guds-99-namn/"],
+	["/gud/guds-namn", "/svar/vilka-ar-guds-99-namn/"],
 	["/guider/sa-blir-du-muslim", "/svar/hur-blir-man-muslim/"],
 	["/religion/sufism", "/svar/vad-ar-sufism/"],
 	["/kost/rokning", "/svar/far-muslimer-roka/"],
@@ -489,9 +491,7 @@ const customRedirects: [string, string][] = [
 	["/islam/motsager-islam-vetenskap", "/svar/islam-och-big-bang/"],
 	["/religion/skillnader-mellan-religion-och-vetenskap", "/svar/islam-och-big-bang/"],
 	// === 2026-06-20 free redirects (GSC click-leak sweep): legacy URLs answered by an existing page ===
-	// "Guds profeter" (all prophets) → the Muhammad page, which carries the prophethood
-	// answer; repoint if a dedicated profeterna-i-islam page is ever built.
-	["/islam/guds-profeter", "/svar/vem-var-profeten-muhammed/"],
+	["/islam/guds-profeter", "/svar/vilka-profeter-finns-i-islam/"],
 	// "Kristendomens gudssyn" is the comparative half of tawhid vs. trinity, which
 	// islams-gudssyn already addresses.
 	["/religion/kristendomens-gudssyn", "/svar/islams-gudssyn/"],
@@ -715,6 +715,32 @@ const customRedirects: [string, string][] = [
 	["/svar/vad-betyder-alhamdulillah-inshallah-och-mashallah", "/svar/vad-betyder-alhamdulillah/"],
 	["/svar/vem-was-profeten-muhammed", "/svar/vem-var-profeten-muhammed/"],
 	["/svar/vad-betydelse-inshallah", "/svar/vad-betyder-inshallah/"],
+	// === Still 404 in Search Console's page-indexing report (2026-12-26) ===
+	// Addresses from the older WordPress and PHP sites that Google keeps coming back to.
+	// What each page held was read from its Wayback title; /hur-man-ber and
+	// /kvinnosyn/hedersmordstannade have no copy there and go by their names.
+	// Left as 404: /livsaskadning/religionen-i-historien, on religion as opium of the people,
+	// which no page here answers.
+	["/index.php", "/"],
+	["/islams-fem-pelare", "/svar/islams-fem-pelare/"],
+	["/halsa/halalslakt", "/svar/vad-ar-halalslakt/"],
+	["/andra-religioners-syn-pa-gud/islams-gudssyn", "/svar/islams-gudssyn/"],
+	["/moske", "/svar/vad-ar-en-moske/"],
+	[
+		"/en-grundlaggande-forklaring-av-koranens-forsta-kapitel-al-fatihah",
+		"/svar/vad-betyder-al-fatiha/",
+	],
+	["/terrorism", "/svar/vad-ar-jihad/"],
+	["/meningen-med-livet", "/svar/varfor-skapade-gud-manniskan/"],
+	["/allah-gud-namn-arabiska", "/svar/islams-gudssyn/"],
+	["/hur-man-ber", "/svar/sa-ber-man-steg-for-steg/"],
+	["/kvinnosyn/hedersmordstannade", "/svar/vad-sager-islam-om-hedersmord/"],
+	// Cited by Swedish Wikipedia (Abaya, Hijab, Slöja, Gud, Ibn Taymiyya and Shahada).
+	["/kvinnosyn/slojan", "/svar/vad-ar-hijab/"],
+	["/slojan-i-koranen", "/svar/vad-ar-hijab/"],
+	["/jesus-enligt-islam", "/svar/jesus-i-islam/"],
+	["/ibn-taymiyyah", "/tankare/ibn-taymiyya/"],
+	["/andra-religioners-syn-pa-gud/shia", "/svar/sunni-och-shia/"],
 ];
 
 // Astro hashes the scripts it compiles, but not an `is:inline` one — it never touches those.
@@ -740,17 +766,22 @@ function inlineScriptHash(file: string): `sha256-${string}` {
 
 const prerenderWorkers = Number(process.env.ASTRO_PRERENDER_WORKERS) || 1;
 
+// The oldest browsers the site is written for: each engine's release of mid-2024, the
+// first in which light-dark(), CSS nesting, @starting-style, relative colours and
+// @property all run as written (Chrome and Edge 125, Firefox 128, Safari 17.5). Older
+// ones are not polyfilled for. Anything newer than this floor (text-wrap: pretty,
+// field-sizing, scroll-driven animation, view transitions) is used only as an
+// enhancement the page reads correctly without. Raise it by date, not feature by feature.
+const MODERN_BROWSERS = ["chrome125", "edge125", "firefox128", "safari17.5", "ios17.5"];
+
 export default defineConfig({
 	site: SITE_URL,
 	output: "static",
-	// ⚠️ "hover", not "tap". The strategies REPLACE each other — "tap" does not widen
-	// "hover", it removes it — and a pointer user always hovers before clicking, so hover
-	// is a strict superset there, with hundreds of ms of head start instead of the tens
-	// "tap" gets from mousedown. It is also the only strategy `clientPrerender` below has
-	// room to finish a real Speculation-Rules prerender in. Touch is not left empty either:
-	// mobile browsers fire mouseover on tap ahead of click, and Astro already downgrades on
-	// saveData/2g.
-	prefetch: { defaultStrategy: "hover" },
+	// Off: scripts/page-loader.ts fetches ahead, for the router that uses what it fetches.
+	// Astro's strategies suit a browser navigation. Under <ClientRouter /> on a phone, "hover"
+	// asked for the page a second time 80 ms after the tap, and `experimental.clientPrerender`
+	// readied whole pages in the background that a document swap can never show.
+	prefetch: false,
 	// inlineStylesheets stays "always": it costs ~5 s of build and buys the
 	// render-blocking-request-free FCP the Lighthouse pass depends on.
 	// `concurrency` controls simultaneous pages WITHIN one thread. Measured before
@@ -795,8 +826,9 @@ export default defineConfig({
 				// data: is the LQIP placeholder (lib/lqip.ts); openfreemap serves the map sprite.
 				"img-src 'self' data: https://tiles.openfreemap.org",
 				// openfreemap: tiles, glyphs, sprite JSON. zuhd.news: the news feed. Both already
-				// degrade to nothing when blocked, so a mistake here would be quiet.
-				"connect-src 'self' https://tiles.openfreemap.org https://zuhd.news",
+				// degrade to nothing when blocked, so a mistake here would be quiet. So does
+				// cloudflareinsights.com, where the Web Analytics beacon (Base.astro) reports.
+				"connect-src 'self' https://tiles.openfreemap.org https://zuhd.news https://cloudflareinsights.com",
 				// maplibre-gl 6 builds its worker from a bundled same-origin URL — no blob: needed.
 				"worker-src 'self'",
 				// Turnstile's widget iframe; the skärm builder previews itself in a same-origin one.
@@ -806,7 +838,13 @@ export default defineConfig({
 			],
 			scriptDirective: {
 				// Listing resources REPLACES Astro's default, so 'self' has to be restated.
-				resources: ["'self'", "https://challenges.cloudflare.com"],
+				// challenges.cloudflare.com: Turnstile. static.cloudflareinsights.com: the Web
+				// Analytics beacon in Base.astro.
+				resources: [
+					"'self'",
+					"https://challenges.cloudflare.com",
+					"https://static.cloudflareinsights.com",
+				],
 				hashes: [inlineScriptHash("./src/layouts/Base.astro")],
 			},
 			styleDirective: {
@@ -824,28 +862,35 @@ export default defineConfig({
 		// City routes supply date/prayer-aware keys; unkeyed routes still render every build.
 		incrementalBuild: true,
 		contentIntellisense: true,
-		// Upgrades the `prefetch` hover strategy from "fetch the HTML" to a real Speculation
-		// Rules prerender in supporting browsers (Chrome), falling back to plain prefetch
-		// elsewhere. Worth it on a densely cross-linked prose site. The usual objection —
-		// prerendered pages inflating analytics — does not apply since GA4 was removed.
-		clientPrerender: true,
 	},
 	vite: {
-		// Vite's own Baseline target (chrome111 / edge111 / firefox114 / safari16.4 /
-		// ios16.4) rather than a hand-picked `es2022`, and it advances with Baseline instead
-		// of being re-guessed here. ⚠️ What it governs is the CSS: the stylesheets inlined into
-		// every page are processed in the build's prerender environment, which inherits this,
-		// and Lightning CSS lowers them to it — light-dark() polyfilled, -webkit-hyphens
-		// added. Remove it and dark mode breaks on Safari before 17.5. It does NOT reach the
-		// browser's JavaScript: Astro 7 pins its client environment to "esnext"
-		// (core/build/vite-build-config.js). That code keeps to syntax Baseline already runs,
-		// and an API Baseline lacks is guarded where it is used (AbortSignal.any, nyheter.ts).
-		build: { target: "baseline-widely-available" },
+		// THE BROWSER FLOOR: every engine's release from mid-2024 on (MODERN_BROWSERS, above).
+		// ⚠️ What this governs is the CSS: the stylesheets inlined into every page are
+		// processed in the build's prerender environment, which inherits this, and Lightning
+		// CSS lowers them to it. At this floor it lowers nothing the site is built on:
+		// light-dark(), nesting, range queries and color-mix() ship as written, so the page a
+		// browser gets is the page the dev server shows. Until 2026-11-27 this was Vite's
+		// "baseline-widely-available" (chrome111 / firefox114 / safari16.4), which rewrote
+		// every light-dark() into a pair of switch variables and froze each token in the
+		// root's scheme. It does NOT reach the browser's JavaScript: Astro 7 pins its client
+		// environment to "esnext" (core/build/vite-build-config.js).
+		build: { target: MODERN_BROWSERS },
+		// A phone keeps `:hover` on whatever was tapped last; see the plugin.
+		css: { postcss: { plugins: [hoverWhereItHovers()] } },
 		// dist-check is where a verification build goes while `dev:bg` is up (a build into
 		// dist/ fights the dev server over dist/.prerender). Unwatched, every such build had
 		// the dev server process each of its ~2 500 pages and assets as a source change.
 		// Merged with Vite's own defaults (node_modules, .git), not a replacement for them.
-		server: { watch: { ignored: ["**/dist-check/**"] } },
+		server: {
+			watch: { ignored: ["**/dist-check/**"] },
+			// Production serves these public files from a separate Worker on the same origin.
+			proxy: {
+				"^/api/weather/v2/(sweden|grid-[a-f0-9]{20})$": {
+					target: "https://islam.se",
+					changeOrigin: true,
+				},
+			},
+		},
 		define: {
 			// src/lib/lqip.ts reads the original hero files with sharp at build time to
 			// inline a 20px placeholder behind the homepage spread. It cannot find them
@@ -890,6 +935,8 @@ export default defineConfig({
 			// before our guillemet-configured instance below ever sees a straight quote.
 			smartypants: false,
 			remarkPlugins: [
+				// Before smartypants, while the cited title still reads as the manuscript spells it.
+				remarkHeadlineLinks,
 				[
 					remarkSmartypants,
 					{
@@ -1024,6 +1071,8 @@ export default defineConfig({
 			// above a picture (Base.astro, `preloadFonts`). Regenerate with fonttools:
 			//   varLib.instancer Literata[opsz,wght].ttf opsz=72 wght=400:700
 			//   pyftsubset --unicodes=<the core ranges above> --layout-features='*' --flavor=woff2
+			// The italic (28 kB) is Literata-Italic[opsz,wght].ttf v3.103 cut the same way at
+			// wght=400, its ʿ and ʾ tightened first (scripts/tighten-modifier-letters.py).
 			// License: src/assets/fonts/OFL-Literata.txt.
 			provider: fontProviders.local(),
 			name: "Literata Display",

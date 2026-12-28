@@ -11,19 +11,16 @@
  * string is a malformed EPUB, which readers reject outright rather than repair.
  */
 
+import type { Element, Text } from "hast";
 import { escapeXml } from "../xml";
 
-interface HastText {
-	type: "text";
-	value: string;
-}
-export interface HastElement {
-	type: "element";
-	tagName: string;
+/** The published element, narrowed to what the figures build and `hastToXml` can write:
+ *  no lists among the attribute values, and no comments among the children. */
+export interface HastElement extends Element {
 	properties: Record<string, string | number | boolean | undefined>;
 	children: HastNode[];
 }
-export type HastNode = HastElement | HastText;
+export type HastNode = HastElement | Text;
 
 /** Web renders with CSS custom properties; print substitutes literals. See render.ts. */
 export type FigureMode = "web" | "print";

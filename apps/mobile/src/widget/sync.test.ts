@@ -16,9 +16,9 @@ function platform(value: string) {
 }
 
 function setup() {
-  const ios = { updateTimeline: jest.fn<(entries: timeline.WidgetTimelineEntry[]) => void>() };
+  const ios = { updateTimeline: jest.fn<(entries: timeline.PrayerTimelineEntry[]) => void>() };
   const android = {
-    updateSnapshot: jest.fn<(snapshot: import('./android-snapshot').AndroidWidgetSnapshot) => void>(),
+    updateSnapshot: jest.fn<(snapshot: import('./android-snapshot').AndroidWidgetSnapshot) => void | Promise<void>>(),
     reload: jest.fn<() => void>(),
   };
   const loaders = {
@@ -40,7 +40,7 @@ afterEach(() => {
 
 describe('prayer widget refresh coalescing', () => {
   // Permission dialogs and overlapping foreground/background callers used to each
-  // rebuild and push the same five-day schedule, consuming native reload budget.
+  // rebuild and push the same seven-day schedule, consuming native reload budget.
   it('builds and pushes once for rapid concurrent and sequential refreshes', async () => {
     const build = jest.spyOn(timeline, 'buildTimeline');
     const { sync, ios, loaders } = setup();
@@ -172,6 +172,47 @@ describe('prayer widget refresh coalescing', () => {
     expect(android.updateSnapshot).toHaveBeenCalledTimes(1);
     expect(build).toHaveBeenCalledTimes(1);
     expect(loaders.ios).not.toHaveBeenCalled();
+  });
+
+  it('keeps the expiry marker in the Android snapshot', async () => {
+    platform('android');
+    const { sync, android } = setup();
+    await sync(coords, DEFAULT_SETTINGS, 'Stockholm', now);
+    const snapshot = android.updateSnapshot.mock.calls[0]?.[0];
+    expect(snapshot?.entries[0]?.payload.location).toBe('Stockholm');
+    expect(snapshot?.entries.at(-1)?.payload).toMatchObject({ status: 'expired', nextAtMs: null, rows: [] });
+  });
+
+  it('rebuilds Android in the new zone if the zone changes while persisting a snapshot', async () => {
+    platform('android');
+    const { sync, android } = setup();
+    android.updateSnapshot.mockImplementationOnce(async () => {
+      setDisplayZone('Asia/Tokyo');
+    });
+    await sync(coords, DEFAULT_SETTINGS, 'Stockholm', now);
+    await sync(coords, DEFAULT_SETTINGS, 'Stockholm', now + 1000);
+    expect(android.updateSnapshot.mock.calls.map(([snapshot]) => snapshot.timeZone))
+      .toEqual(['Europe/Stockholm', 'Asia/Tokyo']);
+  });
+
+  it('retries a rejected Android persistence write', async () => {
+    platform('android');
+    const { sync, android } = setup();
+    android.updateSnapshot.mockRejectedValueOnce(new Error('write failed'));
+    await sync(coords, DEFAULT_SETTINGS, 'Stockholm', now);
+    await sync(coords, DEFAULT_SETTINGS, 'Stockholm', now + 1000);
+    expect(android.updateSnapshot).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves the persisted schedule alone when resuming inside the same entry', async () => {
+    platform('android');
+    const build = jest.spyOn(timeline, 'buildTimeline');
+    const { sync, android } = setup();
+    await sync(coords, DEFAULT_SETTINGS, 'Stockholm', now);
+    await sync(coords, DEFAULT_SETTINGS, 'Stockholm', now + 1000);
+    expect(build).toHaveBeenCalledTimes(1);
+    expect(android.updateSnapshot).toHaveBeenCalledTimes(1);
+    expect(android.reload).not.toHaveBeenCalled();
   });
 
   it('reloads Android at midnight and retries a failed boundary reload', async () => {

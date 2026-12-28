@@ -1,28 +1,27 @@
 ---
 title: "Får muslimer röka? Vad islam säger om rökning"
 question: "Får muslimer röka?"
-description: "De flesta nutida lärda klassar rökning som förbjudet – men länge var domen en annan. Koranens belägg, fastereglerna och varför de lärda till slut enades."
+description: "I dag räknar de flesta lärda rökning som förbjuden, men länge var de oense. Vad säger Koranen, vad gäller under fastan och varför enades de till slut?"
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "får muslimer röka"
   - "är rökning haram"
   - "rökning i islam"
   - "bryter rökning fastan"
-  - "snus haram"
   - "vattenpipa islam"
   - "rökning ramadan"
 faq:
   - q: "Är rökning haram?"
-    a: "Ja, de allra flesta nutida lärda klassar rökning som förbjudet (ḥarām), eftersom det är bevisat att tobaken skadar kroppen – och islam förbjuder att man skadar sig själv."
+    a: "Ja, enligt de allra flesta nutida lärda. De räknar rökning som förbjuden (ḥarām), eftersom tobak bevisligen skadar kroppen. Några håller fast vid det mildare omdömet makrūh, ogillad."
   - q: "Bryter rökning fastan?"
-    a: "Ja. Att medvetet röka under fastan gör fastedagen ogiltig, och dagen måste tas igen."
+    a: "Ja. Den som röker med avsikt under fastan har brutit den och måste ta igen dagen."
   - q: "Är snus, vattenpipa och vejp också förbjudet?"
-    a: "För de flesta lärda gäller samma dom: det är den bevisade skadan, inte cigaretten i sig, som gör tobak och nikotin förbjudet."
+    a: "Ja, enligt många lärda, eftersom också de skadar den som använder dem. Det spelar ingen roll om tobaken röks, tuggas eller läggs under läppen."
   - q: "Varför var rökning inte alltid förbjudet?"
-    a: "Tobak nådde den muslimska världen först omkring år 1600. Tidiga lärda var oeniga eftersom skadan var oklar; domen skärptes till ḥarām när hälsoriskerna blev kända."
+    a: "Tobaken kom till den muslimska världen först i slutet av 1500-talet, och länge visste man inte hur farlig den är. När läkarna hade visat det blev de flesta lärda överens om att den är förbjuden."
   - q: "Är passiv rökning en synd mot andra?"
-    a: "Att utsätta andra för sin rök bryter mot principen ’ingen skada och ingen skadegörelse’, vilket ytterligare talar emot rökning."
+    a: "Ja. Den som röker nära andra skadar dem, och Muhammed sade: ’ingen skada och ingen skadegörelse’. Det brukar räknas som ytterligare ett skäl mot rökning."
 sources:
   - name: "WHO, Global Health Observatory – tobaksbruk"
     url: "https://www.who.int/data/gho/data/themes/topics/sdg-target-3_a-tobacco-control"
@@ -32,6 +31,8 @@ sources:
     url: "https://quran.com/7/157?translations=48"
   - name: "Koranen 17:27"
     url: "https://quran.com/17/27?translations=48"
+  - name: "Jāmiʿ at-Tirmidhī 2972"
+    url: "https://sunnah.com/tirmidhi:2972"
   - name: "an-Nawawīs 40 hadīther, nr 32"
     url: "https://sunnah.com/nawawi40:32"
   - name: "al-ibadah.com – Fastan"
@@ -40,33 +41,49 @@ sources:
     url: "https://islamqa.info/en/answers/9083"
   - name: "Tobacco Atlas – Indonesien"
     url: "https://tobaccoatlas.org/location/indonesia/"
-  - name: "Wikipedia – Islamic views on tobacco (tobakens väg till Marocko 1598, fatwan 1602)"
+  - name: "Nahdlatul Ulama – rökning som makrūh (2010)"
+    url: "https://www.nu.or.id/news/nu-still-considers-smoking-as-makruh-undesirable-Xlfo9"
+  - name: "Wikipedia – Islamic views on tobacco (historien från 1598 och nutida fatwor)"
     url: "https://en.wikipedia.org/wiki/Islamic_views_on_tobacco"
+  - name: "Sluta-röka-linjen"
+    url: "https://slutarokalinjen.se/"
 related:
   - "varfor-ater-muslimer-inte-griskott"
   - "vad-ar-sharia"
   - "vad-ar-halalslakt"
+  - "vad-bryter-fastan"
+  - "ar-snus-haram"
+  - "vad-betyder-haram"
+essays:
+  - "chipet-och-riddjuret"
+  - "kaffet-infor-ratta"
 ---
 
-**Nej – de allra flesta nutida islamiska lärda klassar rökning som förbjudet (*harām*), eftersom tobakens skada på den egna kroppen i dag är ställd utom rimligt tvivel.** Domen bygger inte på en enskild vers om tobak (tobaken var okänd i Arabien när Koranen uppenbarades) utan på islams allmänna förbud mot att skada sig själv och förstöra det som Gud har anförtrott människan.
+**De allra flesta nutida lärda anser att muslimer inte får röka.** Tobak skadar bevisligen den som använder den, och en muslim får inte skada sig själv. Koranen säger ingenting om tobak, som var okänd i Arabien på Muhammeds tid.
 
 ## Är rökning haram i islam?
 
-Ja. Bland samtida auktoriteter – däribland al-Azhar i Kairo och fatwasajten islamqa.info, grundad av Muhammad Sālih al-Munajjid – är den rådande domen att rökning är [*harām*](/svar/vad-betyder-halal/). Det som med säkerhet skadar kroppen hör till *al-khabāʾith*, det orena och skadliga som profeten Muhammed förbjöd. Äldre lärda stannade ofta vid *makrūh* (starkt ogillat) så länge tobakens verkningar var oklara; när läkarvetenskapen väl visade att rökning dödar, föll den mildare bedömningen.
+Al-Azhar i Kairo och flera länders fatwaråd räknar rökning som [*harām*](/svar/vad-betyder-haram/), förbjuden.
+
+Alla håller inte med. I Indonesien sade en ledare för den stora muslimska organisationen Nahdlatul Ulama 2010 att rökning är *makrūh*, alltså något som man bör avstå från men som inte är direkt förbjudet. Den bedömningen gjorde många lärda också förr i tiden, innan man visste hur farlig tobaken är.
 
 ## Vad säger Koranen om att skada sin egen kropp?
 
-Den tydligaste grunden är Koranens förbud mot att medverka till sin egen undergång:
+En vers åberopas nästan alltid:
 
 > Ge ert bidrag [till kampen] för Guds sak och låt inte era egna händer medverka till er undergång.
 >
 > — Koranen 2:195
 
-Kroppen är i islam en *amāna*, ett anförtrott lån som människan en dag ska lämna tillbaka. Profeten fastslog principen: "ingen skada och ingen skadegörelse" (*lā darar wa-lā dirār*, an-Nawawīs fyrtio hadīther nr 32). Och Koranen själv beskriver profetens uppdrag: att "förklara tillåtna … alla goda och nyttiga ting och otillåtet allt som är ont och skadligt" (7:157). Att frivilligt andas in ett känt gift är då ingen privat smaksak, utan ett svek mot det som Gud har anförtrott en.
+Från början gällde den något annat. Abū Ayyūb, en av Muhammeds följeslagare, berättade att den riktades till muslimerna i Medina när de ville stanna hemma och sköta sina egendomar i stället för att dra ut i strid.[^1] Rättslärda har ändå låtit orden gälla allt som en människa kan skada sig själv med.
+
+Till det kommer en kort hadith som används i många rättsfrågor: "ingen skada och ingen skadegörelse" (*lā darar wa-lā dirār*).[^2] Den anförs också mot passiv rökning, som skadar dem som råkar vara i närheten. Enligt Koranen ska Muhammed förklara "alla goda och nyttiga ting" tillåtna och "allt som är ont och skadligt" otillåtet (7:157). Tobak hör enligt de lärda till det skadliga.
 
 ## Varför har muslimska lärda inte alltid varit eniga?
 
-Tobak var okänt i den islamiska världen ända fram till slutet av 1500-talet; växten nådde Marocko omkring 1598. Redan 1602, under sultan Ahmad al-Mansur, kom en av de första fatworna mot den, men många lärda tvekade eftersom skadan ännu inte var fastställd: somliga sade *makrūh*, andra *harām*. När det väl blev klarlagt att tobak skadar hälsan upplöstes oenigheten i stort sett, eftersom alla lärda är ense om att ett bevisat skadligt ämne är förbjudet. År 2000 förklarade Egyptens dåvarande stormufti Nasr Farid Wasil rökning *harām*.
+Tobaken kom till Marocko omkring 1598. Sultan Ahmad al-Mansur frågade de lärda i Fez om råd, och 1602 förklarade de att den var förbjuden. Beslutet ska ha väckt sådan ilska att några av dem dödades och andra fick fly.
+
+Under de följande århundradena sade somliga *harām* och andra *makrūh*. Att det som är skadligt är förbjudet var alla överens om. De visste bara inte säkert om tobak var skadligt, och en del trodde till och med att det var nyttigt. Först när läkarna hade visat att rökning dödar blev de flesta eniga. Kring år 2000 förklarade Egyptens stormufti Nasr Farid Wasil att rökning är *harām* och att den kan vara skäl för skilsmässa. Det blev häftigt omdiskuterat i ett land där ungefär varannan man brukar tobak.
 
 ```chart
 type: bars
@@ -74,7 +91,7 @@ unit: procent
 caption: Andel män från 15 år som brukar tobak, 2022.
 source: WHO, Global Health Observatory, uppskattat tobaksbruk 2022
 sourceUrl: https://www.who.int/data/gho/data/themes/topics/sdg-target-3_a-tobacco-control
-note: Avser allt tobaksbruk, inte bara cigaretter, och enbart män – kvinnors bruk är i flera av länderna en bråkdel av männens. Domen om tobak är sen och omtvistad i en mening som domen om alkohol aldrig var, och avståndet mellan norm och praktik är därefter.
+note: Avser allt tobaksbruk, inte bara cigaretter, och enbart män – kvinnors bruk är i flera av länderna en bråkdel av männens.
 emphasis: Sverige
 data:
   Indonesien: 59,8
@@ -90,18 +107,26 @@ data:
 
 ## Bryter rökning fastan i ramadan?
 
-Ja. Att medvetet röka under fasta räknas till det som bryter den: röken når svalg och inre organ, och fastedagen blir ogiltig och måste tas igen. Under ramadan avstår varje vuxen och frisk muslim från mat, dryck och rökning från gryning till solnedgång – fjorton timmar om dagen, en hel månad i sträck. För den som vill sluta är det ett naturligt tillfälle, eftersom fastan visar att det går att vara utan tobak en hel dag.
+Ja. Den som röker med avsikt mellan gryning och solnedgång har brutit fastan, eftersom röken dras ned i kroppen. Dagen måste tas igen efter ramadan. Efter solnedgången bryter rökning inte fastan, men då gäller samma invändningar som annars.
+
+För den som vill sluta kan månaden vara ett bra tillfälle, eftersom man redan klarar sig utan tobak hela dagen. Sluta-röka-linjen ger gratis hjälp på telefon, 020-84 00 00.
 
 ## Gäller förbudet även snus, vattenpipa och vejp?
 
-För de flesta lärda: ja. Domen hänger på orsaken (*ʿilla*), den bevisade skadan, inte på just cigaretten. Nikotin i form av snus, vattenpipa (shisha) eller e-cigarett (vejp) faller därför under samma bedömning. Till skadan läggs två saker. Den ena är slöseriet, *tabdhīr*, som Koranen fördömer:
+Många lärda gör ingen skillnad. Enligt en fatwa är tobak förbjuden i alla former, vare sig den röks eller tuggas,[^3] och då omfattas också vattenpipa. Om tobakssnus och vitt snus står det mer i svaret [Är snus haram?](/svar/ar-snus-haram/) Malaysias fatwaråd förklarade 2015 att även e-cigaretter är *harām*, bland annat för att de är skadliga.
+
+Till det kommer vad tobaken kostar. Koranen tar starkt avstånd från slöseri:
 
 > Slösarna är demonernas bröder och Djävulen visade stor otacksamhet mot sin Herre.
 >
 > — Koranen 17:27
 
-Den andra är passiv rökning: att tvinga på andra sin rök bryter mot samma princip om "ingen skadegörelse".
-
 ## Varför röker då så många muslimer?
 
-För att en religiös dom och människors vanor är två skilda ting. Trots förbudet hör flera muslimska länder till världens mest rökande: i Indonesien röker omkring sju av tio vuxna män, men bara ett par procent av kvinnorna (Tobacco Atlas). Glappet mellan norm och praktik visar hur starkt nikotinberoendet är.
+Nikotin är starkt beroendeframkallande, och det är svårt att sluta även om man anser att rökning är fel. I Indonesien, där omkring sex av tio män brukar tobak men bara ett par procent av kvinnorna röker, har de lärda dessutom gett olika besked. Tobaksbolagen sponsrade där 1 350 evenemang för unga bara mellan januari och oktober 2007, och ofta delade de ut cigaretter gratis.
+
+Hur mycket en fatwa betyder är osäkert. En egyptisk studie från 2003 visade att de som kände till förbudet inte rökte mindre än andra. I Malaysia tycks det religiösa motståndet däremot ha fått fler att försöka sluta.
+
+[^1]: Jāmiʿ at-Tirmidhī 2972.
+[^2]: an-Nawawīs fyrtio hadither, nr 32.
+[^3]: IslamQA, [fråga 9083](https://islamqa.info/en/answers/9083).

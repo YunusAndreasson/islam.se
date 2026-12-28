@@ -7,7 +7,7 @@ import { buildPaletteIndex } from "../lib/palette";
 // crawlable moved here.
 export async function GET() {
 	const index = await buildPaletteIndex();
-	return new Response(JSON.stringify(index), {
+	return Response.json(index, {
 		headers: { "content-type": "application/json; charset=utf-8" },
 	});
 }

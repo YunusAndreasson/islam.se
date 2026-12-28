@@ -91,12 +91,43 @@ describe('lunar eclipses — against the published record', () => {
   });
 
   it('knows the September 2025 totality was in the Swedish sky and reports it as ours', () => {
-    // `visibleHere` is the whole difference between a fact about the solar system and a
+    // `visible` is the whole difference between a fact about the solar system and a
     // reason to go outside. That totality peaked with the Moon up over Sweden; asking the
     // question geocentrically — no observer — would make it a coin flip.
     const e = present(nextLunarEclipse(STOCKHOLM, utc('2025-09-01T00:00:00Z'), 30));
-    expect(e.visibleHere).toBe(true);
+    expect(e.visible).not.toBeNull();
     expect(e.obscuration).toBeGreaterThan(0.99);
+  });
+
+  const MALMO = { latitude: 55.605, longitude: 13.0038 };
+  const span = (coords: typeof MALMO, from: string) => {
+    const e = present(nextLunarEclipse(coords, utc(from), 30));
+    return e.visible && [e.visible.from, e.visible.until].map((d) => d.toISOString().slice(0, 16));
+  };
+
+  it('counts the hours before the Moon sets, not only the peak', () => {
+    // 26 June 2029, total, peak 03:22 UTC with the Moon down over Sweden. Malmö has almost an
+    // hour of the partial phase first (from 01:32), Stockholm a minute, Kiruna nothing.
+    const [from, until] = present(span(MALMO, '2029-06-20T00:00:00Z'));
+    expect(from).toBe('2029-06-26T01:32');
+    // ...and it ends when the Moon does, by the same moonset the screen prints.
+    const { set } = moonRiseSet(MALMO, utc('2029-06-25T22:00:00Z'));
+    expect(until).toBe(present(set).toISOString().slice(0, 16));
+    expect(span(STOCKHOLM, '2029-06-20T00:00:00Z')).toBeNull();
+    expect(span(KIRUNA, '2029-06-20T00:00:00Z')).toBeNull();
+  });
+
+  it('starts at moonrise when the Moon comes up already in shadow', () => {
+    const [from, until] = present(span(MALMO, '2033-04-10T00:00:00Z'));
+    const { rise } = moonRiseSet(MALMO, utc('2033-04-14T00:00:00Z'));
+    expect(from).toBe(present(rise).toISOString().slice(0, 16));
+    expect(until).toBe('2033-04-14T21:00');
+  });
+
+  it('is still there after midnight while it goes on, and gone the day after', () => {
+    // 20 December 2029: peak 22:41 UTC, partial until 00:28. Swedish midnight is 23:00 UTC.
+    expect(isoDay(present(nextLunarEclipse(STOCKHOLM, utc('2029-12-20T23:00:00Z'), 30)).peak)).toBe('2029-12-20');
+    expect(nextLunarEclipse(STOCKHOLM, utc('2029-12-21T23:00:00Z'), 30)).toBeNull();
   });
 });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HastElement, HastNode } from "./hast";
+import type { HastChild, HastElement, HastNode } from "./hast";
 import { rehypeSidenotes } from "./rehype-sidenotes";
 
 /**
@@ -10,11 +10,11 @@ import { rehypeSidenotes } from "./rehype-sidenotes";
  * whole. Plain link text is never rewritten.
  */
 
-const text = (value: string): HastNode => ({ type: "text", value });
+const text = (value: string): HastChild => ({ type: "text", value });
 const el = (
 	tagName: string,
-	properties: Record<string, unknown>,
-	children: HastNode[],
+	properties: HastElement["properties"],
+	children: HastChild[],
 ): HastElement => ({
 	type: "element",
 	tagName,
@@ -24,7 +24,7 @@ const el = (
 
 const URL_ = "https://www.svt.se/kultur/tuffare-laleh-pa-nya-albumet";
 
-function essay(noteChildren: HastNode[]): HastElement {
+function essay(noteChildren: HastChild[]): HastElement {
 	return el("root", {}, [
 		el("p", {}, [
 			text("Sången har ett omdöme."),
@@ -89,5 +89,32 @@ describe("rehypeSidenotes: a bare address in the margin", () => {
 		const tree = run(essay([el("a", { href: URL_ }, [text("SVT:s recension")])]));
 		const [link] = linksIn(sidenoteOf(tree), () => true);
 		expect(textOf(link as HastElement)).toBe("SVT:s recension");
+	});
+});
+
+describe("rehypeSidenotes: a reference in a list item", () => {
+	it("is projected too, but the notes at the foot are not projected into themselves", () => {
+		const ref = (id: string) =>
+			el("sup", {}, [el("a", { href: `#user-content-fn-${id}`, dataFootnoteRef: "" }, [text(id)])]);
+		const tree = run(
+			el("root", {}, [
+				el("ul", {}, [el("li", {}, [text("Höns."), ref("1")])]),
+				el("section", { dataFootnotes: "" }, [
+					el("ol", {}, [
+						el("li", { id: "user-content-fn-1" }, [el("p", {}, [text("Källa."), ref("1")])]),
+					]),
+				]),
+			]),
+		);
+		const count = (node: HastNode): number =>
+			node.type === "element"
+				? (((node as HastElement).properties?.className as string[] | undefined)?.includes(
+						"sidenote",
+					)
+						? 1
+						: 0) + (node as HastElement).children.reduce((n, c) => n + count(c), 0)
+				: 0;
+		expect(count(tree.children[0] as HastNode)).toBe(1);
+		expect(count(tree.children[1] as HastNode)).toBe(0);
 	});
 });

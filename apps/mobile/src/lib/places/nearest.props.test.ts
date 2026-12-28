@@ -12,8 +12,8 @@ const lat = fc.double({ min: -90, max: 90, noNaN: true });
 const lon = fc.double({ min: -180, max: 180, noNaN: true });
 
 describe('haversineKm — metric invariants', () => {
-  it('is symmetric: d(A,B) === d(B,A)', () => {
-    fc.assert(
+  it('is symmetric: d(A,B) === d(B,A)', async () => {
+    await fc.assert(
       fc.property(lat, lon, lat, lon, (aLat, aLon, bLat, bLon) => {
         const ab = haversineKm(aLat, aLon, bLat, bLon);
         const ba = haversineKm(bLat, bLon, aLat, aLon);
@@ -22,20 +22,20 @@ describe('haversineKm — metric invariants', () => {
     );
   });
 
-  it('is zero between a point and itself', () => {
-    fc.assert(
+  it('is zero between a point and itself', async () => {
+    await fc.assert(
       fc.property(lat, lon, (p, q) => {
         expect(haversineKm(p, q, p, q)).toBeCloseTo(0, 9);
       }),
     );
   });
 
-  it('never exceeds the antipodal distance (half the circumference)', () => {
+  it('never exceeds the antipodal distance (half the circumference)', async () => {
     // The clamp `Math.asin(Math.min(1, …))` is what keeps the antipode (h ≈ 1, where
     // floating error can push the root just over 1) from producing NaN or an overshoot.
     const EARTH_KM = 6371.0088;
     const MAX = Math.PI * EARTH_KM; // ≈ 20015.09 km
-    fc.assert(
+    await fc.assert(
       fc.property(lat, lon, lat, lon, (aLat, aLon, bLat, bLon) => {
         const d = haversineKm(aLat, aLon, bLat, bLon);
         expect(Number.isFinite(d)).toBe(true);
@@ -45,10 +45,10 @@ describe('haversineKm — metric invariants', () => {
     );
   });
 
-  it('satisfies the triangle inequality (within float tolerance)', () => {
+  it('satisfies the triangle inequality (within float tolerance)', async () => {
     // d(A,C) ≤ d(A,B) + d(B,C). A real metric must obey this; a sign error in one term
     // would let some triple violate it.
-    fc.assert(
+    await fc.assert(
       fc.property(lat, lon, lat, lon, lat, lon, (aLat, aLon, bLat, bLon, cLat, cLon) => {
         const ac = haversineKm(aLat, aLon, cLat, cLon);
         const ab = haversineKm(aLat, aLon, bLat, bLon);
@@ -60,10 +60,10 @@ describe('haversineKm — metric invariants', () => {
 });
 
 describe('nearestPlace — snapping is idempotent', () => {
-  it("a place's own coordinates snap back to that exact place at distance 0", () => {
+  it("a place's own coordinates snap back to that exact place at distance 0", async () => {
     // No two places share coordinates (see nearest.test.ts), so the nearest place to a
     // place's exact location is itself — the GPS-snap and picker paths both depend on this.
-    fc.assert(
+    await fc.assert(
       fc.property(fc.nat({ max: PLACES.length - 1 }), (i) => {
         const p = at(PLACES, i, 'PLACES');
         const match = nearestPlace(p.lat, p.lon);

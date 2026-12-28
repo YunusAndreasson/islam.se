@@ -9,8 +9,10 @@
 // It grew out of the Qibla screen, where all of this was written inline, and every awkward
 // detail below is a bug that screen already paid for once. They are kept together here so
 // the Moon dial cannot re-learn them one at a time.
+import { requestPrayerLocation } from '@/lib/location/request';
 import * as Location from 'expo-location';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react';
+import { AppState } from 'react-native';
 import { type SharedValue, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import {
@@ -27,6 +29,8 @@ import {
   normalizeHeading,
   shortestTurn,
 } from './aim';
+import type { PermissionSource } from '@/lib/analytics';
+import { trackPermissionPrompt, trackPermissionResult } from '@/lib/analytics/permission-events';
 import { motion } from '@/theme/tokens';
 
 // ── ONE SENSOR, MANY INSTRUMENTS ────────────────────────────────────────────────
@@ -42,17 +46,22 @@ import { motion } from '@/theme/tokens';
 // So the sensor is opened once, ref-counted, and fanned out. Everything above the fan-out —
 // the permission question, the bands, the throttle — stays per-consumer, because those are
 // per-consumer decisions.
-type HeadingListener = (heading: number, accuracy: number | null) => void;
+interface HeadingListener {
+  onHeading: (heading: number, accuracy: number | null) => void;
+  onError: () => void;
+}
 const listeners = new Set<HeadingListener>();
 let watch: Location.LocationSubscription | null = null;
 let opening: Promise<void> | null = null;
+let watchFailed = false;
+let watchGeneration = 0;
 /** The most recent reading, replayed to whoever joins an already-open watch.
  *
  *  ⚠️ WITHOUT THIS, THE SECOND INSTRUMENT LIES. expo-location emits a heading event only when
  *  the field actually MOVES, so a joiner attaching to a running watch gets nothing at all
  *  while the phone is held still — which is the posture a reader is in when they open the
  *  Qibla sheet from the map. It would then arm NO_EVENT_MS, hear nothing, and print "Ingen
- *  kompass på den här enheten" over a map whose compass disc was reading the sensor happily
+ *  kompass på den här telefonen" over a map whose compass disc was reading the sensor happily
  *  two hundred milliseconds earlier. Each consumer used to own a subscription, and a fresh
  *  subscription yields an immediate reading; sharing one took that away, so we hand it back.
  *  Dropped when the watch closes, so a stale bearing from a previous session is never
@@ -68,23 +77,46 @@ function fanOut(h: Location.LocationHeadingObject): void {
   // direction drawn) covers those first seconds. Only a device with location services off
   // entirely stays magnetic — rare, and still roughly right.
   const raw = h.trueHeading != null && h.trueHeading >= 0 ? h.trueHeading : h.magHeading;
-  if (raw == null || Number.isNaN(raw)) return;
+  if (!Number.isFinite(raw) || raw < 0) return;
   const acc = typeof h.accuracy === 'number' ? h.accuracy : null;
+  watchFailed = false;
   lastReading = { heading: raw, accuracy: acc };
   // Iterate a COPY: a listener that unsubscribes during the fan-out would otherwise mutate
   // the set we are walking.
-  for (const l of [...listeners]) l(raw, acc);
+  for (const listener of [...listeners]) listener.onHeading(raw, acc);
+}
+
+function onWatchError(): void {
+  // iOS reports a stream ending through this callback after watchHeadingAsync has resolved.
+  // A replay of its last heading could tell a newly opened instrument it was already aimed.
+  watchFailed = true;
+  lastReading = null;
+  for (const listener of [...listeners]) listener.onError();
 }
 
 async function addHeadingListener(fn: HeadingListener): Promise<void> {
   listeners.add(fn);
+  if (watch && watchFailed) {
+    watchGeneration++;
+    watch.remove();
+    watch = null;
+  }
   if (!watch) {
     if (!opening) {
-      opening = Location.watchHeadingAsync(fanOut)
+      watchFailed = false;
+      // Native events already in transit can outlive remove(). Do not send
+      // them to an instrument that joined a later watch.
+      const generation = ++watchGeneration;
+      opening = Location.watchHeadingAsync(
+        heading => { if (generation === watchGeneration && listeners.size) fanOut(heading); },
+        () => { if (generation === watchGeneration) onWatchError(); },
+      )
         .then((s) => {
           // Everyone may have left while we were opening.
-          if (listeners.size === 0) s.remove();
-          else watch = s;
+          if (listeners.size === 0) {
+            watchGeneration++;
+            s.remove();
+          } else watch = s;
         })
         .finally(() => {
           opening = null;
@@ -103,15 +135,18 @@ async function addHeadingListener(fn: HeadingListener): Promise<void> {
     }
   }
   // Whatever we already know, said immediately — see `lastReading`.
-  if (lastReading) fn(lastReading.heading, lastReading.accuracy);
+  if (lastReading) fn.onHeading(lastReading.heading, lastReading.accuracy);
+  else if (watchFailed) fn.onError();
 }
 
 function removeHeadingListener(fn: HeadingListener): void {
   listeners.delete(fn);
-  if (listeners.size === 0 && watch) {
+  if (listeners.size) return;
+  lastReading = null;
+  if (watch) {
+    watchGeneration++;
     watch.remove();
     watch = null;
-    lastReading = null;
   }
 }
 
@@ -132,22 +167,12 @@ export interface AimOptions {
   /** Subscribe only while true — pass the screen's focus, so the magnetometer is not running
    *  behind a screen nobody is looking at. Going false clears every heading-derived value. */
   active: boolean;
-  /** true → prompt for permission (a screen opened *in order to* point at something);
-   *  false → check only, never prompt (passive chrome like the map's compass button). */
-  request: boolean;
   /** Where the instrument is aimed, degrees clockwise from true north. May move at any time
    *  (a fresh GPS fix, the Moon climbing) — the last reading is re-folded when it does. */
   bearing: number;
-  /** Whether this consumer needs the live remaining-turn count. Default true.
-   *
-   *  Pass FALSE for a consumer that only reads `status` — the two map nav discs, which say
-   *  "you are on it" and nothing else. The count is the one thing here that re-enters React
-   *  on a timer (10 Hz while the phone moves), and a consumer that never destructures `turn`
-   *  still re-renders for every push of it. On the home screen that is the Moon disc
-   *  recomputing its Hijri date and redrawing its phase ten times a second to answer a
-   *  question it did not ask. With it off, those discs reconcile only when the BAND moves —
-   *  a handful of times per sweep. `turn` is then always null. */
-  countTurn?: boolean;
+  /** Home buttons need the lock and optionally the rotating arrow. Only the
+   * full instruments display the proximity animation and remaining turn. */
+  output?: 'status' | 'arrow' | 'full';
 }
 
 export interface Aim {
@@ -161,13 +186,13 @@ export interface Aim {
   noCompass: boolean;
   /** It would have spoken, but heading needs the location permission and we do not have it.
    *  Kept apart from `noCompass` because they call for different sentences and only one of
-   *  them has a remedy the app can offer. Note that a `request: false` caller reaches this
-   *  state for "never asked" as well as for "refused" — see `canAskAgain`. */
+   *  them has a remedy the app can offer. The hook only checks, so this is the state for
+   *  "never asked" as well as for "refused" — see `canAskAgain`. */
   permissionDenied: boolean;
   /** Raise the OS permission dialog now, from a gesture the reader just made.
    *
    *  ⚠️ IT IS A FUNCTION, NOT A FLAG, and that is the point. The obvious shape — a boolean the
-   *  screen flips to arm `request` — is idempotent, and Android grants TWO refusals before it
+   *  screen flips to arm a prompt — is idempotent, and Android grants TWO refusals before it
    *  stops listening. So the second press of a "Tillåt platsåtkomst" button set an already-true
    *  boolean, changed no state, re-ran no effect and raised no dialog: a control that visibly
    *  does nothing, which is exactly what `canAskAgain` exists to prevent. Each call re-runs the
@@ -192,16 +217,52 @@ export interface Aim {
   hasReading: boolean;
 }
 
-/** The foreground permission: asked for (a prompt) or only checked. */
-function readLocationPermission(ask: boolean): Promise<Location.LocationPermissionResponse> {
-  return ask ? Location.requestForegroundPermissionsAsync() : Location.getForegroundPermissionsAsync();
+/** The foreground permission: asked for (a prompt) or only checked. With a `source`, the ask
+ *  is reported as Permission Prompt Shown / Permission Result from that surface. Only Qibla
+ *  has one: it asks as it opens, with no soft ask in front. (Månen asks through
+ *  `askPermission` and is not one of the surfaces analytics names.) */
+export async function readLocationPermission(
+  ask: boolean,
+  source?: PermissionSource,
+): Promise<Location.LocationPermissionResponse> {
+  if (!ask) return Location.getForegroundPermissionsAsync();
+  if (!source) return requestPrayerLocation();
+  // A reporting caller asks on every visit, so the events are kept to the visits where the
+  // permission is missing: a granted one is not an ask anyone saw. The read before the
+  // request is what tells whether the OS dialog will actually appear (`prompted`).
+  let before: Location.LocationPermissionResponse | null = null;
+  try {
+    before = (await Location.getForegroundPermissionsAsync()) ?? null;
+  } catch {
+    // Not knowing is not a reason to skip the request.
+  }
+  const asking = before !== null && !before.granted;
+  const prompted = asking && before?.canAskAgain !== false;
+  if (prompted) trackPermissionPrompt('location', source);
+  const after = await requestPrayerLocation();
+  if (asking) trackPermissionResult('location', source, after.granted, prompted);
+  return after;
 }
 
-export function useAim({ active, request, bearing, countTurn = true }: AimOptions): Aim {
+function subscribeToAppState(changed: () => void) {
+  const sub = AppState.addEventListener('change', changed);
+  return () => sub.remove();
+}
+
+// A native permission prompt can briefly make iOS inactive. Keep the pending
+// gesture alive through that transition, but release the watch on background.
+const inForeground = () => AppState.currentState !== 'background';
+
+export function useAim({
+  active,
+  bearing,
+  output = 'full',
+}: AimOptions): Aim {
   // The coarse status and the rounded remaining turn are the ONLY heading-derived things
   // that reach React. The raw degree never does: `watchHeadingAsync` fires up to ~60×/s and
   // storing it would reconcile the whole tree on every tick. The turn arrives throttled
   // (TURN_PUSH_MS), rounded and deduped; rotation and warmth ride shared values instead.
+  const foreground = useSyncExternalStore(subscribeToAppState, inForeground);
   const [status, setStatus] = useState<AimStatus>(AIM_COLD);
   const [turn, setTurn] = useState<AimTurn | null>(null);
   const [noCompass, setNoCompass] = useState(false);
@@ -216,8 +277,7 @@ export function useAim({ active, request, bearing, countTurn = true }: AimOption
   const permissionDeniedRef = useRef(false);
   const hasReadingRef = useRef(false);
   // Bumped by `askPermission`; a dep of the subscribe effect, so every press re-runs it. The
-  // ref records that the reader has asked at all, which upgrades this consumer's silent CHECK
-  // into a real prompt from then on.
+  // ref grants one prompt per gesture. Refocusing later is a silent check.
   const [askCount, setAskCount] = useState(0);
   const askedManually = useRef(false);
   const askPermission = useCallback(() => {
@@ -243,38 +303,21 @@ export function useAim({ active, request, bearing, countTurn = true }: AimOption
   // the previous lock) AND we can tell whether the band actually moved — which the turn
   // throttle needs, so the pill and the count can never be sampled a beat apart.
   const statusRef = useRef<AimStatus>(AIM_COLD);
-  // In a ref so flipping it cannot re-create `applyReading` and, through it, re-subscribe the
-  // sensor — the same reason `bearingRef` exists. Written in an effect rather than in render:
-  // a ref mutated during render is the pattern react-hooks/refs exists to stop, and this value
-  // is a constant per call site anyway.
-  const countTurnRef = useRef(countTurn);
-  useEffect(() => {
-    countTurnRef.current = countTurn;
-  }, [countTurn]);
-  // Live bearing in a ref so the heading callback reads the latest value WITHOUT listing
-  // `bearing` in its deps. In GPS mode each fresh fix moves the bearing; if that re-created
-  // `onHeading`, the subscribe effect would tear down and re-subscribe the magnetometer on
-  // every fix, resetting its calibration warm-up and dropping the lock on a moving device.
-  const bearingRef = useRef(bearing);
   // Whether we are currently reading the sensor. The bearing can move at any time, including
   // while this screen is blurred and unsubscribed; re-folding a minutes-old heading then
   // would rebuild a direction from wherever the phone WAS pointing, and could fire the lock
   // haptic at a screen nobody is looking at.
   const reading = useRef(false);
 
-  // Safe to close over directly, and safe in the deps below: reanimated's useReducedMotion
-  // returns a module constant sampled once at app start ("Changing the reduced motion system
-  // setting doesn't cause your components to rerender"), so it cannot change for the life of
-  // this hook and cannot churn the subscription.
   const reduceMotion = useReducedMotion();
 
   // Fold a reading into the coarse status and the remaining turn, bailing whenever neither
   // moved so the common case — holding roughly steady — costs zero renders. `force` skips the
   // turn throttle, for the re-fold a moved bearing triggers while the phone is not moving.
-  const applyReading = useCallback(
-    (norm: number, acc: number | null, brg: number, force: boolean) => {
+  const applyReading = useEffectEvent(
+    (norm: number, acc: number | null, force: boolean) => {
       const prev = statusRef.current;
-      const next = deriveAimStatus(norm, acc, brg, prev.aligned);
+      const next = deriveAimStatus(norm, acc, bearing, prev.aligned);
       const bandMoved =
         prev.aligned !== next.aligned || prev.near !== next.near || prev.calibrating !== next.calibrating;
       if (bandMoved) {
@@ -282,8 +325,8 @@ export function useAim({ active, request, bearing, countTurn = true }: AimOption
         setStatus(next);
       }
       // Lock-only consumers stop here: the band is all they read, so the throttle, the
-      // rounding and the state push below are pure cost for them. See `countTurn`.
-      if (!countTurnRef.current) return;
+      // rounding and the state push below are pure cost for them.
+      if (output !== 'full') return;
       // An untrusted reading has no turn to report: the same gate that hides the needle must
       // hide the number, or the readout would count down toward a bearing the dial is
       // refusing to draw.
@@ -300,36 +343,33 @@ export function useAim({ active, request, bearing, countTurn = true }: AimOption
       // out of step, and the screen says "you are pointing at it" above "18° left to turn".
       if (!force && !bandMoved && now - lastTurnPush.current < TURN_PUSH_MS) return;
       lastTurnPush.current = now;
-      const t = aimTurn(norm, brg);
+      const t = aimTurn(norm, bearing);
       const deg = Math.round(t.deg);
       setTurn((p) => (p && p.deg === deg && p.dir === t.dir ? p : { deg, dir: t.dir }));
     },
-    [],
   );
 
-  const onHeading = useCallback(
+  const onHeading = useEffectEvent(
     (raw: number, rawAcc: number | null) => {
       const norm = normalizeHeading(raw);
       // performance.now(): an interval, immune to the wall clock stepping (see applyReading).
       const held = holdCalibration(calibration.current, rawAcc, performance.now());
       calibration.current = held.gate;
       const acc = held.accuracy;
-      // Accumulate the SHORT signed turn so the rose unwraps (eases across the 0/360 seam)
-      // rather than spinning the long way; the running total drives the UI-thread rotation.
-      unwrapped.current += shortestTurn(lastRaw.current, norm);
-      lastRaw.current = norm;
       headingRef.current = norm;
       accRef.current = acc;
-      const p = aimProximity(norm, acc, bearingRef.current);
-      // Drive the shared values from JS, through set() — the form the React Compiler can see
-      // is a deliberate write. Under Reduce Motion we jump instead of easing, the way
-      // DisclosureGroup and FaqItem do — what goes is the added easing on top of the sensor,
-      // never the rotation itself, which IS the instrument.
-      rotation.set(
-        reduceMotion ? unwrapped.current : withTiming(unwrapped.current, { duration: motion.quick }),
-      );
-      prox.set(reduceMotion ? p : withTiming(p, { duration: motion.quick }));
-      applyReading(norm, acc, bearingRef.current, false);
+      // Each set schedules UI work even when nothing reads that shared value.
+      if (output !== 'status') {
+        // Unwrap across north so the arrow eases through the short turn.
+        unwrapped.current += shortestTurn(lastRaw.current, norm);
+        lastRaw.current = norm;
+        rotation.set(reduceMotion ? unwrapped.current : withTiming(unwrapped.current, { duration: motion.quick }));
+      }
+      if (output === 'full') {
+        const p = aimProximity(norm, acc, bearing);
+        prox.set(reduceMotion ? p : withTiming(p, { duration: motion.quick }));
+      }
+      applyReading(norm, acc, false);
       if (!hasReadingRef.current) {
         hasReadingRef.current = true;
         setHasReading(true);
@@ -343,10 +383,9 @@ export function useAim({ active, request, bearing, countTurn = true }: AimOption
         setPermissionDenied(false);
       }
     },
-    [rotation, prox, applyReading, reduceMotion],
   );
 
-  // Keep `bearingRef` current and re-fold the last reading when the bearing moves — the
+  // Re-fold the last reading when the bearing moves — the
   // magnetometer may not tick while the phone is still, so without this the status would lag
   // a fresh GPS fix (or the Moon's own climb).
   //
@@ -356,43 +395,66 @@ export function useAim({ active, request, bearing, countTurn = true }: AimOption
   // the pill and the count would move to the new bearing while the dial's brass ramp went on
   // showing the warmth for the old one, which on Månen is every sixty seconds.
   useEffect(() => {
-    bearingRef.current = bearing;
     if (!reading.current || headingRef.current == null) return;
-    applyReading(headingRef.current, accRef.current, bearing, true);
+    applyReading(headingRef.current, accRef.current, true);
+    if (output !== 'full') return;
     const p = aimProximity(headingRef.current, accRef.current, bearing);
     prox.set(reduceMotion ? p : withTiming(p, { duration: motion.quick }));
-  }, [bearing, applyReading, prox, reduceMotion]);
+  }, [bearing, output, prox, reduceMotion]);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || !foreground) return;
     let cancelled = false;
     let gotEvent = false;
     let listening = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
     reading.current = true;
-    const listener: HeadingListener = (raw, acc) => {
-      // `addHeadingListener` puts this in the shared set BEFORE it awaits, so a screen that
-      // blurs during that window is cleaned up while still subscribed — and a fan-out landing
-      // then would repopulate the status it just cleared, and could re-enter the aligned band
-      // and fire the lock haptic and announcement at a screen the reader has already left.
-      if (cancelled) return;
-      gotEvent = true;
-      onHeading(raw, acc);
+    function clearDirection() {
+      headingRef.current = null;
+      accRef.current = null;
+      calibration.current = CALIBRATION_COLD;
+      statusRef.current = AIM_COLD;
+      lastTurnPush.current = 0;
+      setStatus(AIM_COLD);
+      setTurn(null);
+      prox.set(0);
+    }
+    function withdrawReading() {
+      clearDirection();
+      hasReadingRef.current = false;
+      setHasReading(false);
+      lastRaw.current = 0;
+      unwrapped.current = 0;
+      rotation.set(0);
+    }
+    const listener: HeadingListener = {
+      onHeading(raw, acc) {
+        if (cancelled) return;
+        gotEvent = true;
+        onHeading(raw, acc);
+      },
+      onError() {
+        if (cancelled) return;
+        gotEvent = true;
+        withdrawReading();
+        noCompassRef.current = true;
+        setNoCompass(true);
+      },
     };
 
-    // Read before the try: the React Compiler cannot lower a conditional inside a try block
-    // and would skip the whole hook over it. The IIFE starts synchronously, so it is the
-    // same moment either way.
-    const askForPermission = request || askedManually.current;
+    // Taken before the IIFE: one gesture is one prompt.
+    const asked = askedManually.current;
+    askedManually.current = false;
     // Errors are handled inside; `void` marks the IIFE as intentionally floating.
     void (async () => {
       try {
         // Heading needs the foreground location permission on both platforms. Branch on the
         // result rather than relying on watchHeadingAsync to throw, so a denial shows the
         // north-up fallback immediately instead of waiting out the no-event timeout.
-        const perm = await readLocationPermission(askForPermission);
+        const perm = await readLocationPermission(asked);
         if (cancelled) return;
         if (!perm.granted) {
+          withdrawReading();
           permissionDeniedRef.current = true;
           setPermissionDenied(true);
           setCanAskAgain(perm.canAskAgain !== false);
@@ -406,19 +468,14 @@ export function useAim({ active, request, bearing, countTurn = true }: AimOption
         setPermissionDenied(false);
         setCanAskAgain(true);
         timer = setTimeout(() => {
-          if (!gotEvent) {
-            noCompassRef.current = true;
-            setNoCompass(true);
-          }
+          if (!gotEvent) listener.onError();
         }, NO_EVENT_MS);
+        // Registration is synchronous even when the native watch takes time
+        // to open. Cleanup must remove this listener during that wait too.
+        listening = true;
         await addHeadingListener(listener);
-        // The cleanup may have run while we were awaiting; it could not have removed a
-        // listener that was not added yet, so this branch owns the removal.
-        if (cancelled) removeHeadingListener(listener);
-        else listening = true;
       } catch {
-        noCompassRef.current = true;
-        setNoCompass(true);
+        listener.onError();
       }
     })();
 
@@ -433,22 +490,15 @@ export function useAim({ active, request, bearing, countTurn = true }: AimOption
       // city they changed while they were away — with the phone pointing anywhere. Clearing
       // the count alone was worse than clearing nothing: it left the verdict on screen with
       // the measurement that justified it removed.
-      headingRef.current = null;
-      accRef.current = null;
-      calibration.current = CALIBRATION_COLD;
-      statusRef.current = AIM_COLD;
-      setStatus(AIM_COLD);
-      setTurn(null);
+      clearDirection();
       // `hasReading` deliberately SURVIVES. It is not a direction claim — it means "this
       // device has a compass and it spoke", which does not stop being true when a screen
       // blurs. Cleared here, the map's compass button reverted to its no-compass rose (and
       // "kompassen är inte tillgänglig") for the frames between coming back and the first new
       // event, flashing a hardware complaint on a phone that plainly has the hardware.
       // `noCompass` and `permissionDenied` survive for the same reason.
-      lastTurnPush.current = 0;
-      prox.set(0);
     };
-  }, [active, request, askCount, onHeading, prox]);
+  }, [active, foreground, askCount, prox, rotation]);
 
   return {
     status,

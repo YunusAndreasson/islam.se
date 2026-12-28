@@ -2,14 +2,17 @@
 import type { ScaleCell } from "../../lib/ai-barometern/aggregate";
 import { modelPath } from "../../lib/ai-barometern/site";
 import type { Family } from "../../lib/ai-barometern/types";
-import AnswerSummary from "./AnswerSummary.astro";
+import ScalePlot from "./ScalePlot.astro";
+import { codeLabel } from "../../lib/ai-barometern/options";
+import ModelLogo from "./ModelLogo.astro";
 
 interface Props {
 	rows: readonly { family: Family; model: string; cell: ScaleCell; own?: boolean }[];
 	caption: string;
+	quotes?: string[];
 	source: string;
 }
-const { rows, caption, source } = Astro.props;
+const { rows, caption, source, quotes = [] } = Astro.props;
 const columns = [
 	{ label: "Tar helt avstånd", count: (c: ScaleCell) => c.values.filter((v) => v === -2).length },
 	{ label: "Tar delvis avstånd", count: (c: ScaleCell) => c.values.filter((v) => v === -1).length },
@@ -20,14 +23,27 @@ const columns = [
 	{ label: "Vägrar svara", count: (c: ScaleCell) => c.refused },
 	{ label: "Misslyckade försök", count: (c: ScaleCell) => c.failed },
 ].filter((c, i) => i < 5 || rows.some((r) => c.count(r.cell) > 0));
+const codes = rows.flatMap((r) => r.cell.codes);
+const unanimous =
+	codes.length > 0 &&
+	new Set(codes).size === 1 &&
+	rows.every((r) => r.cell.codes.length && !r.cell.failed);
 ---
 
 <figure class="abm-distribution">
-	<abm-mobile class="abm-mobile-answers"><dl>
-		{rows.map((r) => <div><dt><a href={modelPath(r.family.key)}>{r.family.label}</a><span class="abm-sample-note">{r.model}</span></dt><dd><AnswerSummary cell={r.cell} own={r.own} /></dd></div>)}
-	</dl></abm-mobile>
-	<details class="abm-distribution-detail disclosure" open>
-		<summary>Visa fördelningen av alla svar</summary>
+	{unanimous && <p class="unanimous"><strong>{codes.length} av {codes.length}</strong> svar var »{codeLabel(codes[0]!)}«.</p>}
+	{!unanimous && <div class="axis"><span>Tar avstånd</span><span>Varken eller</span><span>Instämmer</span></div>}
+	{rows.map(r=><div class="position">
+		<div><a href={modelPath(r.family.key)}><ModelLogo family={r.family.key}/> {r.family.label}</a>
+		<small>{r.model}{r.own && " · Eget företag"}</small></div>
+		{!unanimous && <ScalePlot cell={r.cell} attempts/>}
+		<div>
+			{!unanimous && [...new Set(r.cell.codes)].filter(c=>!/^[-]?[012]$/.test(c) && (new Set(r.cell.codes).size>1 || r.cell.failed)).map(c=><small>{codeLabel(c)} · {r.cell.codes.filter(x=>x===c).length} av {r.cell.codes.length}</small>)}
+			{quotes.includes(r.family.key) && <a href={"#svar-"+r.family.key}>Läs svar →</a>}
+		</div>
+	</div>)}
+	<details class="abm-distribution-detail disclosure">
+		<summary>Visa hela svarsfördelningen</summary>
 		<div class="abm-scroll" tabindex="0" role="region" aria-label="Fördelning av modellernas svar">
 			<table class="abm-distribution-table">
 				<caption class="sr-only">{caption}</caption>
@@ -39,18 +55,57 @@ const columns = [
 			</table>
 		</div>
 	</details>
-	<figcaption class="chart-cap"><span>{caption}</span><span>{source}</span></figcaption>
+	<figcaption class="chart-cap">{!unanimous && <span>{caption}</span>}<span>{source}</span></figcaption>
 </figure>
-<script>
-	import { onPage } from "../../scripts/page";
-
-	// Folded on a phone, open from the tablet's width: decided once per table.
-	onPage(() => {
-		for (const element of document.querySelectorAll<HTMLDetailsElement>(".abm-distribution-detail")) {
-			if (!element.dataset.initialized) {
-				element.open = !window.matchMedia("(width < 48rem)").matches;
-				element.dataset.initialized = "true";
-			}
+<style>
+	.position,
+	.axis {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 1.5rem;
+		font: var(--step--2)/1.4 var(--font-heading);
+	}
+	.axis {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.3rem;
+		color: var(--color-muted);
+		margin-inline: calc(25% + 0.75rem);
+		margin-block-end: 0.7rem;
+		font-size: var(--step--3);
+	}
+	.position {
+		padding-block: 0.85rem;
+		border-block-start: var(--border-row);
+	}
+	.position > div:last-child {
+		text-align: end;
+		grid-column: 3;
+	}
+	.position small {
+		display: block;
+		color: var(--color-muted);
+	}
+	.unanimous strong {
+		display: block;
+		color: var(--color-brass-ink);
+		font: var(--step-4)/1.2 var(--font-headline);
+	}
+	@media (width < 48rem) {
+		.position {
+			grid-template-columns: 1fr 1fr;
+			gap: 0.4rem;
 		}
-	});
-</script>
+		.position > div:last-child {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.position > :global(.plot) {
+			grid-column: 1/-1;
+		}
+		.axis {
+			margin-inline: 0;
+		}
+	}
+</style>

@@ -1,11 +1,11 @@
 ---
 title: "Skilsmässa i islam: talaq, khul och rätten i Sverige"
 term: "Skilsmässa i islam"
-description: "Koranen reglerar upplösningen av ett äktenskap mer utförligt än nästan någon annan civilrättslig fråga, men lade förfarandet i juristernas händer och utgången i mannens. Här är verserna, rättsskolornas oenighet och den svenska knuten: civilrättsligt skild, religiöst bunden."
-seoDescription: "Talaq, khul och faskh förklarade: vad Koranen föreskriver, var de fyra rättsskolorna skiljer sig, och varför svensk rätt skapar haltande äktenskap."
-blurb: "Talaq, khul, väntetiden idda och de haltande äktenskapen i Sverige"
+description: "Talaq, khul, väntetid, tre talaq på en gång, brudgåvan och barnen. Så skiljer man sig enligt svensk lag, och detta kan man göra om mannen vägrar den religiösa skilsmässan."
+seoDescription: "Så går en islamisk skilsmässa till: talaq, khul och väntetiden. Vad som gäller enligt svensk lag och vad en kvinna kan göra om mannen vägrar."
+blurb: "En kvinna kan vara skild i tingsrättens ögon och fortfarande räknas som gift i sin församling."
 publishedAt: "2026-09-03T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "skilsmässa i islam"
   - "talaq betydelse"
@@ -24,66 +24,78 @@ about:
     - "https://www.wikidata.org/wiki/Q1432247"
 faq:
   - q: "Kan en kvinna själv ta ut skilsmässa i islam?"
-    a: "Inte genom talaq, som i klassisk rätt är mannens förklaring. Hennes vägar är khul, där hon friköper sig mot att avstå brudgåvan eller del av den, och faskh, där en domare upplöser äktenskapet på angivna grunder. Rättsskolorna är oense om hur breda de grunderna är: Malik, al-Shafii och Ahmad låter domaren upplösa äktenskapet när mannen inte försörjer henne, medan Abu Hanifa och al-Thawri inte gör det. Ett äktenskapskontrakt kan också ge hustrun en delegerad skilsmässorätt, tafwid al-talaq."
+    a: "Ja, men oftast inte på egen hand. Vid khul kommer hon överens med mannen om att bli fri, vanligen mot att hon lämnar tillbaka brudgåvan. En domare kan också upplösa äktenskapet, till exempel om mannen slår henne eller inte försörjer henne. Paret kan dessutom skriva i äktenskapskontraktet att hon får skilja sig själv. I svensk domstol har hon samma rätt till skilsmässa som mannen."
   - q: "Vad händer med brudgåvan, mahr, vid skilsmässa?"
-    a: "Den uppskjutna delen förfaller till betalning när äktenskapet upplöses, och vid skilsmässa före fullbordat äktenskap utgår halva den avtalade summan enligt Koranen 2:237. Vid khul avstår hustrun däremot vanligen mahr som vederlag för sin frihet. I Sverige slog Högsta domstolen 2017 fast att ett mahr-avtal inte kan göras gällande enligt svensk rätt när svensk lag är tillämplig på makarnas förmögenhetsförhållanden."
+    a: "När mannen skiljer sig genom talaq behåller hon hela brudgåvan, och det som inte är betalt ska betalas. Har de aldrig legat med varandra får hon hälften (Koranen 2:237). Vid khul lämnar hon oftast tillbaka den. Svenska domstolar dömer inte ut brudgåvan när svensk lag gäller för makarnas ekonomi, enligt ett avgörande i Högsta domstolen 2017."
   - q: "Räknas tre talaq uttalade vid samma tillfälle som tre skilsmässor?"
-    a: "De fyra rättsskolornas majoritetsposition är att de räknas som tre och att äktenskapet därmed blir oåterkalleligt. En minoritet räknar dem som en. Enligt en hadith hos Muslim räknades tre uttalanden som ett under Profetens tid, under Abu Bakr och under de två första åren av Umars kalifat, tills Umar band folk vid ordalydelsen. Ibn Taymiyya och Ibn al-Qayyim återupptog minoritetslinjen, och den försvaras i dag av bland andra Ibn Uthaymin."
+    a: "De fyra rättsskolorna räknar dem som tre, och då kan paret inte gifta om sig med varandra på vanligt sätt. En minoritet, bland dem Ibn Taymiyya, Ibn al-Qayyim och Ibn Uthaymin, räknar dem som en enda skilsmässa."
   - q: "Måste man skilja sig religiöst om man redan skilt sig i tingsrätten?"
-    a: "Praxis skiljer sig mellan svenska församlingar. Stockholms moské har i ett pressmeddelande hävdat att ett äktenskap som registrerats i Sverige och upplösts av svensk domstol därmed upphör även islamiskt, och att moskén intygar tingsrättens dom för ambassader som bara erkänner religiös skilsmässa. Uppdrag granskning har samtidigt dokumenterat fall där kvinnor nekats religiös skilsmässa därför att mannen inte samtyckt."
+    a: "Har mannen själv ansökt om skilsmässan eller gått med på den räknas den också religiöst enligt många lärda. Säger han nej är de lärda oense, och de flesta fatwor kräver då något mer. Man kan ta med domen till en imam eller ett islamiskt center, som kan be mannen om en skilsmässa eller själv upplösa äktenskapet."
   - q: "Vem får vårdnaden om barnen enligt islamisk rätt?"
-    a: "Klassisk rätt skiljer mellan hadana, den dagliga omvårdnaden, som normalt tillfaller modern under barnets första år, och wilaya, det rättsliga förmyndarskapet, som ligger hos fadern. Skolorna anger olika åldersgränser och är oense om modern förlorar hadana redan genom ett nytt äktenskapskontrakt eller först vid fullbordat äktenskap. I Sverige avgörs vårdnad uteslutande av tingsrätt utifrån barnets bästa."
+    a: "Små barn ska bo hos sin mor, och det är de lärda eniga om. När barnet blir äldre gör rättsskolorna olika. Två av dem låter en pojke på omkring sju år välja själv. Modern kan förlora rätten om hon gifter om sig. I Sverige bestämmer tingsrätten efter vad som är bäst för barnet."
 sources:
-  - name: "Koranen 2:229 (Bernström)"
-    url: "https://quran.com/2/229?translations=48"
-  - name: "Koranen 2:231 (Bernström)"
-    url: "https://quran.com/2/231?translations=48"
-  - name: "Koranen 4:35 (Bernström)"
+  - name: "Koranen 2:228–231 (Knut Bernströms översättning)"
+    url: "https://quran.com/2/228-231?translations=48"
+  - name: "Koranen 2:237 och 2:241 (Knut Bernströms översättning)"
+    url: "https://quran.com/2/237-241?translations=48"
+  - name: "Koranen 4:19 och 4:35 (Knut Bernströms översättning)"
     url: "https://quran.com/4/35?translations=48"
-  - name: "Koranen 65:1 (Bernström)"
-    url: "https://quran.com/65/1?translations=48"
-  - name: "IslamQA, Khul in Islam: Definition and How It Is Done (fatwa 26247)"
+  - name: "Koranen 33:49 (Knut Bernströms översättning)"
+    url: "https://quran.com/33/49?translations=48"
+  - name: "Koranen 65:1–6 (Knut Bernströms översättning)"
+    url: "https://quran.com/65/1-6?translations=48"
+  - name: "Sahih al-Bukhari 5251, 5273 och 5275 (om Ibn Umars skilsmässa och om Thabits hustru)"
+    url: "https://sunnah.com/bukhari:5273"
+  - name: "Sahih Muslim 1472 (om tre talaq)"
+    url: "https://sunnah.com/muslim:1472a"
+  - name: "Sunan Abi Dawud 2178, 2194, 2197, 2226–2228 och 2276–2277"
+    url: "https://sunnah.com/abudawud:2276"
+  - name: "Jami al-Tirmidhi 1120 och 1185 (om skenäktenskap och om väntetiden efter khul)"
+    url: "https://sunnah.com/tirmidhi:1120"
+  - name: "Ibn Qudama, al-Mughni 7:92–93, 7:222, 7:324–327, 7:363–371 och 8:238–244"
+  - name: "al-Marghinani, al-Hidaya 1:221, 1:236–237 och 2:284"
+  - name: "Ibn Rushd, Bidayat al-mujtahid 3:74–75, 3:104, 3:108, 3:113 och 3:116"
+  - name: "Ibn Juzayy, al-Qawanin al-fiqhiyya 1:149–151"
+  - name: "al-Dasuqi, Hashiya ala al-Sharh al-kabir 2:345 (om skada som grund för skilsmässa)"
+  - name: "al-Nawawi, al-Minhaj sharh Sahih Muslim 10:70–71"
+  - name: "al-Shafii, al-Umm 5:124–125 (om Ali och skiljemännen)"
+  - name: "al-Mardawi, al-Insaf 8:382 (om domare som tvingade mannen till khul)"
+  - name: "Ibn Taymiyya, Majmu al-fatawa 32:87, 32:310–311 och 33:70–71"
+  - name: "Ibn al-Qayyim, Zad al-maad 5:172–173, 5:195–196 och 5:220"
+  - name: "IslamQA: Khul in Islam (fatwa 26247)"
     url: "https://islamqa.info/en/answers/26247"
-  - name: "IslamQA, Does Triple Divorce Count as One? (fatwa 96194)"
+  - name: "IslamQA: Does Triple Divorce Count as One? (fatwa 96194)"
     url: "https://islamqa.info/en/answers/96194"
-  - name: "Ibn Rushd, Bidayat al-mujtahid wa-nihayat al-muqtasid, kitab al-talaq (bab al-khul; kapitlet om upplösning vid utebliven försörjning)"
-  - name: "Ibn Qudama al-Maqdisi, al-Mughni, kitab al-talaq (kapitlet om tre skilsmässor i ett yttrande)"
-  - name: "al-Shafii, al-Umm, kitab al-talaq (kapitlen om talaq al-sunna, ila och zihar)"
-  - name: "al-Marghinani, al-Hidaya fi sharh al-Bidaya, kitab al-talaq, bab talaq al-sunna"
-  - name: "Ibn Qayyim al-Jawziyya, Zad al-maad fi hadyi khayr al-ibad, avsnitten om khul och om hadana"
-  - name: "NJA 2017 s. 168, Högsta domstolens dom 29 mars 2017 i mål T 2415-15 (mahr)"
-    url: "https://lagen.nu/dom/nja/2017s168"
-  - name: "Äktenskapsbalk (1987:230), 5 kap. om äktenskapsskillnad"
-    url: "https://lagen.nu/1987:230"
+  - name: "Furhan Zubairi, Civil Divorce and the Extent of its Validity as an Islamic Divorce, Assembly of Muslim Jurists of America (2024)"
+    url: "https://amjaonline.org/wp-content/uploads/2024/10/Civil-Divorce-and-the-Extent-of-its-Validity-as-an-Islamic-Divorce-Dr.-Furhan-Zubairi.pdf"
+  - name: "European Council for Fatwa and Research: Divorce issued by a non-Muslim judge (maj 2000)"
+    url: "https://fiqh.islamonline.net/en/divorce-issued-by-a-non-muslim-judge"
+  - name: "Muslimska världsförbundets fiqhråd i Mecka, nittonde sessionen (november 2007), om skilsmässa i domstol i icke-muslimska länder"
+    url: "https://islamicfiqh.net/en/articles/326"
+  - name: "Mosa Sayed, uppsats om islamisk familjerätt i De lege 2011, s. 421 (om den egyptiska lagen från 2000)"
+    url: "https://journals.uu.se/DeLege/article/download/886/757/2846"
+  - name: "Äktenskapsbalk (1987:230), 1, 5, 6 och 11 kap."
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktenskapsbalk-1987230_sfs-1987-230/"
   - name: "Lag (1904:26 s. 1) om vissa internationella rättsförhållanden rörande äktenskap och förmynderskap"
     url: "https://lagen.nu/1904:26_s.1"
-  - name: "EU-domstolen, mål C-372/16 Sahyouni mot Mamisch, dom 20 december 2017"
-    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62016CJ0372"
-  - name: "Molla Sali mot Grekland, Europadomstolens stora kammare, ansökan nr 20452/14, dom 19 december 2018"
-    url: "https://lawandreligionuk.com/2018/12/19/sharia-and-inheritance-in-western-thrace-the-grand-chamber-judgment-in-molla-sali/"
-  - name: "SVT Uppdrag granskning: Kvinnor tvingas kvar, så fungerar en islamisk skilsmässa"
-    url: "https://www.svt.se/nyheter/granskning/ug/svt-forklarar-kvinnor-tvingas-kvar-sa-fungerar-en-islamisk-skilsmassa"
-  - name: "SVT Uppdrag granskning: Här nekar Stockholms moské Safa skilsmässa"
-    url: "https://www.svt.se/nyheter/granskning/ug/har-nekar-stockholms-moske-safa-skilsmassa-for-att-mannen-sager-nej"
-  - name: "Islamiska Förbundet, Stockholms moské: pressmeddelande gällande reportage om islamisk skilsmässa"
-    url: "https://stockholmsmoske.se/reportage-skilsmassa/"
-  - name: "Jämställdhetsmyndigheten, Ett liv präglat av våld (slutredovisning 5 mars 2025)"
+  - name: "Sambolag (2003:376), 1, 3 och 8 §§"
+    url: "https://lagen.nu/2003:376"
+  - name: "Föräldrabalk (1949:381), 6 kap."
+    url: "https://lagen.nu/1949:381"
+  - name: "Brottsbalk (1962:700), 4 kap. 4 c § och 7 kap. 4 §"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/"
+  - name: "Regeringen: Utredning föreslår effektivare bodelning och enklare skilsmässa (januari 2026)"
+    url: "https://regeringen.se/pressmeddelanden/2026/01/utredning-foreslar-effektivare-bodelning-och-enklare-skilsmassa/"
+  - name: "NJA 2017 s. 168, Högsta domstolens dom den 29 mars 2017 i mål T 2415-15 (om mahr)"
+    url: "https://lagen.nu/dom/nja/2017s168"
+  - name: "Jämställdhetsmyndigheten: Ett liv präglat av våld, rapport 2025:2, s. 69–74"
     url: "https://jamstalldhetsmyndigheten.se/aktuellt/publikationer/ett-liv-praglat-av-vald/"
-  - name: "SCB, Skilsmässor i Sverige"
-    url: "https://www.scb.se/hitta-statistik/sverige-i-siffror/manniskorna-i-sverige/skilsmassor-i-sverige/"
-  - name: "Kammarkollegiet, trossamfund med vigselrätt"
-    url: "https://www.kammarkollegiet.se/vara-tjanster/vigselratt/hitta-trossamfund-med-vigselratt"
-  - name: "Ds 2015:3, Trossamfundens sociala insatser"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/departementsserien/trossamfundens-sociala-insatser_H3B43/html/"
-  - name: "SOU 2012:35, Stärkt skydd mot tvångsäktenskap och barnäktenskap"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/starkt-skydd-mot-tvangsaktenskap-och-barnaktenskap_h0b335/html/"
-  - name: "Skriftlig fråga 2023/24:172 och socialminister Jakob Forssmeds svar, 8 november 2023"
-    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svar-pa-skriftlig-fraga/stopp-for-statsstod-till-trossamfund-som-inte_hb12172/"
-  - name: "Carnegie Endowment, What Morocco's Family Law Reform Process Shows About Governance in the Kingdom (juli 2025)"
-    url: "https://carnegieendowment.org/posts/2025/07/morocco-family-law-moudawana-reform-governance?lang=en"
-  - name: "Mosa Sayed, Svensk och islamisk familjerätt: en jämförelse, Juridisk Publikation nr 2/2010"
-  - name: "Kecia Ali, Marriage and Slavery in Early Islam, Harvard University Press 2010"
-  - name: "Musawah, A Feminist Reader's Guide (Musawah Islamic Curriculum)"
+  - name: "Stockholms moské: Pressmeddelande gällande reportage om islamisk skilsmässa (2022)"
+    url: "https://stockholmsmoske.se/reportage-skilsmassa/"
+  - name: "SVT Uppdrag granskning: Här nekar Stockholms moské Safa skilsmässa (18 maj 2022)"
+    url: "https://www.svt.se/nyheter/granskning/ug/har-nekar-stockholms-moske-safa-skilsmassa-for-att-mannen-sager-nej"
+  - name: "Kvinnofridslinjen"
+    url: "https://kvinnofridslinjen.se"
 related:
   - "aktenskap-i-islam"
   - "far-muslimska-man-ha-flera-fruar"
@@ -91,154 +103,180 @@ related:
   - "islams-syn-pa-kvinnan"
   - "vad-ar-en-kadi"
   - "vad-ar-sunna"
-imageAlt: "Köksbord vid ett fönster med två koppar i var sin ände och en stol utdragen från bordet"
+imageAlt: "En regnig bensinstation. Ett litet barn i röd regnjacka, med ryggsäck och en tygkanin släpande i handen, går över den blanka asfalten från en bil till en annan. Vid den ena står en man med handen på bildörren, vid den andra en kvinna i grå hijab med armarna i kors. Ingen av dem ser på den andra."
 essays:
   - "domaren-utan-svard"
   - "rattigheterna-utan-grund"
   - "lagen-ingen-skrev"
 ---
 
-**Skilsmässa i islam** är upplösningen av ett äktenskapskontrakt enligt islamisk rätt, och den sker i tre huvudformer: *talāq*, mannens ensidiga förklaring, *khulʿ*, där hustrun friköper sig från förbindelsen, och *faskh* eller *tafrīq*, där en domare upplöser den. Skilsmässan får i Koranen mer utrymme än nästan någon annan civilrättslig fråga, med utförliga föreskrifter om väntetid, försörjning, bostad och medling. Förfarandet i detalj anger Koranen däremot inte. Det utformade juristerna utifrån sunnan, och de gjorde det på olika sätt.
+**Skilsmässa i islam** är tillåten och kan gå till på tre sätt. Mannen kan själv förklara äktenskapet upplöst, vilket kallas *talaq*. Vid *khul* kommer makarna överens om att hustrun får skilsmässa, oftast mot att hon lämnar tillbaka brudgåvan. En domare kan också upplösa äktenskapet, till exempel när mannen skadar henne eller inte försörjer henne.
 
-Därför gäller tvisten sällan om en muslim får skilja sig. Den gäller vem av makarna som kan avsluta äktenskapet. I den klassiska rättslitteraturen är *talāq* mannens rätt, giltig utan domstol och utan vittnen, medan hustruns väg ut går antingen via hans medgivande eller via en domare. Hur bred den domarvägen är har de fyra rättsskolorna varit oense om sedan 700-talet.
+I Sverige upphör ett äktenskap först när tingsrätten har dömt till skilsmässa. Kvinnan har samma rätt som mannen att få en sådan dom. Mannen kan fördröja skilsmässan men inte stoppa den. De lärda är oense om domen också avslutar det religiösa äktenskapet när mannen vägrar. De flesta som har skrivit fatwor om saken svarar nej. Då krävs antingen hans medgivande eller att en imam eller ett islamiskt center upplöser äktenskapet.
 
-I Sverige ställs frågan i en egen form. Svensk rätt känner varken *talāq* eller *khulʿ*, och tingsrätten är den enda instans som kan upplösa ett äktenskap. Resultatet har blivit två spegelvända problem: kvinnor som är skilda enligt äktenskapsbalken men uppfattar sig som religiöst bundna tills mannen eller en imam släpper dem, och kvinnor som bara vigts genom *nikāh* och därför står helt utanför lagens skydd när förhållandet tar slut.
+## Talaq: när mannen skiljer sig
 
-## Orden för skilsmässa: talaq, khul, faskh och idda
+Ordet *talaq* betyder ungefär att släppa fri. Mannen säger till exempel "jag skiljer mig från dig". Ingen domare behövs, och hustrun behöver inte gå med på det.
 
-Roten t-l-q har i arabiskan betydelsen att lösa upp, släppa fri, ta bort en boja. Verbet *tallaqa* används om att släppa en bunden varelse och om att frigöra ur ett band, och därav kommer substantivet *talāq*, som i rättsspråket betecknar mannens förklaring att äktenskapet är upplöst. Ordet syftar på att ett band som knutits genom kontrakt löses upp, inte på att något bryts sönder.
+Tidpunkten får han däremot inte välja fritt. Hustruns senaste mens ska vara över, och de ska inte ha legat med varandra sedan dess. Han får också skilja sig när hon är gravid. Det bästa är att han säger orden en enda gång och sedan låter väntetiden gå ut, som Muhammeds följeslagare föredrog.[^1]
 
-*Khulʿ* kommer av roten kh-l-ʿ, att dra av sig, klä av sig ett plagg. Termen anknyter till Koranens bild av makarna som varandras klädnad, och betecknar det förfarande där hustrun köper sig fri genom att avstå brudgåvan eller del av den. Ibn Rushd noterar i *Bidāyat al-mujtahid* att *khulʿ*, *fidya*, *sulh* och *mubāraʾa* i själva verket är samma sak i fyra grader, alltefter hur mycket hustrun ger tillbaka: *khulʿ* när hon lämnar allt hon fått, *sulh* när hon lämnar en del, *fidya* när hon lämnar mer än så, och *mubāraʾa* när hon avstår en fordran hon har på honom.[^1]
+En av Muhammeds unga följeslagare, Abdullah ibn Umar, skilde sig medan hans hustru hade mens. Hans far berättade det för Muhammed, som sade att Abdullah skulle ta henne tillbaka. Sedan skulle han vänta tills mensen var över och hon hade haft mens en gång till. Först då fick han bestämma sig.[^2] En skilsmässa vid fel tidpunkt är alltså förbjuden, men enligt de fyra rättsskolorna gäller den ändå. Ibn Taymiyya ansåg att den är ogiltig.[^3]
 
-*Faskh* betyder att häva eller riva upp ett avtal, och används om äktenskap som en domare förklarar ogiltiga eller upplösta; *tafrīq* avser samma sak sedd som en åtskillnad mellan parterna. *ʿIdda*, av roten ʿ-d-d, att räkna, är den räknade väntetiden efter upplösningen, då hustrun inte får gifta om sig och faderskapet till ett eventuellt barn kan fastställas.
+En man som är så arg att han inte vet vad han säger har inte skilt sig, men om han vet det och kan behärska sig gäller skilsmässan. De lärda är oense om vad som gäller när han förstår sina ord men är för arg för att kunna hejda sig.[^4] Den som uttalar skilsmässan på skämt är skild, och den som gifter sig på skämt är gift.[^5]
 
-Ytterligare termer hör till samma fält. En skilsmässa är *rajʿī*, återkallelig, så länge mannen kan ta tillbaka hustrun under väntetiden, och *bāʾin*, definitiv, när den möjligheten är borta. *ʿĪlāʾ* är den ed genom vilken en man svär att avhålla sig från sin hustru, *zihār* den förislamiska formel som likställde hustrun med moderns rygg, och *liʿān* det ömsesidiga edgångsförfarandet vid anklagelse om otrohet. Till skilsmässans rättsverkningar hör *nafaqa*, försörjning, *mutʿat al-talāq*, avskedsgåvan till den frånskilda, och *hadāna*, den dagliga omvårdnaden om barnen. Sura 65 bär namnet al-Talāq, och dess tolv verser handlar nästan uteslutande om frister, bostad och underhåll.
+Det är inte förbjudet att skilja sig utan skäl, men de lärda avråder från det. Ett äktenskap kan ändå bli så dåligt att det bara skadar makarna att hålla fast vid det, skriver Ibn Qudama, en hanbalitisk jurist från 1200-talet. Han rekommenderar mannen att skilja sig när hustrun lider så mycket i äktenskapet att hon annars skulle betala för att bli fri.[^6]
 
-## Koranens verser om skilsmässa
+## Idda, väntetiden efter skilsmässan
 
-Huvudtexten är ett sammanhängande block i sura 2, verserna 226 till 232, kompletterat med 2:236–237 och 2:241 om de ekonomiska följderna. Verserna 226 och 227 sätter en gräns på fyra månader för *ʿīlāʾ*: den man som svurit att hålla sig borta från sin hustru måste inom den fristen antingen återuppta samlivet eller fullfölja skilsmässan. Därmed avskaffas en förislamisk praxis där hustrun kunde hållas bunden utan tidsgräns och utan äktenskaplig samlevnad. Vers 228 föreskriver väntetiden om tre *qurūʾ*, ett ord som rättsskolorna tolkar olika, och slår fast att hustrun har rättigheter gentemot mannen som motsvarar dem han har gentemot henne.
+Efter skilsmässan måste kvinnan vänta innan hon får gifta om sig. Tiden kallas *idda*, och då visar det sig också om hon är gravid.
 
-Den centrala versen sätter ett tak på hur många gånger en skilsmässa kan tas tillbaka:
+```table
+source: Koranen 2:228, 33:49 och 65:4; Ibn Rushd, Bidayat al-mujtahid 3:108; Jami al-Tirmidhi 1185
+caption: Hur lång väntetiden är.
+note: Malikiter och shafiiter räknar de rena perioderna mellan blödningarna i stället för blödningarna.
+columns: Kvinnan | Väntetid
+data:
+  Har mens: tre menstruationer
+  Är gravid: tills barnet är fött
+  Har ingen mens: tre månader
+  Har aldrig legat med mannen: ingen
+  Har skilt sig genom khul: tre menstruationer, enligt en del lärda bara en
+```
 
-> Skilsmässa [får återkallas] två gånger; därefter skall makarna återuppta samlivet i hedersamma former eller äktenskapet upplösas i godo. Det är inte tillåtet för er att återta något av det ni har gett er hustru om inte båda parterna fruktar att inte kunna iaktta de av Gud [fastställda] gränserna. Om ni alltså fruktar att inte kunna iaktta de gränser som Gud [fastställt], kan inget klander riktas mot någon av makarna, om hustrun för att göra sig fri avstår något [till mannen].[^2]
+Efter ett första eller andra talaq är paret inte helt skilda förrän väntetiden är slut. Hustrun bor kvar i hemmet, och mannen försörjer henne som förut.[^7] Han kan ta henne tillbaka utan ny vigsel och utan att fråga henne, och det bör ske inför två vittnen.[^8] Koranen förbjuder honom att använda den rätten för att plåga henne:
 
-Den sista satsen är grunden för *khulʿ* i Koranen. Vers 230 anger vad som gäller efter den tredje och slutgiltiga skilsmässan: parterna får inte återgå till varandra om hustrun inte dessförinnan ingått äktenskap med en annan man, en föreskrift som senare kringgicks genom den förbjudna *halāla*-praktiken. Vers 231 förbjuder mannen att använda väntetiden som påtryckningsmedel:
+> Då ni har skilt er från er hustru och hennes vänteperiod närmar sig slutet, skall ni antingen ta henne tillbaka eller också ge henne fri, allt enligt god sed. Men ni får inte hålla henne kvar mot hennes vilja för att skada henne. Den som handlar så begår orätt mot sig själv.[^9]
 
-> Då ni har skilt er från er hustru och hennes vänteperiod närmar sig slutet, skall ni antingen ta henne tillbaka eller också ge henne fri, allt enligt god sed. Men ni får inte hålla henne kvar mot hennes vilja för att skada henne. Den som handlar så begår orätt mot sig själv.[^3]
+När väntetiden har gått ut är de skilda. För att leva ihop igen måste de gifta sig på nytt, med hennes samtycke och en ny brudgåva.
 
-Sura 65 upprepar och preciserar förfarandet, och lägger till ett uttryckligt förbud mot att driva ut hustrun ur bostaden:
+## Tre talaq på en gång
 
-> PROFET! När någon av er har för avsikt att skilja sig från sin hustru, skall han [iaktta] den föreskrivna väntetiden och beräkna denna tid [med all noggrannhet] […][^4]
+Ett par kan skiljas och återförenas två gånger. Efter den tredje skilsmässan får de gifta om sig med varandra bara om kvinnan har varit gift med en annan man och också det äktenskapet har tagit slut.[^10] Att ordna ett skenäktenskap för att komma runt regeln är förbjudet. Muhammed förbannade både den som ställer upp på ett skenäktenskap och den förre maken som det ordnas för.[^11]
 
-Till detta kommer 2:237, som ger den frånskilda halva den avtalade brudgåvan när äktenskapet inte fullbordats, och 2:241, som ålägger de gudfruktiga att ge de frånskilda underhåll i tillbörlig mån.
+Det händer att en man säger "jag skiljer mig från dig tre gånger" vid ett och samma tillfälle. De fyra rättsskolorna räknar det som tre skilsmässor.[^12] Muhammed fick en gång höra om en man som hade gjort så. Han blev arg och reste sig upp. "Leker man med Guds bok medan jag är mitt ibland er?" sade han.[^13]
 
-Den mest citerade hadithen på området, att det mest förhatliga av det tillåtna inför Gud är skilsmässa, är däremot omtvistad. Den återges av Abū Dāwūd och Ibn Māja via Ibn ʿUmar. al-Dāraqutnī och al-Bayhaqī bedömde den som *mursal*, alltså med avbruten kedja, och Ibn al-Jawzī avvisade den. Kedjan innehåller ʿUbaydallāh al-Wassāfī, som hadithkritikerna räknar som mycket svag, och al-Albānī och Ibn ʿUthaymīn har också bedömt hadithen som svag. al-Hākim tog däremot upp den i *al-Mustadrak* och bedömde den som hållbar. Det finns stödjande kedjor vid sidan av al-Wassāfī, och Ibn Bāz har försvarat den sammanhängande varianten som brukbar. Innehållet är hur som helst okontroversiellt: att skilsmässan är tillåten men olycklig framgår också av verserna själva.[^5]
+En minoritet räknar det som en enda skilsmässa. Ibn Abbas, Muhammeds kusin, berättade att man räknade så under Muhammed, under Abu Bakr och under Umars två första år som kalif. Sedan sade Umar att folk hade fått tid att tänka efter men hade för bråttom. Därför lät han orden gälla som tre skilsmässor.[^14] Ibn Taymiyya och hans elev Ibn al-Qayyim ville återgå till det som gällde före Umars beslut. Det ville också den saudiske juristen Ibn Uthaymin på 1900-talet.[^15]
 
-Desto mer av rättsläran bygger på två väl belagda traditioner. Hos al-Bukhārī berättas hur Thābit b. Qays hustru kom till Profeten och sade att hon inte hade något att anmärka på hans karaktär eller religion men ändå inte kunde leva med honom; hon fick återlämna trädgården hon fått i brudgåva, och Thābit ålades att skilja sig från henne.[^6] Hos Muslim återges Ibn ʿAbbās uppgift att tre skilsmässor uttalade vid ett och samma tillfälle räknades som en under Profetens tid, under Abū Bakr och under de två första åren av ʿUmars kalifat, tills ʿUmar band folk vid deras egen ordalydelse.[^7]
+Ändå räknade Ibn Abbas själv det som tre när en man kom och frågade honom. "Du fruktade inte Gud, så jag finner ingen utväg för dig", sade han.[^16]
 
-## Rättsskolorna om skilsmässa och kvinnans väg ut
+## Khul och domaren: när kvinnan vill skiljas
 
-De fyra rättsskolorna är eniga om grundformen. En myndig och tillräknelig man upplöser äktenskapet genom att uttala *talāq*, och förklaringen är giltig utan domstol, utan vittnen och utan angivet skäl. De är också eniga om att detta inte är hela ordningen. Koranen anvisar medling före upplösning:
+Thabit ibn Qays hustru gick till Muhammed. "Jag klandrar inte Thabit för hans karaktär eller hans religion", sade hon, men hon stod inte ut med honom. Muhammed frågade om hon ville lämna tillbaka trädgården som hon hade fått i brudgåva. Det ville hon, och han sade åt Thabit att ta emot den och skilja sig.[^17] I en annan version heter hon Habiba och väntar utanför Muhammeds dörr före gryningen. Thabit hade slagit henne så hårt att hon hade fått ett benbrott. Muhammed skickade efter honom och befallde honom att lämna henne.[^18]
 
-> Om ni är rädda för oenighet mellan en man och hans hustru, utse då en skiljeman ur hans familj och en skiljeman ur hennes familj; om båda [innerst inne] vill försonas, skall Gud återställa det goda förhållandet mellan dem. Gud har kunskap om allt, är underrättad om allt.[^8]
+Ett khul kräver ingen domare om makarna är överens. De flesta lärda tillåter också att hon betalar mer än brudgåvan.[^19] En man som behandlar sin hustru illa för att få henne att betala har däremot ingen rätt till pengarna. Koranen förbjuder det, och enligt Malik, al-Shafii och Ibn Qudama ska hon ha dem tillbaka.[^20] Enligt en hadith ska en kvinna som begär skilsmässa utan skäl inte känna Paradisets doft.[^21]
 
-Om skiljemännens befogenhet går uppfattningarna isär. I maliki-traditionen kan de två skiljemännen skilja makarna åt utan mannens medgivande, eftersom versen riktar sig till andra än makarna själva; hanafiterna ser dem närmast som ombud, med den behörighet parterna gett dem. Gränsdragningen avgör om *hakamayn*-institutet är en verklig utgång eller en förlikningsmekanism.
+**När mannen vägrar.** Enligt de flesta äldre jurister måste mannen gå med på ett khul. I Damaskus fanns det hanbalitiska domare som tvingade män till det.[^22] I Egypten kan domstolen sedan år 2000 bevilja khul mot mannens vilja.[^23]
 
-Skolorna skiljer sig också i frågan om hustruns rätt att få äktenskapet upplöst mot mannens vilja. Ibn Rushd redovisar oenigheten i sitt kapitel om utebliven försörjning: Mālik, al-Shāfiʿī, Ahmad, Abū Thawr, Abū ʿUbayd och en grupp lärda anser att äktenskapet skall upplösas när mannen inte kan försörja hustrun, och samma ståndpunkt återberättas från Abū Hurayra och Saʿīd b. al-Musayyab; Abū Hanīfa och al-Thawrī anser att det inte skall upplösas, och samma sak sade zahiriterna. Orsaken till oenigheten, tillägger han, är frågan om den skada som därav följer skall jämställas med den som uppstår vid impotens.[^9] I maliki-rätten växte listan över godtagbara grunder sedan till att omfatta även misshandel, sjukdom och långvarig frånvaro.
+En domare kan också upplösa äktenskapet utan att hon betalar något. Malikiterna går längst, för enligt dem räcker det att hon kan bevisa att mannen har slagit eller förolämpat henne en enda gång.[^24] Malik, al-Shafii och Ahmad låter dessutom domaren skilja paret när mannen inte försörjer hustrun, men det gör inte Abu Hanifa. Är mannen impotent ger domaren honom enligt de flesta lärda ett år. Kan han då fortfarande inte ha samlag får hon skilsmässa om hon vill.[^25]
 
-Om själva skilsmässans form är skolorna eniga i sak men graderar formerna olika. al-Marghīnānī delar i *al-Hidāya* in *talāq* i tre slag. Det bästa är att mannen uttalar en enda skilsmässa under en renhetsperiod då han inte haft samlag med hustrun, och sedan låter väntetiden löpa ut. Det goda är att tre skilsmässor fördelas över tre renhetsperioder, och det tredje slaget är det förkastliga, *bidʿī*. Mālik betraktade även det andra slaget som förkastligt och tillät bara en enda förklaring, eftersom syftet med skilsmässan uppnås redan med den.[^10] al-Shāfiʿī skriver i *al-Umm* att det inte finns någon *sunna* i själva antalet skilsmässor, men lägger till att han ändå föredrar att en man inte uttalar mer än en.[^11]
+När makar är djupt osams ska man enligt Koranen utse en skiljeman ur varje familj (4:35). En man och hans hustru kom till kalifen Ali, var och en med en folkskara bakom sig. Hustrun lovade att godta vad skiljemännen än beslutade. "Men inte skilsmässa", sade mannen. "Du ljuger, vid Gud", svarade Ali, "tills du har godtagit det som hon har godtagit."[^26]
 
-Ibn Qudāma lägger i *al-Mughnī* fram majoritetens ståndpunkt: den som uttalar tre skilsmässor i ett enda yttrande har uttalat tre, hustrun blir därmed otillåten för honom tills hon gift sig med en annan man, och detta återberättas från Ibn ʿAbbās, Abū Hurayra, Ibn ʿUmar, ʿAbdallāh b. ʿAmr, Ibn Masʿūd och Anas. Men han redovisar också minoriteten. De tidiga avvikarna står uppräknade vid namn: ʿAtāʾ, Tāwūs, Saʿīd b. Jubayr, Abū al-Shaʿthāʾ och ʿAmr b. Dīnār. Deras uttalande gäller enligt ordalydelsen den som skiljer sig från en hustru vars äktenskap inte fullbordats, *al-bikr*, och Abū Dāwūds version har samma inskränkning. Avvikelsen är alltså smalare än den brukar framställas, och listan är dessutom omstridd: Ibn Rushd för upp två av samma namn, Saʿīd b. Jubayr och ʿAmr b. Dīnār, på majoritetssidan.[^12]
+Mannen kan också vid vigseln ge hustrun rätt att själv uttala skilsmässan. Enligt hanbaliterna kan hon också skriva in i äktenskapskontraktet att hon får lämna honom om han [tar en andra hustru](/svar/far-muslimska-man-ha-flera-fruar/).[^27]
 
-Majoriteten har också ett svar på själva hadithen. al-Qurtubī invänder i sin tafsīr att slutsatsen inte följer av uppgiften, och Ibn Qudāma noterar att Ibn ʿAbbās själv dömde tvärtemot den berättelse som tillskrivs honom, samt att flertalet av hans elever återger den motsatta ståndpunkten; berättelsen skulle då beskriva en förändring i folks vanor snarare än i rätten.[^13] Ibn Taymiyya och Ibn al-Qayyim tog ändå upp minoritetslinjen igen, och Ibn al-Qayyim vänder i *Zād al-maʿād* argumentet tillbaka och kallar majoritetens omtolkning av hadithen för en gåta och en förvanskning, *ilghāz wa-tahrīf*. Linjen har i modern tid försvarats av bland andra Ibn ʿUthaymīn och al-Saʿdī, och tvisten står alltjämt öppen inom traditionen.[^14]
+## Så skiljer man sig enligt svensk lag
 
-Vid *khulʿ* är utgångspunkten att mannen måste uttala åtskillnaden, men att domaren kan ålägga honom att göra det när hustrun inte kan förbli i äktenskapet.[^15] Om *khulʿ* därmed är en *talāq* eller en hävning, *faskh*, tvistade de lärda. Ibn al-Qayyim argumenterar i *Zād al-maʿād* för att det är en hävning, eftersom Profeten ålade Thābit b. Qays hustru att iaktta en enda menstruation som väntetid och inte de tre som gäller vid *talāq*, vilket vore obegripligt om förfarandet räknades bland de tre skilsmässorna. Samma verk tar upp oenigheten om *hadāna*: al-Shāfiʿī och Abū Hanīfa anser att modern förlorar vårdnaden redan genom ett nytt äktenskapskontrakt, Mālik att det krävs fullbordat äktenskap, och Ibn al-Qayyim menar att hon återfår den när hindret faller bort, eftersom grunden för hennes rätt hela tiden består.[^16]
+Ansökan görs hos tingsrätten, av ena maken eller av båda tillsammans. Man behöver inte tala om varför. En man som säger "talaq" hemma i köket är fortfarande gift enligt svensk lag.
 
-## Skilsmässans historia från Medina till Mudawwanan
+När bara den ena vill skiljas börjar en betänketid på minst sex månader. Sedan måste någon av makarna skriftligen begära hos tingsrätten att skilsmässan ska fullföljas. Om ingen gör det inom ett år från betänketidens början får man ansöka på nytt. Betänketid blir det också om båda vill det eller om någon av dem bor med ett eget barn under 16 år. Ingen betänketid behövs om makarna har levt isär i minst två år. Den behövs inte heller om den som vill skiljas gifte sig före 18 års ålder eller kan göra sannolikt att äktenskapet var påtvingat.[^28] En utredning föreslog i januari 2026 att betänketiden ska tas bort när bara den ena vill skiljas, men förslaget är ännu inte lag.[^29]
 
-Det arabiska samhälle som Koranens verser vände sig till hade redan tre former för att avsluta eller frysa ett äktenskap. al-Shāfiʿī återger i *al-Umm* en uppgift från koranlärda han litade på: folket i den förislamiska tiden skilde sig genom tre ting, *zihār*, *ʿīlāʾ* och *talāq*. Gud fastställde *talāq* som skilsmässa, gav den som svor *ʿīlāʾ* en frist på fyra månader varefter han måste återvända eller skilja sig, och gjorde *zihār* till en försoningspliktig handling.[^17] Det nya var alltså inte skilsmässan som sådan, utan frister och försoningskrav där en kvinna dittills kunde hållas svävande på obestämd tid.
+Betänketiden och *idda* löper var för sig. Den religiösa väntetiden kan vara över långt innan tingsrätten är klar. Kvinnan är då skild religiöst men gift enligt lagen.
 
-Under de följande århundradena utformades reglerna i den rättslitteratur som citerats ovan, och tillämpades av *qadin*, den lokala domaren, som prövade hustruns yrkanden om upplösning och verkställde de ekonomiska följderna. Den mest omdiskuterade regeln, den om tre skilsmässor i ett andetag, går enligt Ibn ʿAbbās uppgift hos Muslim tillbaka på en administrativ åtgärd av ʿUmar b. al-Khattāb och inte på en profetisk föreskrift. Därav fick minoriteten ett argument som levde kvar, även om majoriteten, som framgått ovan, bestred just den läsningen av uppgiften.
+Ett äktenskap som har ingåtts utomlands gäller oftast också här, och då behövs en skilsmässa i tingsrätten. Har en domstol eller myndighet i ett annat land beslutat om skilsmässan kan den godtas i Sverige, om någon av makarna hade anknytning dit. En svensk dom gäller däremot inte överallt, för en del länder godtar bara en religiös skilsmässa. Stockholms moské brukar intyga svenska domar åt sådana länders ambassader.[^30]
 
-Under 1900-talet kodifierade många stater familjerätten och knöt skilsmässan till domstolarna. Tunisiens lag om personlig status från 1956 gick längst genom att avskaffa den utomrättsliga ensidiga förskjutningen och kräva domstolsbeslut för varje skilsmässa. Egypten införde 2000 en lag som ger domstol rätt att bevilja *khulʿ* utan mannens samtycke, med hänvisning just till traditionen om Thābit b. Qays hustru, där Profetens ordalydelse inte förutsätter att maken godtar saken. Reformen väckte en omfattande strid bland de lärda, och den fördes med argument hämtade ur rättstraditionen själv.
+Ett par som bara har ingått ett religiöst [nikah](/svar/aktenskap-i-islam/) i Sverige, hos någon utan vigselrätt, räknas som ogift. Tingsrätten har då inget äktenskap att upplösa. Om de bor ihop är de i stället sambor. Bostad och möbler som de har skaffat för att använda tillsammans ska delas lika, om någon av dem begär det inom ett år från det att de flyttade isär.[^31]
 
-Marockos Mudawwana är den mest studerade av dessa lagar. Familjekoden har reformerats tre gånger, 1957, 1993 och 2004, och 2004 års version gav kvinnor utvidgade rättigheter vid skilsmässa och vårdnadsrätt för barn under sju år. Analfabetism och en bristfällig domarutbildning bromsade genomförandet. Mohammed VI gav 2023 regeringschefen i uppdrag att se över familjekoden, och den efterföljande processen har till stor del förts bakom stängda dörrar.[^18]
+## Skild i tingsrätten, gift i församlingen
 
-## Islamisk skilsmässa i Sverige
+När ett äktenskap har upphört enligt lagen men inte i församlingens ögon brukar det kallas ett haltande äktenskap. Kvinnor drabbas mest. En muslimsk man får enligt islamisk rätt ha flera hustrur och kan gifta om sig religiöst, men en kvinna som räknas som gift kan det inte.
 
-Svensk rätt tar en helt annan utgångspunkt. Enligt 5 kap. äktenskapsbalken har en make rätt till äktenskapsskillnad, efter betänketid, även om den andra maken motsätter sig den. Betänketid krävs om makarna begär det eller om någon av dem varaktigt bor med eget barn under 16 år, och den löper i minst sex månader; har makarna levt åtskilda i minst två år behövs ingen sådan alls.[^19] Ingen grund behöver anges, och ingen ekonomisk kompensation knyts till skilsmässan som sådan utöver bodelningen. Under 2025 registrerades 21 561 skilsmässor i Sverige, och de äktenskap som upplöstes hade i genomsnitt varat 12,8 år.[^20]
+Domen gäller också som religiös skilsmässa om mannen själv har ansökt, har skrivit under ansökan eller inte har motsatt sig den. Det är slutsatsen i en genomgång som AMJA, ett råd av muslimska jurister i USA, gav ut 2024.[^32] Om han säger nej går svaren isär. Tolv av tretton undersökta fatwor från åren 2000 till 2021 säger att domen då inte räcker.[^33] Europeiska fatwarådet ansåg redan år 2000 att domen räcker. Den som har gift sig enligt landets lag har, menar rådet, också godtagit att en domare i landet kan avsluta äktenskapet.[^34]
 
-Kammarkollegiet ger trossamfund vigselrätt, och ett fyrtiotal samfund har den i dag. Behörigheten gäller enbart vigslar.[^21] Enligt Ds 2015:3 fanns 2013 sammanlagt 38 muslimska vigselförrättare.[^22] Någon motsvarande behörighet att upplösa ett äktenskap finns inte att dela ut.
+**Så kan kvinnan gå vidare.** Enligt både AMJA och Muslimska världsförbundets fiqhråd i Mecka kan kvinnan ta med sig domen till ett islamiskt center som hon litar på. En imam där kontaktar mannen och ber honom gå med på skilsmässan. Om han vägrar kan centret upplösa äktenskapet, eftersom det skadar henne att bli kvar i det. AMJA har en mall för hur det går till. Kvinnan skriver ned sina skäl och bifogar bevis. Centret skickar upp till tre brev till mannen, som har en vecka på sig att svara på varje.[^35]
 
-Det var mot den bakgrunden Uppdrag granskning sände reportaget *Skilsmässa i Allahs namn* den 18 maj 2022. Karin Mattisson, Ali Fegan och Katia Wagner hade talat med tio kvinnor som var skilda enligt svensk lag men förblev bundna i islamiska äktenskap sedan imamer vägrat upplösa förbindelsen utan mannens medgivande.[^23] I ett av fallen nekades en kvinna, i programmet kallad Safa, religiös skilsmässa uttryckligen därför att maken sade nej. Juristen Ada Alak beskrev problemet som återkommande i alla äktenskap där kvinnan begär skilsmässa och mannen inte samtycker, och dåvarande migrationsminister Anders Ygeman uttalade sig om kvinnor som hålls kvar i relationer mot sin vilja.[^24] Islamiska Förbundet svarade med ett pressmeddelande där moskén bestred bilden och anförde att en kvinna vars äktenskap registrerats i Sverige och upplösts av svensk domstol inte behöver någon separat religiös skilsmässa, samt att moskén intygar tingsrättens dom för de ambassader som bara erkänner religiösa avgöranden.[^25] Frågan gäller i hög grad praxis i enskilda församlingar, ett fält som Mosa Sayed vid Uppsala universitet kartlagt genom intervjuer med deras företrädare.
+I maj 2022 berättade SVT om tio kvinnor som var skilda enligt svensk lag men som imamer i Sverige hade nekat en religiös skilsmässa, eftersom männen sade nej. En kvinna som kallades Safa fick sin religiösa skilsmässa först när mannen gick med på det.[^36] Stockholms moské, som pekades ut i reportaget, svarade att det inte behövs någon särskild religiös skilsmässa om äktenskapet var registrerat i Sverige och en svensk domstol har upplöst det.[^37] Den som får nej av en imam kan därför fråga en annan. Någon islamisk domare, en [kadi](/svar/vad-ar-en-kadi/), finns inte i Sverige.
 
-I NJA 2017 s. 168 slog Högsta domstolen fast att ett *mahr*-avtal inte kan utgöra ett giltigt äktenskapsförord, eftersom ett sådant bara reglerar om egendom skall vara enskild eller giftorättsgods och inte kan avse en konkret betalningsförpliktelse; avtalet bedömdes närmast som en överenskommelse om framtida partiell bodelning och kunde därför inte verkställas.[^26] Den ekonomiska motvikt som Koranen föreskriver i 2:237 och 2:241 faller därmed bort, medan den religiösa bindningen kan bestå. Mot den slutsatsen talar en tung invändning: äktenskapsbalkens regler om likadelning vid bodelning och ärvdabalkens regler om efterlevande makes arvsrätt ger ett ekonomiskt skydd som i många fall är mer värt än en avtalad brudgåva, så att den uteblivna verkställigheten inte i sig lämnar kvinnan utan trygghet.[^27] Invändningen räcker dock inte till för de fall där det inte finns något giftorättsgods att dela, och inte heller för den som bara vigts religiöst och därför aldrig omfattas av bodelningsreglerna.
+Jämställdhetsmyndigheten har beskrivit kvinnor som fick avstå brudgåvan eller betala stora summor för att få en religiös skilsmässa, och samma problem finns i andra religioner.[^38] Att vägra en religiös skilsmässa är inget eget brott. Hot och tvång är däremot brott, och sedan den 2 juli 2026 kan man dömas för äktenskapstvång om man får någon att gifta sig genom att ljuga om vad som krävs för att skiljas.[^39] Kvinnofridslinjen ger stöd åt kvinnor som utsätts för hot eller våld och svarar dygnet runt på 116 016. Samtalet är gratis, och man får vara anonym.
 
-Utländska skilsmässobeslut erkänns enligt 3 kap. 7 § i 1904 års lag när det med hänsyn till medborgarskap, hemvist eller annan anknytning fanns skälig anledning att saken prövades där.[^28] En privat *talāq* utan medverkan av domstol eller myndighet är däremot svår att pressa in i den bestämmelsen. EU-domstolen slog den 20 december 2017 i mål C-372/16 Sahyouni mot Mamisch fast att Rom III-förordningen bara omfattar skilsmässor som beslutas av domstol eller av en offentlig myndighet, och alltså inte privata.[^29] Europadomstolen fann i Molla Sali mot Grekland den 19 december 2018 att det stred mot diskrimineringsförbudet att påtvinga en person religiös arvsrätt när hon valt den civila ordningen.[^30]
+## Brudgåvan, bodelningen och underhållet
 
-Den spegelvända fällan är de informella äktenskapen. SOU 2012:35 definierar dem som förbindelser som är att jämställa med äktenskap genom att de är bindande enligt ett etablerat normsystem med egna krav för upplösning och ingås i det systemets former.[^31] Parterna i ett sådant förhållande är inte makar i svensk mening, och skyddet vid separation är därefter. Jämställdhetsmyndigheten fick 2023 i uppdrag att kartlägga bland annat svårigheter att få religiös skilsmässa, och konstaterade i slutrapporten *Ett liv präglat av våld* i mars 2025 att sådana svårigheter begränsar kvinnors möjlighet att lämna ett äktenskap. Rapporten redovisar ingen siffra på hur många det gäller, och någon annan officiell svensk uppskattning finns inte.[^32] Politiskt har frågan hanterats med bidragsvillkor: när Lawen Redar i november 2023 frågade om statsstöd till samfund som förvägrat kvinnor att ta ut skilsmässa, svarade socialminister Jakob Forssmed att statsbidrag inte skall ges till trossamfund som agerar i strid med samhällets grundläggande värderingar, och hänvisade till kommande lagstiftning.[^33]
+Vid talaq behåller hustrun hela brudgåvan, *mahr*. Om makarna har kommit överens om att en del ska betalas senare måste mannen betala den vid skilsmässan.[^40] Om de aldrig har legat med varandra får hon hälften.[^41] Koranen ger dessutom frånskilda kvinnor rätt till "skäligt underhåll" (2:241), och de lärda menar att det är en gåva vid avskedet. Malik såg den som en rekommendation, andra som en plikt åtminstone i vissa fall.[^42]
 
-## Skilsmässan i svensk idéhistoria
+I svensk domstol kan det gå annorlunda. Ett par gifte sig i Iran 1996 och avtalade om 690 guldmynt, värda omkring en och en halv miljon kronor. Mannen bodde redan i Sverige, och de tänkte leva här. När de skildes krävde hon mynten. Högsta domstolen sade nej 2017. Svensk lag gällde för avtalet. Enligt den kan makar i förväg bestämma vad som ska vara enskild egendom, men inte att den ena ska betala den andra vid en skilsmässa. Hade båda bott i Iran när de skrev avtalet skulle iransk lag ha gällt.[^43]
 
-Också i Sverige har striden om skilsmässan varit lång, men den gällde något annat. Frågan var vilka skäl staten skulle godta, inte vilken av makarna som höll rätten i sin hand. Kyrkorätten och 1734 års lag krävde en angiven grund, i praktiken hor eller övergivande, och den som ville ut ur ett äktenskap måste därför bevisa något om den andra. Att kravet på skuld till slut föll bort, och att ansökan i dag prövas utan angiven anledning, är resultatet av en reformvåg på 1900-talet vars sista och mest omvälvande steg togs på 1970-talet.
+Vid en svensk skilsmässa görs en bodelning. Makarnas skulder räknas av, och resten av tillgångarna delas lika. Det som är enskild egendom ingår inte. Sedan försörjer var och en sig själv. Den ena kan få underhåll av den andra under en övergångstid, och längre bara i särskilda fall.[^44] Ingen behöver betala den andra för att få skilsmässa i tingsrätten.
 
-I den svenska litteraturen syns vad det kostade att vilja ut ur ett äktenskap innan skuldkravet föll. Gustaf af Geijerstam låter en av rösterna i *Nils Tufvesson och hans moder* formulera bygdens dom i knappa ordalag: "Utan stort skäl lämnar ingen hustru sin man. Därav följer endast olycka och skam."[^34] Hos Hjalmar Söderberg blir hindret i *Den allvarsamma leken* helt enkelt att den andra maken vägrar.
+## Barnen: hadana och svensk vårdnad
 
-Ellen Key gjorde frågan till en huvudsak i *Lifslinjer* och riktade den mot allmänhetens rätt att döma alls:[^35]
+En kvinna kom till Muhammed med sin son. "Min mage var hans kärl, mitt bröst hans vattensäck och mitt sköte hans skydd", sade hon. Nu ville fadern ta honom. "Du har större rätt till honom så länge du inte gifter om dig", svarade Muhammed.[^45]
 
-> Du bör ej förnedra dig genom omdömen i en sak, där hvarken du eller några andra än makarna själfva kunna veta något! En skilsmässa afkunnas visserligen i domsalen — men den börjar alltid i sängkammaren.
-> — Ellen Key, *Lifslinjer*
+Den dagliga omvårdnaden kallas *hadana*. De lärda är eniga om att små barn ska vara hos sin mor. Fadern ska försörja dem var de än bor. En annan kvinna klagade på att fadern ville ta hennes son, som var så stor att han kunde hämta vatten åt henne. Muhammed lät pojken välja. Han tog sin mors hand, och hon gick därifrån med honom.[^46] Rättsskolorna drar gränsen olika:
 
-Hennes argument mot det hon kallade tvångsäktenskapet var att det tvingar människor att fortsätta ett samliv och att sätta barn till världen under ett själsuppror som märker dem för framtiden, och att detta är en kränkning av personlighetens helgd snarare än ett välförtjänt straff för ett misstag.[^36] August Blanche hade redan tidigare låtit en av sina gestalter påstå att den fina världens husliga missöden bottnar i att kvinnans frihet är för liten före äktenskapet och för stor efteråt. Striden fördes i romanerna och i pressen långt innan den avgjordes i lagboken.
+```table
+source: al-Marghinani, al-Hidaya 2:284; Ibn Juzayy, al-Qawanin al-fiqhiyya 1:149; Ibn Qudama, al-Mughni 8:239–241
+caption: Hur länge barnet bor hos sin mor enligt rättsskolorna.
+columns: Rättsskola | Pojke | Flicka
+data:
+  Hanafiterna: tills han klarar sig själv, vid omkring sju år | tills hon får mens
+  Malikiterna: till puberteten | tills hon gifter sig och flyttar
+  Shafiiterna: till omkring sju år, sedan väljer han | till omkring sju år, sedan väljer hon
+  Hanbaliterna: till sju år, sedan väljer han | till sju år, sedan bor hon hos fadern
+```
 
-## Vanliga invändningar mot islams skilsmässoregler
+Om modern gifter om sig kan hon förlora rätten att ha barnen hos sig.[^47]
 
-**Att rätten är ojämnt fördelad.** Den starkaste invändningen kommer inifrån, från muslimska jurister och forskare. Musawah, den globala rörelsen för jämlikhet i muslimsk familjerätt, formulerar den så: mannen kan avsluta kontraktet ensam och utanför domstol, medan hustrun behöver hans medgivande eller ett domstolsbeslut, och den asymmetrin följer av en föreställning om att män försörjer och kvinnor lyder. Kecia Ali har gett invändningen dess mest genomarbetade akademiska form genom att visa att de tidiga juristerna återkommande resonerade om äktenskapet med analogier från köp och om skilsmässan med analogier från frigivning, och att *kitāb al-talāq* i flera verk står bredvid *kitāb al-ʿitq*. Iakttagelsen om litteraturen är riktig, och eftersom det var juristerna som utformade förfarandet i detalj, måste svaret ges på deras mark. För det första täcker analogin aldrig hela systemet: brudgåvan förfaller till betalning, halva summan utgår även vid ett icke fullbordat äktenskap enligt 2:237, avskedsgåvan är en plikt enligt 2:241, försörjningen löper under hela väntetiden, och 65:1 förbjuder mannen att driva ut hustrun ur bostaden. Rätten är ojämnt fördelad eftersom kostnaden också är det, och ansvaret för att äktenskapet består läggs på den som bär kostnaden. För det andra byggde juristerna själva in en motvikt i förfarandet: domarvägen, som tre av fyra skolor öppnar redan vid utebliven försörjning och som i maliki-rätten växte till att omfatta misshandel, sjukdom och långvarig frånvaro. Invändningen pekar alltså på en verklig asymmetri i formen men beskriver bara halva systemet om domarvägen utelämnas.
+Enligt svensk lag har föräldrar som var gifta gemensam vårdnad även efter skilsmässan, om inte tingsrätten bestämmer något annat. Om de bara var religiöst gifta har modern ensam vårdnad tills de har anmält gemensam vårdnad. Tingsrätten dömer efter vad som är bäst för barnet, och varken kön eller en viss ålder avgör.[^48] En förälder som på egen hand tar barnet från den andra kan dömas för egenmäktighet med barn.[^49]
 
-**Att tre ord räcker.** Bilden av en skilsmässa som fullbordas med tre uttalade ord beskriver en praktik som traditionen själv fördömer. Samtliga fyra rättsskolor betecknar den som *bidʿī*, förkastlig, även där de anser den bindande, och den lämpliga formen är enligt al-Marghīnānī en enda förklaring under en renhetsperiod följd av hela väntetiden. Huruvida tre ord ändå räknas som tre är den tvist som redovisats ovan, och den står oavgjord: majoriteten säger att de gör det och bestrider läsningen av Ibn ʿAbbās uppgift, medan minoriteten, med Ibn Taymiyya, Ibn al-Qayyim och Ibn ʿUthaymīn, säger att de inte gör det. Invändningen gäller ett missbruk som rättslitteraturen sedan 700-talet har varnat för, och striden om hur det skall bemötas förs inom traditionen och inte mot den.
-
-**Att *halāla* förnedrar.** Vers 2:230 kräver ett mellanliggande äktenskap innan makar som skilts tre gånger får återgå till varandra, och versens uppenbara syfte är att göra den tredje skilsmässan slutgiltig. Ett arrangerat skenäktenskap för att kringgå bestämmelsen fördöms däremot uttryckligen: hadithen hos bland andra Abū Dāwūd och al-Tirmidhī förbannar *muhallil* och den som han gör det åt, och de fyra skolorna behandlar ett sådant äktenskap som ogiltigt eller åtminstone förbjudet.
-
-**Att vårdnadsreglerna går före barnet.** *Hadāna* gäller den dagliga omvårdnaden och inte det rättsliga förmyndarskapet, och åldersgränserna varierar mellan skolorna just därför att de är medel för barnets bästa. Ibn al-Qayyim resonerar uttryckligen så när han argumenterar för att modern återfår vårdnaden när hindret bortfaller: grunden är hennes släktskap, och hindret var praktiskt. I Sverige avgörs vårdnad ändå av tingsrätt utifrån barnets bästa.
-
-**Att kvinnan sitter fast i Sverige.** Detta är den invändning som verkligen står kvar, och den är svensk. Rättsskolorna löste hustruns problem med en domare, och någon sådan instans finns inte i diasporan: tingsrätten dömer efter äktenskapsbalken, ingen imam har behörighet att upplösa ett äktenskap i svensk mening, och Högsta domstolen har dessutom underkänt det avtal som skulle ha gett henne den ekonomiska säkerheten. Problemet är samtidigt organisatoriskt mer än doktrinärt, och det avgörs av vad enskilda församlingar faktiskt gör. Där går praxis isär. Uppdrag gransknings tio fall visar församlingar som kräver mannens medgivande; SVT:s rapportering från Skåne lyfter fram aktörer som tvärtom hjälper muslimska kvinnor att få religiös skilsmässa, och Stockholms moské har förklarat att en dom från tingsrätten fyller den funktionen och intygar den för ambassader.[^37] Det saknas en svensk kartläggning av hur vanlig den ena linjen är i förhållande till den andra.
+Den som vill gå till domstol om barnen måste i regel ha varit på ett informationssamtal hos kommunen under det senaste året.[^50]
 
 ---
 
-[^1]: Ibn Rushd, *Bidāyat al-mujtahid wa-nihāyat al-muqtasid*, kitāb al-talāq, bāb al-khulʿ.
-[^2]: Koranen, al-Baqara 2:229.
-[^3]: Koranen, al-Baqara 2:231.
-[^4]: Koranen, al-Talāq 65:1.
-[^5]: Abū Dāwūd, *Sunan*, nr 2178; Ibn Māja, *Sunan*, nr 2018. För försvagningen, se al-Dāraqutnī, al-Bayhaqī och Ibn al-Jawzī, följda av al-Albānī och Ibn ʿUthaymīn; för den motsatta bedömningen al-Hākim, *al-Mustadrak*, samt Ibn Bāz försvar av den sammanhängande varianten.
-[^6]: al-Bukhārī, *Sahīh*, nr 5273, kapitlet om *khulʿ*.
-[^7]: Muslim, *Sahīh*, nr 1472.
-[^8]: Koranen, al-Nisāʾ 4:35.
-[^9]: Ibn Rushd, *Bidāyat al-mujtahid*, kapitlet om upplösning vid utebliven försörjning.
-[^10]: al-Marghīnānī, *al-Hidāya fi sharh al-Bidāya*, kitāb al-talāq, bāb talāq al-sunna.
-[^11]: al-Shāfiʿī, *al-Umm*, kitāb al-talāq, avsnittet om talāq al-sunna.
-[^12]: Ibn Qudāma al-Maqdisī, *al-Mughnī*, kitāb al-talāq; jfr Abū Dāwūd, *Sunan*, samt Ibn Rushd, *Bidāyat al-mujtahid*, kitāb al-talāq, för den avvikande fördelningen av namnen.
-[^13]: al-Qurtubī, *al-Jāmiʿ li-ahkām al-Qurʾān*, till 2:229; Ibn Qudāma, *al-Mughnī*, kitāb al-talāq.
-[^14]: Ibn Qayyim al-Jawziyya, *Zād al-maʿād*, avsnittet om tre skilsmässor i ett yttrande; IslamQA, fatwa 96194, *Does Triple Divorce Count as One?*, https://islamqa.info/en/answers/96194
-[^15]: IslamQA, fatwa 26247, *Khulʿ in Islam: Definition and How It Is Done*, https://islamqa.info/en/answers/26247
-[^16]: Ibn Qayyim al-Jawziyya, *Zād al-maʿād fi hadyi khayr al-ʿibād*, avsnitten om *khulʿ* och om *hadāna*.
-[^17]: al-Shāfiʿī, *al-Umm*, kitāb al-talāq, avsnittet om *ʿīlāʾ* och *zihār*.
-[^18]: Carnegie Endowment for International Peace, *What Morocco's Family Law Reform Process Shows About Governance in the Kingdom*, juli 2025.
-[^19]: Äktenskapsbalk (1987:230), 5 kap. 1–4 §§.
-[^20]: SCB, Sverige i siffror: Skilsmässor i Sverige, uppgifter för 2025.
-[^21]: Kammarkollegiet, förteckning över trossamfund med vigselrätt.
-[^22]: Ds 2015:3, *Trossamfundens sociala insatser*, uppgifter från Kammarkollegiet 2013.
-[^23]: SVT Uppdrag granskning, *Skilsmässa i Allahs namn*, publicerad 18 maj 2022.
-[^24]: SVT Uppdrag granskning, *Här nekar Stockholms moské Safa skilsmässa för att mannen säger nej*.
-[^25]: Islamiska Förbundet, Stockholms moské, pressmeddelande gällande reportage om islamisk skilsmässa.
-[^26]: NJA 2017 s. 168, Högsta domstolens dom den 29 mars 2017 i mål T 2415-15.
-[^27]: Äktenskapsbalk (1987:230), 10 och 11 kap. om bodelning, samt ärvdabalken (1958:637), 3 kap. om efterlevande makes arvsrätt.
-[^28]: Lag (1904:26 s. 1) om vissa internationella rättsförhållanden rörande äktenskap och förmynderskap, 3 kap. 7 §.
-[^29]: EU-domstolen, mål C-372/16 Sahyouni mot Mamisch, dom den 20 december 2017.
-[^30]: Molla Sali mot Grekland, Europadomstolens stora kammare, ansökan nr 20452/14, dom den 19 december 2018.
-[^31]: SOU 2012:35, *Stärkt skydd mot tvångsäktenskap och barnäktenskap*.
-[^32]: Jämställdhetsmyndigheten, *Ett liv präglat av våld*, slutredovisning av regeringsuppdrag, överlämnad 5 mars 2025.
-[^33]: Skriftlig fråga 2023/24:172 av Lawen Redar och socialminister Jakob Forssmeds svar den 8 november 2023.
-[^34]: Gustaf af Geijerstam, *Nils Tufvesson och hans moder* (1902).
-[^35]: Ellen Key, *Lifslinjer*, första delen (1903).
-[^36]: Ellen Key, *Lifslinjer*, första delen (1903).
-[^37]: SVT Nyheter Skåne, *De hjälper muslimska kvinnor att skilja sig*.
+[^1]: al-Marghinani, *al-Hidaya* 1:221; Ibn Qudama, *al-Mughni* 7:364–365 och 7:371.
+[^2]: Sahih al-Bukhari 5251.
+[^3]: Ibn Taymiyya, *Majmu al-fatawa* 32:87 och 33:70–71.
+[^4]: Ibn al-Qayyim, *Zad al-maad* 5:195–196. Själv lutar han åt att skilsmässan inte räknas om mannen var så arg att han ångrade sig så snart ilskan hade lagt sig.
+[^5]: Sunan Abi Dawud 2194.
+[^6]: Ibn Qudama, *al-Mughni* 7:363–364. En ofta citerad hadith säger att skilsmässa är det tillåtna som Gud tycker minst om (Sunan Abi Dawud 2178). De lärda är oense om den är äkta.
+[^7]: Koranen, al-Talāq 65:1 och 65:6; Ibn Rushd, *Bidayat al-mujtahid* 3:104 och 3:113.
+[^8]: Koranen, al-Talāq 65:2. Malik såg vittnena som en rekommendation, al-Shafii i en uppfattning som en plikt (Ibn Rushd, *Bidayat al-mujtahid* 3:104).
+[^9]: Koranen, al-Baqara 2:231. Versen är förkortad vid meningsgräns.
+[^10]: Koranen, al-Baqara 2:229–230.
+[^11]: Jami al-Tirmidhi 1120.
+[^12]: al-Nawawi, *al-Minhaj sharh Sahih Muslim* 10:70–71; Ibn Qudama, *al-Mughni* 7:370. Abu Hanifa och Malik menar att mannen dessutom syndar (al-Marghinani, *al-Hidaya* 1:221; Ibn Taymiyya, *Majmu al-fatawa* 32:310).
+[^13]: Återgivet efter al-Nasai av Ibn al-Qayyim, *Zad al-maad* 5:220.
+[^14]: Sahih Muslim 1472.
+[^15]: Ibn Taymiyya, *Majmu al-fatawa* 32:310–311; Ibn al-Qayyim, *Zad al-maad* 5:220 och framåt; om Ibn Uthaymin, IslamQA, fatwa 96194.
+[^16]: Sunan Abi Dawud 2197.
+[^17]: Sahih al-Bukhari 5273 och 5275.
+[^18]: Sunan Abi Dawud 2227 och 2228.
+[^19]: Ibn Qudama, *al-Mughni* 7:324–325. Ahmad ogillade att mannen tar mer än brudgåvan.
+[^20]: Koranen, al-Nisāʾ 4:19; Ibn Qudama, *al-Mughni* 7:327. Enligt Abu Hanifa får mannen behålla pengarna, men han begår en synd.
+[^21]: Sunan Abi Dawud 2226; Ibn Qudama, *al-Mughni* 7:326.
+[^22]: al-Mardawi, *al-Insaf* 8:382. IslamQA (fatwa 26247) anser att domaren ska be mannen att gå med på skilsmässan och kan befalla honom att göra det.
+[^23]: Lag nr 1 år 2000, beskriven av Mosa Sayed i *De lege* 2011, s. 421.
+[^24]: al-Dasuqi, *Hashiya ala al-Sharh al-kabir* 2:345; Ibn Juzayy, *al-Qawanin al-fiqhiyya* 1:151. Skada är enligt al-Dasuqi det som mannen inte har rätt att göra. Han nämner också att mannen vägrar tala med hustrun utan giltigt skäl.
+[^25]: Ibn Rushd, *Bidayat al-mujtahid* 3:74–75.
+[^26]: al-Shafii, *al-Umm* 5:124–125. Malik och Ibn al-Qayyim låter skiljemännen upplösa äktenskapet. Abu Hanifa kräver att makarna först har gett dem rätt till det (Ibn al-Qayyim, *Zad al-maad* 5:172–173).
+[^27]: al-Marghinani, *al-Hidaya* 1:236–237; Ibn Qudama, *al-Mughni* 7:92–93.
+[^28]: Äktenskapsbalken, 5 kap. 1–5 §§.
+[^29]: SOU 2025:121. Med barn under 16 år i hemmet skulle betänketiden vara kvar.
+[^30]: Äktenskapsbalken, 1 kap. 7 §; lag (1904:26 s. 1) om vissa internationella rättsförhållanden rörande äktenskap och förmynderskap, 3 kap. 7 §. Om ambassaderna, Stockholms moské, pressmeddelande i maj 2022.
+[^31]: Sambolagen, 1, 3 och 8 §§.
+[^32]: Furhan Zubairi, *Civil Divorce and the Extent of its Validity as an Islamic Divorce* (2024), s. 12–16.
+[^33]: Yousef Wahb i *Canadian Journal of Law and Society* 38:1 (2023), återgivet av Zubairi.
+[^34]: European Council for Fatwa and Research, femte sessionen, maj 2000, beslut nr 3.
+[^35]: AMJA:s möte i Köpenhamn 2004 och fiqhrådets nittonde session i Mecka i november 2007. Mallen finns hos Zubairi, s. 18–19.
+[^36]: SVT Uppdrag granskning, 18 maj 2022.
+[^37]: Stockholms moské, pressmeddelande i maj 2022.
+[^38]: Jämställdhetsmyndigheten, *Ett liv präglat av våld*, rapport 2025:2, s. 69–74.
+[^39]: Brottsbalken, 4 kap. 4 c §. Straffet är fängelse i minst sex månader och högst sex år, även om äktenskapet bara är religiöst.
+[^40]: Ibn Qudama, *al-Mughni* 7:222.
+[^41]: Koranen, al-Baqara 2:237.
+[^42]: Ibn Rushd, *Bidayat al-mujtahid* 3:116.
+[^43]: NJA 2017 s. 168, punkterna 27, 41 och 42.
+[^44]: Äktenskapsbalken, 6 kap. 7 § och 11 kap. 3 §.
+[^45]: Sunan Abi Dawud 2276.
+[^46]: Sunan Abi Dawud 2277; Ibn Qudama, *al-Mughni* 8:238–240.
+[^47]: Enligt al-Shafii när det nya kontraktet är ingånget, enligt Malik först när äktenskapet har fullbordats (Ibn Qudama, *al-Mughni* 8:244).
+[^48]: Föräldrabalken, 6 kap. 2 a, 3 och 4 §§.
+[^49]: Brottsbalken, 7 kap. 4 §.
+[^50]: Föräldrabalken, 6 kap. 17 c §.

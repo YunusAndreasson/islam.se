@@ -85,7 +85,7 @@ Play Console:
 
 Reuse the copy from `store.config.json` (`apple.info.sv`):
 - **App name:** islam.se
-- **Short description** (≤80 chars): e.g. *"Sveriges bönetider, qibla och karta — utan konton, spårning eller reklam."*
+- **Short description** (≤80 chars): e.g. *"Sveriges bönetider, qibla och karta — utan konton och utan reklam."*
 - **Full description:** the Swedish description from `store.config.json`.
 - **Graphics:** app icon (512×512), **feature graphic (1024×500)** — required, needs to be made,
   and phone screenshots. The 4 iPhone screenshots at `store/apple/screenshot/sv/APP_IPHONE_67/*.png`
@@ -99,13 +99,29 @@ at **Everyone / PEGI 3** — consistent with the iOS 4+ rating.
 
 ## ☐ 6. Data safety form
 
-Mirror the iOS App Privacy answer. Since the app reports crashes to Sentry (Sept 2026), that is
-one data type: **App info and performance → Crash logs**, collected, **not shared** (Sentry
-processes the reports on our behalf, which Play doesn't count as sharing), not processed
-ephemerally (kept up to 90 days), collection required, purpose **App functionality**, encrypted
-in transit. Nothing else: location is used on-device for prayer times and never transmitted, and
-there are no accounts, no analytics and no ads. (Same reasoning as in `app-store-submission.md`.)
-If the form still says "no data collected" from before Sentry, update it with the next release.
+Mirror the iOS App Privacy answer. The app reports crashes to Sentry (Sept 2026) and usage
+events to Mixpanel (Nov 2026). Declare, each **collected**, **not shared** (Sentry and Mixpanel
+process the data on our behalf, which Play doesn't count as sharing), **not processed
+ephemerally**, **optional** for builds with the two opt-in switches in Inställningar → Om appen → Integritet, encrypted in transit:
+
+- **App info and performance → Crash logs** — purpose **App functionality** (Sentry, kept up
+  to 90 days; each report carries the screens visited and the foreground/background moves
+  before the error, never a position, URL or touch).
+- **App info and performance → Diagnostics** — purpose **App functionality** (Sentry
+  release-health sessions since Nov 2026: one per app open, with start, duration,
+  whether it crashed and the release; kept up to 90 days).
+- **App activity → App interactions** — purpose **Analytics** (app opens and screens, the
+  introduction's steps, the answers to the permission dialogs, reminder and widget taps, first prayer readings and offers, verified scheduling and exact-alarm access, launcher support, verified widget placement, and first-visit foreground samples and coarse session-one and day-seven outcomes (including unknown), with the original observation time on offline retries, a few
+  actions, and coarse setting states such as whether reminders are on; never the place, the
+  calculation method or the madhab — see `src/lib/analytics/events.ts`).
+- **Device or other IDs** — purpose **Analytics** (Mixpanel's random anonymous id) and **App
+  functionality** (the Sentry SDK's random installation id on sessions and crash reports).
+- **Location → Approximate location** — purpose **Analytics** (Mixpanel derives city, region
+  and country from the request IP; the app never sends the device location or map position).
+
+Verify the public policy and the behavior of all active releases before changing the form. Prayer times use location on-device and there are
+no accounts and no ads. (Same reasoning as in `app-store-submission.md`.) If the form still says
+"no data collected" from before Sentry and Mixpanel, update it with the next release.
 
 ## ☐ 7. Target audience, ads declaration, app category
 
@@ -116,7 +132,7 @@ If the form still says "no data collected" from before Sentry, update it with th
 
 ## ☐ 7b. Exact-alarm permission declaration (REQUIRED from the build that adds it)
 
-`app.json` declares `USE_EXACT_ALARM` (plus `SCHEDULE_EXACT_ALARM` with the Android 12 fallback).
+`app.json` declares `USE_EXACT_ALARM`. The Expo plugin `withExactAlarmPermissions` limits the `SCHEDULE_EXACT_ALARM` fallback to API 32 and earlier.
 Without one of these, `expo-notifications` falls back to `setAndAllowWhileIdle` on Android 12+ —
 inexact alarms that Doze can batch and delay by minutes. For an app whose one job is "tell you it's
 time to pray", that is a correctness bug, not a nicety.
@@ -126,12 +142,11 @@ must be answered, declaring the app's core function as an alarm/reminder app:
 
 > Appen visar islamiska bönetider, som infaller vid exakta klockslag som ändras varje dag och med
 > platsen. Påminnelserna måste utlösas på minuten – en fördröjd notis om en bönetid har missat sitt
-> syfte. Alla påminnelser schemaläggs lokalt på enheten; ingen data lämnar telefonen.
+> syfte. Alla påminnelser schemaläggs lokalt på enheten.
 
-A prayer-times reminder app fits the stated exemption (alarm/clock/calendar/reminder), but **the
-declaration must be filled in or the release is rejected.**
+Google Play reviews eligibility for this restricted permission. Verify the declaration against the [exact alarm policy](https://support.google.com/googleplay/android-developer/answer/16558241) before release.
 
-From 1.1.0 a reader can also opt in to alarm-clock delivery (Påminnelser → »Schemalägg som alarm«,
+From 1.1.0 a reader can also opt in to alarm-clock delivery (Påminnelser → »Skicka påminnelser som alarm«,
 `AlarmManager.setAlarmClock`). It runs on the same exact-alarm permission and is off by default, so
 the declaration above stands as written; nothing new needs declaring for it.
 

@@ -39,7 +39,7 @@ function mockFetch(status: number, body: unknown) {
 }
 
 describe('buildReportPayload', () => {
-  // THE PROMISE THIS GUARDS: Om appen tells the user "Din plats lämnar aldrig enheten."
+  // THE PROMISE THIS GUARDS: The app tells the user "Din plats lämnar aldrig telefonen."
   // The entry point (MosqueCard) already holds `userCoords` for its distance readout, so
   // threading them into the report would be a one-word change that nobody would notice in
   // review. The payload is a closed shape and the user's position is not in it.
@@ -80,8 +80,8 @@ describe('buildReportPayload', () => {
     expect(payload.current_address).toBe('');
   });
 
-  it('trims and clamps the description to the server limit', () => {
-    fc.assert(
+  it('trims and clamps the description to the server limit', async () => {
+    await fc.assert(
       fc.property(fc.string({ maxLength: 6000 }), (text) => {
         const payload = buildReportPayload(MOSQUE, 'annat', text, '');
         expect(payload.description.length).toBeLessThanOrEqual(MAX_DESCRIPTION);
@@ -150,6 +150,20 @@ describe('submitMosqueReport', () => {
     expect(url).toBe(REPORT_ENDPOINT);
     expect(init.method).toBe('POST');
     expect(JSON.parse(jsonBodyOf(init))).toEqual(payload);
+  });
+
+  it.each([
+    ['missing case number', { ok: true }],
+    ['string case number', { ok: true, id: '42' }],
+    ['fractional case number', { ok: true, id: 1.5 }],
+    ['non-boolean success', { ok: 'true', id: 42 }],
+  ])('reports a malformed success as a failure (%s)', async (_label, body) => {
+    mockFetch(200, body);
+    const payload = buildReportPayload(MOSQUE, 'stangd', '', '');
+    await expect(submitMosqueReport(payload)).resolves.toEqual({
+      ok: false,
+      message: 'Något gick fel. Försök igen.',
+    });
   });
 
   // The rate limit is the endpoint's only real abuse control, so its message has to be

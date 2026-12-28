@@ -1,77 +1,81 @@
 ---
 title: "Lagen ingen skrev"
 publishedAt: "2025-11-28T12:00:00.000Z"
-wordCount: 1094
+updatedAt: "2026-12-25T12:00:00.000Z"
+wordCount: 988
 qualityScore: 8.6
-description: "»Vilka ha skrivit skogslagen? Tjuvar!« I *Röda rummet* från 1879 låter Strindberg anklagelserna hagla mot det svenska lagverket. Samma misstro mot mänsklig lagstiftning präglar den islamiska rättsteorin, som byggt ett helt system på principen att rättens källa måste ligga bortom mänsklig räckvidd."
-imageAlt: "Gammal kallmurad stenmur som löper genom vinterskog, täckt av mossa och snö."
-imageCaption: "Gränsen som ingen stiftade och alla håller."
+description: "Struve i Röda rummet säger att Gud har skrivit Sveriges lagar, och Falk räknar upp vilka som egentligen gjorde det. Kalifen Umar lät stryka orden när en skrivare kallade hans eget beslut för Guds."
+imageAlt: "På en lång träbänk i en tingshuskorridor sitter en man i slitna arbetskläder och leriga kängor med en plastpåse mellan fötterna. Han ser bort mot andra änden, där tre män i mörka rockar står och pratar lågt. En av dem ser på klockan."
+imageCaption: "Korridoren utanför rättssalen. Bänken är densamma för alla."
 category: "Rättvisa"
 ---
-Scenen i *Röda rummet* är bland de skarpaste i svensk litteratur. Två vänner grälar. Den ene frågar vem som egentligen står bakom lagen, och svaret är en litania:
+I artonde kapitlet av *Röda rummet* sitter tidningsmannen Struve genomblöt vid Arvid Falks skrivbord och försvarar lagen. Falk har just förebrått honom att han tog ordningsmaktens parti under en strejk. Lagens parti, rättar Struve. Och vem har skrivit lagen för den fattige? undrar Falk, och svarar själv: den rike.
 
-> Vilka skrevo den nya successionsordningen? Lagbrytare! Vilka ha skrivit skogslagen? Tjuvar! Vem skrev lagen om privatbankernas sedelutgivningsrätt? Svindlare![^1]
+"Lagen har hela folket och det allmänna rättsmedvetandet skrivit", säger Struve, "den har Gud skrivit!"[^1]
 
-Mot denna uppräkning ställs den fromma invändningen: "Lagen har hela folket och det allmänna rättsmedvetandet skrivit, den har Gud skrivit!" Strindbergs svar är förödande: "Stackars Gud!"[^2]
+Då börjar Falk räkna upp namn. Lagen om bolagens rätt skrevs av häradshövding Svindelgren. Lagen om prygelstraffet skrevs av överste Sabelman, som drev igenom den med hjälp av sina bekanta i riksdagen. Mot slutet hinner Falk inte ens med namnen:
 
-## Herrens lag, slavens lag
+> Vilka skrevo den nya successionsordningen? Lagbrytare! Vilka ha skrivit skogslagen? Tjuvar! Vem skrev lagen om privatbankernas sedelutgivningsrätt? Svindlare! Och detta påstår du att Gud har gjort? […][^2]
 
-Strindbergs raseri träffar en nerv som rättsfilosofin aldrig lyckats bedöva. Om lagen är ett mänskligt alster – skriven, antagen, tolkad av människor – varför skulle den inte gynna sina upphovsmän?[^3] Strindberg ger frågan ansikte och röst, en ilska som inte låter sig blidkas av abstraktioner.
+Struve försöker inte bemöta det. Han råder Falk att betrakta världen som en sophög, och efter en stund kommer han fram med sitt ärende. Han behöver låna en frack till en begravning. Hans dotter har dött tre veckor gammal, och eftersom hon var odöpt får det inte komma någon präst till graven. Det har han inte vågat säga till modern.
 
-Två sekler före Strindberg blottlade Pascal mekanismen: "Då vi inte kunnat göra det rättfärdiga starkt, har vi gjort det starka rättfärdigt."[^4]
+## Herr Cronstedt
 
-Samma mönster såg Erik Gustaf Geijer (1783–1847) i 1800-talets Sverige: "Överallt där jorden skiftas äro de väldige till hands, säkrast om godtycket klädes i lagens formar."[^5]
+Falk säger inget om vad en rättvis lag skulle innehålla. Han frågar vem som höll i pennan, och bakom ord som folket och rättsmedvetandet hittar han varje gång en överste med bekanta. Metoden är inte felfri. I *Samlade skrifter* står det att 1734 års lag skrevs av herr Cronhielm, men där är det utgivaren som har rättat Falk. I manuskriptet och alla tidigare upplagor står det herr Cronstedt, förmodligen för att Strindberg mindes fel.[^3] Misstanken blir inte mindre för det. Varför skulle en lag som människor skriver inte gynna dem som skriver den?
 
-## Boken och vågan
+En muslimsk jurist skulle ha börjat med att ge Struve rätt i en sak. Det finns en lag som kommer från Gud, och den kan ingen klass eller majoritet göra anspråk på att ha stiftat:
 
-Koranen svarar med en bild: "Det är Allah ﷻ som har sänt ned Boken med sanningen och likaså rättvisans våg."[^6] Boken och vågan. De sänds ned. De uppfinns inte. På denna grundsats vilar den islamiska rättsteorin, *uṣūl al-fiqh*: rättskällorna härleds ur uppenbarelsen, inte ur mänsklig lagstiftning.[^7] Ingen klass, ingen härskare, ingen majoritet kan kalla sig upphovsman.
+> Det är Gud som har uppenbarat Skriften med sanningen och [rättvisans] Våg, [en hjälp till människan att handla rättvist].[^4]
 
-Thomistisk naturrätt och judisk *Halakha*[^8] reser besläktade anspråk, men *uṣūl al-fiqh* tillför den metodiska skärpan: ett formellt system för hur uppenbarelsen omsätts i rättslig praxis, med inbyggda spärrar mot godtycke.[^9]
+På en del ställen märks det också att ingen grosshandlare har varit framme. När Koranen bestämmer vilka som ska ha det byte som tagits utan strid nämner den faderlösa, behövande och vandringsmän, och sedan kommer skälet: "Det får inte bli [en handelsvara], som cirkulerar mellan dem av er som lever i välstånd."[^5]
 
-## Rättvisan som gräns
+Falk hade inte gett sig för det. Vem är det som säger att det är Gud som säger det? Den frågan finns också i Koranen, i ett ord om äldre tiders skriftlärda:
 
-Ibn Khaldūn (1332–1406) drog den politiska konsekvensen: "Den religiösa lagen censurerar inte makten i sig utan endast de ondskefulla följderna av den: tyranni, orättvisa och lystnad."[^10] Makten förbjuds inte, men härskaren är underordnad lagen, inte lagens upphovsman. På annat ställe hävdar han att orättvisa leder till civilisationens undergång, och menar det bokstavligt: ett samhälle som tål förtryck gnager sönder sig självt inifrån.[^11] Sexhundra år senare underbyggde ekonomen Daron Acemoglu tesen med data: samhällen vars regler utformas till en elits fördel går under.[^12]
+> Olyckliga de som med sina händer skriver ned [vad de säger vara ur] Skriften och påstår att det är från Gud för att därmed uppnå en ynklig vinst![^6]
 
-Ibn Taymiyyah (1263–1328) går längre: rättvisan är inte en dygd bland andra utan normen som bär alla andra. "Rättvisan är påbjuden i alla handlingar och orättvisan förbjuden utan undantag."[^13] Människors enighet om rättvisans godhet överträffar, menar han, deras enighet om de flesta förnuftssanningar.[^14] Rättvisan är inte resonemangets frukt. Den är dess förutsättning.
+## Umars skrivare
 
-Koranen uppenbarar vad som händer när de mäktiga skriver sina egna regler: "Vi har också i varje stad låtit de mäktiga bli deras förbrytare för att smida sina planer där. Men de smider endast planer mot sig själva utan att märka det."[^15] Samma mekanism som hos Strindberg, men med en förklaring Strindberg saknar: den samlade makten förgör sig själv. Strindberg pekar på orättvisan och kräver att den upphör. Koranens förklaring går längre: orättvisan upphör *av sig själv*, inte för att någon kräver det utan för att den bryter mot den ordning som bär samhället. Skillnaden är den mellan protest och prognos.
+En gång när en skrivare skulle sätta upp ett beslut av kalifen Umar ibn al-Khaṭṭāb började han så här: "Detta är vad Gud har låtit de troendes befälhavare Umar inse." Nej, sade Umar. "Stryk ut det och skriv: Detta är vad Umar ibn al-Khaṭṭāb anser. Är det rätt är det från Gud, och är det fel är det från Umar."[^7]
 
-## Den farliga mellanhanden
+Samma försiktighet hade Profeten ﷺ krävt av sina befälhavare. Om folket i en belägrad borg erbjöd sig att ge upp mot löfte om att få Guds dom skulle befälhavaren säga nej till villkoret. De fick underkasta sig hans egen dom i stället, "för du vet inte om du träffar Guds dom om dem eller inte".[^8]
 
-Gudomlig lag bryter den onda cirkeln – rättens källa kan inte ägas av en klass – men väcker en annan fråga: vem tolkar den? Muḥammad ibn al-Munkadir, en av Medinas stora rättslärda i första seklet efter *hijrah*, sade: "Den rättslärde träder in mellan Gud och Hans tjänare – låt honom se till hur han träder in."[^16]
+Skillnaden mellan Guds lag och det som någon har läst ut ur den blev med tiden ett eget ämne, *uṣūl al-fiqh*, med regler för vad som får räknas som källa och vilka slutsatser man får dra ur den.[^9] Och tolkningarna fick namn efter sina upphovsmän. De fyra rättsskolorna är uppkallade efter Abū Ḥanīfa, Mālik, al-Shāfiʿī och Aḥmad ibn Ḥanbal. "Den rättslärde träder in mellan Gud och Hans tjänare – låt honom se till hur han träder in", sade Muḥammad ibn al-Munkadir, en av Medinas lärda i det första århundradet efter *hijrah*.[^10]
 
-Tolkaren kan bli den nye lagstiftaren, kläda sitt godtycke i rättens former. Makten byter hand, inte väsen. Vad hindrar det?
+## Citadellet i Kairo
 
-Geijer pekade åt samma håll: "Kärleken är lagens fullbordan, utan hvilken lagen sjelf endast är en yttre form och ett, ehuru nödvändigt, ondt."[^17] *Taqwā*, gudsfruktan, är inte en prydnad utan en förutsättning. Det är den lärde som tvekar innan han talar, som känner tyngden i sitt svar.
+Det räcker inte alltid att skilja Guds lag från de lärdas tolkningar på papperet. I april 1306 fördes Ibn Taymiyya upp till citadellet i Kairo för att svara för vad han lärde om Gud. Vem ska döma mig? frågade han. Den mālikitiske domaren Ibn Makhlūf, blev svaret. "Hur kan du döma mig när du är min motpart?" sade Ibn Taymiyya. Domaren blev rasande, och den anklagade fördes till fängelset.[^11]
 
-## Vågen som inte kan luras
+Därifrån skrev han att Ibn Makhlūf och hans folk ständigt påstod sig ha handlat efter Muḥammads ﷺ lag. Själv skilde han mellan tre saker som i hans samtid gick under det namnet. Den första är den lag som Gud har uppenbarat, och den måste alla följa. Den andra är de lärdas tolkningar, till exempel inom Māliks skola. Dem får man följa, men ingen har rätt att tvinga dem på alla andra. Den tredje är den förfalskade lagen, dit han räknade lögner om Gud, falska vittnesmål och uppenbar orättvisa.[^12]
 
-Selma Lagerlöf åkallar "den högre rättvisan" som var "av annat slag än den lägre, jordiska. Den förstod, när en stackare var i nödläge."[^18] Både hon och Strindberg anar att rättvisan finns, men ingen av dem äger en metod, en källa att peka på.
+Överste Sabelmans prygellag hör till den tredje sorten så fort Struve säger att Gud har skrivit den.
 
-Den islamiska traditionen erbjuder vad de saknar: en rättsordning vars giltighet inte vilar på dem som tillämpar den utan på Den som uppenbarade den. Ordningen bär sin egen kritik – genom krav på de lärdas integritet, genom grundsatsen att makt utan kunskap om den gudomliga lagen medför orättvisa,[^19] genom påminnelsen att den rättslärde en dag skall stå till svars.
+Indelningen hjälpte inte Ibn Taymiyya. Han satt i fängelse i nästan ett och ett halvt år, och han kom ut först när en arabisk furste själv gick till fängelset och hämtade honom.[^13]
 
-Strindbergs fråga genljuder ännu: vem skrev lagen för den fattige? Allt står och faller med dem som bär ansvaret.
+## På Nya kyrkogården
 
-Koranens bild är en våg, inte ett svärd. Svärdet avgör. Vågen väger. Den kan inte luras – om den som håller den gör det med rak hand.
+Falk lånar ut fracken och följer med till begravningen. På kistan sitter en plåt, och några pojkar på gatan lägger märke till att det inte står något namn på den. Längst bort på kyrkogården sänks kistan ner i sanden. Männen står tysta och ser ner i graven "som om de väntade något".
+
+Den som till slut säger något är Levi, en ung kontorist på det försäkringsbolag som boken driver med. Han kliver fram, blottar huvudet och läser en bön. Struve får låna hans näsduk.
+
+På krogen efteråt frågar Struve vad det var för bön.
+
+"Det var vår begravningsbön", säger Levi.
+
+Då invänder kandidaten Borg att bönen bara nämner Israel och inte kan ha gällt barnet. "Alla odöpta räknas till Israel", svarar Levi.[^14]
 
 ---
 
-[^1]: August Strindberg, *Röda rummet: Skildringar ur artist- och författarlivet* (1879), kap. 7.
-[^2]: Strindberg, *Röda rummet*, kap. 7.
-[^3]: John Austin, *The Province of Jurisprudence Determined* (1832); Karl Marx & Friedrich Engels, *Det kommunistiska manifestet* (1848). Strindbergs kritik är samtida med denna debatt om lag och makt.
-[^4]: Blaise Pascal, *Pensées* (1670), fragment 103 (Lafuma). Egen översättning från franska.
-[^5]: Erik Gustaf Geijer, citerad i *Frihet och framsteg: Erik Gustaf Geijer i urval* (Timbro förlag).
-[^6]: Koranen, al-Shūrā 42:17.
-[^7]: Se Wael B. Hallaq, *A History of Islamic Legal Theories* (Cambridge University Press, 1997), kap. 1–3.
-[^8]: *Halakha* (hebreiska, 'att gå') är den judiska rättstraditionens samlingsterm för den religiösa lag som reglerar dagligt liv, härledd ur Torah, Talmud och rabbinsk rättspraxis.
-[^9]: Thomas av Aquino, *Summa Theologiae* I-II, q. 91–94; Menachem Elon, *Jewish Law: History, Sources, Principles* (Jewish Publication Society, 1994).
-[^10]: Ibn Khaldūn, *Muqaddimah* (Inledningen), bok 3, kap. 23.
-[^11]: Ibn Khaldūn, *Muqaddimah*, bok 3, kap. 41.
-[^12]: Daron Acemoglu & James A. Robinson, *Why Nations Fail: The Origins of Power, Prosperity, and Poverty* (Crown Publishers, 2012); jfr Acemoglus ekonomipris till Nobels minne 2024 för forskning om institutioner och välstånd.
-[^13]: Ibn Taymiyyah, *al-Radd ʿalā al-Manṭiqiyyīn* (Genmäle mot logikerna). Egen översättning från arabiska.
-[^14]: Ibn Taymiyyah, *al-Radd ʿalā al-Manṭiqiyyīn*. Egen översättning från arabiska.
-[^15]: Koranen, al-Anʿām 6:123.
-[^16]: Muḥammad ibn al-Munkadir, citerad i Ibn al-Jawzī, *Ṣifat al-Ṣafwah* (De utvaldas egenskaper). Egen översättning från arabiska.
-[^17]: Erik Gustaf Geijer, citerad i *Frihet och framsteg: Erik Gustaf Geijer i urval* (Timbro förlag).
-[^18]: Selma Lagerlöf, *Bannlyst* (1918).
-[^19]: Ibn Khaldūn, *Muqaddimah*, bok 3.
+[^1]: Strindberg, *Röda rummet*, kap. 18.
+[^2]: August Strindberg, *Röda rummet: Skildringar ur artist- och författarlivet* (1879), kap. 18. Citaten följer *Samlade skrifter*, del 5 (Stockholm: Bonniers, 1912).
+[^3]: John Landquists textkritiska anmärkningar i Strindberg, *Samlade skrifter*, del 5 (1912), till s. 235.
+[^4]: Koranen, al-Shūrā 42:17.
+[^5]: Koranen, al-Ḥashr 59:7.
+[^6]: Koranen, al-Baqarah 2:79.
+[^7]: Återgivet i Ibn Qayyim al-Jawziyya, *Madārij al-Sālikīn* 1:64.
+[^8]: Ṣaḥīḥ Muslim, nr 1731.
+[^9]: Se Wael B. Hallaq, *A History of Islamic Legal Theories* (Cambridge University Press, 1997), kap. 1–3.
+[^10]: Muḥammad ibn al-Munkadir, citerad i Ibn al-Jawzī, *Ṣifat al-Ṣafwah* (De utvaldas egenskaper) 1:379. Översättningen är gjord för den här texten.
+[^11]: Ibn Kathīr, *al-Bidāya wa-l-Nihāya*, år 705 (14:43).
+[^12]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 3:253–254 och 3:268.
+[^13]: Ibn Kathīr, *al-Bidāya wa-l-Nihāya*, år 707 (14:50–51). Fursten var Ḥusām al-Dīn Muhannā ibn ʿĪsā.
+[^14]: Strindberg, *Röda rummet*, kap. 19.

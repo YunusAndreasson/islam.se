@@ -1,15 +1,37 @@
 import { defineCollection } from "astro:content";
-import { file, glob } from "astro/loaders";
+import { file, glob, type Loader } from "astro/loaders";
 import { z } from "astro/zod";
 import { AMNE_NAMES } from "./lib/amnen";
+import { headlines } from "./lib/headlines";
 import { TRADITION_KEYS } from "./lib/traditions";
 
 // Shapes the answer and pillar pages share: a FAQ pair, and a source with its address.
 const faqItem = z.object({ q: z.string(), a: z.string() });
 const source = z.object({ name: z.string(), url: z.url().optional() });
 
+// Apply the same title before Astro caches each entry, including for feeds,
+// search, social cards and related links. Keep the original collection IDs.
+function manuscripts(base: string): Loader {
+	const source = glob({ pattern: "**/*.md", base });
+	return {
+		...source,
+		load(context) {
+			const revision = context.generateDigest(JSON.stringify([...headlines]));
+			return source.load({
+				...context,
+				generateDigest: (content) => context.generateDigest({ revision, content }),
+				parseData(entry) {
+					const original = entry.data.title;
+					const title = typeof original === "string" && headlines.get(original);
+					return context.parseData(title ? { ...entry, data: { ...entry.data, title } } : entry);
+				},
+			});
+		},
+	};
+}
+
 const articles = defineCollection({
-	loader: glob({ pattern: "**/*.md", base: "../../data/articles" }),
+	loader: manuscripts("../../data/articles"),
 	schema: z.object({
 		title: z.string(),
 		// ISO-validated but kept as a string: templates pass it straight to
@@ -100,7 +122,7 @@ const tankare = defineCollection({
 // the dead legacy URLs 301 here, and Google finds real, on-topic content again.
 // Fiqh rulings are grounded in al-ibadah.com (Athari/Sunni) and the Qurʾān.
 const svar = defineCollection({
-	loader: glob({ pattern: "**/*.md", base: "../../data/svar" }),
+	loader: manuscripts("../../data/svar"),
 	schema: z.object({
 		title: z.string(),
 		// The primary question this page answers, in the user's words — drives the
@@ -132,7 +154,7 @@ const svar = defineCollection({
 // no fallbacks, and a pillar page missing its TOC sources or entity anchor is not a
 // pillar page. The producer's schema is stricter still (min lengths, min counts).
 const fordjupning = defineCollection({
-	loader: glob({ pattern: "**/*.md", base: "../../data/fordjupning" }),
+	loader: manuscripts("../../data/fordjupning"),
 	schema: z.object({
 		title: z.string(),
 		// The head entity in its bare form ("Hijab") — the H1 and schema.org about.name.

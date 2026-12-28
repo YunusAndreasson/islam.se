@@ -3,7 +3,7 @@
  * `src/data/moskeer-sverige.json`. This asserts they still agree.
  *
  * WHY. The JSON is canonical and gets re-imported wholesale by `scripts/build-moskeer.ts`
- * (see CLAUDE.md), and it is edited by hand to correct or remove a mosque. Nothing about
+ * and it is edited by hand to correct or remove a mosque. Nothing about
  * either operation touches the markdown. So the chart can silently start stating a
  * distribution the site's own map contradicts — on the page whose top search query is
  * »hur många moskéer finns i Sverige«, and with the two figures visible side by side to

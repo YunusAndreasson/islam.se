@@ -285,6 +285,35 @@ if (heroes === 0) {
 	);
 }
 
+// What a shared link shows. WhatsApp drops a preview picture over 600 kB without a word, and
+// a card that was never built leaves a bare address.
+const shared = [
+	...essays,
+	...["svar", "fordjupning", "tradar"].flatMap((dir) =>
+		readdirSync(join(DIST, dir), { withFileTypes: true })
+			.filter((e) => e.isDirectory() && existsSync(join(DIST, dir, e.name, "index.html")))
+			.map((e) => `${dir}/${e.name}/index.html`),
+	),
+];
+await Promise.all(
+	shared.map(async (rel) => {
+		const url = /<meta property="og:image" content="([^"]+)"/.exec(read(rel))?.[1];
+		const file = url && join(DIST, new URL(url).pathname);
+		if (!(file && existsSync(file))) {
+			failures.push(`${rel}: its og:image (${url}) is not in the build.`);
+			return;
+		}
+		const { width, height } = await sharp(file).metadata();
+		const { size } = statSync(file);
+		if (width !== 1200 || height !== 630)
+			failures.push(`${rel}: its og:image is ${width}×${height}, not 1200×630.`);
+		if (size > 600_000)
+			failures.push(
+				`${rel}: its og:image is ${Math.round(size / 1000)} kB; WhatsApp stops at 600.`,
+			);
+	}),
+);
+
 if (failures.length > 0) {
 	console.error("✗ page budgets:");
 	for (const f of failures) console.error(`  • ${f}`);
@@ -294,5 +323,5 @@ if (failures.length > 0) {
 console.log(
 	`✓ page budgets: front page preloads ${fontLinks.length} fonts (${Math.round(fontBytes / 1024)} kB) after the cover, ` +
 		`${extFaces.length} ext faces untouched, og:image ${ogWidth}×${ogHeight}, HSTS and COOP set, ` +
-		`${pages.length} pages checked (${heroes} heroes)`,
+		`${pages.length} pages checked (${heroes} heroes), ${shared.length} share cards`,
 );

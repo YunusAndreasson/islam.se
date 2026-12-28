@@ -1,3 +1,4 @@
+import { joinSwedish } from "../format";
 import type { ScaleCell } from "./aggregate";
 import { FAMILIES } from "./families";
 import { codeLabel } from "./options";
@@ -117,7 +118,7 @@ function parallelCandidate(row: TwinRow): Candidate | null {
 	// »svarar olika beroende på om påståendet gäller X eller Y«: plain »svarar olika« read as the
 	// models disagreeing with each other.
 	const labels = row.members.map((m) => m.member.label);
-	const either = `${labels.slice(0, -1).join(", ")} eller ${labels.at(-1)}`;
+	const either = joinSwedish(labels, "eller");
 	let text = `${capitalized(howMany(differing.length))} svarar olika beroende på om påståendet gäller ${either}.`;
 	if (row.members.length === 2 && b) {
 		const aLess = differing.every((f) => agreesLess(a.cells[f.key], b.cells[f.key]));

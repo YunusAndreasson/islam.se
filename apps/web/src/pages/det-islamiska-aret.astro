@@ -15,10 +15,10 @@ import DefinitionList from "../components/DefinitionList.astro";
 import Honorific from "../components/Honorific.astro";
 import MarkesdagList from "../components/MarkesdagList.astro";
 import TitledSection from "../components/TitledSection.astro";
+import { CalendarPlus, Download } from "@lucide/astro";
 import { fastRows } from "../lib/fastelangd";
 import { breadcrumbList, faqPageJsonLd } from "../lib/jsonld";
 import { SITE_URL } from "../lib/config";
-import { RITNINGAR } from "../lib/ritningar";
 import {
 	type Markesdag,
 	getUpcomingMarkesdagar,
@@ -121,6 +121,29 @@ const fast = ramadan ? fastRows(ramadan.startISO, ramadan.endISO ?? ramadan.star
 const fastSouth = fast[0];
 const fastNorth = fast.at(-1);
 
+// »eid 2027« and its relatives: 5 475 impressions and 17 clicks from 27 Nov to 24 Dec 2026,
+// landing here, where eid had only a row in each year and two answers at the foot. One row
+// per civil year, because that is the year people search for.
+const weekdayDate = (iso: string) =>
+	new Date(`${iso}T12:00:00Z`).toLocaleDateString("sv-SE", {
+		weekday: "long",
+		day: "numeric",
+		month: "long",
+		timeZone: "UTC",
+	});
+const eidOn = (name: string, year: string) =>
+	events.find((e) => e.name === name && e.startISO.startsWith(year))?.startISO;
+const eidYears = [
+	...new Set(events.filter((e) => e.name.startsWith("Eid al-")).map((e) => e.startISO.slice(0, 4))),
+]
+	.map((year) => ({ year, fitr: eidOn("Eid al-fitr", year), adha: eidOn("Eid al-adha", year) }))
+	// The table of observances ends in the middle of its last year; a year without its
+	// Eid al-adha is that cut, not a year without one.
+	.filter((y) => y.adha);
+const eidNext = eidYears[0];
+/** »tisdagen den 9 mars«, for running text. */
+const onTheDay = (iso: string) => weekdayDate(iso).replace(" ", "en den ");
+
 const pageTitle = ramadan
 	? `Ramadan ${ramadanYear} börjar ${gregorianShort(ramadan.startISO)} – fastans längd i din stad`
 	: "Det islamiska året";
@@ -135,10 +158,9 @@ const description =
 
 <CollectionIndexPage
 	title="Det islamiska året"
-	ritning={RITNINGAR.aret}
 	pageTitle={pageTitle}
 	description={description}
-			lead="Islamiska högtider och fastedagar med datum i den islamiska och gregorianska kalendern. Den islamiska tideräkningen börjar med utvandringen (hijra) till Medina år 622. Datumen följer Umm al-Qura-kalendern men kan skilja sig en dag beroende på månsiktningen. Urvalet omfattar bara högtider och fastedagar som har stöd i hadith."
+	lead="Den islamiska tideräkningen börjar med utvandringen (hijra) till Medina år 622. Vi visar högtider och fastedagar som har stöd i hadith, med datum enligt både den islamiska och den gregorianska kalendern. Datumen följer Umm al-Qura och kan skilja sig en dag beroende på månsiktningen."
 	mainClass="home md-page"
 	jsonLd={[
 		breadcrumbList([
@@ -151,15 +173,20 @@ const description =
 >
 		{leadSummary && <p class="lead md-answer">{leadSummary}</p>}
 
+		{/* The calendar's two ways in, as the podcast's and the book's are offered: pills. */}
 		<p class="md-subscribe">
-			<a href="webcal://islam.se/det-islamiska-aret.ics">Prenumerera på kalendern</a>
-			<span class="nav-dot" aria-hidden="true">&middot;</span>
-			<a href="/det-islamiska-aret.ics">Ladda ner (.ics)</a>
+			<a class="pill" href="webcal://islam.se/det-islamiska-aret.ics">
+				<CalendarPlus size={14} stroke-width={1.75} aria-hidden="true" />
+				Prenumerera på kalendern
+			</a>
+			<a class="pill" href="/det-islamiska-aret.ics" download>
+				<Download size={14} stroke-width={1.75} aria-hidden="true" />
+				Ladda ned (.ics)
+			</a>
 		</p>
 
 		{fastSouth && fastNorth && (
-			<section class="md-fast">
-				<h2 class="md-fast-head">Hur lång är fastan i Sverige under ramadan {ramadanYear}?</h2>
+			<TitledSection first class="md-fast" id="md-fast-head" title={`Hur lång är fastan i Sverige under ramadan ${ramadanYear}?`}>
 				<p class="md-fast-answer">
 					Den första dagen är fastan <strong>{fastSouth.first}</strong> i {fastSouth.name} och{" "}
 					<strong>{fastNorth.first}</strong> i {fastNorth.name}. När ramadan infaller på vintern är
@@ -188,18 +215,55 @@ const description =
 					</tbody>
 				</table>
 				<p class="md-fast-note">
-					Räknat från fajr till maghrib efter Muslim World League, samma inställningar som
+					Räknat från fajr till maghrib efter Diyanet, samma inställningar som
 					{" "}<a href="/bonetider/">bönetiderna</a> använder. Norr om polcirkeln är tiderna omstridda, och
 					i praktiken följer man en regel för höga latituder eller en sydligare tidtabell.
 					{" "}<a href="/fordjupning/ramadan/">Fördjupningen om ramadan</a> går igenom hur den ordningen
 					kom till, och <a href="/bonetider/ramadan/">iftar och suhūr ort för ort</a> ger klockslagen
 					för fler orter än de fem här.
 				</p>
-			</section>
+			</TitledSection>
+		)}
+
+		{eidNext && (
+			<TitledSection class="md-fast" id="md-eid-head" title={`När är eid ${eidNext.year}?`}>
+				<p class="md-fast-answer">
+					{eidNext.fitr && (
+						<>Eid al-fitr väntas <strong>{onTheDay(eidNext.fitr)}</strong>, dagen efter ramadans sista fastedag.{" "}</>
+					)}
+					{eidNext.adha && (
+						<>Eid al-adha, offerhögtiden, väntas <strong>{onTheDay(eidNext.adha)}</strong>, under dagarna för vallfärden till Mecka.{" "}</>
+					)}
+					Båda börjar redan vid solnedgången kvällen före.
+				</p>
+				<table class="data-table md-fast-table md-eid-table">
+					<thead>
+						<tr>
+							<th scope="col">År</th>
+							<th scope="col">Eid al-fitr</th>
+							<th scope="col">Eid al-adha</th>
+						</tr>
+					</thead>
+					<tbody>
+						{eidYears.map((y) => (
+							<tr>
+								<th scope="row">{y.year}</th>
+								<td>{y.fitr ? weekdayDate(y.fitr) : "–"}</td>
+								<td>{y.adha ? weekdayDate(y.adha) : "–"}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+				<p class="md-fast-note">
+					Ingen av dagarna är helgdag i Sverige, så den som vill vara ledig får ansöka om det. Läs mer om
+					{" "}<a href="/svar/eid-al-fitr-och-eid-al-adha/">varför muslimer firar eid</a> och
+					{" "}<a href="/svar/hur-ber-man-eidbonen/">hur man ber eidbönen</a>.
+				</p>
+			</TitledSection>
 		)}
 
 		{groups.map((g) => (
-			<section class="md-year page-section" data-year>
+			<section class="md-year page-section tool-section" data-year>
 				<h2 class="md-year-head">
 					{/* »e.H.« rides with the hijri year, outside the uppercased span: in it
 					    the abbreviation printed »E.H.«, and Swedish writes e.H. */}
@@ -231,54 +295,14 @@ const description =
 	   frames«). Prose is held to the reading measure separately — the wide canvas
 	   is for the date list and the fast table, not for paragraphs. */
 	.md-page :is(.md-standing, .md-also) {
-		max-width: var(--content-width);
+		max-inline-size: var(--content-width);
 	}
 
-	/* Was a negative top margin, which pulled these two links up into the last
-	   line of the summary paragraph above — a real 15px text collision, not just
-	   tight spacing. Normal flow, and the links get enough padding to clear the
-	   24px target floor (they were 15px tall). */
 	.md-subscribe {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.15rem 0.6rem;
-		margin: var(--space-half) 0 var(--space-unit);
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
-		color: var(--color-muted);
-
-		/* Once the row wraps, the separator dangles at the end of the first line.
-		   Narrow screens get the two actions stacked instead; their own
-		   padding-block keeps them apart, so the dot has no work to do. */
-		@media (width <= 30rem) {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0;
-
-			.nav-dot {
-				display: none;
-			}
-		}
-
-		/* A faint underline at rest, as on the correction link: set in the label's
-		   muted caps with no underline, the page's two calendar actions read as a
-		   caption — and a touch screen has no hover to reveal otherwise. */
-		a {
-			color: var(--color-muted);
-			text-decoration: underline;
-			text-underline-offset: var(--underline-offset);
-			padding-block: 0.4rem;
-
-			&:hover {
-				color: var(--color-accent);
-				text-decoration-color: currentColor;
-			}
-
-			&:focus-visible {
-				border-radius: var(--radius-xs);
-			}
-		}
+		gap: 0.5rem 0.75rem;
+		margin: var(--space-unit) 0 0;
 	}
 
 	/* The same quiet reference table as the bönetider pages' daylight gradient
@@ -286,8 +310,7 @@ const description =
 	   figures, city as the row header. Prose stays on the reading measure; only
 	   the table is allowed to be its own width. */
 	.md-fast {
-		margin: var(--space-unit) 0 var(--space-phi2);
-		max-width: var(--content-width);
+		max-inline-size: var(--content-width);
 	}
 
 	/* From 72rem the table stands beside the question and its answer, not under them:
@@ -300,7 +323,7 @@ const description =
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-template-rows: auto auto 1fr;
 			column-gap: var(--grid-gutter);
-			max-width: none;
+			max-inline-size: none;
 		}
 
 		.md-fast > :not(.md-fast-table) {
@@ -314,13 +337,6 @@ const description =
 		}
 	}
 
-	.md-fast-head {
-		font-family: var(--font-heading);
-		font-size: var(--step-1-sans);
-		font-weight: 620;
-		margin: 0 0 var(--space-half);
-	}
-
 	.md-fast-answer {
 		margin: 0 0 var(--space-unit);
 	}
@@ -329,7 +345,7 @@ const description =
 	   stacks the city over its latitude, as on /bonetider/aret/. */
 	@media (width < 72rem) {
 		.md-fast-table {
-			max-width: 32rem;
+			max-inline-size: 32rem;
 		}
 	}
 
@@ -337,6 +353,12 @@ const description =
 		display: flex;
 		flex-direction: column;
 		gap: 0.05rem;
+	}
+
+	/* The eid table's row header is a lone year: nothing to stack, and as a flex box it
+	   falls short of a wrapped date and breaks the row's rule. */
+	.md-eid-table tbody th[scope="row"] {
+		display: table-cell;
 	}
 
 	/* At the narrowest supported viewport the three no-wrap columns were 39px wider
@@ -364,9 +386,9 @@ const description =
 	}
 
 	.md-fast-note {
-		font-size: var(--step--3);
+		font-size: var(--step--2);
 		line-height: 1.5;
-		color: var(--color-muted);
+		color: var(--text-quiet);
 		margin: var(--space-half) 0 0;
 	}
 
@@ -376,14 +398,6 @@ const description =
 	   apparatus voice rather than a kicker: in capitals »e.H.« would print »E.H.«. */
 	.md-year[hidden] {
 		display: none;
-	}
-
-	.md-year-head {
-		font-family: var(--font-heading);
-		font-size: var(--step-1-sans);
-		font-weight: 620;
-		color: var(--color-text);
-		margin: 0 0 var(--space-half);
 	}
 
 	.md-year-greg {
@@ -409,18 +423,6 @@ const description =
 		--lead-margin: var(--space-unit) 0 0;
 	}
 
-	.md-faq {
-		max-width: var(--content-width);
-		margin-top: var(--space-section);
-		padding-top: var(--space-group);
-		border-top: var(--border-rule);
-	}
-
-	.md-faq h2 {
-		font-family: var(--font-heading);
-		font-size: var(--step-1-sans);
-		margin: 0 0 var(--space-half);
-	}
 
 </style>
 

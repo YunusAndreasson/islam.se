@@ -18,6 +18,7 @@
     "src/lib/qibla.ts",
     "src/lib/relative-day.ts",
     "src/lib/prayer-times.ts",
+    "src/lib/prayer-preview.ts",
     "src/lib/places/nearest.ts",
     "src/lib/settings/store.ts",
     "src/lib/settings/compute-signature.ts",

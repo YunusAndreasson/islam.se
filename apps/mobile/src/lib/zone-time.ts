@@ -78,6 +78,24 @@ function getZoneFmt(): Intl.DateTimeFormat | null {
   return zoneFmt;
 }
 
+let swedishFmt: Intl.DateTimeFormat | undefined;
+/**
+ * Whether the phone's clock shows another time than Sweden's at this instant.
+ *
+ * It compares what the clocks say, never their names: Oslo and Berlin are other zones with the
+ * same time, and a phone in Malmö can sit on a Danish mast.
+ */
+export function clockDiffersFromSweden(epoch: number): boolean {
+  if (zone === DEFAULT_ZONE) return false;
+  try {
+    swedishFmt ??= buildZoneFmt(DEFAULT_ZONE);
+    const local = getZoneFmt();
+    return local !== null && local.format(epoch) !== swedishFmt.format(epoch);
+  } catch {
+    return false;
+  }
+}
+
 export function zoneParts(epoch: number): {
   y: number;
   mo: number;
@@ -118,8 +136,28 @@ function zoneOffsetMs(epoch: number): number {
 export function startOfZoneDay(epoch: number): number {
   const { y, mo, d } = zoneParts(epoch);
   const wallMidnightAsUTC = Date.UTC(y, mo - 1, d, 0, 0, 0);
-  const approx = wallMidnightAsUTC - zoneOffsetMs(wallMidnightAsUTC);
-  return wallMidnightAsUTC - zoneOffsetMs(approx);
+  if (!Number.isFinite(wallMidnightAsUTC)) return Number.NaN;
+  const span = 36 * 3_600_000;
+  const earlier = wallMidnightAsUTC - zoneOffsetMs(wallMidnightAsUTC - span);
+  const later = wallMidnightAsUTC - zoneOffsetMs(wallMidnightAsUTC + span);
+  if (earlier === later) return earlier;
+
+  // The offset advanced. Usually one candidate is midnight. If midnight itself
+  // was skipped, locate the transition between the last old and first new instant.
+  const dateAt = (at: number) => {
+    const p = zoneParts(at);
+    return Date.UTC(p.y, p.mo - 1, p.d);
+  };
+  if (earlier < later) return dateAt(earlier) === wallMidnightAsUTC ? earlier : later;
+  if (dateAt(later) === wallMidnightAsUTC) return later;
+  let low = later / 1000;
+  let high = earlier / 1000;
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (dateAt(middle * 1000) < wallMidnightAsUTC) low = middle;
+    else high = middle;
+  }
+  return high * 1000;
 }
 
 // Scrubbing asks for the pending state's day length on every update. Keep that

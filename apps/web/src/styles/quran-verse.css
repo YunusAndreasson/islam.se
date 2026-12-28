@@ -4,70 +4,77 @@
 @layer reset, base, primitives, layout, components;
 
 @layer components {
-	/* Essay Quran player (.quran-verse) — injected after a verse-citing block by
-   rehype-quran-verse. Inside an essay the recitation must read as part of the
-   column, so the Arabic is sized to sit just above the body measure, set as a quiet
-   aside with a thin rule rather than a full pull-quote. Styles are global (not
-   scoped) because the markup is built at compile time, not by an Astro component, so
-   a scoped hash would never match. No Swedish translation — the prose already
-   quotes the verse. */
+	/* The verse in Arabic under its Swedish, with its recitation (lib/verse-player.ts). It
+	   must read as part of the column, so it is a quiet aside with a thin rule rather than a
+	   pull quote. The styles are global because the markup is built outside any component, so
+	   a scoped hash would never match. */
 
 	.quran-verse {
 		margin: var(--space-unit) 0;
-		padding-right: var(--space-unit);
-		border-right: 2px solid var(--color-divider);
+		padding-inline-end: var(--space-unit);
+		border-inline-end: 2px solid var(--color-divider);
 	}
 
-	/* The recited line. Amiri Quran reads large for its point size, so a value just
-   above the body step keeps the verse legible with its harakat yet clearly part of
-   the column — not the homepage's commanding clamp. Right-aligned: Arabic is a
+	/* The recited line, at a size where the harakat can be read and the naskh has room to
+   move (it was 24px beside 19px Swedish, and Amiri runs small on its em). Right-aligned: Arabic is a
    right-to-left script, so the verse must begin at the right edge and the play
    control / reference settle beneath it. The `dir="rtl"` on the element already
-   sets this; we state `text-align: right` so no inherited rule can left-align it. */
+   sets this; we state `text-align: start`, which is the right edge in a right-to-left
+   line, so no inherited rule can left-align it. */
 	.qv-arabic {
 		font-family: var(--font-arabic);
 		font-weight: 400;
 		/* Amiri Quran ships a single weight/style — never let the engine fake-bold
 	   or slant a mushaf naskh. */
 		font-synthesis: none;
+		unicode-bidi: isolate;
+		letter-spacing: normal;
+		hyphens: none;
 		/* Display type for the verse alone (DESIGN.md, »The Scale«: a deliberate exception):
 		   Amiri's naskh runs small on its em, so it is set a size above the Swedish around it. */
-		font-size: 1.5rem;
-		line-height: 1.95;
+		font-size: 1.85rem;
+		/* Amiri Quran's own line, ascent and descent (2.449): the pause marks stand above the
+		   vowels, and in a closer line they ran into the letters of the one above. */
+		line-height: 2.45;
 		margin: 0;
 		text-indent: 0;
-		text-align: right;
+		text-align: start;
 		text-wrap: pretty;
 		color: var(--color-text);
 	}
 
-	/* Word spotlight — the same opaque colour-mix dim as the homepage verse (§7.2):
-   dimming the WORD'S COLOUR, not its opacity, so overlapping diacritics and final
-   swashes never composite to uneven seams. While a word is recited the rest of the
-   verse settles into a quiet wash and the live word holds full strength. */
-	.qv-w,
-	.qv-waqf {
-		transition: color var(--dur-fast) ease;
+	/* The roundel that closes each ayah, with its number, as a mushaf sets it: Amiri Quran
+	   draws it around the digits (lib/verse-setting.ts places it). A step quieter than the
+	   words, so the verse is read through it. */
+	.qv-end {
+		color: var(--color-muted);
 	}
 
-	.qv-arabic[data-active] .qv-w,
-	.qv-arabic[data-active] .qv-waqf {
-		color: color-mix(in srgb, var(--color-text) 34%, var(--color-bg));
+	/* Word spotlight: while a word is recited the rest of the verse, roundels and all, settles
+	   into a quiet wash and the live word holds full strength. It dims the COLOUR, not the
+	   opacity, so overlapping diacritics and final swashes never composite to uneven seams. */
+	.qv-w,
+	.qv-waqf,
+	.qv-end {
+		transition: color var(--dur-fast) var(--ease-standard);
+	}
+
+	.qv-arabic[data-active] :is(.qv-w, .qv-waqf, .qv-end) {
+		color: var(--color-warm);
 	}
 
 	.qv-arabic[data-active] .qv-w.is-active {
 		color: var(--color-text);
 	}
 
-	/* Play control + reference, in the meta register beneath the verse's start
-   (right) edge. A smaller sibling of the homepage's lone play glyph; no scrubber,
-   no timeline. Justified to the right so it sits under the right-aligned Arabic. */
+	/* Play control and reference, in the meta register under the verse's start (right) edge.
+	   No scrubber, no timeline. */
 	.qv-meta {
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;
 		gap: 0.55rem;
-		margin-top: 0.7rem;
+		margin-block-start: 0.7rem;
 	}
 
 	.qv-cite {
@@ -78,8 +85,8 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 2rem;
-		height: 2rem;
+		inline-size: 2rem;
+		block-size: 2rem;
 		flex-shrink: 0;
 		padding: 0;
 		border: var(--border-row);
@@ -116,12 +123,11 @@
 
 	@media (width < 48rem) {
 		.quran-verse {
-			padding-right: var(--space-half);
+			padding-inline-end: var(--space-half);
 		}
 
 		.qv-arabic {
-			font-size: 1.375rem; /* the verse's display size, a step down on a phone */
-			line-height: 1.9;
+			font-size: 1.6rem; /* the verse's display size, a step down on a phone */
 		}
 	}
 
@@ -130,8 +136,19 @@
    reliably tappable; pointer devices keep the quieter ring. */
 	@media (hover: none), (pointer: coarse) {
 		.qv-play {
-			width: var(--tap-target);
-			height: var(--tap-target);
+			inline-size: var(--tap-target);
+			block-size: var(--tap-target);
+		}
+	}
+
+	/* Paper cannot play it, and the text above gives the reference. */
+	@media print {
+		.quran-verse {
+			break-inside: avoid;
+		}
+
+		.qv-meta {
+			display: none;
 		}
 	}
 }

@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import CollectionIndexPage from "../../components/CollectionIndexPage.astro";
 import ThreadList from "../../components/ThreadList.astro";
 import { breadcrumbList, webPageJsonLd } from "../../lib/jsonld";
-import { RITNINGAR } from "../../lib/ritningar";
 
 const threads = await getCollection("tradar");
 ---
@@ -11,9 +10,7 @@ const threads = await getCollection("tradar");
 <CollectionIndexPage
 	mainClass="home tradar-index"
 	title="Essäserier"
-	ritning={RITNINGAR.teman}
-	description="Essäserier att läsa i ordning: valet 2026, folkmordet i Gaza, maskinen och människan, hjärtats anatomi, tungan och sanningen, natten, Strindbergs kris."
-	lead="Essäer om samma ämne, samlade i serier att läsa i ordning."
+	description="Essäserier om bland annat folkmordet i Gaza, valet 2026, Strindbergs kris och ansvaret för beslut som fattas med hjälp av AI."
 	backHref="/essaer/"
 	backLabel="Alla essäer"
 	jsonLd={[
@@ -28,7 +25,7 @@ const threads = await getCollection("tradar");
 		]),
 	]}
 >
-	<ThreadList threads={threads} sizes="(min-width: 79rem) 24rem, (min-width: 48rem) 45vw, 100vw" />
+	<ThreadList threads={threads} sizes="(width >= 79rem) 24rem, (width >= 48rem) 45vw, 100vw" />
 </CollectionIndexPage>
 
 <style>

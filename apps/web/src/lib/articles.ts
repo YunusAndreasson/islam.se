@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro";
 import type { AmneName } from "./amnen";
 import { memoize } from "./cache";
 import { swedishQuotes } from "./format";
+import { withHeadlineLinks } from "./headlines";
 import { honorificsToHtml } from "./honorific";
 import { noBreak } from "./no-break";
 import { basename } from "./path";
@@ -150,5 +151,5 @@ export function essayCount(count: number): string {
 
 /** Raw markdown body of an essay's content-collection entry. */
 export function articleBody(article: Article): string {
-	return article.entry.body ?? "";
+	return withHeadlineLinks(article.entry.body ?? "");
 }

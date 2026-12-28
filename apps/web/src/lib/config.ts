@@ -13,7 +13,14 @@ export function siteOrigin(site?: URL): string {
 
 /** Spell out the site's own links in HTML that leaves the site. A link to another page
  *  (how one essay refers to another) is written »/slug/«, and a feed reader has no site
- *  to resolve that against. */
+ *  to resolve that against. The same goes for the pictures' files. */
 export function absoluteSiteLinks(html: string, origin: string): string {
-	return html.replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${origin}/`);
+	return html
+		.replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${origin}/`)
+		.replace(/(<img\b[^>]*?\ssrc=")\/(?!\/)/g, `$1${origin}/`)
+		.replace(
+			/(<img\b[^>]*?\ssrcset=")([^"]*)/g,
+			(_, start: string, files: string) =>
+				start + files.replace(/(^|,\s*)\/(?!\/)/g, `$1${origin}/`),
+		);
 }

@@ -164,7 +164,7 @@ export function chartAltText(spec: ChartSpec): string {
 
 	if (spec.type === "line") {
 		const first = spec.data[0];
-		const last = spec.data[spec.data.length - 1];
+		const last = spec.data.at(-1);
 		const named = spec.series.filter((s) => s !== "");
 		const which = named.length > 0 ? ` för ${joinSwedish(named)}` : "";
 		const span = first && last && first !== last ? ` från ${first.label} till ${last.label}` : "";
@@ -185,7 +185,7 @@ export function chartAltText(spec: ChartSpec): string {
 function describeExtremes(spec: ChartSpec): string {
 	const dp = seriesDecimals(allValues(spec));
 	const first = spec.data[0];
-	const last = spec.data[spec.data.length - 1];
+	const last = spec.data.at(-1);
 	if (!(first && last)) return "";
 	const a = first.values[0];
 	const b = last.values[0];
@@ -213,7 +213,7 @@ function describeExtremes(spec: ChartSpec): string {
 			(m, p) => (p.v < m.v ? p : m),
 			points[0] as { label: string; v: number },
 		);
-		const ends = [points[0]?.label, points[points.length - 1]?.label];
+		const ends = [points[0]?.label, points.at(-1)?.label];
 		if (!ends.includes(peak.label)) {
 			sentence += ` Högst är ${peak.label} med ${formatValue(peak.v, spec.unit, dp)}.`;
 		}
@@ -275,6 +275,13 @@ function captionNodes(spec: ChartSpec): HastNode[] {
 const AXIS_PX = 12;
 /** viewBox width for the two SVG forms. See AXIS_PX. */
 const SVG_W = 560;
+/**
+ * viewBox width of the phone drawing of the two SVG forms: close to the text column of a
+ * 390px screen, so AXIS_PX comes out at its own size and the whole chart is on screen.
+ * Until 2026-12-23 a phone got the wide drawing in a box that scrolled sideways, and a
+ * slope, whose whole point is its right end, showed only where it began.
+ */
+const PHONE_W = 350;
 /** Rough advance width per character at AXIS_PX, for reserving label gutters. */
 const CHAR_W = 0.55;
 
@@ -287,7 +294,7 @@ function svgRoot(
 	return h(
 		"svg",
 		{
-			className: "chart-svg",
+			className: width === PHONE_W ? "chart-svg is-phone" : "chart-svg",
 			viewBox: `0 0 ${width} ${height}`,
 			role: "img",
 			"aria-label": label,
@@ -608,12 +615,12 @@ function stackSvg(spec: ChartSpec, alt: string, mode: ChartMode): HastElement {
 // line — one or two series over time, labelled at the end, never in a legend box
 // ---------------------------------------------------------------------------
 
-function lineSvg(spec: ChartSpec, alt: string, mode: ChartMode): HastElement {
+function lineSvg(spec: ChartSpec, alt: string, mode: ChartMode, W = SVG_W): HastElement {
 	const dp = seriesDecimals(allValues(spec));
 	const p = palette(mode);
 	const max = axisMax(spec);
-	const named = spec.series.some((s) => s !== "");
-	const W = SVG_W;
+	// On a phone the legend names the series, so no gutter is kept for end labels.
+	const named = W !== PHONE_W && spec.series.some((s) => s !== "");
 	const H = 240;
 	const padT = 26;
 	const padB = 28;
@@ -707,11 +714,10 @@ function lineSvg(spec: ChartSpec, alt: string, mode: ChartMode): HastElement {
 // slope — two dates, N categories. One brass, the rest muted.
 // ---------------------------------------------------------------------------
 
-function slopeSvg(spec: ChartSpec, alt: string, mode: ChartMode): HastElement {
+function slopeSvg(spec: ChartSpec, alt: string, mode: ChartMode, W = SVG_W): HastElement {
 	const dp = seriesDecimals(allValues(spec));
 	const p = palette(mode);
 	const max = axisMax(spec);
-	const W = SVG_W;
 	const H = 260;
 	const padT = 30;
 	const padB = 20;
@@ -719,8 +725,10 @@ function slopeSvg(spec: ChartSpec, alt: string, mode: ChartMode): HastElement {
 		110,
 		Math.max(...spec.data.map((d) => d.label.length)) * AXIS_PX * CHAR_W + 60,
 	);
-	const left = gutter;
-	const right = W - gutter;
+	// The right end carries a number and no name. The wide drawing keeps the two gutters
+	// equal so the plot stands centred; a phone cannot spare that.
+	const left = W === PHONE_W ? gutter - 20 : gutter;
+	const right = W === PHONE_W ? W - 40 : W - gutter;
 	const plotH = H - padT - padB;
 	const y = (v: number) => padT + plotH - (pct(v, max) / 100) * plotH;
 
@@ -835,7 +843,7 @@ function plot(spec: ChartSpec, alt: string, mode: ChartMode): HastElement {
 		case "line":
 			return lineWeb(spec, alt);
 		case "slope":
-			return svgPlot(slopeSvg(spec, alt, mode));
+			return svgPlot(slopeSvg(spec, alt, mode), [slopeSvg(spec, alt, mode, PHONE_W)]);
 	}
 }
 
@@ -860,8 +868,9 @@ function svgPlot(svg: HastElement, extra: (HastNode | false | null)[] = []): Has
  */
 function lineWeb(spec: ChartSpec, alt: string): HastElement {
 	const svg = lineSvg(spec, alt, "web");
-	if (!spec.series.some((s) => s !== "")) return svgPlot(svg);
-	return svgPlot(svg, [legend(spec)]);
+	const phone = lineSvg(spec, alt, "web", PHONE_W);
+	if (!spec.series.some((s) => s !== "")) return svgPlot(svg, [phone]);
+	return svgPlot(svg, [phone, legend(spec)]);
 }
 
 /** The <figure> a chart becomes, for the rehype plugin and the EPUB. */

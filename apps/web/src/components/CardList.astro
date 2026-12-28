@@ -37,20 +37,21 @@ interface Props {
 	headingLevel?: 2 | 3;
 	/** Compact cards for collection indexes and related reading. */
 	compact?: boolean;
-	prefetch?: "tap" | "hover" | "viewport" | "load";
 	/** The caller knows how wide its column is; the default suits the two-up grid
 	 *  of the default 26rem --card-list-min: two ~29rem tracks in the 61rem canvas,
 	 *  one full-width track below ~60rem. It said `26rem` — the track's MINIMUM,
 	 *  not its width — and at 728px on a tablet the browser was fetching for 416. */
 	sizes?: string;
+	/** The row stands on the page's first screen: fetch its pictures at once. */
+	eager?: boolean;
 }
 
 const {
 	items,
 	headingLevel = 2,
 	compact = false,
-	prefetch,
-	sizes = "(min-width: 67rem) 29rem, (min-width: 60rem) 45vw, 100vw",
+	sizes = "(width >= 67rem) 29rem, (width >= 60rem) 45vw, 100vw",
+	eager = false,
 } = Astro.props;
 
 const Heading = `h${headingLevel}` as const;
@@ -59,7 +60,7 @@ const Heading = `h${headingLevel}` as const;
 <ul class:list={["card-list", compact && "card-list--compact"]}>
 	{items.map((item) => (
 		<li class="card-list-item">
-			<a href={item.href} data-astro-prefetch={prefetch}>
+			<a href={item.href}>
 				{item.image && (
 					<span class="card-list-thumb media-frame">
 						<EssayImage
@@ -68,7 +69,7 @@ const Heading = `h${headingLevel}` as const;
 							alt={item.image.alt ?? ""}
 							widths={CARD_LIST_WIDTHS}
 							sizes={sizes}
-							loading="lazy"
+							loading={eager ? "eager" : "lazy"}
 						/>
 					</span>
 				)}
@@ -99,11 +100,10 @@ const Heading = `h${headingLevel}` as const;
 	}
 
 	.card-list a {
-		display: block;
 		text-decoration: none;
 		color: inherit;
 
-		&:hover .card-list-title {
+		&:is(:hover, :focus-visible) .card-list-title {
 			text-decoration: underline;
 			text-underline-offset: var(--underline-offset);
 		}
@@ -117,12 +117,12 @@ const Heading = `h${headingLevel}` as const;
 	   thumb and the title starts it. */
 	.card-list-thumb {
 		display: block;
-		margin-bottom: var(--card-media-gap);
+		margin-block-end: var(--card-media-gap);
 	}
 
 	.card-list-thumb :global(img) {
 		display: block;
-		width: 100%;
+		inline-size: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 	}

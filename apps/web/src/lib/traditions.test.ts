@@ -17,6 +17,6 @@ describe("the two traditions", () => {
 		// The essay's foot said »Den klassiska traditionen« where the archive, the palette and
 		// the Tänkare page said »Den klassiska islamiska traditionen«.
 		expect(TRADITIONS.sunni.label).toBe("Den klassiska islamiska traditionen");
-		expect(TRADITIONS.western.singular).toBe("Svensk och västerländsk röst");
+		expect(TRADITIONS.western.singular).toBe("Västerländsk tänkare");
 	});
 });

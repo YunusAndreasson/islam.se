@@ -1,3 +1,5 @@
+/// <reference types="cloudflare-turnstile" />
+
 // The site's own DOM events that carry a payload, by name, so a listener gets `e.detail`
 // typed instead of casting the event it was handed.
 interface DocumentEventMap {
@@ -9,6 +11,9 @@ interface DocumentEventMap {
 		src: string | undefined;
 		title: string | undefined;
 		artwork: string | undefined;
+		/** The episode's own page in each directory, when the trigger knows it. */
+		apple: string | undefined;
+		spotify: string | undefined;
 	}>;
 	/** A prayer-settings form changed a value (scripts/bonetider-settings-form.ts). */
 	"bt-settings-change": CustomEvent<

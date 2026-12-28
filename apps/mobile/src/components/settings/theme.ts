@@ -16,16 +16,13 @@ export function useSettingsColors() {
       border: c.border,
       text: c.ink,
       textMuted: c.inkMuted,
-      textFaint: c.inkFaint,
       accent: c.accent,
+      onAccent: c.onAccent,
       accentSoft: c.accentSoft,
       separator: c.separator,
-      // Control track + knob (slider/switch), tuned to read in BOTH themes — the dark
-      // thumb/track defaults vanished against the dark card. See tokens.ts.
-      track: c.track,
-      thumb: c.thumb,
+      // The quiet body/edge of a control that must still be found (see tokens.ts).
+      handle: c.handle,
       // Brass "next" emphasis, kept consistent with the dock + map.
-      highlight: c.highlight,
       highlightText: c.highlightText,
       highlightSoft: c.highlightSoft,
     }),

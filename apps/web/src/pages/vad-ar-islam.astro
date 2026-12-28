@@ -10,7 +10,6 @@ import { getArticles } from "../lib/articles";
 import { FAKTA_ART, FAKTA_CLUSTERS } from "../lib/fakta";
 import { articleJsonLd, breadcrumbList, collectionPageJsonLd } from "../lib/jsonld";
 import { destinations } from "../lib/navigation";
-import { RITNINGAR } from "../lib/ritningar";
 import Base from "../layouts/Base.astro";
 import { SITE_URL } from "../lib/config";
 
@@ -83,47 +82,24 @@ const jsonLd = [
 ---
 
 <Base
-	title="Vad är islam? Fakta om islams fem pelare och trons sex pelare"
+	title="Vad är islam?"
 	description={description}
 	ogImageAlt="Vad är islam? – islam.se"
 	jsonLd={jsonLd}
-	preloadFonts={["body", "sans", "arabic"]}
+	preloadFonts={["body", "sans", "display", { face: "arabic", low: true }]}
 >
 	<main id="main" class="pillar-page home">
 		<article>
-			{/* The opening is the title, the ingress and the verse, so the verse goes in
-			    PageHead's `efter` slot: the section's drawing — the Quran on its stand, the
-			    same as its movement's on the front page (Grunden) — is then as tall as all
-			    three, beside them, where a third of the page stood empty (user review,
-			    2026-09-26). */}
-			<PageHead title="Tro och lära" ritning={RITNINGAR.grunden}>
-				Islam betyder <strong>underkastelse under Guds vilja</strong>. Religionen förkunnades på
-				600-talet genom profeten Muhammed{" "}
-				<Honorific />{" "}
-				och har i dag omkring två miljarder anhängare. <strong>Islams fem pelare</strong> beskriver
-				religionens grundläggande handlingar. <strong>Trons sex pelare</strong>, även kallade
-				de sex trosartiklarna, beskriver vad en muslim tror på. Båda har sin grund i Koranen och i profetens sunna.
-
-				{/* Sura al-Ikhlās — the most concentrated statement of what a muslim
-				    believes, and so the shortest possible answer to the question this page
-				    asks. Paired with its Swedish exactly as the answer pages pair theirs:
-				    the reader meets the meaning first, then can hear it recited with each
-				    word lighting as it is read. Audio and word timing come from the same
-				    committed data the essays use. */}
-				<div class="pillar-verse" slot="efter">
-					<blockquote>
-						{/* <abbr> matches what the answer pages get: their markdown pipeline wraps
-						    an all-caps opener so it sets as small caps (typography.css). Written by
-						    hand here because that plugin only runs on markdown. */}
-						<p>
-							<abbr>SÄG</abbr>: »Han är Gud – En, Gud, den Evige, den av skapelsen Oberoende, av
-							vilken alla beror. Han har inte avlat och inte blivit avlad, och ingen finns som kan
-							liknas vid Honom.«
-						</p>
-					</blockquote>
-					<QuranVerse ayah="112:1-4" name="al-Ikhlās" />
-				</div>
+			<PageHead title="Tro och lära" sectionHeading>
+				Islam betyder underkastelse under Guds vilja. Profeten Muhammed&nbsp;<Honorific />{" "}
+				förkunnade islam på 600-talet. I dag har islam omkring två miljarder anhängare.
 			</PageHead>
+
+			<nav class="pillar-jumps" aria-label="På den här sidan">
+				{clusters.map((c) => (
+					<a class="filter-chip label" href={`#${c.slug}`}>{c.name}</a>
+				))}
+			</nav>
 
 			{/* Each cluster opens like a section on the front page (layout.css,
 			    `.page-section`): its name as the kicker, the very label the front page's
@@ -136,7 +112,7 @@ const jsonLd = [
 					id={c.slug}
 					aria-labelledby={`fc-${c.slug}`}
 				>
-					<Kicker form="head" as="h2" id={`fc-${c.slug}`} href={c.overview ? `/svar/${c.overview}/` : undefined}>
+					<Kicker as="h2" id={`fc-${c.slug}`} href={c.overview ? `/svar/${c.overview}/` : undefined}>
 						{c.name}
 					</Kicker>
 					<p class="home-tab-framing">{c.intro}</p>
@@ -154,8 +130,29 @@ const jsonLd = [
 				</section>
 			))}
 
+			<section class="page-section" aria-labelledby="pillar-koranen">
+				<Kicker as="h2" id="pillar-koranen">Tron på en enda Gud</Kicker>
+				<p class="home-tab-framing">
+					Islams fem pelare och trons sex pelare har sin grund i Koranen och i profetens sunna.
+					I sura al-Ikhlās beskrivs tron på en enda Gud.
+				</p>
+				<div class="pillar-verse">
+					<blockquote>
+						{/* <abbr> matches what the answer pages get: their markdown pipeline wraps
+						    an all-caps opener so it sets as small caps (typography.css). Written by
+						    hand here because that plugin only runs on markdown. */}
+						<p>
+							<abbr>SÄG</abbr>: »Han är Gud – En, Gud, den Evige, den av skapelsen Oberoende, av
+							vilken alla beror. Han har inte avlat och inte blivit avlad, och ingen finns som kan
+							liknas vid Honom.«
+						</p>
+					</blockquote>
+					<QuranVerse ayah="112:1-4" name="al-Ikhlās" />
+				</div>
+			</section>
+
 			<section class="pillar-more page-section" aria-labelledby="pillar-mer">
-				<Kicker form="head" as="h2" id="pillar-mer">Läs vidare</Kicker>
+				<Kicker as="h2" id="pillar-mer">Läs vidare</Kicker>
 				<OnwardLinks items={furtherLinks} />
 			</section>
 		</article>
@@ -163,16 +160,33 @@ const jsonLd = [
 </Base>
 
 <style>
-
-	/* The verse sits in the reading column, not the 64rem card canvas — it is prose,
-	   and prose keeps its measure. */
-	.pillar-verse {
-		max-width: var(--content-width);
-		margin-top: var(--space-phi);
+	.pillar-jumps {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-control);
+		margin-block-end: var(--space-unit);
 	}
 
-	.pillar-verse blockquote {
+	.pillar-page .home-tab-framing {
+		text-wrap: balance;
+	}
+
+	.pillar-verse {
+		display: grid;
+		align-items: center;
+		gap: var(--space-group) var(--grid-gutter);
+	}
+
+	.pillar-verse blockquote,
+	.pillar-verse :global(.quran-verse) {
 		margin-block: 0;
+		max-inline-size: var(--content-width);
+	}
+
+	@media (width >= 60rem) {
+		.pillar-verse {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	/* The clusters and »Läs vidare« are `.page-section`s (layout.css): their rules, gaps

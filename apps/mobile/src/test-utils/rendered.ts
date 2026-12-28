@@ -20,6 +20,7 @@ interface Fiber {
   child: Fiber | null;
   sibling: Fiber | null;
   return: Fiber | null;
+  stateNode?: { current?: Fiber };
 }
 
 /** A rendered element: its type and the props it was last rendered with. */
@@ -45,6 +46,9 @@ export function allRendered(predicate: (element: Rendered) => boolean): Rendered
   let fiber = host?.unstable_fiber as Fiber | null | undefined;
   if (!fiber) return [];
   while (fiber.return) fiber = fiber.return;
+  // A stable outer host can still point to the previous render after a child updates.
+  // Read the committed tree so callbacks reflect the current form state.
+  fiber = fiber.stateNode?.current ?? fiber;
 
   const found: Rendered[] = [];
   const visit = (start: Fiber | null) => {

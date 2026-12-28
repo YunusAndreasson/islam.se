@@ -1,11 +1,18 @@
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { getBernstromRange, getQuote, resolveSurahNumber } from "@islam-se/quotes";
+import { getBernstromRange, getQuote, type ModelTier, resolveSurahNumber } from "@islam-se/quotes";
 import { type ClaudeRunMeta, ClaudeRunner, type ClaudeRunOptions } from "./claude-runner.js";
-import { applyCodexTicAudit, type CodexTicAudit, CodexTicAuditor } from "./codex-tic-audit.js";
+import {
+	anchoredReview,
+	codexFeedback,
+	type EditorialReport,
+	type EditorialReview,
+	routeFindings,
+} from "./codex-editor.js";
+import { type CodexOptions, type CodexRun, digest, runCodex, settings } from "./codex-runner.js";
+import { applyCodexTicAudit, languageAudit } from "./codex-tic-audit.js";
 import {
 	formatBlockedDomainsPrompt,
 	formatDomainReputation,
@@ -80,6 +87,7 @@ import {
 } from "./text-patches.js";
 import {
 	createLogger,
+	fallbackTier,
 	formatDuration,
 	formatSourceDocs,
 	getModelId,
@@ -211,6 +219,49 @@ export function isDatabaseQuoteId(id: string): boolean {
  * `datasetChecks: []` and every dataset was dropped before the figures stage (»Sorgen vid
  * Nilen« lost four: SCB, Kvartal, SVT, Järva).
  */
+/**
+ * What the fact-checker is told when it reads the same research a second time. Without it
+ * every re-check began from nothing: a quarter of an hour on claims already confirmed, and
+ * the score measured how much new material the correction had brought in (7.4, then 6.7, on
+ * the desk's first trial) instead of whether the faults were gone.
+ */
+export function recheckBlock(
+	before: ResearchOutput,
+	now: ResearchOutput,
+	findings: FactCheckOutput,
+): string {
+	const items = (r: ResearchOutput) => [
+		...r.quranReferences.map((x) => [`Quran ${x.verseKey ?? `${x.surah} ${x.ayah}`}`, x.text]),
+		...r.quotes.map((x) => [`${x.id} (${x.author})`, `${x.text} ${x.textSv ?? ""}`]),
+		...r.bookPassages.map((x) => [`Passage ${x.id} (${x.author}, ${x.bookTitle})`, x.text]),
+		...r.sources.flatMap((x) => x.keyFindings.map((finding) => [x.title, finding])),
+		...(r.datasets ?? []).map((x) => [x.id, `${x.question}: ${JSON.stringify(x.rows)}`]),
+		["The developed angle", r.summary],
+	];
+	const old = new Set(items(before).map(([, text]) => text));
+	const changed = items(now)
+		.filter(([, text]) => !old.has(text))
+		.map(([name, text]) => `- ${name}: ${text}`);
+	return `
+
+<earlier_check>
+You have checked this research once, and it has been corrected since then.
+
+Flagged then. See for each one whether it is now right or gone:
+${(findings.unverifiedClaims ?? []).map((c) => `- ${c.claim}\n  PROBLEM: ${c.reason}`).join("\n") || "(nothing)"}
+
+Confirmed then:
+${findings.verifiedClaims.map((c) => `- ${c.claim}${c.notes ? `\n  NOTES: ${c.notes}` : ""}`).join("\n") || "(nothing)"}
+
+New or reworded since then. Nobody has checked these, so this is where the work is:
+${changed.join("\n") || "(nothing)"}
+
+What was confirmed and has not changed stands. Open it again only when something you read now makes you doubt it. If you do find a fault in the old material, report it like any other. Material the correction took from your own findings, with the source you gave, needs only a look to see that it was copied right.
+
+Score the research as it stands now. In \`verifiedClaims\`, carry over the confirmed claims that still stand, with their notes: the author sees only this answer and cites from the notes.
+</earlier_check>`;
+}
+
 export function formatResearchForFactCheck(research: ResearchOutput): string {
 	const sections: string[] = [];
 
@@ -341,7 +392,19 @@ export interface PreviewChunk {
 	content: string;
 }
 
+/** What author.md is reminded of. An overriding author prompt says these things its own way. */
+const AUTHOR_REQUIREMENTS = `Key requirements:
+- ONE clear thematic thread from start to finish
+- Compelling subtitles that make readers want to continue
+- Let quotes and passages earn their place
+- Reference the Quran where relevant
+- Let classical Islamic scholars shine
+- Swedish/Western authors strengthen the Islamic stance — when the research has one that genuinely illuminates the argument, never as a checkbox
+- Use markdown blockquotes and footnotes
+- Write natural Swedish prose — avoid anglicisms like "i termer av", "adressera", "baserat på", calque constructions. Prefer Swedish idiom and rhythm (Axess/Respons register).`;
+
 export interface OrchestratorOptions {
+	codex?: CodexOptions;
 	/** Output directory for generated content */
 	outputDir: string;
 	/** Model to use (default: opus) */
@@ -375,6 +438,32 @@ export interface OrchestratorOptions {
 	 *  fact-check and authoring. Empty/absent is the normal case: most essays are built
 	 *  from the corpus and the open web alone. */
 	sourceDocs?: SourceDoc[];
+	/** What kind of essay this is, and how that kind is built. Research, the author and the
+	 *  reviewer read it. Absent for a run from the CLI. */
+	recipe?: string;
+	/** The editor's stored lessons, one ready-made block per reader. The desk
+	 *  (apps/redaktion) picks them per essay; without them the language stages read the
+	 *  harvested edits in data/pipeline-feedback.jsonl, as before. */
+	lessons?: EditorLessons;
+	/** Rewrites the finished draft once, before anything has checked it. Takes the place of
+	 *  the deepen stage. What it returns is saved as rework.json, extra fields included. */
+	rework?: (draft: Draft) => Promise<Draft>;
+}
+
+export interface Draft {
+	title: string;
+	description?: string;
+	body: string;
+}
+
+/** See OrchestratorOptions.lessons. Each value is a finished block, or "". */
+export interface EditorLessons {
+	/** What the editor has settled in substance: for every stage that writes or edits. */
+	positions?: string;
+	/** Rules and earlier comments on how a text is built: for the author and the reviewer. */
+	writing?: string;
+	/** Rules and earlier corrections of the Swedish: for the author and the language stages. */
+	language?: string;
 }
 
 export type StageResult<T = unknown> =
@@ -514,7 +603,7 @@ export interface ReviewOutput {
 
 /** One fact handed to the verify stage, and which stage raised the doubt. */
 export interface VerifyItem {
-	origin: "review" | "deepen" | "ground";
+	origin: "codex" | "review" | "deepen" | "ground";
 	claim: string;
 	/** The sentence or passage in the essay that carries it. */
 	sentence: string;
@@ -523,6 +612,7 @@ export interface VerifyItem {
 
 /** State of the stages after the draft, saved after each one so --resume can skip them. */
 interface EditCheckpoint {
+	editorial?: EditorialReport;
 	/** Hash of the draft these edits were made to; a new draft invalidates the checkpoint. */
 	draftKey: string;
 	done: string[];
@@ -650,6 +740,7 @@ export interface EvalCorrectionOutput {
 }
 
 export interface ProductionResult {
+	codexRuns?: CodexRun[];
 	success: boolean;
 	topic: string;
 	outputDir: string;
@@ -670,6 +761,8 @@ export interface ProductionResult {
 	publishedSlug?: string;
 	/** The editor's list of what no gate resolved (see writeOpenIssues). */
 	openIssuesPath?: string;
+	/** Set when the run stopped where `stopAfter` said, with its checkpoints saved. */
+	stoppedAfter?: "factCheck";
 }
 
 export interface IdeaContext {
@@ -740,6 +833,14 @@ const GROUND_FORMULA = /^(det är|den som|det vet|som när|så ser det ut)\b/i;
 function vetMisspelling(patch: TextPatch): string | undefined {
 	const bad = newMisspellings(patch.original, patch.replacement);
 	return bad && bad.length > 0 ? `introduces unknown word(s): ${bad.join(", ")}` : undefined;
+}
+
+function isNewer(file: string, than: string): boolean {
+	try {
+		return statSync(file).mtimeMs > statSync(than).mtimeMs;
+	} catch {
+		return false;
+	}
 }
 
 /** A numeric score never overrides the fact-checker's explicit safety verdict. */
@@ -865,7 +966,7 @@ function formatFactCheckFlags(factCheck: FactCheckOutput | undefined): string {
 
 export class ContentOrchestrator {
 	private runner: ClaudeRunner;
-	private codexAuditor: CodexTicAuditor;
+
 	private validator: SourceValidator;
 	private references: ReferenceTracker;
 	private logger: ReturnType<typeof createLogger>;
@@ -885,20 +986,28 @@ export class ContentOrchestrator {
 	/** run.log of the production in progress; the logger appends every line to it. */
 	private logFile?: string;
 	private options: Required<
-		Omit<OrchestratorOptions, "onPreview" | "onStageChange" | "promptOverrides">
+		Omit<
+			OrchestratorOptions,
+			"onPreview" | "onStageChange" | "promptOverrides" | "recipe" | "lessons" | "rework"
+		>
 	> &
-		Pick<OrchestratorOptions, "onPreview" | "onStageChange" | "promptOverrides">;
+		Pick<
+			OrchestratorOptions,
+			"onPreview" | "onStageChange" | "promptOverrides" | "recipe" | "lessons" | "rework"
+		>;
 	private promptsDir: string;
 
 	constructor(options: OrchestratorOptions) {
 		this.runner = new ClaudeRunner();
-		this.codexAuditor = new CodexTicAuditor();
+		if (options.codex?.required && options.codex.enabled === false)
+			throw new Error("Cannot require and disable Codex");
 		this.validator = new SourceValidator();
 		this.references = new ReferenceTracker();
 		this.promptsDir = join(__dirname, "../prompts");
 
 		this.options = {
 			outputDir: options.outputDir,
+			codex: options.codex ?? {},
 			model: options.model ?? "opus",
 			// 7.5, matching the documented default and what `produce article` passes. It
 			// read 7 here, so a caller that omitted it silently got a lower bar than the CLI.
@@ -910,6 +1019,9 @@ export class ContentOrchestrator {
 			onStageChange: options.onStageChange,
 			promptOverrides: options.promptOverrides,
 			sourceDocs: options.sourceDocs ?? [],
+			recipe: options.recipe,
+			lessons: options.lessons,
+			rework: options.rework,
 		};
 		this.logger = createLogger(this.options.quiet, () => this.logFile);
 	}
@@ -929,8 +1041,25 @@ export class ContentOrchestrator {
 	 * SEKULARISTISK GRUND« or »INGEN RÖSTREKOMMENDATION«.
 	 */
 	private requirementsBlock(): string {
-		if (!this.requirements) return "";
-		return `\n\n<hard_requirements source="brief">\nThese decide whether the essay can be published. They outrank style, rhythm and every other instruction; an edit that would break one is not made.\n\n${this.requirements}\n</hard_requirements>`;
+		const positions = this.options.lessons?.positions?.trim();
+		const settled = positions ? `\n\n${positions}` : "";
+		if (!this.requirements) return settled;
+		return `${settled}\n\n<hard_requirements source="brief">\nThese decide whether the essay can be published. They outrank style, rhythm and every other instruction; an edit that would break one is not made.\n\n${this.requirements}\n</hard_requirements>`;
+	}
+
+	/** How this kind of essay is built, for research, the author and the reviewer. */
+	private recipeBlock(): string {
+		const recipe = this.options.recipe?.trim();
+		return recipe ? `\n\n<recipe>\n${recipe}\n</recipe>` : "";
+	}
+
+	/** The editor's corrections for the language stages: the desk's own selection when it
+	 *  runs the pipeline, else the edits harvested into the feedback log. */
+	private languageLessons(): string {
+		return (
+			this.options.lessons?.language ??
+			editorEditsBlock(join(findDataDir(), "pipeline-feedback.jsonl"))
+		);
 	}
 
 	/** The latest titles and the frames they have worn out, for every stage that writes a title. */
@@ -953,6 +1082,7 @@ export class ContentOrchestrator {
 		meta: ClaudeRunMeta | undefined,
 		durationMs?: number,
 		effort?: string,
+		tier: ModelTier = this.options.model,
 	): void {
 		if (!meta) return;
 		this.stageRuns.push({ stage, durationMs, effort, ...meta });
@@ -964,8 +1094,8 @@ export class ContentOrchestrator {
 			this.logger.warn(`   ⚠️  ${note}`);
 			this.noteOpenIssue("Avbrutet svar", note);
 		}
-		const requested = getModelId(this.options.model);
-		const fallback = getModelId("sonnet");
+		const requested = getModelId(tier);
+		const fallback = getModelId(fallbackTier(tier));
 		const fellBack =
 			!meta.models.includes(requested) ||
 			(requested !== fallback && meta.models.includes(fallback));
@@ -1010,6 +1140,7 @@ export class ContentOrchestrator {
 			publishedEssaysBlock(join(findDataDir(), "articles")),
 			this.earlierBlock("research"),
 			this.sourceDocsBlock(),
+			this.recipeBlock().trim(),
 		]
 			.filter(Boolean)
 			.join("\n\n");
@@ -1056,12 +1187,15 @@ export class ContentOrchestrator {
 		mcpConfig?: string;
 		effort?: ClaudeRunOptions["effort"];
 		timeout?: number;
+		/** Model tier for this stage; defaults to the run's tier (`--model`). */
+		tier?: ModelTier;
 		/** Content appended to the user prompt (article body, pre-fetched material).
 		 *  Keeps article text out of --append-system-prompt so Claude never echoes the prefix. */
 		userContent?: string;
 	}): Promise<StageResult<T>> {
 		const startTime = Date.now();
 		const maxRetries = options.maxRetries ?? 2;
+		const tier = options.tier ?? this.options.model;
 		this.logger.log(`${options.emoji} ${options.name}...`);
 
 		const promptFile = this.options.promptOverrides?.[options.promptFile] ?? options.promptFile;
@@ -1078,7 +1212,7 @@ export class ContentOrchestrator {
 			prompt: promptPath,
 			systemPrompt: options.systemPrompt,
 			userContent: options.userContent,
-			model: getModelId(this.options.model),
+			model: getModelId(tier),
 			allowedTools: options.allowedTools,
 			builtinTools,
 			mcpConfig: options.mcpConfig,
@@ -1087,7 +1221,7 @@ export class ContentOrchestrator {
 			jsonSchema: isMarkdown ? undefined : options.jsonSchema,
 			effort: options.effort,
 			timeout: options.timeout,
-			fallbackModel: getModelId("sonnet"),
+			fallbackModel: getModelId(fallbackTier(tier)),
 			noSessionPersistence: true,
 			skipPermissions: options.skipPermissions ?? true,
 		};
@@ -1135,7 +1269,7 @@ export class ContentOrchestrator {
 				result = await this.runner.runJSON<T>(runOptions, options.schema);
 			}
 
-			this.recordRun(options.name, result.meta, Date.now() - startTime, options.effort);
+			this.recordRun(options.name, result.meta, Date.now() - startTime, options.effort, tier);
 			if (result.success && result.data) {
 				return {
 					success: true,
@@ -1315,13 +1449,15 @@ export class ContentOrchestrator {
 			this.logger.log(`   - ⚠️  ${verification.stats.failed} URL(s) failed verification`);
 		}
 
-		// Persist URL verification results for future blocklist
-		try {
-			const tracker = loadDomainTracker();
-			updateDomainTracker(tracker, verification.results);
-			saveDomainTracker(tracker);
-		} catch (e) {
-			this.logger.warn(`   - ⚠️  Failed to save domain tracker: ${e}`);
+		// Trial runs must not change the blocklist used by later essays.
+		if (this.options.publish) {
+			try {
+				const tracker = loadDomainTracker();
+				updateDomainTracker(tracker, verification.results);
+				saveDomainTracker(tracker);
+			} catch (e) {
+				this.logger.warn(`   - ⚠️  Failed to save domain tracker: ${e}`);
+			}
 		}
 
 		const verifiedUrls = new Set<string>();
@@ -1653,7 +1789,10 @@ IMPORTANT WebFetch limitations:
 	/**
 	 * Run the fact-checking stage
 	 */
-	async runFactCheck(research: ResearchOutput): Promise<StageResult<FactCheckOutput>> {
+	async runFactCheck(
+		research: ResearchOutput,
+		earlier?: { checked: ResearchOutput; findings: FactCheckOutput },
+	): Promise<StageResult<FactCheckOutput>> {
 		// Build domain reputation context for source credibility assessment
 		const sourceUrls = (research.sources || []).map((s) => s.url);
 		const reputation = formatDomainReputation(loadDomainTracker(), sourceUrls);
@@ -1670,7 +1809,7 @@ Score what you find, on the scoring guide — not toward the pass mark:
 - In verifiedClaims, put in \`notes\` what the author will need to cite: the exact wording you confirmed, edition and number, volume:page, the URL you read. The author sees these notes; nobody else will find them again
 - Recommendations and missing perspectives must respect the house rules and any hard requirements below: never recommend shia, sufi or modernist "balance", or material a requirement excludes. If a requirement leaves a factual risk, name the risk instead
 - WebFetch cannot read PDFs (.pdf) or JS-rendered sites (litteraturbanken.se)${this.briefingNote()}
-</review_guidance>${reputation}${this.houseRules()}${this.requirementsBlock()}`;
+</review_guidance>${earlier ? recheckBlock(earlier.checked, research, earlier.findings) : ""}${reputation}${this.houseRules()}${this.requirementsBlock()}`;
 
 		const mcpConfigPath = join(__dirname, "../../..", ".mcp.json");
 		const result = await this.executeClaudeStage<FactCheckOutput>({
@@ -1855,15 +1994,7 @@ ${research.summary}
 ## CONTEXT
 You are writing for islam.se. The purpose is to promote Islamic thought intelligently to Swedish readers.
 
-Key requirements:
-- ONE clear thematic thread from start to finish
-- Compelling subtitles that make readers want to continue
-- Let quotes and passages earn their place
-- Reference the Quran where relevant
-- Let classical Islamic scholars shine
-- Swedish/Western authors strengthen the Islamic stance — when the research has one that genuinely illuminates the argument, never as a checkbox
-- Use markdown blockquotes and footnotes
-- Write natural Swedish prose — avoid anglicisms like "i termer av", "adressera", "baserat på", calque constructions. Prefer Swedish idiom and rhythm (Axess/Respons register).${this.briefingNote()}`;
+${this.options.promptOverrides?.["author.md"] ? "Your instructions above decide how it is written." : AUTHOR_REQUIREMENTS}${this.briefingNote()}`;
 
 		// Format quotes with metadata so author can prioritize the strongest material
 		if (research.quotes.length > 0) {
@@ -1944,7 +2075,7 @@ ${formatted}`;
 		if (guidance.length > 0) {
 			systemPrompt += `\n\n## FACT-CHECK GUIDANCE\n${guidance.join("\n\n")}`;
 		}
-		systemPrompt += `${this.recentTitlesSection()}${this.houseRules()}${this.requirementsBlock()}`;
+		systemPrompt += `${this.recipeBlock()}${this.recentTitlesSection()}${this.houseRules()}${this.requirementsBlock()}`;
 
 		const result = await this.executeClaudeStage<DraftOutput>({
 			name: "Stage 3: Authoring",
@@ -1952,7 +2083,12 @@ ${formatted}`;
 			emoji: "✍️ ",
 			promptFile: "author.md",
 			systemPrompt,
-			userContent: [this.earlierBlock("author"), this.sourceDocsBlock()]
+			userContent: [
+				this.earlierBlock("author"),
+				this.sourceDocsBlock(),
+				this.options.lessons?.writing,
+				this.options.lessons?.language,
+			]
 				.filter(Boolean)
 				.join("\n\n"),
 			allowedTools: ["Read"],
@@ -1975,6 +2111,10 @@ ${formatted}`;
 			// the ceiling a third time.
 			effort: "max",
 			timeout: 4500000, // 75 min
+			// Fable, the one stage that gets it (2026-12-21): the draft decides the
+			// argument and most of the prose, and every later stage only patches it.
+			// A `--model sonnet` run stays on Sonnet; it asked to economise.
+			tier: this.options.model === "opus" ? "fable" : this.options.model,
 		});
 
 		if (!(result.success && result.data)) {
@@ -2009,7 +2149,11 @@ ${formatted}`;
 		 * does. `finalRead` marks the gate after verification and the language stages, and
 		 * lists what verification settled.
 		 */
-		opts: { mode?: "rewrite" | "patch"; finalRead?: { settled: string[] } } = {},
+		opts: {
+			independent?: EditorialReview;
+			mode?: "rewrite" | "patch";
+			finalRead?: { settled: string[] };
+		} = {},
 	): Promise<StageResult<ReviewOutput>> {
 		const patchMode = opts.mode
 			? opts.mode === "patch"
@@ -2106,7 +2250,7 @@ This article is for a Swedish publication. Watch for and fix anglicisms — Engl
 - Stiff calque constructions: rephrase for natural Swedish prose rhythm
 - Prefer Swedish conjunctions and flow over English sentence patterns
 If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the revised article"}.
-</language_quality>${this.recentTitlesSection()}${this.houseRules()}${this.requirementsBlock()}`;
+</language_quality>${this.recipeBlock()}${this.recentTitlesSection()}${this.houseRules()}${this.requirementsBlock()}`;
 
 		// ⚠️ The reviewer never saw the briefing or the book passages, and said so: on »Sorgen
 		// vid Nilen« it left news quotes »unconfirmed against … the briefing«. They go in the
@@ -2118,7 +2262,13 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 						.join("\n\n---\n\n")}\n</book_passages>`
 				: "";
 
-		const userContent = [bookPassages, this.sourceDocsBlock()].filter(Boolean).join("\n\n");
+		const advice = opts.independent?.findings.length
+			? `<independent_review>
+Assess these suggestions independently against the brief, evidence and house rules. Apply only warranted edits via patches. Factual doubts already go to Verify. Do not treat suggestions as evidence or repeat those checks in toVerify.
+${JSON.stringify(opts.independent.findings)}
+</independent_review>`
+			: "";
+		const userContent = [bookPassages, this.sourceDocsBlock(), advice].filter(Boolean).join("\n\n");
 		if (patchMode) {
 			return this.reviewByPatch(draft.body, systemPrompt, userContent, !!opts.finalRead);
 		}
@@ -2384,10 +2534,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 			emoji: "🇸🇪",
 			promptFile: "swedish-voice.md",
 			systemPrompt,
-			userContent: [
-				editorEditsBlock(join(findDataDir(), "pipeline-feedback.jsonl")),
-				`## TEXTEN\n\n${articleBody}`,
-			]
+			userContent: [this.languageLessons(), `## TEXTEN\n\n${articleBody}`]
 				.filter(Boolean)
 				.join("\n\n"),
 			markdownMode: {
@@ -2656,15 +2803,22 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 	async runCodexTicAudit(
 		articleBody: string,
 		evalReport: string,
-	): Promise<StageResult<CodexTicAudit>> {
+		resume = false,
+		outputDir?: string,
+	) {
 		this.logger.log("   🔎 Codex: independent AI-tic audit");
-		return this.codexAuditor.run({
+		return languageAudit({
+			config: this.options.codex,
+			resume,
+			outputDir,
+			examples: this.languageLessons(),
 			article: articleBody,
 			evalReport,
 			adapterPromptPath: join(this.promptsDir, "codex-tic-audit.md"),
 			definitionPaths: [
 				join(this.promptsDir, "house-rules.md"),
-				join(this.promptsDir, "swedish-voice.md"),
+				this.options.promptOverrides?.["swedish-voice.md"] ??
+					join(this.promptsDir, "swedish-voice.md"),
 				join(this.promptsDir, "eval-correction.md"),
 			],
 			schemaPath: join(this.promptsDir, "codex-tic-audit.schema.json"),
@@ -2764,6 +2918,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 				revisionCount: record.revisionCount,
 				evaluation: record.evaluation,
 				models: record.models,
+				codex: record.codex,
 				openIssues: record.openIssues,
 				reviewerIssues: record.reviewerIssues,
 				struggles: record.struggles,
@@ -2831,7 +2986,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 			const surah = Number(parsed[1]);
 			const from = Number(parsed[2]);
 			const to = parsed[3] ? Number(parsed[3]) : from;
-			let bernstrom: string | null = null;
+			let bernstrom: string | null;
 			try {
 				bernstrom = getBernstromRange(surah, from, to);
 			} catch {
@@ -2843,7 +2998,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 	}
 
 	private verseKeyFromName(surah: string, ayah: string): string | undefined {
-		let number: number | null = null;
+		let number: number | null;
 		try {
 			number = resolveSurahNumber(surah);
 		} catch {
@@ -2891,7 +3046,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		topic: string,
 		ideaContext?: IdeaContext,
 		ideaBrief?: IdeaBrief,
-		options?: { resume?: boolean },
+		options?: { resume?: boolean; stopAfter?: "factCheck" },
 	): Promise<ProductionResult> {
 		const startTime = Date.now();
 		const topicSlug = slugify(topic);
@@ -3009,9 +3164,23 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 			});
 		} else {
 			this.options.onStageChange?.({ stage: "factCheck", status: "running" });
-			factCheckResult = await this.runFactCheck(researchResult.data);
-			if (factCheckResult.data) {
-				saveOutput(outputDir, "fact-check.json", factCheckResult.data);
+			// A run resumed after a failed gate has its findings already. They are about this
+			// research only if the file is the newer of the two: a run cut off between the
+			// correction and its re-check leaves findings about the text before it.
+			const findings =
+				cachedFactCheck &&
+				FactCheckOutputSchema.safeParse(cachedFactCheck).success &&
+				isNewer(join(outputDir, "fact-check.json"), join(outputDir, "research.json"))
+					? cachedFactCheck
+					: null;
+			if (findings) {
+				this.logger.log("🔍 Stage 2: Quality Review — correcting what the last check flagged");
+				factCheckResult = { success: true, data: findings, duration: 0 };
+			} else {
+				factCheckResult = await this.runFactCheck(researchResult.data);
+				if (factCheckResult.data) {
+					saveOutput(outputDir, "fact-check.json", factCheckResult.data);
+				}
 			}
 
 			// verdict "revise" means specific, fixable claims — not fabrication or
@@ -3040,12 +3209,16 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 					this.logger.warn("   ⚠️  Research-revidering misslyckades — avbryter revideringar");
 					break;
 				}
+				const checked = researchResult.data;
 				researchResult = { ...researchResult, data: this.attachBernstrom(revision.result.data) };
 				saveOutput(outputDir, "research.json", researchResult.data);
 				researchRevisionCount++;
 
 				this.options.onStageChange?.({ stage: "factCheck", status: "running" });
-				factCheckResult = await this.runFactCheck(researchResult.data);
+				factCheckResult = await this.runFactCheck(researchResult.data, {
+					checked,
+					findings: fc,
+				});
 				if (factCheckResult.data) {
 					saveOutput(outputDir, "fact-check.json", factCheckResult.data);
 				}
@@ -3083,6 +3256,17 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		}
 		result.stages.research = researchResult;
 		result.stages.factCheck = factCheckResult;
+
+		// The desk stops here: the editor reads whether the claim holds before anything is
+		// written. A later call with `resume` picks up from the two files saved above.
+		if (options?.stopAfter === "factCheck") {
+			this.logger.log("⏸  Stannar efter faktakontrollen, som begärt");
+			this.logFile = undefined;
+			result.success = true;
+			result.stoppedAfter = "factCheck";
+			result.totalDuration = Date.now() - startTime;
+			return result;
+		}
 
 		// Only datasets the fact-checker actually attested may become a figure. A series the
 		// checker did not speak to is treated exactly like an unverified source URL: dropped.
@@ -3190,10 +3374,52 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		// One checkpoint covers these stages. The files each stage wrote (review.json,
 		// deepen.json, …) were never read back, so a crash in Swedish voice repeated up to
 		// three max-effort reviews. The checkpoint is tied to the draft it edits.
-		const draftKey = createHash("sha256").update(currentDraft.body).digest("hex").slice(0, 16);
+		const config = this.options.codex;
+		const schemaPath = join(this.promptsDir, "codex-editor.schema.json");
+		const context = [
+			readFileSync(join(this.promptsDir, "codex-editor.md"), "utf8"),
+			this.houseRules(),
+			this.requirementsBlock(),
+			JSON.stringify({ topic, ideaBrief, researchData, factCheckData }),
+			this.sourceDocsBlock(),
+		].join("\n\n");
+		const draftKey = digest([
+			currentDraft,
+			context,
+			readFileSync(schemaPath, "utf8"),
+			settings("editor", config),
+			config.enabled !== false,
+		]);
+		let editorial: EditorialReport = { runs: [], findings: [] };
+		const reportEditorial = () => {
+			result.codexRuns = editorial.runs;
+			saveOutput(outputDir, "editorial-report.json", { ...editorial, openIssues: this.openIssues });
+		};
+		const recordCodex = (run: CodexRun, fallback: string) => {
+			editorial.runs.push(run);
+			if ((run.status === "failed" || run.status === "disabled") && !config.required)
+				run.fallback = fallback;
+			reportEditorial();
+			const message = `Codex ${run.stage} (${run.requested}, ${run.effort}): ${run.status} ${run.error ?? ""} ${run.fallback ?? ""}`;
+			if (run.status === "failed") this.logger.warn(message);
+			else this.logger.log(message);
+			return run.status === "failed" && config.required;
+		};
 		const done = new Set<string>();
 		const saved = resume ? loadOutput<EditCheckpoint>(outputDir, "edit-checkpoint.json") : null;
-		if (saved?.draftKey === draftKey) {
+		if (
+			saved?.draftKey === draftKey &&
+			(!saved.done.includes("review") ||
+				saved.editorial?.runs.some((r) => r.stage === "editor" && r.status !== "failed"))
+		) {
+			if (saved.editorial)
+				editorial = {
+					...saved.editorial,
+					runs: saved.editorial.runs.map((r) =>
+						r.status === "success" ? { ...r, status: "cached", duration: 0 } : r,
+					),
+				};
+			reportEditorial();
 			for (const step of saved.done) done.add(step);
 			finalText = saved.text;
 			title = saved.title;
@@ -3208,6 +3434,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		const checkpoint = (step: string) => {
 			done.add(step);
 			const state: EditCheckpoint = {
+				editorial,
 				draftKey,
 				done: [...done],
 				text: finalText,
@@ -3256,6 +3483,25 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 			result.totalDuration = Date.now() - startTime;
 			return result;
 		};
+
+		if (!done.has("deepen") && this.options.rework) {
+			// One whole rewrite in the place of deepen, before anything has checked the text, so
+			// that ground, review, verify and the language stages all read the new one. It throws
+			// when it fails: the caller decides whether to wait or stop, and the run resumes here.
+			const started = Date.now();
+			this.options.onStageChange?.({ stage: "deepen", status: "running", summary: "one rewrite" });
+			const next = await this.options.rework({ title, description, body: finalText });
+			({ title, body: finalText } = next);
+			description = next.description;
+			saveOutput(outputDir, "rework.json", next);
+			this.options.onStageChange?.({
+				stage: "deepen",
+				status: "complete",
+				duration: Date.now() - started,
+				summary: `rewritten, ${finalText.split(/\s+/).length} words`,
+			});
+			checkpoint("deepen");
+		}
 
 		if (!done.has("deepen")) {
 			// Deepen — argument development, logical gaps (non-fatal)
@@ -3346,13 +3592,34 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		// Review — one round, as patches. A failure or a »reject« is fatal; anything else goes on.
 		if (!done.has("review")) {
 			this.options.onStageChange?.({ stage: "review", status: "running" });
+			this.logger.log("Independent editorial review");
+			const independent = await runCodex({
+				stage: "editor",
+				config,
+				repoRoot: join(findDataDir(), ".."),
+				schemaPath,
+				outputDir,
+				resume,
+				prompt: `${context}\n<title>${title}</title>\n<description>${description ?? ""}</description>\n<article>\n${finalText}\n</article>`,
+				validate: anchoredReview(finalText),
+			});
+			if (recordCodex(independent.run, "Claude review only")) {
+				this.options.onStageChange?.({
+					stage: "review",
+					status: "failed",
+					error: independent.error,
+				});
+				result.totalDuration = Date.now() - startTime;
+				return result;
+			}
+			const advice = independent.success ? independent.data : undefined;
 			const reviewResult = await this.runReview(
 				{ ...currentDraft, body: finalText, description },
 				researchData,
 				factCheckData,
 				ideaBrief,
 				undefined,
-				{ mode: "patch" },
+				{ mode: "patch", independent: advice },
 			);
 			result.stages.review = reviewResult;
 			if (!(reviewResult.success && reviewResult.data)) {
@@ -3381,6 +3648,8 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 			for (const item of firstReview.toVerify ?? []) {
 				verifyItems.push({ origin: "review", ...item });
 			}
+			editorial.findings = routeFindings(advice?.findings ?? [], finalText, verifyItems);
+			reportEditorial();
 			// What this review leaves for a person is handed to the final read, which repeats
 			// what still applies. Written straight to the editor's list it went stale: on the
 			// trial of »Resenären som sitter still« (2026-10-04) the list asked for note 22 to
@@ -3421,6 +3690,13 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 					);
 				}
 			}
+			for (const finding of editorial.findings) {
+				if (!finding.verifyId) continue;
+				const item = verifyItems[finding.verifyId - 1];
+				const resolution = item && settled.find((line) => line.startsWith(`${item.claim} — `));
+				finding.disposition = resolution ?? "unresolved — see open issues";
+			}
+			reportEditorial();
 			checkpoint("verify");
 		}
 
@@ -3566,11 +3842,35 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		};
 
 		let houseAfter = houseBefore;
-		const audit = await this.runCodexTicAudit(finalText, report || "Inga deterministiska fynd.");
+		const audit = await this.runCodexTicAudit(
+			finalText,
+			report || "Inga deterministiska fynd.",
+			resume,
+			outputDir,
+		);
+		if (recordCodex(audit.run, report ? "Claude correction" : "No deterministic findings")) {
+			result.totalDuration = Date.now() - startTime;
+			return result;
+		}
 		const codexAuditDuration = audit.duration;
 		if (audit.success && audit.data) {
 			const application = applyCodexTicAudit(finalText, audit.data);
 			const verdict = accept(application.body, application.applied.length);
+			const accepted = verdict.ok ? application.applied.length : 0;
+			editorial.language = { accepted, rejected: audit.data.patches.length - accepted };
+			editorial.changes = {
+				applied: verdict.ok ? application.applied : [],
+				rejected: verdict.ok
+					? application.rejected
+					: [
+							...application.rejected,
+							...application.applied.map((patch) => ({
+								patch,
+								reason: "Candidate failed prose or house checks",
+							})),
+						],
+			};
+			reportEditorial();
 			saveOutput(outputDir, "codex-tic-audit.json", {
 				...audit.data,
 				application: { applied: application.applied, rejected: application.rejected },
@@ -3596,10 +3896,12 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 		} else if (report) {
 			// Codex is a second model family; when it is missing or fails, the Claude-side
 			// corrector takes the same report, and its changes go through the same guards.
-			this.logger.warn(
-				`   ⚠️  Codex-granskningen misslyckades (${audit.error?.slice(0, 160)}) — Claude rättar i stället`,
-			);
 			const fix = await this.runEvalCorrection(finalText, report);
+			if (!fix.success) {
+				audit.run.fallback = "Claude correction failed";
+				this.logger.warn("Claude correction failed");
+				reportEditorial();
+			}
 			if (fix.success && fix.data) {
 				const application = applyTextPatches(
 					finalText,
@@ -3891,7 +4193,16 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 
 		// Save metadata with stage timings
 		const finalWordCount = finalText.split(/\s+/).filter((w) => w.length > 0).length;
-		const models = [...new Set(this.stageRuns.flatMap((r) => r.models))];
+		reportEditorial();
+		const codex = codexFeedback(editorial);
+		const models = [
+			...new Set([
+				...this.stageRuns.flatMap((r) => r.models),
+				...editorial.runs.flatMap((r) =>
+					(r.status === "cached" || r.status === "success") && r.reported ? [r.reported] : [],
+				),
+			]),
+		];
 		const costUsd = this.stageRuns.reduce((sum, r) => sum + (r.costUsd ?? 0), 0);
 		saveOutput(outputDir, "metadata.json", {
 			topic,
@@ -3913,6 +4224,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 			},
 			openIssues: this.openIssues.length,
 			models,
+			codex,
 			costUsd: Math.round(costUsd * 100) / 100,
 			stageRuns: this.stageRuns,
 			stageDurations: {
@@ -3924,6 +4236,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 				ground: groundResult?.duration,
 				polish: polishResult?.duration,
 				swedishVoice: swedishVoiceResult?.duration,
+				codexEditor: editorial.runs.find((r) => r.stage === "editor")?.duration,
 				codexAudit: codexAuditDuration,
 				figures: figuresResult.duration,
 				total: Date.now() - startTime,
@@ -3950,6 +4263,7 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 						houseAfter: houseAfter.length,
 					},
 					models,
+					codex,
 					openIssues: this.openIssues.length,
 					reviewerIssues: reviewData.issues ?? [],
 					struggles: authoringResult.data?.struggles ?? null,
@@ -4088,9 +4402,13 @@ If the draft has anglicisms, fix them ${patchMode ? "with patches" : "in the rev
 // Exposed for sibling producers (e.g. the svar answer-page producer) that drive
 // a single Claude stage directly instead of the full essay pipeline.
 export { ClaudeRunner, type ClaudeRunOptions } from "./claude-runner.js";
+// Exposed for the desk (apps/redaktion), which runs single model calls, applies the
+// editor's comments as guarded patches and shows the same checks the pipeline runs.
+export { type CodexOptions, type CodexResult, digest, runCodex } from "./codex-runner.js";
 // Exposed for the retro-fit `produce figures` command, which proposes a figure for an
 // already-published essay and must run it through exactly the same guard the pipeline does.
 export { applyFigure, type GuardDataset, type GuardVerdict } from "./figure-guard.js";
+export { checkHouseRules, type HouseFinding } from "./house-checks.js";
 // Exposed for sibling producers that run a research stage of their own: the /fordjupning/
 // pipeline reuses this schema so its output is accepted by runFactCheck() unchanged, and
 // therefore passes the same code-enforced credibility gate the essays do.
@@ -4126,5 +4444,18 @@ export {
 	quotesToResearchFormat,
 	searchQuotesComprehensive,
 } from "./services/index.js";
+export {
+	linkEssayReferences,
+	type PublishedEssay,
+	readPublishedEssays,
+} from "./services/related-essays.js";
+export { type PublicationRecord, publicationFromRun } from "./services/run-publication.js";
 export { SourceValidator } from "./source-validator.js";
+export { newMisspellings } from "./spellguard.js";
+export {
+	applyTextPatches,
+	locatePatch,
+	type PatchApplication,
+	type TextPatch,
+} from "./text-patches.js";
 export { loadSourceDocs, RESEARCH_ALLOWED_TOOLS, type SourceDoc, slugify } from "./utils.js";

@@ -16,12 +16,11 @@ interface Props {
 	threads: readonly ThreadEntry[];
 	headingLevel?: 2 | 3;
 	compact?: boolean;
-	prefetch?: "tap" | "hover" | "viewport" | "load";
 	/** Forwarded to CardList — set it whenever the caller narrows --card-list-min. */
 	sizes?: string;
 }
 
-const { threads, headingLevel = 2, compact = false, prefetch, sizes } = Astro.props;
+const { threads, headingLevel = 2, compact = false, sizes } = Astro.props;
 
 const items: CardItem[] = await Promise.all(threads.map(async (thread) => {
 	const art = threadArt(thread.id);
@@ -41,12 +40,9 @@ const items: CardItem[] = await Promise.all(threads.map(async (thread) => {
 }));
 ---
 
-{/* Conditional spread, not `prefetch={prefetch}`: exactOptionalPropertyTypes is on,
-    so passing an explicit undefined is a type error rather than an omission. */}
 <CardList
 	items={items}
 	headingLevel={headingLevel}
 	compact={compact}
-	{...(prefetch === undefined ? {} : { prefetch })}
 	{...(sizes === undefined ? {} : { sizes })}
 />

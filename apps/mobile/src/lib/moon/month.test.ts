@@ -83,7 +83,7 @@ describe('dayMark — the named days', () => {
 });
 
 describe('monthRing', () => {
-  it('has exactly as many days as the tabular month, numbered from 1', () => {
+  it('has exactly as many days as the calendar month, numbered from 1', () => {
     for (const [year, month] of [[1447, 9], [1447, 12], [1448, 1]] as const) {
       const ring = monthRing(year, month);
       expect(ring).toHaveLength(hijriMonthLength(year, month));

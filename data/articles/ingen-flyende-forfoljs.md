@@ -1,136 +1,93 @@
 ---
 title: "Var snapphanarna rövare eller rebeller?"
 publishedAt: "2026-08-09T22:06:44.942Z"
-wordCount: 2584
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1766
 qualityScore: 8.7
-description: "År 1678 gav Karl XI order om att Örkeneds socken skulle brännas och dess vapenföra män avrättas. Snapphanarna räknades som rövare, och med det ordet var straffet redan bestämt. Islamisk rätt skilde noga mellan stråtrövare och upprorsmän – den som flydde från ett uppror fick inte förföljas."
-seoDescription: "Snapphane eller friskytt? Muslimska rättslärde byggde ett prov som avgör saken utan att fråga vem som har rätt – och Karl XI:s Skåne saknade det."
-imageAlt: "Tre beväpnade män i trasiga kläder i en dimmig granskog; den främste sitter på huk bakom ett mossbevuxet stenblock med musköten i handen."
-imageCaption: "Beväpnade män i Göingeskogen. Vad de skulle kallas avgjordes någon annanstans."
+description: "Våren 1677 dömdes en fogde, en vilsen soldat och en skåning som snapphanar i samma rättssal. En jurist i Damaskus hade sorterat dem i olika kapitel, och en av hans regler gällde den som flyr."
+seoDescription: "Snapphane eller friskytt? I islamisk rätt kunde man skilja rövare från upprorsmän utan att fråga vem som hade rätt. I Karl XI:s Skåne gjorde rätten ingen sådan skillnad."
+imageAlt: "På en parkering står en man klädd som en snapphane från 1600-talet, i slokhatt, grå vadmalsrock och höga stövlar och med en musköt på ryggen, vid bakluckan på sin kombi. Han äter en kanelbulle ur en papperspåse och läser på mobilen genom läsglasögon. Längre bort går två andra män i tidsdräkt."
+imageCaption: "Paus i ett historiskt spel om snapphanarna. Musköten hänger kvar på ryggen."
 category: "Rättvisa"
 audioFile: "ingen-flyende-forfoljs.mp3"
 audioDuration: 965
 ---
-I augusti 1676 låg omkring hundrafemtio göingebönder och bonddrängar i bakhåll vid Loshult, nära den gamla riksgränsen, tillsammans med danskt kavalleri. De tog den svenska krigskassan. Bytet skiftades mellan bönderna och ryttarna.
+En vårmorgon 1677 gav fogden Jöns Tygesson frukost åt sex snapphanar i Göstorpshult i Halland. De hade kommit kvällen före i ett sällskap på femtio, och deras kvartermästare hade fördelat dem på gårdarna i byn. Tygesson låg redan till sängs men steg upp och gav dem mat. Han hade inte vågat neka dem något, sade han sedan. Fem av gästerna sov i stallet och en på bänken inne i stugan, och ingen av dem gick vakt. Klockan sju åt de frukost, och en stund senare kom en trupp svenska ryttare, sköt in genom fönstren och tände eld på huset.[^1]
 
-Så långt är händelsen oomstridd. Men vad var det som skedde? En kapning av fiendens kassa, utförd av beväpnat manskap i samverkan med reguljär trupp, eller ett rån – en uppretad folkhop som slog till mot en penningtransport och delade silvret mellan sig?
+Tre män greps när de försökte ta sig ut ur lågorna, och den 3 maj stod de inför häradsrätten i Sunnerbo, på den småländska sidan av gränsen. Den förste var fogden själv. Den andre var själlänningen Olof Jöransson, som hade varit soldat vid prins Jörgens regemente tills han kom bort från sitt kompani i striden om Landskrona och sökte skydd hos snapphanarna. Den tredje var skåning och hette Sven Olofsson Speleman.
 
-Inga vittnesmål, inga räkenskaper, ingen fullständig förteckning över dem som var med kan avgöra saken, och mer vetande skulle inte hjälpa. Det som avgjorde var rubriceringen, och rubriceringen beskrev ingen handling – den bestämde vad handlingen skulle räknas som, och därmed vilket straff som följde: rådbråkning, styckning, stegling.
+Fogden dömdes till döden som förrädare. Han borde ha skickat bud till svenskarna, som bara var ett par mil bort, eller slagit ihjäl mannen på bänken. Att han hade varit rädd trodde rätten inte på. Sonen hade gått över till danskarna, och svågern brukade ordna dryckeslag för snapphanar. Fogden fick i alla fall tid att be kungen om nåd, men de båda andra skulle avrättas genast. Soldaten skulle läggas på hjul och få huvudet uppsatt på en påle. Speleman, som hade svurit den svenske kungen trohet och brutit eden, skulle styckas levande och delas upp på fem hjul.[^1]
 
-Om sådana ord brukar vi säga att saken är avgjord på förhand. Den enes terrorist är den andres frihetskämpe; orden är partiska i botten, och därför finns inget prov som skiljer det ena från det andra. Den slutsatsen dras för snabbt: det har funnits ett prov, byggt av muslimska rättslärde, och det vägrar uttryckligen fråga vem som har rätt.
+Rätten i Sunnerbo såg två snapphanar och en snapphanevän. Man kan också säga att den hade framför sig en husbonde som var rädd, en soldat som hade gått vilse och en undersåte som hade gjort uppror.
 
-## Ett ord för fem sorters folk
+## Friskytt
 
-Under den svenska krigsledningens benämning *snapphane* rymdes vid mitten av 1670-talet minst fem helt skilda slags folk: reguljära danska specialförband under egna officerare; den danske kungens värvade friskyttekår, ridande kompanier om fyrtio till tvåhundra man med uppdrag mot svenska försörjningslinjer, varav ett till stor del bestod av studenter från Lund och Köpenhamn; spontana bondeuppbåd; danska fogdar som drev in skatt; och rena stråtrövare som plundrade civilbefolkningen hårdare än de någonsin ansatte armén.[^1]
+Den svenska krigsledningen använde ordet snapphane om minst fem sorters folk. Dit hörde danska specialförband med egna officerare och den danske kungens värvade friskyttar, som red i kompanier om fyrtio till två hundra man och slog till mot svenska transporter. Dit hörde danska fogdar som drev in skatt och bönder som hade gripit till vapen när svenskarna närmade sig. Dit hörde också rena stråtrövare, som for hårdare fram mot vanligt folk än mot någon armé.[^2]
 
-Mellan en kommenderad officer och en rövare som bränner en bondgård för egen vinning går en gräns som varje rättsordning i Europa kände till. Krigsledningen kände den också, och drog den ändå inte.
+Danskarna började så småningom göra skillnad. I juni 1677 befallde Kristian V att alla snapphanar som påträffades i tre härader i sydöstra Skåne skulle gripas och hängas, eftersom de var en plåga för folket där. Friskyttarna fick däremot stanna kvar. Samma höst bad en löjtnant i dansk tjänst uttryckligen om att hans friskyttar inte skulle räknas som snapphanar.[^3] På den svenska sidan blev det i stället straffbart att säga friskytt. En kaplan i Ystad, Jens Pedersen Clöer, blev angiven av sin egen kyrkoherde för att ha gjort det.[^4]
 
-Danska bedömare drog den. De skilde mellan friskyttar, snapphanar och stråtrövare, och ordet *snaphane* var på danska inte nödvändigtvis nedsättande – Christian IV använde det utan värdering ännu 1645.[^1] Från 1677 slutade den danska sidan bruka det över huvud taget, därför att det hunnit bli liktydigt med *brottsling*. Man gick över till *friskytt*. Betydelsen försköts i takt med att de svenska avrättningarna skärptes.[^2]
+Fyra och ett halvt sekel tidigare hade Ibn Qudāma, en rättslärd i Damaskus, sorterat samma slags folk. I *al-Mughnī* går han igenom dem som vägrar att lyda härskaren. De som gör det utan någon *taʾwīl*, en tolkning av lag och rätt som de kan åberopa, är stråtrövare. De som har en tolkning men bara är en, två eller tio man är också stråtrövare, enligt de flesta i hans skola. Mannen som mördade kalifen ʿAlī ibn Abī Ṭālib handlade av övertygelse, och han behandlades som vilken mördare som helst. Fick en handfull män samma ställning som en upprorsarmé, skriver Ibn Qudāma, skulle de slippa ersätta det som de förstörde, och då vore ingens egendom säker. Upprorsman, *bāghī*, blir man när tolkningen är rimlig och styrkan så stor att härskaren måste samla en här för att hejda den.[^5]
 
-När ett ord byter innebörd i takt med att man dödar dem det pekar ut, har det upphört att beskriva och blivit ett redskap. Topelius lät en av sina gestalter fråga: "Hvad är ett namn, som gifves och fås, mot ett namn, som göres?"[^3]
+Att upprorsmännen har orätt tar han för givet. Profeten ﷺ sade att den som säger upp sin lydnad möter Gud utan något försvar.[^6] Skillnaden mellan dem och rövarna är en annan, och den kunde ha studerats vid Loshult, på gränsen mellan Skåne och Småland, den 25 juli 1676.
 
-## Frågan de vägrade ställa
+Dit kom ett femtontal danska soldater och en växande skara göingebönder, många av dem beväpnade bara med käppar, och överföll en svensk transport med tunnor fulla av pengar. Göingarna stred för en kung, hade några av hans soldater med sig och kunde åberopa att Skåne var danskt. Motiven var säkert blandade. En av bönderna skrev några veckor senare till Köpenhamn och bad om belöning. En del av tunnorna fördes över gränsen, och flera andra lade småländska bönder beslag på.[^7] Vad de kunde åberopa är svårare att säga. Hos Ibn Qudāma hade de två skarorna hamnat i olika kapitel.
 
-Muslimska rättslärde byggde två skilda rättsläror om väpnat våld mot ordningen, och skiljelinjen går ända ned i grundtexten.
+## Vad Marwān berättade
 
-Om upprorsmännen säger Koranen: "Om två grupper av de troende råkar i strid med varandra skall ni mäkla fred mellan dem. Men om den ena ändå angriper den andra skall ni strida mot den angripande parten tills de fogar sig efter Guds befallning."[^4] Motståndarna förblir *troende bröder*; målet är återförening, inte utplåning. Om stråtrövarna talar en annan vers: om dem som far fram med fördärv på jorden, dem som skär av vägarna för de värnlösa.[^5]
+En man på den förlorande sidan har berättat vad skillnaden kunde betyda. Marwān ibn al-Ḥakam hade stridit mot ʿAlī i slaget vid Basra år 656, som brukar kallas Kamelslaget. Senare fick han besök av ʿAlīs sonson. "Jag har aldrig sett någon mer storsint i segern än din farfar", sade Marwān till honom. "Vi hade knappt vänt ryggen till på Kameldagen förrän hans utropare ropade: Ingen som flyr får dödas, och ingen sårad får ges dödsstöten."[^8]
 
-Två verser, två rättsområden: *ahkām al-bughāt* och *ahkām al-hirāba*. Men hur vet man vilket område ett enskilt våldsdåd hör hemma i?
+I Ibn Qudāmas version av ropet får ingen heller bryta sig in genom dörrar, och den som stänger sin dörr är trygg. Några dödades ändå under flykten, och för dem lät ʿAlī betala blodspengar ur statskassan.[^9] En tillfångatagen upprorsman släpps när kriget är slut. För rövare gäller annat, skriver al-Māwardī. Dem får man bekämpa också när de har vänt ryggen till, och de får svara för allt som de har tagit och förstört.[^10]
 
-Ibn Qudama sorterar i *al-Mughni* dem som ställer sig utanför härskarens lydnad. De som bryter sig ut *utan tolkning* är stråtrövare. De som har en tolkning men bara är en handfull utan egen styrka – "en, två, tio eller så" – är likaså stråtrövare. Skälet han anför är rent praktiskt: gav man ett så litet antal upprorsmännens rättsställning, med den befrielse från ersättningsansvar den innebär, skulle människors egendom förstöras.[^6]
+Mot detta kan man invända att den som flyr sällan springer hem. Han springer till sina kamrater och är tillbaka nästa vecka. Så resonerade Abū Ḥanīfa, som ansåg att flyende upprorsmän fick dödas om de hade en styrka att ta sin tillflykt till.[^9] Al-Shāfiʿī diskuterade saken med en man från det lägret, som till sist frågade hur det kunde vara tillåtet att döda dem när de kom springande mot en men inte när de sprang åt andra hållet. Al-Shāfiʿī svarade med en vers ur Koranen:
 
-I provet står ingenting om huruvida klagomålet är berättigat eller om härskaren förtjänar sin lydnad. Två ting prövas: finns en *taʾwīl*, en tolkning som går att formulera, och finns en *manaʿa*, en samlad och organiserad styrka som kan stå emot? Båda kan avgöras av en utomstående – en tolkning kan hävdas inför någon som inte håller med, en styrka kan räknas av den som ser den dra förbi.
+> Om två grupper av troende skulle råka i delo med varandra, försök då mäkla fred mellan dem, men om den ena [gruppen] grovt kränker den andras rätt, ingrip då mot de skyldiga tills de fogar sig efter Guds bud […].[^11]
 
-Varför just dessa? Därför att rättfärdigheten i saken är precis det som ingen tredje part kan avgöra. Båda sidor har alltid en sak, och båda håller den för god. Ett prov som frågar efter vem som har rätt prövar ingen; det ger bara varje part tillbaka det svar den redan hade. Kravet på styrka fyller en annan uppgift: det stänger ute den som klär sitt rån i ett klagomål.
+Verbet som översättaren Bernström återger med "ingrip" betyder att strida mot någon. Man kan bara strida mot den som strider, sade al-Shāfiʿī. Hade versen gällt också den som har lagt ned vapnen skulle det ha stått "döda". Han påminde också om en fånge som fördes fram till ʿAlī under slaget vid Ṣiffīn och bad för sitt liv, medan kriget pågick för fullt och fångens kamrater stod kvar på andra sidan. "Jag fruktar Gud, världarnas Herre", sade ʿAlī och lät honom gå.[^12]
 
-Provet är inte fullkomligt. De flesta juristerna krävde att tolkningen skulle vara *rimlig*, och den som bedömer rimligheten är som regel den sittande härskaren – varmed en del av partsintresset smyger tillbaka. Skillnaden består ändå: frågan om en tolkning går att hävda kan prövas inför någon annan, frågan om saken är rättfärdig kan det inte.
+Härskarna höll sig inte alltid till detta. För rövare nämner Koranen dödsstraff och korsfästelse,[^13] och den som ville bli av med en politisk motståndare hade nytta av att kalla honom rövare.[^14] År 740 gjorde Zayd ibn ʿAlī uppror i Kūfa med ett par hundra man och dog av en pil i pannan. Ståthållaren lät leta efter honom bland de sårade, hittade till slut graven och lät korsfästa kroppen. Där lär den ha hängt i fyra år.[^15] Det var för Zayds far som Marwān hade berättat om Kameldagen, och kalifen som Zayd reste sig mot var Marwāns sonson.
 
-## Skyddet gäller den som har fel
+## De tre i Sunnerbo
 
-Al-Mawardi räknar upp fem punkter där rätten mot stråtrövare skiljer sig från rätten mot upprorsmän. Den första: stråtrövare får bekämpas både när de går fram och när de flyr, "medan man inte får förfölja den av upprorsmännen som vänt ryggen till". Den andra: mot stråtrövaren får man i strid avsiktligt gå in för att döda; mot upprorsmannen inte.[^7]
+Läran är skriven för muslimer som reser sig mot en muslimsk härskare, och ingen kunde begära att ett småländskt häradsting skulle döma efter den. Men dess frågor passar också på de tre som kom ut ur elden i Göstorpshult.
 
-Skyddet fick sitt innehåll av Ali ibn Abi Talib, på Kamelslagets dag:
+Olof Jöransson var varken rövare eller rebell utan fiendesoldat. Snapphanarna visste själva vad man kunde göra med en sådan. I februari hade de tagit den svenske översten Abraham Cronhjort till fånga på Finjasjöns is, och kommendanten i Landskrona betalade dem tjugo riksdaler för honom och hans officerare. Fyra av dragonerna i sällskapet hade de skjutit.[^16]
 
-> Ingen sårad skall dödas, inget skynke slitas ned, ingen dörr brytas upp; den som stänger en dörr, eller sin dörr, är trygg; och ingen flyende förföljs.[^8]
+Speleman är det svåraste fallet. Han hade brutit en trohetsed, och på den punkten skulle också de muslimska juristerna ha gett häradsrätten rätt. Men han red i ett sällskap på femtio man med kvartermästare, i en kungs tjänst. Under striden hade man fått döda honom, men när han hade gripits var det för sent. Kvar fanns anklagelsen att han hade skrutit om ett mord och varit med när andra svenskar dödades. En del av det hade rätten hört av Jöransson.[^1] För mord som begås utanför striden får också en upprorsman stå till svars, och hade det kunnat bevisas kunde det ha kostat honom livet.[^17] Men inte på fem hjul. Om sin egen mördare sade den döende ʿAlī: Ge honom mat och dryck, och om ni dödar honom, så lemlästa honom inte.[^18]
 
-Ibn Qudama lägger till en uppgift: Ali betalade blodspengar ur muslimernas skattkammare för några som dödats medan de flydde. Segraren fick alltså betala för dem han dödat sedan de vänt ryggen till. Ett ädelmod kan den som vunnit utsträcka eller hålla inne som han finner för gott; en skuld till skattkammaren kan han inte.
+Den som följer med upprorsmän men inte strider får man enligt Ibn Qudāma inte döda alls.[^17] Tygesson hade inte ens följt med. Han hade gett dem kvällsmat.
 
-Skyddet vilar inte på att upprorsmännen har rätt. Enligt den rådande klassiska uppfattningen har de fel. Att dra svärd mot en rättmätig härskare är synd – "den som drar upprorets svärd blir dödad av det", säger Jaʿfar ibn Muhammad,[^9] och enligt Profeten ﷺ möter den som drar sin hand ur lydnaden Gud utan något försvar.[^10]
+## Örken
 
-Läran om *bughāt* rättfärdigar alltså inte upproret utan reglerar hur det får slås ned. Därför duger den som prov: den begär inte att man ger fienden rätt i något, bara att man erkänner vad han är. Man sänker vapnet mot en rygg man fortfarande anser förtjäna hugget.
+Året därpå dömdes en hel socken. I april 1678 skrev Karl XI till överstelöjtnant Hedefelt om Örkened, där snapphanarna ansågs ha sina gömställen och sitt byte. Han skulle "i hela socknen nederhugga allt mankön, som kan gevär bära", skona kvinnor och barn och bränna gårdarna sedan boskapen och maten hade förts bort. Kungen hade tänkt på en sak till. Allt skulle ske "med god ordning för att Kungl. Maj:ts rätta intention genom flykt icke eftersatt varder".[^19] Broarna förstördes bakom trupperna, och soldater ställdes ut vid flyktvägarna.[^20]
 
-Ett prov som går att tillämpa utan att man viker en tum är också det enda som håller under ett krig. Tolv sekler före den första Genèvekonventionen 1864 stod regeln färdig. Någon föregångare är den inte; rättslogiken är en annan. Men tanken är densamma: skyddet följer stridens form, inte stridens förtjänst.
+Ibn Qudāma har ett fall som liknar det. När upprorsmän har dödat sina fångar får den andra sidan ändå inte döda sina, skriver han, för ingen dödas för någon annans brott.[^9] Han stöder sig på Koranen: "på ingen bärare av bördor skall läggas en annans börda".[^21]
 
-## En socken som gärningsman
+Nils Skytte, som var med och utförde ordern, förde dagbok. "Ryckte vi upp på alla 3 orter tillika att efter order uppbränna hela Örken socken", skrev han den 22 april. Han räknade upp fyra platser, två kvarnar och ett hus och lade till: "dertill en gammal bonde caputerades". Nästa dag brände han tio platser till, och sedan var det enligt honom bara två gårdar kvar i hela socknen.[^22] Det gick som kungen hade befarat. Folket hade blivit varnat och var redan ute i skogen.
 
-Den 19 april 1678 utfärdade Karl XI order om Örkeneds socken. Alla gårdar och all boskap skulle brännas; allt manfolk som kunde bruka ett gevär skulle avrättas. Kvinnor och barn skulle uttryckligen skonas.
-
-Ordern nämner ingen gärning. Straffet följer av var en människa bor och om hon kan bära vapen. Undantaget för kvinnor och barn läses lätt som återhållsamhet, men vilar på samma grund: det är en sort som döms, inte en handling. Koranen drar gränsen just där. "En syndare skall inte bära en annan syndares syndabörda."[^11]
-
-Bränningen genomfördes den 22 och 23 april. Den svenske officeren Nils Skytte förde dagbok och antecknade för den 21:a att man låg stilla; därefter rapporterade han att alla gårdar utom två av sextiofyra brändes. Senare efterforskningar har visat att fyra klarade sig.[^12] Två gårdar hit eller dit spelar mindre roll än att siffrorna alls går isär. Mannen som brände socknen förde också protokollet över hur mycket han brände, och i tre sekler fick den uppgiften stå oemotsagd. Söderberg har förklaringen: "Det är en kinkig sak att gå till rätta med segerrika och ärekrönta generaler och deras släktingar."[^13]
-
-Socknen tömdes inte främst genom dödande. Folket hade förvarnats och flytt till skogs; Skytte noterar ett enda dödsfall. Det var en plats som straffades. Många av dem som sedan gick i skogarna gjorde det av fruktan för kungens hämnd – förtrycket födde delvis det motstånd det bekämpade. Hallström såg vad som blev av dem: "Som vargar de svultit och drifvits i brott."[^14]
-
-Vad som gjordes med de tillfångatagna var av ett annat slag. Kyrkoherden Stehn Jacobsen berättar i sin krönika över kriget om fångar som brändes under fötterna med glödgat järn innan de spetsades.[^15] Steglingen fullbordade det: kroppen flätades in i ekrarna på ett vagnshjul som restes till allmän beskådan, eller huvudet och den högra handen spikades upp på en påle. Ett sådant straff kan inte avskräcka den det drabbar; det utförs på en död man och riktar sig till de levande.
-
-Profeten ﷺ gav sina befälhavare en stående order som förbjuder just detta: strid, men svik inte avtal och vanställ inte lik.[^16] Det är Koranens "överskrid inte" i handling.[^17] Ibn Taymiyya sträcker regeln längre än man väntar sig. Han talar om *stråtrövarna*, om dem som skär av vägen mellan Syrien och Irak, dem som lagens fulla tyngd är avsedd för: "Om en av dem såras svårt skall han inte dödas där han ligger, utan lämnas."[^18]
-
-Det svenska hjulet gjorde mot dem det kallade stråtrövare vad den islamiska rätten förbjöd att göra mot verkliga stråtrövare.
-
-## Provet gäller åt båda hållen
-
-Ett prov som bara frikänner är inget prov. Bland dem som kallades snapphanar fanns de som var *muhāribūn* i ordets rätta mening: de rena rövarbanden, och de missdådare på båda sidor som utnyttjade en sönderslagen landsända. Mot dem faller juristernas dom hårt, och ingen aldrig så äkta klagan över svenskt styre skulle mildra den. Karin Boye satte namn på faran: "Mellan hämndlystnaden och rättfärdighetskänslan finns der en släktskap."[^19] Koranen ålägger den troende att stå fast vid rättvisan som vittne inför Gud "även om det vore mot er själva eller era föräldrar och närmast anhöriga".[^20]
-
-Två invändningar måste bemötas.
-
-Den första: *ahkām al-bughāt* reglerar muslimer som reser sig mot en muslimsk härskare. Skåne 1676 var ett krig mellan två kristna stater, och att föra över läran hit är att dra en liknelse, inte att tillämpa en lag. Men liknelsen skär åt rätt håll. Friskyttekåren och de danska förbanden var en främmande krigsmakts trupper – inte upprorsmän alls. Göingebönderna hade varit svenska undersåtar sedan 1658 och grep till vapen mot sin egen krona – det egentliga upprorsfallet. Under ett enda ord låg alltså två fullständigt skilda rättslägen.
-
-Den andra: Sverige handlade inte i ett rättsligt tomrum. Hugo Grotius hade 1625 i *De iure belli ac pacis* skilt det offentliga kriget, fört på en suveräns myndighet, från *latrones* – rövare, vilkas våld saknar krigets rättsverkningar.[^21] Friskyttekompanierna var värvade av den danske kungen, hade befäl, styrka och uppdrag. Efter Grotius mått var de en suverän makts soldater och därmed lagliga fiender. Men Grotius prov vilar på en fråga som den anklagande parten själv besvarar: handlar dessa män på en suveräns myndighet? Sverige räknade göingarna som egna undersåtar och deras fullmakt därmed som ingen fullmakt alls. Ett prov vars utfall avgörs av vem man redan erkänner prövar ingenting; det är den ena parten som håller i måttbandet. Taʾwīl och manaʿa kräver inget sådant erkännande – en tolkning kan hävdas och en styrka räknas av vem som helst som ser på. Grotius hade dessutom tjänat tio år som Sveriges sändebud i Paris och dog drygt trettio år innan Örkened brann. Boken togs ändå aldrig i bruk.
-
-## En rätt som bryts och en rätt som saknas
-
-Det vore ohederligt att ställa en lära mot en praktik. Khaled Abou El Fadl, vars undersökning av upprorets rätt är den mest ingående som gjorts, visar att muslimska härskare gång på gång åsidosatte upprorsmännens skydd och i stället belade sina politiska motståndare med *hirāba* och skönsmässiga straff. Korsfästning av rebeller förekom både under umayyader och abbasider.[^22] Detta är alltså ingen jämförelse mellan en ren tradition och en grym.
-
-Något återstår ändå. När en muslimsk härskare korsfäste sina upprorsmän kunde han ställas till svars med rättens egna ord. Det fanns en lära som sade att han hade fel, och den läran fortsatte att omarbetas inom samma ram ända in på 1600-talet – samma århundrade som göingebönder flätades in i vagnshjul i Skåne.[^22] När Karl XI brände Örkened fanns ingen sådan lära inom räckhåll för den anklagade. Grotius stod i kansliets hyllor, inte i rätten. I facket "snapphane" fanns inget prov som kunde falla ut till hans förmån.
-
-Det är skillnaden mellan en rätt som bryts och en rätt som saknas.
-
-## Att sätta en sak på fel plats
-
-Ibn Qayyim al-Jawziyya ger orättvisan dess kortaste möjliga bestämning:
-
-> Orättvisan är att sätta en sak på annan plats än dess egen – som att pina den lydige och den som ingen skuld bär.[^23]
-
-*Zulm* är alltså i grunden ett kategorifel. Inte ett för hårt straff, inte en för sträng dom, utan en sak placerad där den inte hör hemma. Namngivningen är därför inte en förberedelse inför rättsakten utan själva rättsakten: den som kallar en upprorsman stråtrövare har dömt honom innan någon rätt satts.
-
-I dag reses minnesmärken över det som skedde i Örkened, och efterkommande i Göinge måste alltjämt välja vilket ord de brukar om sina förfäder – snapphane eller friskytt, och därmed i praktiken vilken sida släkten tillhör. Men ett minnesmärke byter bara ut en dom mot en annan, och det som saknas är inte ett mildare omdöme utan ett förfarande.
-
-Vi säger att frågan om terrorist eller frihetskämpe saknar svar. Den har ett, men till ett pris vi ogärna betalar: ett prov som duger måste vägra fråga efter saken. Det får fråga hur någon strider och mot vem, aldrig vad han strider för. Ibland kommer det att skydda den vi anser ha fullkomligt orätt, och det är just därför det duger.
-
-Karl XI ställde aldrig den frågan om Örkeneds sockenbor. Ordet han hade till hands gav svaret på förhand.
+Några år senare hade Örkened hälften så många invånare som före branden.[^20] På många håll i Skåne stod gårdar öde, och generalguvernören Rutger von Ascheberg ville låta dem som hade flytt till Danmark under kriget komma hem igen. Karl XI svarade att han inte ville ha opålitligt folk i gränsprovinserna och att Ascheberg fick söka upp svenska bönder till gårdarna i stället.[^23]
 
 ---
 
-[^1]: Sten Skansjö, *Skånes historia* (Lund 1997), avsnitten om snapphanetiden och friskyttekårernas organisation.
-[^2]: Skansjö, a.a. Den danska sidans övergång till *friskytt* från 1677 sammanföll med att de svenska avrättningarna skärptes.
-[^3]: Zacharias Topelius, *Stjärnornas kungabarn*.
-[^4]: Koranen, De inre gemaken (al-Hujurat) 49:9. Versen är grundtexten för hela *ahkām al-bughāt*.
-[^5]: Koranen, Den himmelska måltiden (al-Ma'ida) 5:33. Versen gäller *hirāba* – dem som angriper de värnlösa på vägarna – inte dem som strider mot makten med en sak.
-[^6]: Ibn Qudama al-Maqdisi, *al-Mughni*, kapitlet om striden mot upprorsmännen. Övers. från arabiskan.
-[^7]: Abu al-Hasan al-Mawardi, *al-Ahkam al-sultaniyya*, avsnittet om stråtrövarna. Övers. från arabiskan.
-[^8]: Ibn Qudama, *al-Mughni*, a.st., som återger Alis föreskrift vid Kamelslaget jämte Abu Umamas vittnesmål från Siffin: "de dödade aldrig en sårad".
-[^9]: Jaʿfar ibn Muhammad, återgivet i Ibn al-Jawzi, *Sifat al-safwa*.
-[^10]: Profeten Muhammad ﷺ, återgivet i al-Nawawi, *Riyad al-salihin*, kapitlet om lydnad.
-[^11]: Koranen, Alstraren (Fatir) 35:18.
-[^12]: Nils Skyttes samtida dagbok från fälttåget i Göinge, april 1678. Senare efterforskningar har visat att fyra gårdar undgick branden – Hässlehyltan, Lönsboda, Edema och Nybygden.
-[^13]: Hjalmar Söderberg, *Vers och varia*.
-[^14]: Per Hallström, *Purpur*.
-[^15]: Stehn Jacobsen, *Den nordiske Krigs Krønicke*.
-[^16]: Sahih Muslim, Kitab al-jihad wa'l-siyar, Buraydas berättelse om Profetens ﷺ instruktion till befälhavarna.
-[^17]: Koranen, Kon (al-Baqara) 2:190.
-[^18]: Ibn Taymiyya, *al-Siyasa al-sharʿiyya*, avsnittet om *qutta al-tariq*. Övers. från arabiskan.
-[^19]: Karin Boye, *Merit vaknar*.
-[^20]: Koranen, Kvinnorna (an-Nisa) 4:135.
-[^21]: Hugo Grotius, *De iure belli ac pacis* (1625), bok III, om vilka som lagligen kan föra krig.
-[^22]: Khaled Abou El Fadl, *Rebellion and Violence in Islamic Law* (Cambridge 2001). Att den DiVA-publicerade uppsatsen om Loshultskuppen (Linnéuniversitetet 2012) räknar kuppen som en direkt utlösande orsak till förtrycket i Göinge är dess egen slutsats, inte ett vedertaget forskningsläge.
-[^23]: Ibn Qayyim al-Jawziyya, *al-Fawa'id*. Övers. från arabiskan.
+[^1]: Sunnerbo härads dombok, 3 maj 1677, återgiven i Joanna Vadenbring, *Collective Identities, Integration and Resistance during the Scanian War 1676–1679* (avhandling, European University Institute, Florens 2010), s. 172–174.
+[^2]: Sten Skansjö, *Skånes historia* (Lund 1997), avsnitten om snapphanetiden och friskyttekårernas organisation.
+[^3]: Vadenbring, a.a., s. 170–171 om Kristian V:s påbud den 10 juni 1677 och s. 88 om löjtnant Henrik Pflugs brev i november samma år.
+[^4]: Vadenbring, a.a., s. 79. Clöer anklagades också för att ha gjort affärer med snapphanar.
+[^5]: Ibn Qudāma, *al-Mughnī* 8:523–526.
+[^6]: *Ṣaḥīḥ Muslim*, nr 1851.
+[^7]: Bengt Nilsson, "Loshultskuppen – bakgrunden", *Terra Scaniae*, 2008. Uppgifterna kommer mest från förhör som hölls åtta år efter kuppen.
+[^8]: al-Shāfiʿī, *al-Umm* 4:229. Marwān säger ordagrant "din fader". Översättningen är gjord för den här texten.
+[^9]: Ibn Qudāma, *al-Mughnī* 8:533–534.
+[^10]: al-Māwardī, *al-Aḥkām al-sulṭāniyya*, s. 102 om upprorsmännen och s. 107 om stråtrövarna.
+[^11]: Koranen, al-Ḥujurāt 49:9.
+[^12]: al-Shāfiʿī, *al-Umm* 4:236–237.
+[^13]: Koranen, al-Māʾidah 5:33.
+[^14]: Khaled Abou El Fadl, *Rebellion and Violence in Islamic Law* (Cambridge 2001).
+[^15]: Ibn Kathīr, *al-Bidāya wa-l-nihāya* 9:361–362.
+[^16]: Vadenbring, a.a., s. 135. Enligt Cronhjort själv blev dragonerna mördade av berusade friskyttar sedan man hade kommit överens om villkoren.
+[^17]: Ibn Qudāma, *al-Mughnī* 8:532 om mord utanför striden och 8:528 om dem som inte strider.
+[^18]: al-Shāfiʿī, *al-Umm* 4:229.
+[^19]: Kungens instruktion till Gustav Hedefelt den 19 april 1678, efter Herman Lindqvist, *Historien om Sverige: Storhet och fall*, återgiven i Wikipedias artikel "Snapphane". Se även Vadenbring, a.a., s. 192–193.
+[^20]: "Örkeneds socken bränns", *Terra Scaniae*, 2008.
+[^21]: Koranen, al-Isrāʾ 17:15.
+[^22]: Nils Skyttes dagbok, utgiven av Martin Weibull i *Samlingar utgifna för de skånska landskapens historiska och arkeologiska förening* (1874–1880), här efter Wikipedias artikel "Nils Skytte". Senare efterforskningar har visat att fyra gårdar klarade sig: Hässlehyltan, Lönsboda, Edema och Nybygden.
+[^23]: Vadenbring, a.a., s. 194, not 664.

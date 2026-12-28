@@ -9,8 +9,9 @@ import {
   buildPrayerActivityProps,
   isWithinLiveActivityWindow,
   LIVE_ACTIVITY_WINDOW_MS,
+  prayerActivityPropsAt,
 } from './live-activity';
-import { buildPayloadAt } from './payload';
+import { activityTargetAt, liveActivityPayloadAt } from './payload';
 
 const STOCKHOLM: LatLng = { latitude: 59.3293, longitude: 18.0686 };
 const KIRUNA: LatLng = { latitude: 67.8558, longitude: 20.2253 };
@@ -47,9 +48,20 @@ describe('isWithinLiveActivityWindow', () => {
 describe('buildPrayerActivityProps', () => {
   const ref = oracleTimes(STOCKHOLM, SPRING_DAY);
 
+  it('builds the native countdown for a previous day’s slot and names the following prayer', () => {
+    const coords = { latitude: 67.86, longitude: 20.23 };
+    const now = Date.parse('2026-06-02T00:01:00+02:00');
+    expect(prayerActivityPropsAt(coords, settings(), now)).toMatchObject({
+      nextKey: 'maghrib',
+      nextTime: '00:15',
+      followingArabic: PRAYER_LABELS.isha,
+      followingTime: '00:16',
+    });
+  });
+
   it('inside the window, produces a countdown anchored at now and ending at the prayer', () => {
     const now = ref.asr.getTime() - 30 * 60 * 1000; // 30 min before ʿAṣr
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
     const props = buildPrayerActivityProps(payload, now);
 
     expect(props).not.toBeNull();
@@ -72,31 +84,41 @@ describe('buildPrayerActivityProps', () => {
     // foreground looked like a content change and spent an update rendering the exact
     // same countdown. If this test fails, that waste is back.
     const target = ref.asr.getTime();
-    const payloadAt = (at: number) => buildPayloadAt(STOCKHOLM, settings(), at, 'Stockholm');
+    const payloadAt = (at: number) => activityTargetAt(STOCKHOLM, settings(), at);
     const first = buildPrayerActivityProps(payloadAt(target - 59 * 60_000), target - 59 * 60_000);
     const later = buildPrayerActivityProps(payloadAt(target - 60_000), target - 60_000);
     expect(first).not.toBeNull();
     expect(later).toEqual(first);
   });
 
-  it('flags the sunrise marker so the UI can say "NÄSTA TID", not "NÄSTA BÖN"', () => {
-    const now = ref.sunrise.getTime() - 10 * 60 * 1000; // after Fajr, before sunrise
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
-    const props = buildPrayerActivityProps(payload, now);
-    expect(props?.nextKey).toBe('sunrise');
-    expect(props?.isMarker).toBe(true);
+  // Sunrise stays on the timetable. A countdown must wait for the next obligatory prayer.
+  it('targets sunrise only during the last hour of Fajr on iOS', () => {
+    const sunrise = ref.sunrise.getTime();
+    const ios = (now: number) => prayerActivityPropsAt(STOCKHOLM, settings(), now, liveActivityPayloadAt(STOCKHOLM, settings(), now));
+    expect(ios(sunrise - LIVE_ACTIVITY_WINDOW_MS - 1)).toBeNull();
+    expect(ios(sunrise - LIVE_ACTIVITY_WINDOW_MS)).toMatchObject({
+      nextKey: 'sunrise', isMarker: true, nextAtMs: sunrise, followingArabic: PRAYER_LABELS.dhuhr,
+    });
+    expect(ios(sunrise)).toBeNull();
+    expect(prayerActivityPropsAt(STOCKHOLM, settings(), sunrise - 1)).toBeNull();
+  });
+
+  it('does not start a prayer countdown before sunrise when Ẓuhr is still hours away', () => {
+    const now = ref.sunrise.getTime() - 10 * 60_000;
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
+    expect(buildPrayerActivityProps(payload, now)).toBeNull();
   });
 
   it('returns null outside the window — no activity hours before a prayer', () => {
     const now = ref.asr.getTime() - LIVE_ACTIVITY_WINDOW_MS - 60_000;
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
     expect(buildPrayerActivityProps(payload, now)).toBeNull();
   });
 
   it('counts down to Fajr in the early morning (the day’s first prayer must appear)', () => {
     const tomorrow = oracleTimes(STOCKHOLM, new Date(2026, 2, 21));
     const now = tomorrow.fajr.getTime() - 30 * 60 * 1000;
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
     const props = buildPrayerActivityProps(payload, now);
 
     expect(props?.nextKey).toBe('fajr');
@@ -104,28 +126,10 @@ describe('buildPrayerActivityProps', () => {
     expect(props?.nextAtMs).toBe(tomorrow.fajr.getTime());
   });
 
-  it('resolves Fajr on a synthetic nextIsTomorrow payload (defensive rollover branch)', () => {
-    // In production nextIsTomorrow only holds between Isha and midnight, and Fajr is
-    // never under an hour from then — but if that ever changed (calculation methods,
-    // polar rules), the rows carry no isNext flag and the props must still resolve to
-    // Fajr rather than silently returning null.
-    const now = new Date(2026, 2, 20, 23, 30).getTime();
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
-    const synthetic = {
-      ...payload,
-      nextIsTomorrow: true,
-      nextAtMs: now + 30 * 60 * 1000,
-      rows: payload.rows.map((r) => ({ ...r, isNext: false })),
-    };
-    const props = buildPrayerActivityProps(synthetic, now);
-    expect(props?.nextKey).toBe('fajr');
-    expect(props?.isMarker).toBe(false);
-  });
-
   describe('the view once the prayer has arrived', () => {
     const now = ref.asr.getTime() - 30 * 60 * 1000;
-    const payload = buildPayloadAt(STOCKHOLM, settings(), now, 'Stockholm');
-    const following = buildPayloadAt(STOCKHOLM, settings(), ref.asr.getTime() + 1, 'Stockholm');
+    const payload = activityTargetAt(STOCKHOLM, settings(), now);
+    const following = activityTargetAt(STOCKHOLM, settings(), ref.asr.getTime() + 1);
 
     // A cross-surface contract: at the prayer the banner flips to this title while the
     // lead-0 alert for the same prayer lands on the same Lock Screen. If they ever say
@@ -134,15 +138,6 @@ describe('buildPrayerActivityProps', () => {
       const props = buildPrayerActivityProps(payload, now, following);
       expect(props?.arrivedTitle).toBe(alertContent('asr', ref.asr, 0).title);
       expect(props?.arrivedTitle).toBe(`Dags för ${PRAYER_LABELS.asr}`);
-    });
-
-    it('names the sunrise marker the way its alert does', () => {
-      const atSunrise = ref.sunrise.getTime() - 10 * 60 * 1000;
-      const props = buildPrayerActivityProps(
-        buildPayloadAt(STOCKHOLM, settings(), atSunrise, 'Stockholm'),
-        atSunrise,
-      );
-      expect(props?.arrivedTitle).toBe('Fajr-tiden är slut');
     });
 
     // This used to be pinned the other way: a previous version shipped after* props behind
@@ -162,9 +157,7 @@ describe('buildPrayerActivityProps', () => {
     });
   });
 
-  it('returns null in the polar midnight sun when no next slot resolves', () => {
-    // With the explicit unresolved polar rule, every remaining/tomorrow-Fajr candidate
-    // is absent at this hour — the activity must not fabricate a countdown.
+  it('waits until the live window for the next resolved polar prayer', () => {
     const noon = new Date(
       MIDSUMMER.getFullYear(),
       MIDSUMMER.getMonth(),
@@ -172,13 +165,9 @@ describe('buildPrayerActivityProps', () => {
       23,
       30,
     ).getTime();
-    const payload = buildPayloadAt(
-      KIRUNA,
-      settings({ polarCircleResolution: 'unresolved' }),
-      noon,
-      'Kiruna',
-    );
-    expect(payload.nextAtMs).toBeNull();
+    const payload = activityTargetAt(KIRUNA, settings({ polarCircleResolution: 'unresolved' }), noon);
+    expect(payload.nextKey).toBe('dhuhr');
     expect(buildPrayerActivityProps(payload, noon)).toBeNull();
+    expect(buildPrayerActivityProps(payload, payload.nextAtMs! - 60_000)?.nextKey).toBe('dhuhr');
   });
 });

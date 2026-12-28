@@ -90,7 +90,7 @@ def check_spec(spec: str) -> dict[str, str]:
         die(
             "⛔ KATEGORIFÄLLA i specen:\n    "
             + "\n    ".join(h.strip() for h in hits)
-            + "\n  Aggregera till »muslimska samfund«, eller hoppa över diagrammet. Se CLAUDE.md."
+            + "\n  Aggregera till »muslimska samfund«, eller hoppa över diagrammet."
         )
     return scalars
 

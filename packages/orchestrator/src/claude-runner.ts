@@ -11,6 +11,14 @@ interface ClaudeStreamChunk {
 	content: string;
 }
 
+/** What a tool handed back: plain text, or a list of blocks (every MCP tool sends a list). */
+type ToolResultContent = string | Array<{ type: string; text?: string }>;
+
+function toolResultText(content: ToolResultContent): string {
+	if (typeof content === "string") return content;
+	return content.map((block) => block.text ?? "").join("\n");
+}
+
 export interface ClaudeRunOptions {
 	/** Path to prompt file or prompt content */
 	prompt: string;
@@ -345,6 +353,7 @@ export class ClaudeRunner extends EventEmitter {
 				systemPromptFile?.remove();
 				const envelope = resultEnvelope(stdout);
 				const meta = runMetaFrom(envelope);
+				// A usage limit comes here with exit code 1, and only the envelope says what it is.
 				const cliError = envelope ? cliErrorFrom(envelope) : undefined;
 				if (code === 0 && cliError) {
 					resolve({ success: false, error: cliError, exitCode: code, meta });
@@ -358,11 +367,12 @@ export class ClaudeRunner extends EventEmitter {
 				} else {
 					const error = timedOut
 						? `Subprocess timed out after ${timeoutMs / 1000}s`
-						: stderr || `Process exited with code ${code}`;
+						: cliError || stderr || `Process exited with code ${code}`;
 					resolve({
 						success: false,
 						error,
 						exitCode: code ?? undefined,
+						meta,
 					});
 				}
 			});
@@ -517,7 +527,7 @@ export class ClaudeRunner extends EventEmitter {
 				} else {
 					const error = timedOut
 						? `Subprocess timed out after ${timeoutMs / 1000}s`
-						: stderr || `Process exited with code ${code}`;
+						: cliError || stderr || `Process exited with code ${code}`;
 					resolve({
 						success: false,
 						error,
@@ -571,11 +581,13 @@ export class ClaudeRunner extends EventEmitter {
 
 		// Handle tool results - this is where the good content is!
 		if (event.type === "user" && event.message) {
-			const message = event.message as { content?: Array<{ type: string; content?: string }> };
+			const message = event.message as {
+				content?: Array<{ type: string; content?: ToolResultContent }>;
+			};
 			if (message.content) {
 				for (const block of message.content) {
 					if (block.type === "tool_result" && block.content) {
-						const snippets = this.extractToolResultSnippets(block.content);
+						const snippets = this.extractToolResultSnippets(toolResultText(block.content));
 						for (const snippet of snippets) {
 							onChunk({ type: "tool_result", content: snippet });
 						}
@@ -850,9 +862,12 @@ export class ClaudeRunner extends EventEmitter {
 		const OPEN = "```json";
 		for (let at = text.indexOf(OPEN); at !== -1; at = text.indexOf(OPEN, at + OPEN.length)) {
 			let end = at + OPEN.length;
-			while (end < text.length && /\s/.test(text[end] ?? "")) end++;
-			const lastNewline = text.lastIndexOf("\n", end - 1);
-			if (lastNewline < at + OPEN.length) continue; // no newline after the tag
+			let lastNewline = -1;
+			while (end < text.length && /\s/.test(text[end] ?? "")) {
+				if (text[end] === "\n") lastNewline = end;
+				end++;
+			}
+			if (lastNewline === -1) continue;
 			const close = text.indexOf("\n```", lastNewline + 1);
 			if (close === -1) return null;
 			const body = text.slice(lastNewline + 1, close);

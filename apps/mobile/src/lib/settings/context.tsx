@@ -7,14 +7,18 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
 
 import { AppState } from 'react-native';
+import { uuid } from 'expo';
 
+import { recoverReminderGrant, acknowledgeReminderGrant } from '../first-run';
 import { setHapticsEnabled } from '@/lib/haptics';
+import { beginNotificationPreferenceIntent } from './reminder-intent';
 import { loadSettings, saveSettings } from './store';
 import { DEFAULT_SETTINGS, type PrayerSettings } from './types';
 
@@ -22,6 +26,8 @@ interface SettingsContextValue {
   settings: PrayerSettings;
   /** True once the initial read attempt finishes; unavailable storage never blocks the UI. */
   loaded: boolean;
+  /** True only after a successful read, including when storage is empty. */
+  settingsReady: boolean;
   /** Shallow-merge a patch into settings and persist the result.
    *
    *  Pass a FUNCTION whenever the patch is built from the settings it is replacing —
@@ -46,6 +52,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   'use no memo';
   const [settings, setSettings] = useState<PrayerSettings>(DEFAULT_SETTINGS);
   const [loaded, setLoaded] = useState(false);
+  const [settingsReady, setSettingsReady] = useState(false);
 
   const hydrated = useRef(false);
   const pending = useRef<((previous: PrayerSettings) => PrayerSettings)[]>([]);
@@ -64,12 +71,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       }
       try {
         const stored = await loadSettings();
+        const granted = await recoverReminderGrant(stored);
         if (!active || hydrated.current) return;
         saved.current = stored;
         hydrated.current = true;
-        const recovered = pending.current.reduce((value, edit) => edit(value), stored);
+        const recovered = pending.current.reduce((value, edit) => edit(value), granted);
         pending.current = [];
         setSettings(recovered);
+        setSettingsReady(true);
       } catch (error) {
         console.warn('Could not read settings; saved preferences are preserved.', error);
       } finally {
@@ -86,13 +95,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Keep the haptics wrapper's module flag in lockstep with the preference. The
-  // helpers are called from gesture worklets / non-component code where context
-  // isn't reachable, so the value is pushed to them here instead. Runs on mount
-  // (default on) and re-runs after hydration and on every toggle.
-  useEffect(() => {
-    setHapticsEnabled(settings.haptics);
-  }, [settings.haptics]);
+  // A failed read exposes fallback settings, but the saved opt-out is still unknown.
+  useLayoutEffect(() => {
+    setHapticsEnabled(settingsReady && settings.haptics);
+    return () => setHapticsEnabled(false);
+  }, [settingsReady, settings.haptics]);
 
   // Serialize writes so a slow older save cannot overwrite a newer edit. Failed
   // saves remain dirty and retry when the app next becomes active.
@@ -102,6 +109,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       try {
         await saveSettings(settings);
         saved.current = settings;
+        await acknowledgeReminderGrant(settings);
       } catch (error) {
         console.warn('Could not save settings; will retry on foreground.', error);
       }
@@ -122,9 +130,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   // would otherwise mutate the default for the whole app). The persist effect writes
   // the cleared settings back to storage like any other change.
   const reset = useCallback(() => {
+    beginNotificationPreferenceIntent();
+    const reminderOptOutId = uuid.v4();
     edit(() => ({
       ...DEFAULT_SETTINGS,
+      reminderOptOutId,
       adjustments: { ...DEFAULT_SETTINGS.adjustments },
+      fajrAlarm: { ...DEFAULT_SETTINGS.fajrAlarm },
       notifications: {
         ...DEFAULT_SETTINGS.notifications,
         prayers: { ...DEFAULT_SETTINGS.notifications.prayers },
@@ -140,8 +152,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [edit]);
 
   const value = useMemo<SettingsContextValue>(
-    () => ({ settings, loaded, update, reset }),
-    [settings, loaded, update, reset],
+    () => ({ settings, loaded, settingsReady, update, reset }),
+    [settings, loaded, settingsReady, update, reset],
   );
 
   return <SettingsContext value={value}>{children}</SettingsContext>;

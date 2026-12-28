@@ -12,7 +12,7 @@
 // intro.test.ts owns the rule it reads.
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { act, render } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as SplashScreen from 'expo-splash-screen';
 
 import { IntroProvider } from '@/lib/intro-context';
@@ -47,7 +47,7 @@ describe('the splash gate', () => {
     expect(pinnedOnImport).toBeGreaterThanOrEqual(1);
   });
 
-  it('holds the splash until both storage reads have landed, then hides it once', async () => {
+  it('holds the splash until storage is ready and the destination lays out', async () => {
     // Both reads are held behind a gate this test opens. An awaited render drains pending
     // promises (RNTL 14 renders inside an async act), so without the gate the in-memory
     // reads would land INSIDE the mount and the state below could never be observed.
@@ -80,6 +80,9 @@ describe('the splash gate', () => {
         open();
       });
 
+      expect(SplashScreen.hide).not.toHaveBeenCalled();
+      await fireEvent(screen.getByTestId('splash-layout'), 'layout');
+      await fireEvent(screen.getByTestId('splash-layout'), 'layout');
       expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
     } finally {
       getItem.mockImplementation(realGetItem);

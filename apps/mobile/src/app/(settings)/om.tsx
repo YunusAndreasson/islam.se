@@ -3,8 +3,8 @@
 //                          says what this is. Centred, editorial, no decorative box
 //                          (a boxed/gradient hero was tried and rejected as un-modern).
 //   2. INTEGRITET card   — the privacy promise, the one thing users genuinely care about.
-//   3. Stöd card         — outward links a real user might want: the islam.se site, and
-//                          a store rating. Tidy rows, the app's card language.
+//   3. Links card        — the islam.se site, and a store rating. Untitled: the two rows
+//                          say what they are.
 //   4. Imprint + credits — version colophon, then the legally-required map attribution
 //                          (MapTiler TOS + OpenStreetMap ODbL) as quiet fine print.
 //
@@ -13,14 +13,15 @@
 // developer's manifest — no real user recognises those names. The attribution that's
 // actually required now lives as one muted footnote at the very bottom, where map
 // credits belong; everything above it is human-facing.
-import { useMemo } from 'react';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useEffect, useMemo, useState } from 'react';
+import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { setReporting, useReporting } from '@/lib/reporting';
+import { Toggle } from '@/components/settings/Toggle';
 import { NavRow } from '@/components/settings/NavRow';
 import { SettingSection } from '@/components/settings/SettingSection';
 import { Icon } from '@/components/ui/Icon';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import {
   ADHAN_URL,
   APP_VERSION,
@@ -31,16 +32,39 @@ import {
   OPENFREEMAP_URL,
   openUrl,
   OSM_URL,
+  PRIVACY_URL,
   rateApp,
+  readStoreEnvironmentLabel,
 } from '@/lib/about';
 import { TERRAIN_PROVIDER, TILES_PROVIDER } from '@/lib/map/nordicStyle';
-import { type Palette, radius, space, type } from '@/theme/tokens';
+import { type Palette, radius, space, subpage, type } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 const ICON = require('../../../assets/images/icon.png');
 
 export default function Om() {
+  // »Testversion« in the colophon on a TestFlight build, so a tester's screenshot says which
+  // build it came from. Async on iOS (StoreKit's AppTransaction), null everywhere else.
+  const [storeLabel, setStoreLabel] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void readStoreEnvironmentLabel().then((next) => {
+      if (live) setStoreLabel(next);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
   const c = useColors();
+  const consent = useReporting();
+  function change(kind: 'usage' | 'diagnostics', enabled: boolean) {
+    if (!setReporting(kind, enabled)) {
+      Alert.alert('Valet kunde inte sparas', enabled
+        ? 'Delningen är fortfarande avstängd. Försök igen senare.'
+        : 'Delningen är avstängd tills appen startas om. Försök spara igen senare.');
+    }
+  }
   const styles = useMemo(() => makeStyles(c), [c]);
   // The active tile provider is credited explicitly — MapTiler's TOS requires it when
   // their tiles are bundled; OpenFreeMap is credited when it's the fallback. OSM is
@@ -56,18 +80,18 @@ export default function Om() {
   const terrain = TERRAIN_PROVIDER === 'aws' ? { name: 'AWS Terrain Tiles', url: AWS_TERRAIN_URL } : null;
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={styles.screen}>
       {/* Pushed in from Settings — back returns to the Settings sheet. */}
-      <ModalBar variant="back" fallback="/installningar" />
+      <SettingsHeader title="Om appen" />
       <ScrollView contentContainerStyle={styles.content}>
         {/* Masthead: the app's mark + name, then the one line that says what it is.
             This is the page's identity and its title in one — no separate "Om appen"
             heading, which would only echo it. */}
         <View style={styles.masthead}>
           <Image source={ICON} style={styles.icon} accessibilityIgnoresInvertColors />
-          <Text style={styles.wordmark}>islam.se</Text>
+          <Text accessibilityRole="header" style={styles.wordmark}>islam.se</Text>
           <Text style={styles.tagline}>
-            En karta över Sveriges bönetider, ritad med solens vandring över landet.
+            En karta över Sveriges bönetider, ritad efter solens gång över landet.
           </Text>
         </View>
 
@@ -77,33 +101,37 @@ export default function Om() {
           <View style={styles.integrityRow}>
             <Icon
               name="shieldCheck"
+              accessibilityElementsHidden
+              importantForAccessibility="no"
               size={22}
               color={c.accent}
               style={styles.integrityIcon}
             />
             <Text style={styles.integrityBody}>
-              Din plats lämnar aldrig enheten. Inga konton, ingen spårning, ingen reklam.
+              Bönetider och qibla räknas ut på din telefon. Statistik och felrapporter
+              delas bara om du slår på det.
             </Text>
           </View>
+          <Toggle divider label="Dela användningsstatistik"
+            description="Hjälp oss förbättra appen. Mixpanel får veta vilka funktioner du använder och kan uppskatta din ort utifrån IP-adressen."
+            value={consent.usageSince !== null} onValueChange={value => change('usage', value)} />
+          <Toggle divider label="Dela felrapporter"
+            description="Hjälp oss hitta fel. Sentry får uppgifter om appsessioner, krascher och vilka skärmar du besökte före ett fel."
+            value={consent.diagnostics} onValueChange={value => change('diagnostics', value)} />
+          <NavRow label="Integritetspolicy" variant="external" role="link" divider onPress={() => openUrl(PRIVACY_URL)} />
         </SettingSection>
 
-        {/* Stöd: the two outward actions a reader might want — visit the project's site,
-            or rate the app. Rows, not floating links, so they read as one tidy shelf in
-            the app's card language. */}
-        <SettingSection title="Stöd">
-          {/* The website is the one row in the settings that is genuinely a LINK — it
-              opens a URL. "Betygsätt appen" raises the store's own review sheet, which is
-              an action on this device, so it stays a button. See NavRow's note. */}
+        <SettingSection>
           <NavRow
             variant="external"
             role="link"
             label="Besök islam.se"
             onPress={() => openUrl(ISLAMSE_URL)}
           />
-          <NavRow label="Betygsätt appen" variant="action" onPress={rateApp} divider />
+          <NavRow label="Betygsätt appen" variant="external" role="link" onPress={rateApp} divider />
         </SettingSection>
 
-        <Text style={styles.colophon}>islam.se · Version {APP_VERSION} · © 2026</Text>
+        <Text style={styles.colophon}>islam.se · Version {APP_VERSION}{storeLabel ? ` · ${storeLabel}` : ''}</Text>
 
         {/* The required map attribution, as quiet fine print (where map credits belong).
             The provider names link out for anyone curious, but they read as a footnote,
@@ -136,14 +164,14 @@ export default function Om() {
           .
         </Text>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 function makeStyles(c: Palette) {
   return StyleSheet.create({
-    safe: { flex: 1, backgroundColor: c.paper },
-    content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
+    screen: { flex: 1, backgroundColor: c.paper },
+    content: subpage,
 
     // --- Masthead -------------------------------------------------------
     masthead: { alignItems: 'center', paddingTop: space.lg, paddingBottom: space.xl },
@@ -173,17 +201,13 @@ function makeStyles(c: Palette) {
       flexDirection: 'row',
       alignItems: 'flex-start',
       paddingHorizontal: space.lg,
-      paddingTop: space.xs,
-      paddingBottom: space.md,
+      paddingVertical: space.md,
       gap: space.md,
     },
     integrityIcon: { marginTop: 1 },
     integrityBody: { ...type.body, color: c.ink, flex: 1 },
 
     // --- Imprint + credits ----------------------------------------------
-    // Faintest ink, no chrome — imprint position at the paper's edge. Mirrors
-    // Inställningar's colophon so the two screens share a sign-off; the faint
-    // ink TIER (not an opacity over muted) keeps the text ladder consistent.
     colophon: {
       ...type.micro,
       color: c.inkFaint,

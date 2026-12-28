@@ -62,6 +62,13 @@ async function launchMap(): Promise<void> {
   });
 }
 
+/** The basemap's first full paint, which is when the day's grid is built. */
+async function paintMap(): Promise<void> {
+  await act(async () => {
+    await fireEvent(screen.getByTestId('sweden-map'), 'didFinishRenderingMapFully');
+  });
+}
+
 async function step(direction: 'Nästa dag' | 'Föregående dag'): Promise<void> {
   // Day controls share the calendar header in the expanded schedule.
   if (!screen.queryByRole('button', { name: direction })) {
@@ -170,6 +177,7 @@ describe('stepping days on the map', () => {
     async () => {
       const buildGrid = jest.spyOn(field, 'buildGrid');
       await launchMap();
+      await paintMap();
       const afterLaunch = buildGrid.mock.calls.length;
 
       await step('Nästa dag');

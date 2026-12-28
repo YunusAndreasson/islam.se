@@ -1,74 +1,72 @@
 ---
 title: "Allt du måste minnas när du ljuger"
 publishedAt: "2026-01-21T12:00:00.000Z"
-wordCount: 1186
+updatedAt: "2026-12-25T12:00:00.000Z"
+wordCount: 1344
 qualityScore: 8.7
-description: "Ett andetag. I bråkdelen av en sekund mellan frågan och svaret avgörs om sanningen ska yttras eller vikas undan. Sanningen kostar: en förklaring, ett erkännande, kanske en förlust. Lögnen kostar i stunden ingenting. Men lögnen skickar ingen räkning omedelbart. Den fakturerar på kredit."
+description: "I ett försök vid ett brittiskt universitet fick lögnarna ett papper med allt som de måste komma ihåg. I Koranen är det någon annan som antecknar."
 category: "Själen"
+imageAlt: "En ung man i grå huvtröja sitter i ett förhörsrum och ser upp i taket med munnen halvöppen. Mitt emot honom har en polis stannat upp med pennan."
+imageCaption: "Han försöker komma ihåg vad han sade förra gången."
 ---
-Ett andetag. I bråkdelen av en sekund mellan frågan och svaret avgörs om sanningen ska yttras eller vikas undan. Sanningen kostar: en förklaring, ett erkännande, kanske en förlust. Lögnen kostar i stunden ingenting.
+De som skulle ljuga fick ett papper att läsa på. Där stod att de hade spelat Fyra i rad med någon som hette Sam. De hade suttit mitt emot varandra och småpratat tills Sams mobiltelefon ringde och Sam gick ut en stund. När de hade satt i gång igen hade någon kommit in, sagt något om spelet och torkat bort formlerna från tavlan. Sedan hade en annan person letat efter sin plånbok. Den hade kommit fram, men det fattades pengar i den.
 
-Men lögnen skickar ingen räkning omedelbart. Den fakturerar på kredit. Och den tar ränta.
+I själva verket hade de inte spelat något alls. De hade tagit en tiopundssedel ur plånboken och gömt den på sig, och nu skulle de förklara för en uniformerad polis att de var oskyldiga. Det här var ett försök vid ett brittiskt universitet för snart tjugo år sedan. De fyrtio studenter som verkligen hade spelat Fyra i rad med Sam behövde inget papper.[^1]
 
-## Dubbel bokföring
+Hälften av alla fick berätta sin historia i vanlig ordning. De andra fick ta den baklänges, från slutet till början. När filmerna visades för andra poliser avslöjades 60 procent av lögnarna som hade berättat baklänges, men bara 42 procent av dem som hade ljugit från början till slut.[^1] Forskarna förklarar det med att den som ljuger redan har så mycket att hålla reda på. Knepet har inte fungerat i alla försök sedan dess. När folk i ett försök skulle berätta vad de tänkte göra, och inte vad de hade gjort, blev det svårast för dem som talade sant.[^2]
 
-Den som ljuger utför ett arbete som den sanningsenlige slipper. Neurovetenskaplig forskning visar att lögn aktiverar fler hjärnregioner samtidigt – prefrontala cortex, främre cingulum, delar av arbetsminnet – därför att lögnaren tvingas föra dubbel bokföring.[^1] Han måste hålla reda på vad som verkligen hände *och* vad han påstod hände, och se till att versionerna aldrig kolliderar. I samma ögonblick måste han konstruera en falsk berättelse, undertrycka den sanna, avläsa lyssnarens reaktioner och justera i stunden.
+Att lögnen är ett minnesarbete visste talarna i Rom. Quintilianus skrev en handbok för blivande advokater i slutet av första århundradet. Den som har hittat på något i en rättegång måste komma ihåg det ända till slutet, påpekar han, eftersom det falska så lätt faller en ur minnet, och han citerar vad folk brukade säga: en lögnare ska ha gott minne.[^3] Ordspråket finns också i den samling som Lars Rhodin gav ut i Stockholm 1807. "Den som skall ljuga bör ha gott minne", står det där, och lite längre fram: "Den som ljuger i ett blir misstrodd i allt."[^4]
 
-Svenskt folkminne visste det utan hjärnavbildning. "Den som skall ljuga bör ha gott minne," noterade Lars Rhodin i sin ordspråkssamling – och tillade, som för att spika fast konsekvensen: "Den som ljuger i ett blir misstrodd i allt."[^2]
+## Fingret i cirkeln
 
-Men forskningens mest oroväckande fynd gäller tillvänjningen, inte ansträngningen. Amygdala, hjärnans moraliska larmsystem, avtrubbas vid upprepat ljugande.[^3] Varje lyckad lögn gör nästa lättare att *begå*. Lättare att begå – men aldrig lättare att bära.
+Lögnaren är inte ensam om att hålla räkning på vad som har sagts. Om människan sägs det i Koranen att det inte kommer "ett ord över hennes läppar utan att en övervakare är hos henne, färdig [att skriva]".[^5]
 
-Ibn Khaldūn formulerade svaret på 1300-talet:
+Hur lite som räcker framgår av något som ʿAbd Allāh ibn ʿĀmir har berättat från sin barndom i Medina. Profeten ﷺ hade kommit på besök, och pojken skulle just gå ut och leka när hans mor ropade på honom. Kom, så ska du få något! Profeten ﷺ frågade vad hon hade tänkt ge honom. En dadel, sade hon. "Hade du inte gjort det", svarade han, "hade det skrivits upp som en lögn mot dig."[^6]
 
-> Sanningen är endast en form, medan falskheten är många former. Därför är det lätt att begå orättvisa men svårt att uppfylla rättvisa.[^4]
+Somliga tog sådant mycket noga. När al-Rabīʿ ibn Khuthaym hade en sjuk son kom hans syster på besök, böjde sig över pojken och sade: "Hur är det med dig, min son?" Al-Rabīʿ satte sig upp och frågade om hon hade ammat honom. Det hade hon inte. "Vad hade det kostat dig att säga brorson? Då hade det varit sant." Al-Shaʿbī, en rättslärd i Kufa, hade ett knep mot oönskade besök. Han ritade en cirkel, och tjänsteflickan fick sätta fingret i den och säga: "Han är inte här."[^7]
 
-Sanningen motsvarar det som är: den behöver inget stödverk, inget underhåll, inget minne. En sanning kan stå ensam. En lögn kan det aldrig. Varje lögn föder stödlögner: först en lögn, sedan en förklaring till lögnen, sedan ett alibi till förklaringen – och snart har en enda osanning alstrat ett helt förgrenat system av beroenden. Lögnaren blir inte bara bedragare utan *bokförare*: förvaltare av ett ständigt växande skuldregister som aldrig går ihop.
+Berättelserna finns hos al-Ghazālī, i ett kapitel om vad man kan ställa till med genom att tala. Cirkeln är han tveksam till. I nödfall kan det gå för sig, skriver han, men annars är det olämpligt. Orden är visserligen sanna, men den som står utanför dörren tror något som är falskt.[^7]
 
-Lögnen kan övertyga förståndet. Den kan inte tysta kroppen.
+## Väggen ovanför skrivbordet
 
-## Brottningen i hjärtat
+I Karin Boyes roman *Merit vaknar* från 1933 är det mannen som har ljugit, och han har klarat det hela livet ut. Sune Ottoson dog aktad av alla. Hans änka Merit lever på minnet av ett äktenskap där de var helt öppna mot varandra. Tre år efter hans död får hon höra att han en gång förskingrade pengar och sedan betalade en utpressare för att tiga om det.
 
-Profeten ﷺ sade: "Sanningen är ro och lögnen är rastlöshet."[^5] Två arabiska begrepp bär hela utsagans tyngd: *ṭuma'nīnah*, den djupa ron, själens fasta mark, och *rībah*, det gnagande tvivlet, oron som aldrig finner fäste. *Ṭuma'nīnah* kräver ingenting av den som talar sant. *Rībah* kräver alltid mer: mer vaksamhet, mer konstruktion, mer energi att hålla stödverket uppe. Det är tre på natten och en replik som går i repris bakom ögonlocken.
+Då börjar hon gå igenom alltsammans en gång till. Leendet som hon hade tagit för samförstånd var kanske bara ett sätt att slippa säga något. När han kom hem från kontoret och kysste henne länge var det för att hon inte skulle se hur rädd han var. Hon tar ner porträttet som hänger ovanför skrivbordet. Framtiden kan man alltid erövra bit för bit, tänker hon, för den blir till något förgånget som ligger fast.
 
-Malik ibn Dinar gick längre: "Sanningen och lögnen brottas i hjärtat tills den ena driver ut den andra."[^6] Det finns inget varaktigt stillestånd. Hjärtat, *qalb*, rymmer inte båda. Vänjer man sig vid lögn förlorar man, steg för steg, förmågan till sanning – av ren nödvändighet. Varje lögn kräver att sanningen undertrycks i samma ögonblick; lögnaren övar sig i att *inte* se det som finns. Den förmågan stängs inte av efter levererad lögn – den som dagligen tränar sig att ignorera det verkliga mister till sist blicken för det, även när han vill. Han öppnar munnen för att tala sant och upptäcker att han inte vet var han ska börja.
+> När däremot själva denna fasta materia, själva det förgångna smulas sönder mellan fingrarna och visar sig vara villa och bedrägeri, var ska man då söka ett medel att vinna det tillbaka och göra det till sitt?[^8]
 
-När lögnen slutar vara handling och blir karaktär har den ett namn: *nifāq*. Profeten ﷺ beskrev dess tecken: "Hycklarens kännemärken är tre: när han talar ljuger han, när han lovar bryter han sitt löfte, och när han anförtros något förråder han."[^7] Tecknen bildar ett mönster – en personlighet byggd kring förfalskning. Ibn Taymiyyah var obarmhärtigt tydlig: "Lögnens grundval är den på vilken hyckleriet vilar."[^8]
+Allt det som Sune Ottoson behövde minnas så länge han levde har hans hustru fått ta över. Också i Koranen kan en börda läggas ovanpå en annan. Där heter det att de som lockar andra vilse ska få bära "sina egna bördor och [andra] bördor i tillägg till sina egna".[^9] I en annan vers är det fråga om dem som har dolt sanningen. De blir förlåtna om de "visar ånger och gör bot och bättring och klarlägger" den.[^10] Vad man i övrigt har på sitt samvete är man inte skyldig att berätta. Sina synder ska man tvärtom behålla för sig själv, skriver al-Ghazālī.[^11] Men det man har tagit från någon måste man göra upp om med den personen.
 
-al-Ghazālī tecknade slutstationen: hycklaren som, genom att uttala trosbekännelsen, åtnjuter de troendes alla förmåner – men vid döden skärs av och störtar handlöst i fördärvet.[^9] Koranen skärper diagnosen: "Hycklarna tror sig bedra Allah, men Han bedrar dem. När de reser sig för att be reser de sig lata. De vill bli sedda av människor, men minns inte Allah annat än lite."[^10] Hycklaren har ljugit så länge att han inte längre kan skilja sin mask från sitt ansikte.
+## Mannen med svärdet
 
-Karin Boye fann orden:
+Lögnen är förbjuden, men några få undantag finns. Maymūn ibn Mihrān, som var domare i norra Mesopotamien i början av 700-talet, gav ett exempel. En man jagar en annan med svärd, och den jagade springer in i ett hus. Förföljaren kommer fram till dig och frågar om du har sett honom. Skulle du inte svara att du inte har det? Den lögnen är en plikt, står det hos al-Ghazālī.[^12] Drygt tusen år senare fick Immanuel Kant samma fråga, om mördaren som söker efter ens vän, och kom till motsatt slutsats. Vännen kan ju ha smitit ut utan att man har märkt det, resonerade han. Säger man då att han inte är hemma ger sig mördaren i väg och stöter på honom där ute, och då är det lögnaren som kan ställas till svars för hans död.[^13]
 
-> Där får alla krypa ner i Sanningens brunn, och var och en blir svart i ansiktet alltefter de lögner han har på sitt samvete.[^11]
+I hadithlitteraturen nämns ytterligare tre undantag: det man säger i krig, det man säger för att försona människor och det som man och hustru säger till varandra.[^14] Det sista gäller ömhetsbetygelser och löften i största allmänhet, förklarar al-Nawawī. Att lura sin make eller maka på något som den andra har rätt till är förbjudet, och om det är alla ense. Al-Ṭabarī och några till ansåg att man inte ens i de tre fallen fick säga något som var falskt, bara uttrycka sig tvetydigt.[^15]
 
-Hjalmar Bergman rörde vid samma skuld, klädd i luthersk ångest:
+Den som tillåter sig själv att ljuga i ett sådant läge gör det lätt också när det inte behövs, skriver al-Ghazālī. Folk ljuger för det mesta för sin egen skull, för pengar och anseende, och den som säger sig göra det i ett gott syfte kan lätt ha lurat sig själv om skälet. Därför kan också den tillåtna lögnen skrivas upp, menar han. Man får svara för vad man hade i sinnet och blir sedan förlåten.[^16]
 
-> Samvetet, kära mor, är en säck för goda gärningar såväl som onda. Vad man än stoppar i den, så tynger den till jorden och kommer oss att längta efter långa vilan.[^12]
+Om lögner växer med tiden har prövats i laboratorium. Försökspersoner i London fick se bilder av glasburkar med enpennymynt och skulle hjälpa en annan person att gissa hur mycket pengar det var i dem. När de själva tjänade på att överdriva blev överdrifterna större ju längre försöket pågick. När det bara var den andra som tjänade på lögnen, och de själva förlorade, höll den sig på samma nivå. Hos 25 av dem mätte forskarna också aktiviteten i amygdala, en del av hjärnan som reagerar vid starka känslor. Aktiviteten blev svagare och svagare, och ju mer den hade sjunkit, desto större blev nästa lögn.[^17] Det var en liten studie. Mālik ibn Dīnār, som skrev av Koranen i Basra på 700-talet, hade inga siffror att komma med: "Sanningen och lögnen brottas i hjärtat till dess den ena driver ut den andra."[^18]
 
-Bergmans gestalt finner ingen utväg; han längtar efter döden som befrielse. Den islamiska traditionen öppnar en annan väg: *tawbah*, vändningen, möjligheten att lägga ner skulden utan att lägga ner livet. Möjligheten vilar på ett bestämt antagande: att sanningsenlighet är människans grundtillstånd, inte en prestation. Lögnen är ett avsteg från något som redan finns – och den som avvikit kan återvända, därför att det han återvänder till aldrig förstördes. Det är stunden då han hör sin egen röst säga det som verkligen hände och inte längre behöver minnas vad han påstod.
-
-## Tre slag av osanning
-
-Den islamiska etiken behandlar dock inte all osanning lika. Traditionen skiljer tre former: *kadhib*, den avsiktliga lögnen; *tawriyah*, det tvetydiga tal som låter lyssnaren dra en felaktig slutsats utan att talaren ljuger; och *kitman*, att tiga om det sanna utan att uttala det falska. Varje form bär en annan vikt: *kitman* belastas av tystnad, *tawriyah* kräver sinnrikhet, men bara *kadhib* fordrar den fulla dubbla bokföringen. Profeten ﷺ tillät dessutom osanning i tre fall: för att försona stridande, i krig, och mellan makar för att bevara samförstånd.[^13] Dessa undantag undergräver inte principen – de belyser den. Sanningskravet viker aldrig; tillämpningen nyanseras.
-
-Koranen sammanfattar lögnens tyngdlag med en enda bild: "De skall dock bära sina egna bördor och andra bördor i tillägg till sina egna bördor."[^14] Lögnarens börda är sammansatt: hans egna lögner, och den vikt han lägger på dem han vilselett. Den som sett sitt barn upprepa hans lögn som sanning vet vad den vikten väger.
-
-Skillnaden mellan sanning och lögn är i grunden inte moralisk utan, om ordet tillåts, *fysikalisk*. Sanningen är lätt därför att den motsvarar det som redan finns. Lögnen är tung därför att den måste bära hela sin egen konstruktion: varje stödlögn, varje dold motsägelse, varje ögonblick av vaksamhet. *Ṣidq*, sanningsenlighet, beskriver hur människan fungerar när hon fungerar rätt – en naturlag, inget påbud. Det är barnet som svarar utan att först räkna på vad svaret kostar.
-
-Att tala sant är att sluta bära en vikt man aldrig behövde lyfta.
+ʿAbd Allāh ibn ʿĀmir var ungefär fyra år när Profeten ﷺ dog, och hadithkännarna har undrat om han kunde minnas besöket själv eller om han hade fått det berättat för sig hemma.[^19] Hans mors svar finns i alla fall kvar. Om han fick sin dadel framgår inte.
 
 ---
 
-[^1]: O. Vartanian et al., "Deception and Cognitive Load: Expanding Our Horizon with a Working Memory Model," *Frontiers in Psychology* 7:420, 2016; A. Vrij et al., "Advancing Lie Detection by Inducing Cognitive Load on Liars," *Frontiers in Psychology*, 2011.
-[^2]: Lars Rhodin, *Samling af Swenska Ordspråk* (moderniserad stavning).
-[^3]: N. Garrett et al., "The Brain Adapts to Dishonesty," *Nature Neuroscience* 19, 2016.
-[^4]: Ibn Khaldūn, *al-Muqaddimah* (översatt från arabiska).
-[^5]: al-Tirmidhī, *Sunan al-Tirmidhī* (översatt från arabiska).
-[^6]: Malik ibn Dīnar, citerad i Ibn Abī al-Dunyā, *Kitāb al-Ṣamt wa Ādāb al-Lisān* (översatt från arabiska).
-[^7]: Hadith återgiven i al-Nawawī, *Riyāḍ al-Ṣāliḥīn* (översatt från arabiska).
-[^8]: Ibn Taymiyyah, *al-Īmān* (översatt från arabiska).
-[^9]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, Bok 37 (sammanfattat från arabiska).
-[^10]: Koranen, al-Nisāʾ 4:142.
-[^11]: Karin Boye, *Merit vaknar*.
-[^12]: Hjalmar Bergman, *Mor i Sutre*.
-[^13]: Ṣaḥīḥ Muslim (hadith om de tre tillåtna undantagen).
-[^14]: Koranen, al-ʿAnkabūt 29:13.
+[^1]: Aldert Vrij m.fl., "Increasing cognitive load to facilitate lie detection: The benefit of recalling an event in reverse order", *Law and Human Behavior* 32 (2008), s. 253–265.
+[^2]: Elise Fenn m.fl., "A reverse order interview does not aid deception detection regarding intentions", *Frontiers in Psychology* 6:1298 (2015).
+[^3]: Quintilianus, *Institutio oratoria*, 4.2.91.
+[^4]: Lars Rhodin, *Samling af Swenska Ordspråk* (Stockholm 1807). Stavningen är moderniserad.
+[^5]: Koranen, Qāf 50:18.
+[^6]: Sunan Abī Dāwūd, hadith 4991. En av berättarna är inte namngiven, men hadithen har stöd av liknande berättelser från Abū Hurayra och Ibn Masʿūd.
+[^7]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, 3:140–141.
+[^8]: Karin Boye, *Merit vaknar* (1933).
+[^9]: Koranen, al-ʿAnkabūt 29:13.
+[^10]: Koranen, al-Baqarah 2:160.
+[^11]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, 3:138.
+[^12]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, 3:137.
+[^13]: Immanuel Kant, "Über ein vermeintes Recht aus Menschenliebe zu lügen" (1797).
+[^14]: Ṣaḥīḥ Muslim, hadith 2605. I en del versioner är undantagen återgivna som Ibn Shihāb al-Zuhrīs egna ord.
+[^15]: al-Nawawī, *al-Minhāj*, 16:158, kommentar till Ṣaḥīḥ Muslim 2605.
+[^16]: al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, 3:138–139.
+[^17]: Neil Garrett m.fl., "The brain adapts to dishonesty", *Nature Neuroscience* 19 (2016), s. 1727–1732.
+[^18]: Citerad i Ibn Abī al-Dunyā, *Kitāb al-Ṣamt wa Ādāb al-Lisān*, och i al-Ghazālī, *Iḥyāʾ ʿUlūm al-Dīn*, 3:137.
+[^19]: al-Dhahabī, *Siyar Aʿlām al-Nubalāʾ*, 4:492–493.

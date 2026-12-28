@@ -37,7 +37,8 @@
 // light mode where water is figure-ground) and a dark halo on labels so they
 // read against a navy continent. The hillshade is dialled down in dark mode so
 // the mountains hint but don't muddy.
-import type { StyleSpecification } from '@maplibre/maplibre-react-native';
+import type { StyleSpecification, SymbolLayerSpecification } from '@maplibre/maplibre-react-native';
+import { getPlaces } from '../places/nearest';
 import type { ColorSchemeName } from 'react-native';
 
 import { darkPalette, lightPalette } from '@/theme/tokens';
@@ -76,7 +77,7 @@ const GLYPHS = USE_MAPTILER
 // Swedish-first label resolution. name:sv where the tiles carry it (most seas,
 // countries, large places), then a Latin transliteration, then the raw name —
 // so a label is never blank and never Cyrillic.
-const SV_LABEL: unknown = ['coalesce', ['get', 'name:sv'], ['get', 'name:latin'], ['get', 'name']];
+const SV_LABEL = ['coalesce', ['get', 'name:sv'], ['get', 'name:latin'], ['get', 'name']] satisfies NonNullable<SymbolLayerSpecification['layout']>['text-field'];
 
 // Keep the country overview Swedish-first without maintaining a second city
 // source/layer. Copenhagen sits close enough to Malmö to win the shared symbol
@@ -90,7 +91,14 @@ const FEATURED_SWEDISH_CITIES = ['Östersund', 'Växjö'];
 const FEATURED_SWEDISH_TOWNS = ['Kiruna', 'Borlänge'];
 const COPENHAGEN_NAMES = ['Köpenhamn', 'København', 'Copenhagen'];
 
-export interface BasemapPalette {
+const CITY_FILTER = [
+  'all', ['==', ['get', 'class'], 'city'], ['!', ['in', SV_LABEL, ['literal', COPENHAGEN_NAMES]]],
+] satisfies NonNullable<SymbolLayerSpecification['filter']>;
+const TOWN_FILTER = ['in', ['get', 'class'], ['literal', ['town', 'village']]] satisfies NonNullable<SymbolLayerSpecification['filter']>;
+// Sea and lake names are the POINT features of their source layer (the lines are rivers).
+const WATER_NAME_FILTER = ['==', ['geometry-type'], 'Point'] satisfies NonNullable<SymbolLayerSpecification['filter']>;
+
+interface BasemapPalette {
   /** Land fill (background). */
   LAND: string;
   /** Water fill — Sweden's coastline + the great lakes. */
@@ -115,6 +123,8 @@ export interface BasemapPalette {
   ROAD_MAJOR: string;
   /** Minor roads (primary / secondary) — faded one step from major. */
   ROAD_MINOR: string;
+  /** Footprints below the street network at walking scale. */
+  BUILDING: string;
   /** Railway — a hairline, mostly visible only at city zoom. */
   RAIL: string;
   /** Glaciers and permanent ice (Kebnekaise + the small high-mountain glaciers in
@@ -157,23 +167,22 @@ export interface BasemapPalette {
   reliefStops: [number, number, number, number];
 }
 
-// Light basemap — the warm parchment world (the original Nordic Calm). Matches the
-// website's parchment paper, so the basemap LAND and the lightPalette.paper are the
-// same warm tone and the chrome reads as family with the map under it.
+// Warm porcelain and sage. Keep roads and borders behind the solar contours.
 const LIGHT: BasemapPalette = {
-  LAND: '#ece6d8',
-  WATER: '#9fb4c8',
-  FOREST: 'rgba(120,140,104,0.16)',
-  PARK: 'rgba(120,140,104,0.2)',
-  URBAN: 'rgba(176,160,134,0.15)',
-  FAINT_INK: lightPalette.inkFaint,
-  PLACE_INK: lightPalette.inkMuted,
-  WATER_INK: '#7d8a93',
-  HALO: 'rgba(250,247,240,0.92)',
-  BOUNDARY: 'rgba(40,33,22,0.22)',
-  ROAD_MAJOR: 'rgba(40,33,22,0.45)',
-  ROAD_MINOR: 'rgba(40,33,22,0.28)',
-  RAIL: 'rgba(40,33,22,0.30)',
+  LAND: '#f1ede2',
+  WATER: '#aec5d8',
+  FOREST: 'rgba(111,145,116,0.16)',
+  PARK: 'rgba(111,145,116,0.21)',
+  URBAN: 'rgba(162,149,130,0.11)',
+  FAINT_INK: '#706d64',
+  PLACE_INK: '#2e3031',
+  WATER_INK: '#213447',
+  HALO: 'rgba(255,253,248,0.98)',
+  BOUNDARY: 'rgba(72,67,62,0.17)',
+  ROAD_MAJOR: 'rgba(79,72,64,0.36)',
+  ROAD_MINOR: 'rgba(79,72,64,0.21)',
+  BUILDING: '#786b5d',
+  RAIL: 'rgba(68,70,72,0.22)',
   // Glacier: a near-paper pale icy white. Sits on top of the relief raster so the
   // mountain texture still shows through faintly.
   GLACIER: 'rgba(225,233,240,0.78)',
@@ -189,32 +198,26 @@ const LIGHT: BasemapPalette = {
   RELIEF_SHADOW: ['rgba(92,74,50,0.55)', 'rgba(92,74,50,0.26)', 'rgba(92,74,50,0.16)'],
   RELIEF_HIGHLIGHT: ['rgba(255,251,242,0.50)', 'rgba(255,251,242,0.22)', 'rgba(255,251,242,0.13)'],
   RELIEF_ACCENT: 'rgba(120,98,66,0.30)',
-  // Bumped country-zoom shading (z6) from 0.30 → 0.40 so the Scandes range reads
-  // as a real mountain spine rather than a flat strip — the user's main complaint.
-  reliefStops: [0.42, 0.4, 0.3, 0.22],
+  reliefStops: [0.35, 0.33, 0.25, 0.17],
 };
 
-// Dark basemap — Apple Maps-inspired cool deep navy. The hierarchy INVERTS from
-// light mode: water is darker than land (recedes), instead of land-paper / water-
-// figure. Labels carry a DARK halo (opposite of light's warm halo). The forest
-// and park hints go cool spruce so they don't read as warm islands on a cool sea.
-// Note that LAND here matches darkPalette.surface (`#1d2233`) exactly, so a card
-// raised over the basemap is the same hue — a deliberate near-flatness in dark
-// mode (Apple Maps does this too: the dark map is one calm continent).
+// The daylight card and slate land share a ground. Darker water picks out
+// the coastline while cool pine and steel keep the inland layers quiet.
 const DARK: BasemapPalette = {
-  LAND: '#1d2233',
-  WATER: '#0e1424',
-  FOREST: 'rgba(96,124,108,0.18)',
-  PARK: 'rgba(96,124,108,0.22)',
-  URBAN: 'rgba(120,128,160,0.10)',
+  LAND: darkPalette.surface,
+  WATER: '#091326',
+  FOREST: 'rgba(74,123,111,0.17)',
+  PARK: 'rgba(74,123,111,0.21)',
+  URBAN: 'rgba(120,134,160,0.08)',
   FAINT_INK: darkPalette.inkFaint,
-  PLACE_INK: darkPalette.inkMuted,
-  WATER_INK: '#7c8aa0',
-  HALO: 'rgba(18,22,36,0.92)',
-  BOUNDARY: 'rgba(220,228,255,0.14)',
-  ROAD_MAJOR: 'rgba(220,228,255,0.38)',
-  ROAD_MINOR: 'rgba(220,228,255,0.22)',
-  RAIL: 'rgba(220,228,255,0.24)',
+  PLACE_INK: '#dededb',
+  WATER_INK: '#b3c5db',
+  HALO: 'rgba(12,18,32,0.94)',
+  BOUNDARY: 'rgba(205,219,241,0.11)',
+  ROAD_MAJOR: 'rgba(178,199,222,0.31)',
+  ROAD_MINOR: 'rgba(178,199,222,0.18)',
+  BUILDING: '#9eafcb',
+  RAIL: 'rgba(178,199,222,0.19)',
   // Glacier: a soft icy navy — visible enough to mark the high-mountain ice in
   // Lapland without spotlighting against the calm dark map.
   GLACIER: 'rgba(225,232,255,0.16)',
@@ -228,7 +231,7 @@ const DARK: BasemapPalette = {
   RELIEF_SHADOW: ['rgba(6,10,20,0.60)', 'rgba(6,10,20,0.28)', 'rgba(6,10,20,0.17)'],
   RELIEF_HIGHLIGHT: ['rgba(186,202,240,0.32)', 'rgba(186,202,240,0.15)', 'rgba(186,202,240,0.09)'],
   RELIEF_ACCENT: 'rgba(150,170,215,0.22)',
-  reliefStops: [0.26, 0.26, 0.18, 0.12],
+  reliefStops: [0.22, 0.21, 0.15, 0.1],
 };
 
 function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
@@ -368,13 +371,49 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
         paint: { 'fill-color': c.WATER, 'fill-antialias': true },
       },
 
-      // --- Transportation: roads + rail, tinted into the Nordic palette. ----
-      //
-      // Order matters in MapLibre: later layers paint above earlier ones, so rail goes
-      // first (dashed background line), then minor roads, then majors on top — the road
-      // hierarchy reads as ribbons widening with importance, never with the rail
-      // crossing over a major route. All hairline-thin; the chrome (city dots, solar
-      // wash, prayer lines) stays the visual lead at every zoom.
+      // At walking scale keep the footprints underneath the street network,
+      // with the more important routes painted last. Leave regional views alone.
+      {
+        id: 'buildings',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'building',
+        minzoom: 14,
+        paint: {
+          'fill-color': c.BUILDING,
+          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 16, 0.16, 18, 0.21],
+        },
+      },
+      {
+        id: 'paths',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 14,
+        filter: ['all', ['==', ['geometry-type'], 'LineString'],
+          ['in', ['get', 'class'], ['literal', ['path', 'pedestrian', 'footway', 'steps']]]],
+        paint: {
+          'line-color': c.ROAD_MAJOR,
+          'line-dasharray': [2, 2],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.6, 18, 1.3],
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 16, 0.8],
+        },
+      },
+      {
+        id: 'roads_local',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 12,
+        filter: ['all', ['==', ['geometry-type'], 'LineString'],
+          ['in', ['get', 'class'], ['literal', ['minor', 'service', 'residential', 'living_street', 'unclassified']]]],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': c.ROAD_MINOR,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.5, 16, 1.2, 19, 2],
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 14, 0.9],
+        },
+      },
 
       // Railway — a quiet dashed hairline, visible mostly at city zoom and above.
       {
@@ -443,13 +482,41 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
 
       // --- Area and place labels, all from the tiles ---
 
+      // Native line placement keeps names upright and lets place labels and
+      // pins win collisions. Small service ways stay unlabelled.
+      {
+        id: 'street_names',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'transportation_name',
+        minzoom: 14,
+        filter: ['in', ['get', 'class'], ['literal', [
+          'motorway', 'trunk', 'primary', 'secondary', 'tertiary',
+          'minor', 'residential', 'living_street', 'unclassified',
+        ]]],
+        layout: {
+          'symbol-placement': 'line',
+          'symbol-spacing': 320,
+          'text-field': SV_LABEL,
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 14, 10, 17, 12],
+          'text-padding': 4,
+        },
+        paint: {
+          'text-color': c.PLACE_INK,
+          'text-halo-color': c.HALO,
+          'text-halo-width': 1.2,
+          'text-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, 1],
+        },
+      },
+
       // Sea & lake names: cool italic, no Cyrillic.
       {
         id: 'water_name',
         type: 'symbol',
         source: 'openmaptiles',
         'source-layer': 'water_name',
-        filter: ['==', ['geometry-type'], 'Point'],
+        filter: WATER_NAME_FILTER,
         layout: {
           'text-field': SV_LABEL,
           'text-font': ['Noto Sans Italic'],
@@ -458,6 +525,63 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
           'text-max-width': 7,
         },
         paint: { 'text-color': c.WATER_INK, 'text-halo-color': c.HALO, 'text-halo-width': 1 },
+      },
+
+      // MapLibre places symbols from the TOP layer down, so the last label layer here gets
+      // first pick of the room: peaks, countries, towns, cities. With peaks on top,
+      // »Stockholm« and »Göteborg« lost their names to the hills around them at z7–z10.
+
+      // Mountain peaks — Kebnekaise, Sarektjåkkå, Helagsfjället and the other named
+      // summits along the Scandes. Filtered by `rank` so only the biggest appear at
+      // country zoom (otherwise the high-mountain region went to symbol-soup); more
+      // peaks unlock as you zoom in. The label is name + elevation in metres, so a
+      // user can read the spine of the country instead of an empty Norrland.
+      //
+      // `text-field` joins the name and an elevation suffix. `ele` is the integer
+      // height in metres (OpenMapTiles schema). The optional MaterialIcons-style
+      // triangle isn't available without a sprite, so we use a Unicode glyph (▲)
+      // as a tiny ink mark in front of the name — keeps the layer sprite-free.
+      {
+        id: 'mountain_peak',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'mountain_peak',
+        minzoom: 5,
+        filter: [
+          'all',
+          ['==', ['geometry-type'], 'Point'],
+          ['<=', ['coalesce', ['get', 'rank'], 99],
+            ['interpolate', ['linear'], ['zoom'], 5, 1, 8, 4, 11, 10, 13, 99],
+          ],
+          // `rank` is only relative to the neighbours, so in flat country a 45 m hill came
+          // first: Stockholm was full of them. Kinnekulle (306 m) stays; hills wait for z11–13.
+          ['>=', ['to-number', ['get', 'ele'], 0],
+            ['interpolate', ['linear'], ['zoom'], 11, 300, 13, 0],
+          ],
+        ],
+        layout: {
+          'text-field': [
+            'format',
+            '▲  ', { 'font-scale': 0.7 },
+            ['coalesce', ['get', 'name:sv'], ['get', 'name:latin'], ['get', 'name'], ''], {},
+            ['case', ['has', 'ele'], ['concat', '\n', ['get', 'ele'], ' m'], ''],
+            { 'font-scale': 0.78, 'text-color': c.FAINT_INK },
+          ],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 5, 10, 9, 12, 13, 13],
+          'text-max-width': 8,
+          'text-anchor': 'left',
+          'text-offset': [0.4, 0],
+          'symbol-sort-key': ['coalesce', ['get', 'rank'], 99],
+        },
+        paint: {
+          'text-color': c.PEAK,
+          'text-halo-color': c.HALO,
+          'text-halo-width': 1.4,
+          // The triangle is the icon-equivalent here, kept opacity-modulated to
+          // recede at country zoom and lift in as you zoom into the mountains.
+          'text-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.7, 9, 0.95],
+        },
       },
 
       // Neighbouring countries (Norge, Finland, Danmark…): quiet uppercase, fade out
@@ -485,62 +609,6 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
         },
       },
 
-      // City labels from the tiles — Stockholm / Göteborg / Malmö + the regional
-      // capitals (Uppsala, Linköping, Örebro …). Drawn from country zoom so the big
-      // three are always visible. Replaces an earlier RN-overlay of curated city
-      // dots/names that duplicated these same labels against the basemap. Body
-      // weight a touch heavier than the towns layer so the hierarchy reads.
-      {
-        id: 'label_city',
-        type: 'symbol',
-        source: 'openmaptiles',
-        'source-layer': 'place',
-        filter: [
-          'all',
-          ['==', ['get', 'class'], 'city'],
-          ['!', ['in', SV_LABEL, ['literal', COPENHAGEN_NAMES]]],
-        ],
-        minzoom: 3,
-        layout: {
-          'text-field': SV_LABEL,
-          'text-font': ['Noto Sans Bold'],
-          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 6, 13, 10, 16, 14, 19],
-          'text-max-width': 8,
-          'symbol-sort-key': [
-            'match',
-            SV_LABEL,
-            PRIMARY_SWEDISH_CITIES,
-            0,
-            FEATURED_SWEDISH_CITIES,
-            1,
-            ['+', 10, ['coalesce', ['get', 'rank'], 99]],
-          ],
-          // Name sits OFF the place point (atlas-style), never centred on it: LocationLayer
-          // draws the user's dot AT the chosen city's coordinates, and a circle layer
-          // can't join the basemap's symbol collision — a centred label put the
-          // dot mid-word ("Stoc●holm"). Every anchor listed here holds the point clear
-          // at `text-radial-offset` ems, so that invariant survives whichever one wins.
-          // `center` must never appear in this list; it is the bug.
-          //
-          // Variable rather than a single fixed anchor: with one hard-coded side, two
-          // labels that collide mean MapLibre drops one outright. Given four candidates
-          // it slides the loser to another side of its own point and keeps both. Order
-          // is preference — 'bottom' anchors the text box's bottom edge to the point, so
-          // the name still reads ABOVE it exactly as before wherever there is room, and
-          // the alternatives only come into play where the label would otherwise vanish.
-          'text-variable-anchor': ['bottom', 'top', 'left', 'right'],
-          // Replaces the old fixed `text-offset: [0, -0.5]` — same 0.5 em gap, now
-          // applied along whichever direction the chosen anchor points. (`text-offset`
-          // is ignored once a radial offset is set, so the two must not both be here.)
-          'text-radial-offset': 0.5,
-        },
-        paint: {
-          'text-color': c.PLACE_INK,
-          'text-halo-color': c.HALO,
-          'text-halo-width': 1.4,
-        },
-      },
-
       // Smaller Swedish towns and villages — fill in as you zoom into a region.
       // OpenMapTiles first emits towns at z7. Giving the two requested towns first
       // placement priority keeps that regional view useful.
@@ -549,7 +617,7 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
         type: 'symbol',
         source: 'openmaptiles',
         'source-layer': 'place',
-        filter: ['in', ['get', 'class'], ['literal', ['town', 'village']]],
+        filter: TOWN_FILTER,
         minzoom: 7,
         layout: {
           'text-field': SV_LABEL,
@@ -581,51 +649,60 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
         },
       },
 
-      // Mountain peaks — Kebnekaise, Sarektjåkkå, Helagsfjället and the other named
-      // summits along the Scandes. Filtered by `rank` so only the biggest appear at
-      // country zoom (otherwise the high-mountain region went to symbol-soup); more
-      // peaks unlock as you zoom in. The label is name + elevation in metres, so a
-      // user can read the spine of the country instead of an empty Norrland.
-      //
-      // `text-field` joins the name and an elevation suffix. `ele` is the integer
-      // height in metres (OpenMapTiles schema). The optional MaterialIcons-style
-      // triangle isn't available without a sprite, so we use a Unicode glyph (▲)
-      // as a tiny ink mark in front of the name — keeps the layer sprite-free.
+      // City labels from the tiles — Stockholm / Göteborg / Malmö + the regional
+      // capitals (Uppsala, Linköping, Örebro …). Drawn from country zoom so the big
+      // three are always visible. Replaces an earlier RN-overlay of curated city
+      // dots/names that duplicated these same labels against the basemap. Body
+      // weight a touch heavier than the towns layer so the hierarchy reads.
       {
-        id: 'mountain_peak',
+        id: 'label_city',
         type: 'symbol',
         source: 'openmaptiles',
-        'source-layer': 'mountain_peak',
-        minzoom: 5,
-        filter: [
-          'all',
-          ['==', ['geometry-type'], 'Point'],
-          ['<=', ['coalesce', ['get', 'rank'], 99],
-            ['interpolate', ['linear'], ['zoom'], 5, 1, 8, 4, 11, 10, 13, 99],
-          ],
-        ],
+        'source-layer': 'place',
+        filter: CITY_FILTER,
+        minzoom: 3,
         layout: {
-          'text-field': [
-            'format',
-            '▲  ', { 'font-scale': 0.7 },
-            ['coalesce', ['get', 'name:sv'], ['get', 'name:latin'], ['get', 'name'], ''], {},
-            ['case', ['has', 'ele'], ['concat', '\n', ['get', 'ele'], ' m'], ''],
-            { 'font-scale': 0.78, 'text-color': c.FAINT_INK },
-          ],
-          'text-font': ['Noto Sans Regular'],
-          'text-size': ['interpolate', ['linear'], ['zoom'], 5, 10, 9, 12, 13, 13],
+          'text-field': SV_LABEL,
+          'text-font': ['Noto Sans Bold'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 6, 13, 10, 16, 14, 19],
           'text-max-width': 8,
-          'text-anchor': 'left',
-          'text-offset': [0.4, 0],
-          'symbol-sort-key': ['coalesce', ['get', 'rank'], 99],
+          'symbol-sort-key': [
+            'match',
+            SV_LABEL,
+            PRIMARY_SWEDISH_CITIES,
+            0,
+            FEATURED_SWEDISH_CITIES,
+            1,
+            ['+', 10, ['coalesce', ['get', 'rank'], 99]],
+          ],
+          // Name sits OFF the place point (atlas-style), never centred on it: LocationLayer
+          // draws the user's dot AT the chosen city's coordinates, and a circle layer
+          // can't join the basemap's symbol collision — a centred label put the
+          // dot mid-word ("Stoc●holm"). Every anchor listed here holds the point clear
+          // at `text-radial-offset` ems, so that invariant survives whichever one wins.
+          // `center` must never appear in this list; it is the bug.
+          //
+          // Variable rather than a single fixed anchor: with one hard-coded side, two
+          // labels that collide mean MapLibre drops one outright. Given four candidates
+          // it slides the loser to another side of its own point and keeps both. Order
+          // is preference — 'bottom' anchors the text box's bottom edge to the point, so
+          // the name still reads ABOVE it exactly as before wherever there is room, and
+          // the alternatives only come into play where the label would otherwise vanish.
+          // The corners are for the metros, where mosque glyphs (placed before every name)
+          // often hold all four sides.
+          'text-variable-anchor': ['bottom', 'top', 'left', 'right', 'bottom-left', 'bottom-right', 'top-left', 'top-right'],
+          // Replaces the old fixed `text-offset: [0, -0.5]` — same 0.5 em gap, now
+          // applied along whichever direction the chosen anchor points. (`text-offset`
+          // is ignored once a radial offset is set, so the two must not both be here.)
+          // From z7 the glyphs arrive, and 0.5 em is less than half a glyph: a mosque in the
+          // middle of the city would leave its name no side at all. (A step: MapLibre reads
+          // this once per whole tile zoom.)
+          'text-radial-offset': ['step', ['zoom'], 0.5, 7, 1.3, 9, 0.9],
         },
         paint: {
-          'text-color': c.PEAK,
+          'text-color': c.PLACE_INK,
           'text-halo-color': c.HALO,
           'text-halo-width': 1.4,
-          // The triangle is the icon-equivalent here, kept opacity-modulated to
-          // recede at country zoom and lift in as you zoom into the mountains.
-          'text-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.7, 9, 0.95],
         },
       },
 
@@ -633,13 +710,13 @@ function buildStyle(c: BasemapPalette, name: string): StyleSpecification {
       // so their stack no longer depends on mount order (see layer-slots.ts). Always last.
       ...slotLayers(),
     ],
-  } as unknown as StyleSpecification;
+  };
 }
 
-/** Warm parchment basemap (Nordic Calm, the original look). */
+/** Warm porcelain and blue water. */
 export const NORDIC_LIGHT: StyleSpecification = buildStyle(LIGHT, 'Nordic Calm — Light');
 
-/** Cool deep navy basemap (Apple Maps-inspired dark mode). */
+/** Slate and midnight navy. */
 export const NORDIC_DARK: StyleSpecification = buildStyle(DARK, 'Nordic Calm — Dark');
 
 /** Pick the app-owned basemap for the current OS appearance. There is deliberately no
@@ -653,12 +730,80 @@ export function nordicMapStyleFor(scheme: ColorSchemeName): StyleSpecification {
 const NORDIC_LIGHT_JSON = JSON.stringify(NORDIC_LIGHT);
 const NORDIC_DARK_JSON = JSON.stringify(NORDIC_DARK);
 
+/** The sea under the opening title — see {@link firstRunMapStyleJsonFor}. */
+const OPENING_TITLE_SEA = 'Norska havet';
+
 /** The same style, serialised once at module load. `<Map>` stringifies an object
  *  `mapStyle` on EVERY render (Map.tsx's nativeProps memo depends on the whole props
  *  object), and this screen renders on every clock tick and scrub step; a string passes
  *  straight through. Native receives the identical JSON either way. */
 export function nordicMapStyleJsonFor(scheme: ColorSchemeName): string {
   return scheme === 'dark' ? NORDIC_DARK_JSON : NORDIC_LIGHT_JSON;
+}
+
+const OPENING_LANDMARKS = ['Stockholm', 'Kiruna', 'Luleå', 'Göteborg', 'Malmö'];
+// At the Sweden frame a phone shows some six kilometres to the point. Two names set to the
+// right of their dots then meet when the dots are within a line's height north to south
+// (about 14 pt) and a name's length east to west (about 50 pt).
+const NAME_HEIGHT_KM = 90;
+const NAME_LENGTH_KM = 330;
+function namesCollide(a: { lon: number; lat: number }, b: { lon: number; lat: number }): boolean {
+  const north = Math.abs(a.lat - b.lat) * 111;
+  const east = Math.abs(a.lon - b.lon) * 111 * Math.cos(((a.lat + b.lat) / 2) * Math.PI / 180);
+  return north < NAME_HEIGHT_KM && east < NAME_LENGTH_KM;
+}
+
+/** The opening plates show five Swedish landmarks beside the reader's own pin: the capital
+ * and four towns that span the country. Kiruna is absent from country-zoom tiles. Use the
+ * bundled places for those marks, and keep the normal atlas layers intact for the map after
+ * onboarding.
+ *
+ * A landmark gives way to the pin: the pin's own name is set by the app over the map, where
+ * the map's label collision cannot see it. So the landmark the reader stands on is left out
+ * (Stockholm for a new reader, whose pin is the Stockholm default), and so is one whose name
+ * would run into the pin's (Malmö for a reader in Lund).
+ *
+ * The opening plate also drops ONE sea name. Its title (FirstMapTitle, »Bönetider i
+ * Sverige«) is set straight on the map's top-left corner with nothing behind it, and at the
+ * Sweden frame that corner is the Norwegian Sea — so the basemap printed »Norska havet«
+ * through the middle of the first words a new reader ever sees. The seas that frame the
+ * country from the other sides stay: they are in open water, clear of the title. */
+export function firstRunMapStyleJsonFor(
+  scheme: ColorSchemeName, opening: boolean, selected: { name: string; lon?: number; lat?: number } | null,
+): string {
+  const base = nordicMapStyleFor(scheme);
+  const layers: StyleSpecification['layers'] = [];
+  const sources = { ...base.sources };
+  for (const layer of base.layers) {
+    if (opening && layer.id === 'water_name' && layer.type === 'symbol') {
+      layers.push({ ...layer, filter: ['all', WATER_NAME_FILTER, ['!=', SV_LABEL, OPENING_TITLE_SEA]] });
+      continue;
+    }
+    if (opening && layer.type === 'symbol' && layer['source-layer'] === 'place') {
+      if (layer.id === 'label_city') {
+        const landmarks = getPlaces().filter(p => OPENING_LANDMARKS.includes(p.name) && p.name !== selected?.name
+          && !(selected?.lon != null && selected.lat != null && namesCollide(p, { lon: selected.lon, lat: selected.lat })));
+        sources['opening-places'] = { type: 'geojson', data: { type: 'FeatureCollection',
+          features: landmarks.map(p => ({ type: 'Feature', properties: { name: p.name },
+            geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } };
+        const palette = scheme === 'dark' ? DARK : LIGHT;
+        layers.push({ id: 'opening-place-dots', type: 'circle', source: 'opening-places',
+          paint: { 'circle-radius': 2.4, 'circle-color': palette.PLACE_INK } },
+        { id: 'opening-place-names', type: 'symbol', source: 'opening-places',
+          layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 10.5,
+            'text-anchor': 'left', 'text-offset': [0.7, 0] },
+          paint: { 'text-color': palette.PLACE_INK, 'text-halo-color': palette.HALO, 'text-halo-width': 1.4 } });
+      }
+      continue;
+    }
+    if (selected && layer.type === 'symbol' && (layer.id === 'label_city' || layer.id === 'label_town')) {
+      // By name alone: MapLibre Native silently ignores `distance` and `within` in a
+      // layer filter, so a same-named place elsewhere loses its label too.
+      layers.push({ ...layer, filter: ['all', layer.id === 'label_city' ? CITY_FILTER : TOWN_FILTER,
+        ['!=', SV_LABEL, selected.name]] });
+    } else layers.push(layer);
+  }
+  return JSON.stringify({ ...base, sources, layers });
 }
 
 /** The basemap's own land colour — the flat ground every other layer is drawn over.

@@ -175,12 +175,17 @@ describe("the claims /bonetider/metod/ makes about its figures", () => {
 				MIDSUMMER,
 				DEFAULT_SETTINGS,
 			);
+			// The seventh is counted from the sun itself, not from the published times, which
+			// stand seven minutes to the safe side of it.
+			const margin = 7;
 			// The night runs from tonight's sunset to tomorrow's sunrise; at midsummer sunrise
 			// moves well under a minute a day, so today's sunrise + 24 h stands in for it.
-			const night = 1440 - minutesBetween(times.sunrise, times.maghrib);
+			const night = 1440 - minutesBetween(times.sunrise, times.maghrib) + 2 * margin;
 			const seventh = night / 7;
-			expect(Math.abs(minutesBetween(times.fajr, times.sunrise) - seventh)).toBeLessThan(2);
-			expect(Math.abs(minutesBetween(times.maghrib, times.isha) - seventh)).toBeLessThan(2);
+			const fromSunrise = minutesBetween(times.fajr, times.sunrise) + margin;
+			const fromSunset = minutesBetween(times.maghrib, times.isha) + margin;
+			expect(Math.abs(fromSunrise - seventh)).toBeLessThan(2);
+			expect(Math.abs(fromSunset - seventh)).toBeLessThan(2);
 		},
 	);
 
@@ -233,10 +238,10 @@ describe("minuteOnCurve", () => {
 				date,
 				DEFAULT_SETTINGS,
 			);
-			// Ẓuhr is published a minute or two after the transit itself.
+			// Ẓuhr is published five minutes after the transit itself (Diyanet's margin).
 			const gap = minuteOnCurve(curve, times.dhuhr) - peakMinute(curve);
 			expect(gap).toBeGreaterThanOrEqual(-4);
-			expect(gap).toBeLessThanOrEqual(6);
+			expect(gap).toBeLessThanOrEqual(9);
 		}
 	});
 });

@@ -22,6 +22,7 @@ import {
 import { getQuote, MODEL_MAP } from "@islam-se/quotes";
 import { stringify as yamlStringify } from "yaml";
 import { type FordjupningFrontmatter, FordjupningFrontmatterSchema } from "./fordjupning-schema.js";
+import { describeStops, placePage } from "./house-gate.js";
 
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
@@ -296,7 +297,7 @@ export function quoteRunMatch(claimed: string, actual: string): "exact" | "scan"
 	return "no";
 }
 
-export function verifyQuotesAgainstDb(
+function verifyQuotesAgainstDb(
 	quotes: ReadonlyArray<{ id: string | number; text?: string; author?: string }>,
 ): { missing: string[]; altered: string[]; repaired: string[]; reattributed: string[] } {
 	const missing: string[] = [];
@@ -407,8 +408,10 @@ export class FordjupningProducer {
 	private readonly fordjupningDir: string;
 	private readonly outputDir: string;
 	private readonly log: (msg: string) => void;
+	private readonly opts: FordjupningProducerOptions;
 
-	constructor(private readonly opts: FordjupningProducerOptions) {
+	constructor(opts: FordjupningProducerOptions) {
+		this.opts = opts;
 		this.fordjupningDir = join(opts.repoRoot, "data", "fordjupning");
 		this.outputDir = opts.outputDir ?? join(tmpdir(), "fordjupning-output");
 		this.log = opts.quiet ? () => undefined : (msg) => console.log(msg);
@@ -1140,8 +1143,20 @@ export class FordjupningProducer {
 				gates,
 			};
 		}
-		mkdirSync(this.fordjupningDir, { recursive: true });
-		writeFileSync(filePath, this.serialize(fm, body, slug, svarSlugs, essaySlugs), "utf-8");
+		const placed = placePage(
+			this.opts.repoRoot,
+			"fordjupning",
+			slug,
+			this.serialize(fm, body, slug, svarSlugs, essaySlugs),
+		);
+		if (placed.stops.length > 0)
+			return {
+				success: false,
+				slug,
+				filePath: placed.filePath,
+				error: describeStops(placed),
+				gates,
+			};
 
 		return {
 			success: true,

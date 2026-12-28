@@ -1,6 +1,6 @@
 // The six line colours, named — a quiet reference strip, not a lesson. One row, no card:
-// the teaching happens in MapLessonCard's three examples, so this is only the key, for
-// whoever wants to look a colour up while reading a caption. Full Swedish names still
+// the teaching happens in the answer it sits under (Vanliga frågor), so this is only the
+// key, for whoever wants to look a colour up while reading. Full Swedish names still
 // live here for a screen reader, they are just not printed — the map's own pills carry
 // them for sighted users.
 //

@@ -5,7 +5,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { PLACES } from './data';
-import { haversineKm, nearestPlace } from './nearest';
+import { countyName, haversineKm, largestPlaceWithin, nearestPlace, placeTitle } from './nearest';
 import { first } from '@/test-utils/at';
 
 describe('haversineKm', () => {
@@ -28,7 +28,20 @@ describe('haversineKm', () => {
   });
 });
 
+it('adds the county only for ambiguous place names', () => {
+  expect(placeTitle({ name: 'Alby', county: 'Stockholm' })).toBe('Alby, Stockholm');
+  expect(placeTitle({ name: 'Stockholm', county: 'Stockholm' })).toBe('Stockholm');
+});
+
 describe('nearestPlace', () => {
+  it.each([[59.33, 18.06], [67.8, 20.2], [58.85, 13.25], [0, 179], [-90, -180]])(
+    'matches a full great-circle scan at %f, %f', (lat, lon) => {
+      const distances = PLACES.map(p => haversineKm(lat, lon, p.lat, p.lon));
+      const distanceKm = Math.min(...distances);
+      expect(nearestPlace(lat, lon)).toEqual({ place: PLACES[distances.indexOf(distanceKm)], distanceKm });
+    },
+  );
+
   it('snaps to the exact place when given that place\'s own coords', () => {
     // Markaryd is a small Kronoberg town — exactly the case the user wants
     // to work. Giving its own coords back must round-trip to itself.
@@ -104,5 +117,37 @@ describe('nearestPlace', () => {
       const { place } = nearestPlace(p.lat, p.lon);
       expect({ name: place.name, county: place.county }).toEqual({ name: p.name, county: p.county });
     }
+  });
+});
+
+describe('countyName', () => {
+  it('writes a county out with its genitive, and leaves the five that take none', () => {
+    expect(countyName('Stockholm')).toBe('Stockholms län');
+    expect(countyName('Västra Götaland')).toBe('Västra Götalands län');
+    expect(countyName('Dalarna')).toBe('Dalarnas län');
+    for (const bare of ['Skåne', 'Kalmar', 'Uppsala', 'Örebro', 'Blekinge']) expect(countyName(bare)).toBe(`${bare} län`);
+    expect(countyName('')).toBe('');
+  });
+});
+
+
+describe('largestPlaceWithin', () => {
+  it('names the big town rather than the village the point is closest to', () => {
+    const goteborg = PLACES.find((place) => place.name === 'Göteborg')!;
+    // Some ten kilometres north-east of the city, among its smaller neighbours.
+    const [lat, lon] = [goteborg.lat + 0.07, goteborg.lon + 0.09];
+    expect(nearestPlace(lat, lon).place.name).not.toBe('Göteborg');
+    expect(largestPlaceWithin(lat, lon, 15)?.place).toEqual(goteborg);
+    const near = largestPlaceWithin(lat, lon, 15)!;
+    expect(near.distanceKm).toBeCloseTo(haversineKm(lat, lon, goteborg.lat, goteborg.lon), 6);
+  });
+
+  it('agrees with a full search, and has no answer out at sea', () => {
+    for (const [lat, lon] of [[59.6, 16.5], [63.8, 20.3], [56.2, 14.9]] as const) {
+      const within = PLACES.filter((place) => haversineKm(lat, lon, place.lat, place.lon) <= 20);
+      const largest = Math.max(...within.map((place) => place.population));
+      expect(largestPlaceWithin(lat, lon, 20)?.place.population).toBe(largest);
+    }
+    expect(largestPlaceWithin(56.5, 19.5, 25)).toBeNull();
   });
 });

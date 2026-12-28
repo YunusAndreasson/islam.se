@@ -14,10 +14,14 @@ import * as Notifications from 'expo-notifications';
 import { Linking, Platform } from 'react-native';
 
 import {
+  locationDeniedMessage,
+  notificationsBlockedMessage,
   openBatteryOptimizationSettings,
   openExactAlarmSettings,
   openNotificationSettings,
+  openNotificationSettingsLabel,
   openSystemSettings,
+  openSystemSettingsA11yLabel,
 } from '@/lib/system-settings';
 
 const startActivity = IntentLauncher.startActivityAsync as unknown as jest.MockedFunction<
@@ -44,6 +48,26 @@ afterEach(() => {
   startActivity.mockClear();
   openSettings.mockClear();
   startActivity.mockResolvedValue({ resultCode: -1 });
+});
+
+describe('what the hand-off says', () => {
+  it('uses the word the system itself uses for notifications', () => {
+    const said = () => [notificationsBlockedMessage(), openNotificationSettingsLabel(), openSystemSettingsA11yLabel('notiser')];
+    withPlatform('android', () => expect(said()).toEqual([
+      'Aviseringar är avstängda för islam.se, så inga påminnelser kommer fram.',
+      'Öppna aviseringsinställningar', 'Öppna aviseringsinställningar för islam.se',
+    ]));
+    withPlatform('ios', () => expect(said()).toEqual([
+      'Notiser är avstängda för islam.se, så inga påminnelser kommer fram.',
+      'Öppna telefonens inställningar', 'Öppna telefonens inställningar för notiser',
+    ]));
+  });
+
+  it('says which place the times are for, also when that place has no name', () => {
+    expect(locationDeniedMessage('Malmö')).toBe('Appen får inte använda din plats. Tiderna gäller Malmö, där du var senast.');
+    expect(locationDeniedMessage('Din plats')).toBe('Appen får inte använda din plats. Tiderna gäller där du var senast.');
+    expect(locationDeniedMessage()).toBe('Appen får inte använda din plats. Tiderna gäller Stockholm tills du väljer en ort.');
+  });
 });
 
 describe('a permission hand-off', () => {

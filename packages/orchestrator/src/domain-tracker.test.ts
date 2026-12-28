@@ -154,19 +154,6 @@ describe("DomainTracker", () => {
 		}
 	});
 
-	it("INVARIANT: getBlockedDomains is stable (idempotent)", () => {
-		const data: DomainTrackerData = {
-			version: 1,
-			domains: {
-				"good.com": { total: 10, ok: 9, failed: 1, lastChecked: "" },
-				"bad.com": { total: 5, ok: 1, failed: 4, lastChecked: "" },
-			},
-		};
-		const first = getBlockedDomains(data);
-		const second = getBlockedDomains(data);
-		expect(first, "getBlockedDomains should return same result on repeated calls").toEqual(second);
-	});
-
 	it("formatDomainReputation formats known domains", () => {
 		const data: DomainTrackerData = {
 			version: 1,

@@ -30,6 +30,7 @@ const TIME_AFFECTING_KEYS = [
 const COSMETIC_KEYS = [
   'hijriOffset',
   'notifications',
+  'fajrAlarm',
   'locationMode',
   'manualLocation',
   'theme',
@@ -45,6 +46,7 @@ const COSMETIC_KEYS = [
   // a reading. Hiding it removes a button — it reads no prayer time and changes none, so it
   // must not rebuild the grid.
   'showMoon',
+  'showWeather',
   // Cosmetic for the same reason: the night's midpoint and last third are derived from
   // the day adhan has ALREADY computed for the user's own position (see lib/night-times),
   // never from the country-wide lattice the signature invalidates. Revealing them changes
@@ -64,6 +66,7 @@ const ALT: PrayerSettings = {
   adjustments: { fajr: 7, sunrise: 1, dhuhr: 2, asr: 3, maghrib: 4, isha: 5 },
   rounding: 'up',
   hijriOffset: 1,
+  fajrAlarm: { daily: true, lead: 5, exception: null },
   notifications: {
     enabled: true,
     prayers: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
@@ -88,6 +91,7 @@ const ALT: PrayerSettings = {
   showBurialGrounds: false,
   showQibla: false,
   showMoon: false,
+  showWeather: false,
   showNightTimes: true,
   haptics: false,
 };
@@ -199,6 +203,10 @@ describe('completeness — every setting is classified, and COMPUTE_KEYS matches
   it('classifies every PrayerSettings field (a new field forces a decision)', () => {
     // The strong drift guard: a new field added to the type + DEFAULT_SETTINGS but left out
     // of BOTH lists fails here, forcing the author to decide whether it affects the grid.
+    // Optional settings may be absent from the defaults. Typecheck requires those to be classified too.
+    type Classified = typeof TIME_AFFECTING_KEYS[number] | typeof COSMETIC_KEYS[number] | 'reminderOptOutId';
+    const unclassified: Record<Exclude<keyof PrayerSettings, Classified>, never> = {};
+    expect(Object.keys(unclassified)).toHaveLength(0);
     const classified = [...TIME_AFFECTING_KEYS, ...COSMETIC_KEYS].sort();
     expect(classified).toEqual(Object.keys(DEFAULT_SETTINGS).sort());
     // No key counted twice.

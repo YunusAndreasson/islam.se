@@ -7,7 +7,7 @@ Defaults to data/articles/*.md, data/fordjupning/*.md and data/svar/*.md.
 
 This is a DISCOVERY script, not a gate. It never fails a build and it decides
 nothing — it hands a human a ranked list of places to look. The judgement it
-cannot make is the one that matters, and `article-charts/SKILL.md` states it:
+cannot make is the one that matters:
 does the chart carry the argument, or does it repeat a sentence?
 
 ⚠️ WHY RAW NUMERIC DENSITY IS THE WRONG SIGNAL. The first version of this script
@@ -24,7 +24,7 @@ muslim congregations down by *inriktning* scores well precisely because it has
 several comparable numbers — that is what makes it dangerous. `check-chart-sources.py`
 blocks it once a spec exists; this script only marks the passage with ⛔ so the
 reader knows before spending an hour on it. Page-level was tried first and fired
-on 8 of 9 hits — a warning that is always on is a warning nobody reads. See CLAUDE.md and [[no-shia-content]].
+on 8 of 9 hits — a warning that is always on is a warning nobody reads.
 """
 
 import argparse
@@ -209,7 +209,7 @@ def gaps(paths: list[str]) -> None:
             mark = "⛔" if CATEGORY_TRAP.search(q) else "  "
             print(f"   {mark} {q}")
     print("\n  ⛔ = frågan i sig är kategorifällan. Hög sökvolym, och den ska inte besvaras")
-    print("       med ett diagram. Se CLAUDE.md.")
+    print("       med ett diagram.")
     print("  Rangordna resten på: finns en verifierad källa · kullkastar den läsarens")
     print("       antagande · står siffran inte redan på nio andra sidor.")
 

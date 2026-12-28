@@ -13,7 +13,7 @@
 // recovers those users. `maxShowings` is the cap, whatever happens.
 //
 // Each hint lives in its OWN storage key rather than as a field on
-// PrayerSettings, deliberately: "Återställ appens standard" wipes PrayerSettings
+// PrayerSettings, deliberately: "Återställ inställningarna" wipes PrayerSettings
 // wholesale, and a factory reset should not resurrect a hint the user already
 // answered. (It also keeps the settings-shape drift guards in
 // compute-signature.test.ts untouched.)
@@ -83,6 +83,8 @@ export interface HintStore {
   noteShown: () => Promise<void>;
   /** The user tapped the CTA and the OS answered — granted or denied, we stop asking. */
   noteResolved: () => Promise<void>;
+  /** What the hint was about is over. If it happens again it is news again. */
+  forget: () => Promise<void>;
   /** This hint's policy, applied to a record. */
   shouldShow: (record: HintRecord) => boolean;
   /** Test seam — reset the once-per-context launch guard. */
@@ -120,21 +122,34 @@ export function createHintStore(storageKey: string, policy: HintPolicy): HintSto
   // hints count launches independently.
   let launchCounted = false;
 
-  return {
-    loadRecord,
-    noteLaunch: async () => {
+  // A launch, a showing and an OS permission result may arrive together.
+  // Read after the previous write so an older count cannot undo a resolution.
+  let pending = Promise.resolve();
+  function change(edit: (record: HintRecord) => HintRecord) {
+    const result = pending.then(async () => {
       const record = await loadRecord();
+      const next = edit(record);
+      return next === record ? record : save(next);
+    });
+    pending = result.then(() => undefined, () => undefined);
+    return result;
+  }
+
+  return {
+    loadRecord: () => pending.then(loadRecord),
+    noteLaunch: () => change(record => {
       if (launchCounted) return record;
       launchCounted = true;
-      return save({ ...record, launches: record.launches + 1 });
-    },
+      return { ...record, launches: record.launches + 1 };
+    }),
     noteShown: async () => {
-      const record = await loadRecord();
-      await save({ ...record, shown: record.shown + 1 });
+      await change(record => ({ ...record, shown: record.shown + 1 }));
     },
     noteResolved: async () => {
-      const record = await loadRecord();
-      await save({ ...record, resolved: true });
+      await change(record => ({ ...record, resolved: true }));
+    },
+    forget: async () => {
+      await change(record => record.shown || record.launches || record.resolved ? EMPTY_HINT_RECORD : record);
     },
     shouldShow: (record) => shouldShowHint(record, policy),
     resetLaunchCountForTests: () => {

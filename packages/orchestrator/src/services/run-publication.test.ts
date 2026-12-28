@@ -37,7 +37,7 @@ function finishedRun() {
 			houseAfter: 0,
 		},
 		openIssues: 4,
-		models: ["claude-opus-5-5"],
+		models: ["claude-opus-5-6"],
 	});
 	write("research.json", {
 		sources: [{ url: "https://www.svt.se/kultur/x" }, { title: "utan länk" }],
@@ -59,7 +59,7 @@ describe("publicationFromRun", () => {
 			wordCount: 1800,
 			reviewRounds: 2,
 			revisionCount: 1,
-			models: ["claude-opus-5-5"],
+			models: ["claude-opus-5-6"],
 			openIssues: 4,
 			reviewerIssues: ["En mening upprepas."],
 			struggles: "Sångtexten.",

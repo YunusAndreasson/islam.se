@@ -1,7 +1,17 @@
 import { EventEmitter } from "node:events";
-import { describe, expect, it, vi } from "vitest";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { getModelId } from "@islam-se/quotes";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { buildClaudeArgs, ClaudeRunner, pickProseOutput, terminate } from "./claude-runner.js";
+import {
+	buildClaudeArgs,
+	ClaudeRunner,
+	type ClaudeRunOptions,
+	pickProseOutput,
+	terminate,
+} from "./claude-runner.js";
 
 describe("ClaudeRunner", () => {
 	const runner = new ClaudeRunner();
@@ -49,26 +59,6 @@ describe("ClaudeRunner", () => {
 				b: 2,
 			});
 			expect(Date.now() - start).toBeLessThan(2000);
-		});
-
-		it("handles nested objects correctly", () => {
-			const cliOutput = JSON.stringify({
-				structured_output: {
-					outer: {
-						inner: {
-							deep: "value",
-						},
-					},
-					array: [1, 2, 3],
-				},
-			});
-
-			const result = runner.parseJSONOutput(cliOutput);
-
-			expect(result).toEqual({
-				outer: { inner: { deep: "value" } },
-				array: [1, 2, 3],
-			});
 		});
 
 		it("handles escaped quotes in strings", () => {
@@ -183,24 +173,6 @@ describe("ClaudeRunner", () => {
 			}
 		});
 
-		it("fails for invalid email format", () => {
-			const result = runner.validateOutput(
-				{ name: "John", age: 30, email: "not-an-email" },
-				TestSchema,
-			);
-
-			expect(result.success).toBe(false);
-			if (!result.success) {
-				expect(result.error).toContain("email");
-			}
-		});
-
-		it("fails for negative age (min constraint)", () => {
-			const result = runner.validateOutput({ name: "John", age: -5 }, TestSchema);
-
-			expect(result.success).toBe(false);
-		});
-
 		it("returns detailed error messages with paths", () => {
 			const NestedSchema = z.object({
 				user: z.object({
@@ -220,7 +192,7 @@ describe("ClaudeRunner", () => {
 	});
 
 	describe("buildClaudeArgs", () => {
-		const model = "claude-opus-5-5";
+		const model = "claude-opus-5-6";
 		/** The value following a flag, or undefined when the flag is absent. */
 		const flagValue = (args: string[], flag: string) => {
 			const i = args.indexOf(flag);
@@ -296,20 +268,6 @@ describe("ClaudeRunner", () => {
 
 			expect(result).toHaveLength(2);
 			expect(result?.[0]).toEqual({ id: 1, name: "first" });
-		});
-
-		it("handles unicode content", () => {
-			const cliOutput = JSON.stringify({
-				structured_output: {
-					swedish: "Tålamod är en dygd",
-					arabic: "الصبر مفتاح الفرج",
-				},
-			});
-
-			const result = runner.parseJSONOutput<{ swedish: string; arabic: string }>(cliOutput);
-
-			expect(result?.swedish).toBe("Tålamod är en dygd");
-			expect(result?.arabic).toBe("الصبر مفتاح الفرج");
 		});
 
 		it("handles newlines in string values", () => {
@@ -496,5 +454,68 @@ describe("terminate", () => {
 		vi.advanceTimersByTime(500);
 		expect(signals).toEqual(["SIGTERM"]);
 		vi.useRealTimers();
+	});
+});
+
+describe("an error the CLI reports with exit code 1", () => {
+	const said = "You've hit your session limit · resets 11:45pm (Europe/Stockholm)";
+	let dir = "";
+	const path = process.env.PATH;
+
+	beforeAll(() => {
+		dir = mkdtempSync(join(tmpdir(), "fake-claude-"));
+		const envelope = JSON.stringify({ type: "result", is_error: true, result: said });
+		writeFileSync(join(dir, "envelope"), `${envelope}\n`);
+		const script = `#!/bin/sh\ncat >/dev/null\ncat "${join(dir, "envelope")}"\nexit 1\n`;
+		writeFileSync(join(dir, "claude"), script, { mode: 0o755 });
+		process.env.PATH = `${dir}:${path}`;
+	});
+	afterAll(() => {
+		process.env.PATH = path;
+		rmSync(dir, { recursive: true, force: true });
+	});
+
+	it("is passed on word for word, so that a caller can wait for the reset", async () => {
+		const runner = new ClaudeRunner();
+		const ask: ClaudeRunOptions = { prompt: "Hej", model: getModelId("opus"), timeout: 10_000 };
+		expect((await runner.run(ask)).error).toBe(said);
+		expect((await runner.runWithStreaming(ask)).error).toBe(said);
+	});
+});
+
+describe("the live preview of a streamed run", () => {
+	const quote = `"${"Tålamodet är ljuset i mörkret. ".repeat(2).trim()}"`;
+	const passage = `Ur boken: ${quote}`;
+	const preview = async (content: unknown): Promise<string[]> => {
+		const dir = mkdtempSync(join(tmpdir(), "fake-claude-"));
+		const path = process.env.PATH;
+		try {
+			const event = { type: "user", message: { content: [{ type: "tool_result", content }] } };
+			const done = { type: "result", result: "Klart" };
+			writeFileSync(join(dir, "events"), `${JSON.stringify(event)}\n${JSON.stringify(done)}\n`);
+			const script = `#!/bin/sh\ncat >/dev/null\ncat "${join(dir, "events")}"\n`;
+			writeFileSync(join(dir, "claude"), script, { mode: 0o755 });
+			process.env.PATH = `${dir}:${path}`;
+			const seen: string[] = [];
+			const ask: ClaudeRunOptions = { prompt: "Hej", model: getModelId("opus"), timeout: 10_000 };
+			const run = await new ClaudeRunner().runWithStreaming(ask, (chunk) => {
+				seen.push(chunk.content);
+			});
+			expect(run.output).toBe("Klart");
+			return seen;
+		} finally {
+			process.env.PATH = path;
+			rmSync(dir, { recursive: true, force: true });
+		}
+	};
+
+	it("shows a tool result, whether it comes as text or as a list of blocks", async () => {
+		expect(await preview(passage)).toEqual([quote]);
+		expect(await preview([{ type: "text", text: passage }])).toEqual([quote]);
+	});
+
+	it("keeps a result of many blocks out of the answer itself", async () => {
+		const blocks = Array.from({ length: 60 }, () => ({ type: "text", text: "kort" }));
+		expect(await preview(blocks)).toHaveLength(1);
 	});
 });

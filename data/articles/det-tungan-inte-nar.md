@@ -1,92 +1,69 @@
 ---
 title: "Det tungan inte når"
 publishedAt: "2026-02-08T12:00:00.000Z"
-wordCount: 1159
+updatedAt: "2026-12-25T12:00:00.000Z"
+wordCount: 1078
 qualityScore: 8.7
-description: "En far förlorar sin son. Inte till döden utan till försvinnandet, vilket är värre, för hoppet överlever och med det smärtan. Han vänder sig bort från dem som bär budet. Hans ögon vitnar av gråt."
+description: "I Koranens berättelse om Josef gråter Jakob sig blind av saknad och visar ändå tålamod. Får den som förtröstar på Gud klaga, och i så fall för vem?"
 category: "Själen"
+imageAlt: "En man med skägg sitter ensam i sin parkerade bil en regnig kväll. Ögonen är blanka, han talar högt och har ena handen på ratten."
+imageCaption: "Ingen annan sitter i bilen."
 ---
-En far förlorar sin son. Inte till döden utan till försvinnandet, vilket är värre, för hoppet överlever och med det smärtan. Han vänder sig bort från dem som bär budet. Hans ögon vitnar av gråt.
+I den sjukdom som blev hans sista bad Aḥmad ibn Ḥanbal sin son att hämta en bok och läsa högt ur den. Det var i Bagdad år 855. Han ville höra en uppgift om Ṭāwūs, en lärd som hade varit död i mer än hundra år och som tyckte illa om att sjuka stönar. En koranläsare i Kufa hade fått höra det när han låg för döden, och efter det hörde ingen honom stöna mer. Sonen läste. Sedan stönade inte Aḥmad heller. Två av sönerna har berättat om saken. Enligt den ene stönade deras far aldrig mer, enligt den andre stönade han inte igen förrän den natt han dog.[^1]
 
-Koranen berättar det med en sparsamhet som slår hårdare än alla utläggningar:
+Ett stön är inte ens ett ord. Ṭāwūs räknade det ändå som klagan, och till tålamodet, *ṣabr*, hör enligt de lärda att inte klaga för någon annan än Gud.[^2] Det kan låta som ännu en börda för den som redan har det svårt. Man ska vara sjuk eller sörja, och så ska man vara tyst om det också.
 
-> Han vände sig sedan ifrån dem och sade: "Ack, vad jag är bedrövad över Josef!" och hans ögon vitnade av sorg, fylld av förtvivlan som han var.[^1]
+## Jakobs suck
 
-Yaqub vänder sig *bort*. Hans sorg tillhör inte de närvarande. Och den fysiska detaljen – ögon som vitnat – visar en smärta som passerat ordets gräns och satt sig i kroppen. Några verser senare, när sönerna uppmanar honom att sluta sörja, svarar han med en precision som skär genom alltihop: "Jag klagar över min dysterhet och sorg endast för Allah."[^2] Inte för er. Inte för världen. Och i samma andetag: "Så, vackert tålamod."
+Koranens mönster för den som sörjer är emellertid en man som klagar. När Jakobs söner kommer hem från Egypten utan den bror de hade lovat att föra tillbaka säger fadern: "Tålamod, du sköna [dygd, är vad jag nu måste visa: ingen klagan och inga förebråelser]!"[^3] Orden inom klammer är översättarens förklaring. I nästa vers tycks löftet redan brutet:
 
-Klagan inför Gud och tålamod i samma mening. Inte som motsats – som samma handling.
+> Han vände sig ifrån dem med en tung suck: "Hur svår är inte saknaden efter Josef!" Hans blick skymdes [av tårar] och han försjönk i stum sorg.[^4]
 
-## Se framför vem du står
+Josef har då varit borta i många år, och det är sönerna som tappar tålamodet. Ska fadern hålla på så här tills han dör? undrar de. Han svarar: "Min sorg och min smärta anförtror jag bara Gud och Gud har låtit mig veta något som ni inte vet."[^5]
 
-Också Zakariyya vänder sig inåt. Den åldrade prästen längtar efter en arvinge, och Koranen präglar hans bön med ett enda, avgörande tillägg: "Då han åkallade sin Herre med en åkallan i det dolda."[^3] Bakom stängd dörr, med sänkt röst, i det rum där ingen hör och inget är uppvisning.
+Med Job är det likadant. Hans tålamod har blivit ett talesätt på svenska, och Koranen prisar det, men samme man ropade till sin Herre: "Jag har prövats av olyckor och elände."[^6] Fromma läsare har generats av Jobs rop och försökt förklara bort det. Job beskrev bara sitt tillstånd, sade någon, han bad inte om något. Det var inte smärtan han klagade över, sade en annan, utan att tungan hade blivit för svag för att prisa Gud. Ibn Qayyim al-Jawziyya (d. 1350) räknar upp förklaringarna och kallar dem dumheter. Att klaga över Gud går inte ihop med tålamodet, skriver han, men att klaga inför Gud gör det:
 
-Koranen befaller också: "Åkalla er Herre ödmjukt och lågmält!"[^4] När volymen sjunker, ger anspråken vika. Kvar står hjärtats nakna tillstånd.
+> Gud prövar Sin tjänare för att få höra honom bönfalla, be och klaga inför Honom, och Han tycker inte om att någon spelar stark inför Honom. […] Hans barmhärtighet är närmare ett sådant hjärta än handen är munnen.[^7]
 
-Al-Ghazālī var obarmhärtigt klar. I *Bidāyat al-Hidāyah* skriver han:
+## Hur är det?
 
-> Gör ditt hjärta närvarande i det du håller på med och befria det från viskningar. Se framför vem du står och vem du samtalar med, och skäms för att vända dig till din Herre med ett frånvarande hjärta.[^5]
+En lärjunge kom på besök när Aḥmad var sjuk och frågade hur han mådde. Då fylldes Aḥmads ögon av tårar, och han började berätta vad han hade gått igenom under natten. En annan gång ville någon veta vad han ansåg om sjuka som talar om hur ont de har, och han hänvisade till ʿĀʾisha.[^8] Hon hade en gång haft huvudvärk och jämrat sig för Profeten ﷺ, som själv höll på att insjukna i det som blev hans sista sjukdom. "Nej, det är jag som ska säga: oj, mitt huvud!" svarade Profeten ﷺ. Al-Bukhārī tog med svaret i ett kapitel om den sjuke som säger "jag har ont", och i rubriken citerade han Jobs rop.[^9]
 
-*Se framför vem du står.* Orden räcker. Det är närvaron som sviker. Tungan läser medan tanken vandrar till morgondagens möte, förra veckans bråk, telefonen i andra rummet. Gud godtar av bönen, menade al-Ghazālī, i den mån hjärtat är närvarande – inte i den mån tungan är vältalig.
+Ibn Qayyim har försökt dra en gräns. Den sjuke som talar med sin läkare klagar inte, och inte heller den som har råkat illa ut och berättar det för någon som kan hjälpa. Blir man illa behandlad får man säga det till en människa som kan ge upprättelse. Till och med stönandet delar Ibn Qayyim in i två slag. Det ena är klagan, det andra ett sätt att få lindring, och det senare har han inget emot.[^8]
 
-Vi tänker oss bönen som något vi *säger*. Den islamiska traditionen hävdar att bönen är något vi *är*: ett tillstånd i hjärtat innan det blir en handling på tungan.
+Kvar blir förbudet mot att klaga över Gud inför folk. Al-Fuḍayl ibn ʿIyāḍ (d. 803) hörde en man beklaga sig för en annan och sade: "Klagar du på den som förbarmar sig över dig, inför en som inte gör det?"[^10] Och det kan man göra utan att öppna munnen. Ibn Qayyim skiljer mellan att klaga med tungan och att klaga med hela sitt sätt att vara, och han tror att det senare är värst.[^11] Man kan bita ihop i åratal och ändå gå omkring som en anklagelse.
 
-## Klagan som bön
+Strax efteråt citerar han Kaʿb al-Aḥbār, som tyckte att det hör till det sämsta en människa kan göra att ha det bra och klaga när någon frågar hur det är.[^11] I Sverige är det vanligare att säga att allt är bra, även när det inte är det.
 
-Det var Ibn Qayyim som drog gränsen tydligast. I *ʿUddat al-Ṣābirīn* skilde han mellan två väsensskilda handlingar som delar samma ord:
+## Tre dagar
 
-> Klagan är av två slag. Det första är klagan inför Gud – detta strider inte mot tålamodet. Så sade Yaqub: "Jag klagar över min dysterhet och sorg endast för Allah" – samtidigt som han sade: "Så, vackert tålamod."[^6]
+Den som klagar inför Gud upplyser honom inte om något. Sakarias börjar sin bön med att tala om för Gud att han är gammal: "Herre! Min kropp har blivit svag och mitt huvud har vitnat, men aldrig har Du, Herre, låtit mig gå ohörd ifrån Dig." Bönen är tyst, säger Koranen.[^12] Han får löfte om en son och ber om ett tecken, och tecknet är att han under tre dagar inte ska tala till människor. Han var inte sjuk, skriver Ibn Kathīr. Enligt en av de tidiga uttolkarna kunde han läsa och prisa Gud, men till sitt eget folk kunde han bara göra tecken.[^13] Under de tre dagarna hade han bara Gud att tala med.
 
-Det andra slaget – klagan inför människor över Guds beslut – är det som bryter tålamodet. Men att ösa sin förtvivlan, sin förvirring, sin ordlösa vånda rakt inför Gud? Det *är* tålamod. Det är handlingen hos den som vet vart han ska vända sig.
+Jakobs tröst kom inte heller i ord. När karavanen lämnade Egypten kände han doften av Josef i vinden, och de som stod omkring honom sade att han var lika förvirrad som förr. Sedan lade en av sönerna Josefs skjorta över hans ansikte, och han såg igen.[^14] "Ordlöst bekymmer får ordlös tröst", skrev Karin Boye 1922. Det är slutraden i en dikt som börjar "Mycket gör ont, som inte har namn", och hennes råd är att tiga och ta det onda i famn.[^15] Raden om trösten stämmer på Jakob, men rådet följde han inte.
 
-I modern psykologi uppmanas vi "acceptera" lidandet och samtidigt "bearbeta" det, och hur de två ska samsas skapar sin egen oro. Ibn Qayyim löser knuten: det finns ingen motsägelse, för att rikta sin smärta mot Gud är i sig acceptansen. Man behöver inte välja mellan att bryta samman och att härda ut. Inför Gud är de samma handling.
+## Sista raden
 
-Den som beskriver sin smärta i ord översätter fortfarande – väljer termer, formar meningar, lägger ord mellan sig och det han känner. När orden tystnar och man sitter i den nakna närvaron av sitt lidande inför Den som redan vet, faller förmedlingen bort. Smärtan själv blir bönen.
+Ibn Taymiyya (d. 1328) ställer Aḥmads tystnad bredvid ett ljud från en moské. ʿUmar ibn al-Khaṭṭāb, den andre kalifen, ledde gryningsbönen, och han läste suran om Josef. När ʿUmar kom till versen där Jakob säger att han bara anförtror sin sorg åt Gud började han gråta.[^16] ʿAbd Allāh ibn Shaddād var med. "Jag hörde ʿUmars snyftningar", berättade han, "och jag stod i de sista raderna."[^17]
 
-I *al-Fawāʾid* liknar Ibn Qayyim hjärtats lyssnande vid örats: "när det lyssnar till något annat än Guds tal, finns inget rum kvar för att uppfatta Hans ord."[^7] Hjärtat har begränsad rymd. Brus – även fromt brus, även vackra ord – tränger undan mottagandet. Tystnaden öppnar rum. Och vad som fyller det rummet, lär traditionen, är närvaro.
-
-Därför beskriver Koranen de sant hängivna som dem som "fruktade Allah i det fördolda och kom med ett tillgivet hjärta."[^8] Inte med en skicklig tunga. Med ett hjärta som kommit tillrätta – *munib*, vänt tillbaka, mjukt, redo.
-
-## Genom bönen
-
-Koranen befaller åminnelse av Gud med tungan; Profeten ﷺ bad högt vid otaliga tillfällen. Ändå pekar traditionen mot samma punkt: hjärtats tillstånd.
-
-Röster utanför den islamiska traditionen har, från helt annat håll, rört vid samma erfarenhet. I *Inferno* tecknar Strindberg den natt då alla försvar rasar:
-
-> Men om natten falla tystnaden och ensligheten över en, övermodet skingras, hjärtat slår hörbart och bröstet beklämmes. Då, fall på knä...[^9]
-
-Strindberg hade ingen hållbar teologi. Men han hade ett ärligt porträtt av det ögonblick då tystnaden kläder av människan ner till det hon faktiskt är. Den islamiska traditionen skulle säga: just det ögonblicket är bönens ingång.
-
-Karin Boye lade det i en enda rad: "ordlöst bekymmer får ordlös tröst."[^10] Hon skrev om en moders famn, men mönstret är detsamma – en förbindelse bortom språket. Ellen Key, vars tänkande var panteistiskt och frikopplat från all organiserad tro, skrev likväl: "Den stämma, med hvilken det hvilande hafvet och det stillade människohjärtat talar, är tystnadens."[^11] Att en tänkare utanför varje kyrka drogs dit pekar på vad traditionen kallar *fitra* – kunskap inskriven i varje hjärta före all teologi.
-
-Det är en sak att förnimma tystnaden. En annan att veta vad som händer i den.
-
-I *al-Wābil al-Ṣayyib* skiljer Ibn Qayyim mellan två slags bedjare: den som ber utan hjärta, som träder in i bönen och lämnar den oförändrad, med samma tyngd. Och den andre:
-
-> Denne finner när han lämnar bönen en lätthet i sitt inre, som om bördor lyfts från honom. Han finner kraft, vila och andning, till den grad att han önskar att han aldrig behövt lämna den, ty bönen är hans ögons glädje, hans själs fröjd, hans hjärtas trädgård och hans vilostad i denna värld.[^12]
-
-Det arabiska ordet för "trädgård" är här *janna* – samma ord som för paradiset. Bönen, när hjärtat är närvarande, är redan paradiset. Allt utanför den är trånghet.
-
-Och Profeten ﷺ sade till Bilal: "ge oss ro genom bönen." Han sade inte: ge oss ro *från* den.[^13]
-
-*Genom*, inte *från*. Bönen är inte plikten man uthärdar tills livet återupptas. Den är det liv man återvänder till när världen blivit för trång.
-
-"De faller ned på hakan i tårar," säger Koranen, "och det ökar deras undergivenhet."[^14] Tårarna är inte terapeutisk urladdning. De är språk – kanske Guds föredragna språk, för det kan inte ljuga.
-
-Tungan kan upprepa utan att mena. Hjärtat som brister inför sin Skapare har inget kvar att gömma sig bakom. Orden tystnar till sist. Vad som återstår når tungan inte.
+Al-Bukhārī tog med vittnesmålet under rubriken "Om imamen gråter i bönen", för rättslärda har frågat sig om en sådan bön räknas. Ibn Qudāma (d. 1223) svarar att gråt som man inte rår på inte förstör den.[^18]
 
 ---
 
-[^1]: Koranen, Josef 12:84.
-[^2]: Koranen, Josef 12:86.
-[^3]: Koranen, Maria 19:3.
-[^4]: Koranen, Höjderna 7:55.
-[^5]: al-Ghazālī, *Bidāyat al-Hidāyah*.
-[^6]: Ibn Qayyim al-Jawziyyah, *ʿUddat al-Ṣābirīn wa Dhakhīrat al-Shākirīn*.
-[^7]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid*.
-[^8]: Koranen, Bokstaven Qaf 50:33.
-[^9]: August Strindberg, *Inferno* (1897).
-[^10]: Karin Boye, "Moders röst," *Moln* (1922).
-[^11]: Ellen Key, *Lifslinjer*, tredje delen.
-[^12]: Ibn Qayyim al-Jawziyyah, *al-Wābil al-Ṣayyib min al-Kalim al-Ṭayyib*.
-[^13]: Sunan Abi Dawud 4985.
-[^14]: Koranen, Den nattliga färden 17:109.
+[^1]: Ibn Qayyim, *ʿUddat al-ṣābirīn* 1:232, efter sonen ʿAbd Allāh, och Ibn al-Jawzī, *Ṣifat al-ṣafwa* 1:487–488, efter sonen Ṣāliḥ. Koranläsaren var Ṭalḥa ibn Muṣarrif (d. 730).
+[^2]: Att Ṭāwūs kallade stönandet klagan: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:667. Om vad tålamodet består i: Ibn Qayyim, *ʿUddat al-ṣābirīn* 1:231.
+[^3]: Koranen, Yūsuf 12:83.
+[^4]: Koranen, Yūsuf 12:84.
+[^5]: Koranen, Yūsuf 12:86.
+[^6]: Koranen, al-Anbiyāʾ 21:83. Lovordet över hans tålamod står i Koranen, Ṣād 38:44.
+[^7]: Ibn Qayyim, *al-Rūḥ* 1:259, där också de avfärdade förklaringarna står.
+[^8]: Ibn Qayyim, *ʿUddat al-ṣābirīn* 1:231–232. Lärjungen är Abū Bakr al-Marwadhī. Av Aḥmad finns två hållningar till stönandet, en som ogillar det och en som inte gör det.
+[^9]: Ṣaḥīḥ al-Bukhārī 5666. Rubriken står i 7:119.
+[^10]: Ibn Taymiyya, *al-Istighātha* 1:276.
+[^11]: Ibn Qayyim, *ʿUddat al-ṣābirīn* 1:233.
+[^12]: Koranen, Maryam 19:3–4.
+[^13]: Koranen, Maryam 19:10 och Āl ʿImrān 3:41. Ibn Kathīr, *Tafsīr* 5:215; uttolkaren är ʿAbd al-Raḥmān ibn Zayd ibn Aslam.
+[^14]: Koranen, Yūsuf 12:94–96.
+[^15]: Karin Boye, "Det namnlösa", *Moln* (Stockholm 1922).
+[^16]: Ibn Taymiyya, *Majmūʿ al-fatāwā* 10:667. I 10:183 nämner han att det var Josefsuran ʿUmar brukade läsa i gryningen, vid sidan av suran om Jona och suran om bina.
+[^17]: Ṣaḥīḥ al-Bukhārī 1:144, före hadith 716, utan fullständig återgivarkedja.
+[^18]: Ibn Qudāma, *al-Mughnī* 2:41.

@@ -71,9 +71,8 @@ if (svarExpected > 0 && svarBuilt !== svarExpected) {
 // its apparatus to the wrong column, and a page with the projection but no class
 // carries every footnote twice.
 //
-// Essays and fördjupning project; /svar/ does not, and cannot — its 64 pages have no
-// footnotes at all (they cite through a `sources:` array), so a hit there means the
-// gate has started matching a corpus it was never meant to.
+// Essays and fördjupning project throughout. Of the answers only the newer ones carry
+// notes, so that count is taken from the source files.
 const sidenotePages = (section) => {
 	const dir = join(DIST, section);
 	if (!existsSync(dir)) return null;
@@ -86,12 +85,16 @@ const sidenotePages = (section) => {
 		.map((e) => e.name);
 };
 
-const leaked = sidenotePages("svar") ?? [];
-if (leaked.length > 0) {
+const answersWithNotes = existsSync(SVAR_SRC)
+	? readdirSync(SVAR_SRC).filter(
+			(f) => f.endsWith(".md") && /^\[\^[^\]]+\]:/m.test(readFileSync(join(SVAR_SRC, f), "utf8")),
+		).length
+	: 0;
+const answersProjected = sidenotePages("svar") ?? [];
+if (answersProjected.length !== answersWithNotes) {
 	failures.push(
-		`sidenotes leaked into dist/svar: ${leaked.slice(0, 5).join(", ")}` +
-			`${leaked.length > 5 ? ` (+${leaked.length - 5} more)` : ""}.\n` +
-			"    The path gate in src/plugins/rehype-sidenotes.ts is matching a corpus that has no footnotes.",
+		`${answersProjected.length} svar pages have margin notes, expected ${answersWithNotes} (the answers with footnotes).\n` +
+			"    See NOTE_PATHS in src/plugins/rehype-sidenotes.ts.",
 	);
 }
 
@@ -160,12 +163,21 @@ for (const corpus of CORPORA) {
 let chartFigures = 0;
 let leakedFences = 0;
 const weldedTwins = [];
+// Base.astro advertises a markdown twin in every page's <head>. generate-markdown.ts skips
+// a page whose <main> converts to nothing, so a link can point at a file that was never
+// written — an agent following it gets the HTML 404 page as "markdown".
+const missingTwins = [];
 const scanHtml = (dir) => {
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {
 		const full = join(dir, entry.name);
 		if (entry.isDirectory()) scanHtml(full);
-		else if (entry.name === "index.html") {
+		else if (entry.name.endsWith(".html")) {
 			const html = readFileSync(full, "utf8");
+			const twin = html.match(
+				/<link rel="alternate" type="text\/markdown"[^>]*href="([^"]+)"/,
+			)?.[1];
+			if (twin && !existsSync(join(DIST, twin)))
+				missingTwins.push(`${full.slice(DIST.length)} → ${twin}`);
 			chartFigures += (html.match(/<figure class="chart chart--/g) ?? []).length;
 			leakedFences += (html.match(/language-(?:chart|table|timeline)/g) ?? []).length;
 		} else if (entry.name === "index.md") {
@@ -200,6 +212,17 @@ if (weldedTwins.length > 0) {
 				.join("\n") +
 			"\n    flattenCharts() in scripts/generate-markdown.ts stopped matching — most likely\n" +
 			"    the figure's class or the aria-label moved off .chart-plot.",
+	);
+}
+if (missingTwins.length > 0) {
+	failures.push(
+		`${missingTwins.length} page(s) advertise a markdown twin that is not in dist:\n` +
+			missingTwins
+				.slice(0, 3)
+				.map((t) => `      ${t}`)
+				.join("\n") +
+			"\n    Base.astro's markdownTwin and scripts/generate-markdown.ts disagree about which\n" +
+			"    pages get a twin.",
 	);
 }
 if (leakedFences > 0) {
@@ -246,6 +269,27 @@ if (cspHtml) {
 			"the inline theme script is not covered by the CSP — the browser will block it and the\n" +
 				"    page will paint in the OS palette before flipping. See inlineScriptHash() in astro.config.ts.",
 		);
+	}
+	// The Cloudflare Web Analytics beacon (Base.astro) is the privacy policy's whole account
+	// of visit counting. A CSP that refuses it fails silently: the page works, and the
+	// dashboard just stops counting. It needs script-src for the beacon and connect-src for
+	// the report it sends.
+	if (policy && /<script[^>]+static\.cloudflareinsights\.com\/beacon\.min\.js/.test(cspHtml)) {
+		const directive = (name) =>
+			policy
+				.split(";")
+				.map((d) => d.trim())
+				.find((d) => d.startsWith(`${name} `)) ?? "";
+		if (!directive("script-src").includes("https://static.cloudflareinsights.com"))
+			failures.push(
+				"the CSP's script-src does not allow https://static.cloudflareinsights.com — the Web\n" +
+					"    Analytics beacon in Base.astro will be blocked. See security.csp in astro.config.ts.",
+			);
+		if (!directive("connect-src").includes("https://cloudflareinsights.com"))
+			failures.push(
+				"the CSP's connect-src does not allow https://cloudflareinsights.com — the Web Analytics\n" +
+					"    beacon loads but its report is blocked. See security.csp in astro.config.ts.",
+			);
 	}
 }
 

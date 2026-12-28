@@ -1,5 +1,5 @@
-// MARKS THE ESSAYS A READER HAS FINISHED, in any list of them: every `.archive-item` with
-// a `data-slug` gets `data-read` when its essay is read (reading-progress.ts), and the
+// MARKS THE ESSAYS A READER HAS FINISHED, in any list of them: every `.archive-item` (and
+// a lead over a list, `.lead-package`) with a `data-slug` gets `data-read` when its essay is read (reading-progress.ts), and the
 // list's CSS then mutes the title and shows »· läst« in place (layout.css, »A read
 // essay«). /essaer/ and the ämne, series and tänkare pages share it. The front page's
 // series cards keep their own (trad-routes.ts), because they also count the parts that
@@ -25,7 +25,9 @@ export function onReadMarks(mark: () => void): void {
 export function markReadEssays(root: ParentNode = document): { read: number; total: number } {
 	let read = 0;
 	let total = 0;
-	for (const item of root.querySelectorAll<HTMLElement>(".archive-item[data-slug]")) {
+	for (const item of root.querySelectorAll<HTMLElement>(
+		":is(.archive-item, .lead-package)[data-slug]",
+	)) {
 		const done = hasRead(item.dataset.slug ?? "");
 		item.toggleAttribute("data-read", done);
 		total++;

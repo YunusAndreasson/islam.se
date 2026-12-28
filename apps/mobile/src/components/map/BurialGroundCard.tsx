@@ -11,7 +11,7 @@
 // burial ground's page is where its huvudman publishes opening hours and a phone number,
 // which is what a family arranging a burial needs next. Naming the domain tells the reader,
 // before they tap, whose word the pin rests on.
-import { Linking } from 'react-native';
+import { type LayoutChangeEvent, Linking } from 'react-native';
 
 import { type BurialGround, sectionLabel } from '@/lib/burial-grounds';
 import { locationLabel } from '@/lib/mosques';
@@ -26,6 +26,7 @@ interface Props {
   userCoords: LatLng;
   /** Distance in dp from the screen bottom, so the card floats above the dock. */
   bottom: number;
+  onLayout?: (event: LayoutChangeEvent) => void;
   onClose: () => void;
 }
 
@@ -35,7 +36,7 @@ function sourceHost(url: string): string {
   return /^https?:\/\/(?:www\.)?([^/?#]+)/i.exec(url)?.[1] ?? url;
 }
 
-export function BurialGroundCard({ ground, userCoords, bottom, onClose }: Props) {
+export function BurialGroundCard({ ground, userCoords, bottom, onLayout, onClose }: Props) {
   const meta: string[] = [];
   if (ground.address) meta.push(ground.address);
   if (ground.opened) meta.push(`I bruk sedan ${ground.opened}`);
@@ -50,6 +51,7 @@ export function BurialGroundCard({ ground, userCoords, bottom, onClose }: Props)
       userCoords={userCoords}
       meta={meta.length > 0 ? meta.join('  ·  ') : null}
       bottom={bottom}
+      onLayout={onLayout}
       onClose={onClose}
       onDirections={() => openDirections(ground)}
       secondary={{

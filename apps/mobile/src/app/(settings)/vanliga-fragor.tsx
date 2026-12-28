@@ -2,28 +2,25 @@
 // and the user can jump straight here without scrolling past the masthead.
 // The FAQ copy lives in `lib/about` so the Om page can (later) cross-reference it
 // without duplication.
-import { ScrollView, StyleSheet, Text } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useMemo } from 'react';
 
 import { FaqItem } from '@/components/about/FaqItem';
 import { PrayerLegend } from '@/components/map/PrayerLegend';
 import { SettingSection } from '@/components/settings/SettingSection';
-import { ModalBar } from '@/components/ui/ModalBar';
+import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import { FAQ } from '@/lib/about';
-import { space, type } from '@/theme/tokens';
-import { type Palette } from '@/theme/tokens';
+import { type Palette, subpage } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 export default function VanligaFragor() {
   const c = useColors();
   const styles = useMemo(() => makeStyles(c), [c]);
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      <ModalBar variant="back" fallback="/installningar" />
+    <View style={styles.screen}>
+      <SettingsHeader title="Vanliga frågor" />
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.header}>Vanliga frågor</Text>
-        <SettingSection title="Frågor och svar">
+        <SettingSection>
           {FAQ.map((item, i) => (
             <FaqItem
               key={item.question}
@@ -35,14 +32,13 @@ export default function VanligaFragor() {
           ))}
         </SettingSection>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 function makeStyles(c: Palette) {
   return StyleSheet.create({
-    safe: { flex: 1, backgroundColor: c.paper },
-    content: { padding: space.lg, paddingBottom: space.xxxl + space.lg },
-    header: { ...type.title, color: c.ink, marginBottom: space.xl, marginTop: space.xs },
+    screen: { flex: 1, backgroundColor: c.paper },
+    content: subpage,
   });
 }

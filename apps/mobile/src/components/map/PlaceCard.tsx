@@ -10,19 +10,20 @@
 // distance; a meta line only when the record has facts for one; the directions button; and
 // ONE quiet text link under it. The card keeps one primary action, and the link reads as
 // subordinate to it — a second button would split the card's attention in two.
+import { useCardInsets } from '@/theme/window-layout';
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { type LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown, useReducedMotion } from 'react-native-reanimated';
 
 import { formatMosqueDistance } from '@/lib/mosques';
 import { haversineKm } from '@/lib/places/nearest';
 import type { LatLng } from '@/lib/prayer-times';
-import { motion, mono, type Palette, radius, shadow, space, type } from '@/theme/tokens';
+import { dim, motion, mono, type Palette, radius, shadow, space, type } from '@/theme/tokens';
 import { useSkyGlass } from '@/theme/skyChrome';
 import { useColors } from '@/theme/useColors';
-import { GlassRoundButton } from '@/components/nav/GlassRoundButton';
 import { GlassSurface } from '@/components/ui/GlassSurface';
-import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/Button';
+import { CloseButton } from '@/components/ui/CloseButton';
 
 interface Props {
   title: string;
@@ -38,6 +39,7 @@ interface Props {
   meta: string | null;
   /** Distance in dp from the screen bottom, so the card floats above the dock. */
   bottom: number;
+  onLayout?: (event: LayoutChangeEvent) => void;
   onClose: () => void;
   onDirections: () => void;
   /** The one quiet link under the directions button. */
@@ -52,10 +54,12 @@ export function PlaceCard({
   userCoords,
   meta,
   bottom,
+  onLayout,
   onClose,
   onDirections,
   secondary,
 }: Props) {
+  const cardInsets = useCardInsets(space.lg);
   const c = useColors();
   const sky = useSkyGlass();
   const styles = useMemo(() => makeStyles(c), [c]);
@@ -70,56 +74,41 @@ export function PlaceCard({
       // A quiet slide-up on open / down on dismiss; skipped under Reduce Motion.
       entering={reduceMotion ? undefined : FadeInDown.duration(motion.base)}
       exiting={reduceMotion ? undefined : FadeOutDown.duration(motion.fast)}
-      style={[styles.wrap, { bottom }]}
+      onLayout={onLayout}
+      style={[styles.wrap, cardInsets, { bottom }]}
       pointerEvents="box-none"
     >
       <GlassSurface style={styles.card} borderRadius={radius.xl} tint={sky.cardGlass}>
         <View style={styles.header}>
           <View style={styles.headerText}>
-            <Text style={styles.name} numberOfLines={2}>
+            <Text selectable style={styles.name} numberOfLines={2}>
               {title}
             </Text>
             {/* The identifying line first, then kommun — the order a Swedish address is
                 written in, and the order the question is asked in: is this the place, and
                 is that the municipality I think I am in. */}
             {subtitle != null && (
-              <Text style={styles.subtitle} numberOfLines={1}>
+              <Text selectable style={styles.subtitle}>
                 {subtitle}
               </Text>
             )}
-            <Text style={styles.location} numberOfLines={1}>
+            <Text style={styles.location}>
               {location}
               <Text style={styles.distance}>{`   ${distance}`}</Text>
             </Text>
           </View>
-          <GlassRoundButton
-            onPress={onClose}
-            accessibilityLabel="Stäng"
-            tint={sky.cardGlass}
-            rim={c.hairline}
-            size={34}
-          >
-            <Icon name="close" size={18} color={c.inkMuted} />
-          </GlassRoundButton>
+          <CloseButton onPress={onClose} tint={sky.cardGlass} />
         </View>
 
         {meta != null && (
-          <Text style={styles.meta} numberOfLines={2}>
+          <Text selectable style={styles.meta} numberOfLines={2}>
             {meta}
           </Text>
         )}
 
-        <Pressable
-          // No haptic: directions hand the reader off to a maps app, which is navigation
-          // out of this one (lib/haptics policy).
-          onPress={onDirections}
-          accessibilityRole="button"
-          accessibilityLabel={`Vägbeskrivning till ${title}`}
-          style={({ pressed }) => [styles.directions, pressed && styles.directionsPressed]}
-        >
-          <Icon name="directions" size={18} color={c.onAccent} />
-          <Text style={styles.directionsText}>Vägbeskrivning</Text>
-        </Pressable>
+        {/* No haptic: directions hand the reader off to a maps app, which is navigation
+            out of this one (lib/haptics policy). */}
+        <Button icon="directions" label="Vägbeskrivning" accessibilityLabel={`Vägbeskrivning till ${title}`} onPress={onDirections} />
 
         {/* No haptic: this opens a screen or a page, and navigation is silent feedback
             under the lib/haptics policy — the transition is the confirmation. */}
@@ -128,7 +117,7 @@ export function PlaceCard({
           accessibilityRole="button"
           accessibilityLabel={secondary.accessibilityLabel}
           hitSlop={8}
-          style={({ pressed }) => [styles.secondary, pressed && styles.secondaryPressed]}
+          style={({ pressed }) => [styles.secondary, pressed && dim.pressed]}
         >
           <Text style={styles.secondaryText}>{secondary.label}</Text>
         </Pressable>
@@ -143,8 +132,6 @@ function makeStyles(c: Palette) {
     // to the bottom. box-none on the wrapper so taps outside the card reach the map.
     wrap: {
       position: 'absolute',
-      left: space.lg,
-      right: space.lg,
     },
     card: {
       borderWidth: StyleSheet.hairlineWidth,
@@ -168,20 +155,6 @@ function makeStyles(c: Palette) {
     // Distance rides the end of the location line, tabular + a tier fainter.
     distance: { ...type.caption, ...mono, color: c.inkFaint },
     meta: { ...type.caption, color: c.inkFaint },
-    // Filled indigo action — the app's interactive accent. Text/icon use onAccent so
-    // the label reads on the fill in both themes.
-    directions: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: space.sm,
-      minHeight: 44,
-      paddingHorizontal: space.lg,
-      borderRadius: radius.round,
-      backgroundColor: c.accent,
-    },
-    directionsPressed: { opacity: 0.85 },
-    directionsText: { ...type.bodyStrong, color: c.onAccent },
     // Tertiary: no fill, no border, muted ink. Centred under the primary action so the
     // card still reads as one column with a single emphasised control. The negative
     // margin claws back part of the card's `gap` — the link wants to sit closer to the
@@ -193,7 +166,6 @@ function makeStyles(c: Palette) {
       marginTop: -space.xs,
       marginBottom: -space.xs,
     },
-    secondaryPressed: { opacity: 0.6 },
-    secondaryText: { ...type.caption, color: c.inkMuted },
+    secondaryText: { ...type.caption, color: c.inkMuted, textAlign: 'center' },
   });
 }

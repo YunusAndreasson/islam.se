@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+import CollectionIndexPage from "../components/CollectionIndexPage.astro";
+import TextRowList from "../components/TextRowList.astro";
+import { formatDate, getArticles } from "../lib/articles";
+import { latest, publication } from "../lib/editorial";
+import { breadcrumbList, collectionPageJsonLd } from "../lib/jsonld";
+
+const [essays, answers, features] = await Promise.all([
+	getArticles(), getCollection("svar"), getCollection("fordjupning"),
+]);
+
+// Keep revisions on the article's date line. Only first publication changes this order.
+const entries = [
+	...essays.map(({ title, publishedAt, slug }) => ({
+		title, publishedAt, href: `/${slug}/`, kind: publication.essay,
+	})),
+	...answers.map(({ id, data }) => ({
+		title: data.title, publishedAt: data.publishedAt, href: `/svar/${id}/`, kind: publication.answer,
+	})),
+	...features.map(({ id, data }) => ({
+		title: data.title, publishedAt: data.publishedAt, href: `/fordjupning/${id}/`, kind: publication.feature,
+	})),
+].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.title.localeCompare(b.title, "sv"))
+	.slice(0, 30);
+
+const items = entries.map(({ title, href, kind, publishedAt }) => ({
+	title, href, meta: `${formatDate(publishedAt)} · ${kind}`,
+}));
+---
+
+<CollectionIndexPage
+	title={latest.label}
+	description={latest.sub}
+	jsonLd={[
+		collectionPageJsonLd({
+			name: latest.label,
+			description: latest.sub,
+			url: latest.href,
+			parts: items.map(({ title, href }) => ({ title, url: href })),
+		}),
+		breadcrumbList([{ name: "Hem", url: "/" }, { name: latest.label, url: latest.href }]),
+	]}
+>
+	<TextRowList items={items} variant="question" titleElement="h2" />
+</CollectionIndexPage>

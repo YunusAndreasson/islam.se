@@ -3,17 +3,17 @@ import ArticlePage from "../components/ArticlePage.astro";
 import SectionOrnament from "../components/SectionOrnament.astro";
 import { breadcrumbList, webPageJsonLd } from "../lib/jsonld";
 
-const updated = "25 september 2026";
+const updated = "28 december 2026";
 ---
 
 <ArticlePage
 	title="Integritetspolicy"
-	description="Så hanterar islam.se dina uppgifter på webbplatsen och i appen: inga kakor, inga konton, ingen spårning, ingen reklam."
+	description="Så hanterar islam.se dina uppgifter på webbplatsen och i appen: inga kakor, inga konton, ingen reklam, och besök som räknas anonymt."
 	jsonLd={[
 		webPageJsonLd({
 			name: "Integritetspolicy",
 			description:
-				"Integritetspolicy för islam.se: inga kakor och ingen spårning på webbplatsen, och bönetider som beräknas på din egen enhet i appen.",
+				"Integritetspolicy för islam.se: inga kakor och anonym besöksräkning på webbplatsen, och bönetider som beräknas på din egen enhet i appen.",
 			url: "/integritetspolicy",
 		}),
 		breadcrumbList([
@@ -24,9 +24,20 @@ const updated = "25 september 2026";
 >
 		<div class="article-body prose">
 			<p>
-				islam.se är byggt för att samla in så lite som möjligt. Det gäller både webbplatsen
-				och appen: det finns inga konton, ingen reklam och inga analys- eller
-				spårningsverktyg. Den här policyn beskriver vad som ändå hanteras, och var.
+				Vi samlar in så få uppgifter som möjligt. Varken webbplatsen eller appen
+				har användarkonton eller reklam.
+			</p>
+			<p>
+				Webbplatsen räknar besök anonymt
+				med Cloudflare Web Analytics, som inte använder kakor och inte sparar några
+				personuppgifter.
+			</p>
+			<p>
+				Från och med version 1.3.21 väljer du själv om du vill dela användningsstatistik
+				med Mixpanel och felrapporter med Sentry. Båda valen är avstängda från början,
+				även efter en uppdatering. Du kan ändra dem var för sig när som helst under
+				<strong>Inställningar → Om appen → Integritet</strong>. I äldre versioner som
+				använder de här tjänsterna skickas uppgifterna automatiskt.
 			</p>
 
 			<h2>Webbplatsen</h2>
@@ -34,7 +45,21 @@ const updated = "25 september 2026";
 				Sidorna på islam.se är färdiga filer som levereras av Cloudflare Pages. Som varje
 				webbserver tar den emot din IP-adress och din webbläsares uppgifter i samma stund
 				som en sida hämtas – det krävs för att sidan ska nå fram. Vi för ingen egen logg
-				över besök, har inget analysverktyg installerat och sätter inga kakor.
+				över besök och sätter inga kakor.
+			</p>
+
+			<h2>Besöksstatistik</h2>
+			<p>
+				För att veta vilka texter som läses räknar vi besök med Cloudflare Web Analytics. När
+				en sida har laddats skickar ett litet skript från Cloudflare en anonym rapport: vilken
+				sida det gäller, vilken sida du eventuellt kom ifrån, vilken sorts webbläsare och enhet
+				du använder och hur snabbt sidan laddades.
+			</p>
+			<p>
+				Skriptet sätter inga kakor, sparar ingenting i din webbläsare och försöker inte känna
+				igen dig från ett besök till nästa. Inga personuppgifter sparas, så det finns ingen
+				profil av dig – bara summor, som hur många som läst en viss sida. Blockerar din
+				webbläsare skriptet fungerar webbplatsen precis som vanligt.
 			</p>
 
 			<h2>Vad som sparas i din webbläsare</h2>
@@ -42,8 +67,19 @@ const updated = "25 september 2026";
 				En del av det du väljer sparas lokalt i webbläsaren så att webbplatsen minns det till
 				nästa gång: ljust eller mörkt utseende, hur långt du läst i en text, var i en
 				uppläsning du befann dig, och – om du använt bönetiderna – vald ort och
-				beräkningsmetod. Allt detta ligger kvar på din enhet, skickas aldrig till oss, och
+				beräkningsmetod. För moskéskärmen sparas även det senaste giltiga utkastet
+				och skärmens inställningar, inklusive eventuella anslag.
+				Allt detta ligger kvar på din enhet, skickas aldrig till oss, och
 				försvinner om du rensar webbläsarens lagring för islam.se.
+			</p>
+
+			<p id="vader">
+				På sidor med väder vid nästa bön hämtar webbläsaren automatiskt samma prognos
+				för hela Sverige från islam.se. Webbläsaren väljer ut vädret för din plats och
+				bönetid lokalt. Varken platsen eller bönetiden skickas med förfrågan.
+				Vi beräknar temperaturen vid bönetiden utifrån
+				<a href="https://opendata.smhi.se/metfcst/snow1gv1" rel="noreferrer">SMHI:s timprognos</a>{" "}
+				(<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>).
 			</p>
 
 			<h2>Appen</h2>
@@ -66,8 +102,10 @@ const updated = "25 september 2026";
 			<p>
 				Dina val – som vald plats, beräkningsmetod och aviseringsinställningar –
 				sparas endast i enhetens eget lagringsutrymme så att appen minns dem
-				mellan gångerna. Inget av detta lämnar enheten, och det går att rensa
-				genom att avinstallera appen.
+				mellan gångerna. Platsen du valt och hur tiderna räknas ut lämnar aldrig
+				enheten. Användningsstatistiken nedan får bara veta några grova uppgifter
+				om inställningarna, till exempel om påminnelserna är på. Det som sparas på
+				enheten försvinner om du avinstallerar appen.
 			</p>
 
 			<h3>Aviseringar</h3>
@@ -86,19 +124,41 @@ const updated = "25 september 2026";
 				person.
 			</p>
 
+			<h3>Väder</h3>
+			<p>
+				När Visa väder är på hämtar appen samma prognos för hela Sverige
+				från islam.se. Prognosen bygger på öppna data från SMHI. Din enhet
+				väljer själv den närmaste prognospunkten. Som vid andra hämtningar
+				ser servern din IP-adress. Varken din position, vald ort eller dina
+				bönetider skickas med. Du kan stänga av vädret i Inställningar.
+			</p>
+
 			<h3>Felrapporter</h3>
 			<p>
-				Om appen kraschar eller stöter på ett oväntat fel skickar den en felrapport till
+				Om du delar felrapporter och appen kraschar eller stöter på ett oväntat fel skickas en rapport till
 				Sentry, en tjänst för felövervakning, så att vi kan hitta och rätta felet. Rapporten
 				innehåller tekniska uppgifter om felet och enheten, till exempel felmeddelandet, var i
-				koden felet uppstod, appens version och enhetens modell och operativsystem. Din
-				position och dina inställningar ingår aldrig.
+				koden felet uppstod, appens version och enhetens modell och operativsystem.
 			</p>
 			<p>
-				Rapporter skickas bara när något har gått fel – så länge appen fungerar hör den inte
-				av sig till Sentry. Som vilken webbtjänst som helst ser Sentry den IP-adress en rapport
-				kommer ifrån, men den sparas inte. Rapporterna raderas automatiskt efter högst 90
-				dagar.
+				Med rapporten följer också de senaste stegen före felet: vilka skärmar i appen du gick
+				mellan, till exempel från kartan till inställningarna, och när appen lades i bakgrunden
+				eller öppnades igen. Det är bara skärmarnas namn – aldrig vad som visades på dem. Din
+				position, kartans position och dina inställningar ingår aldrig, och inte heller vilka
+				adresser appen hämtat data från eller var på skärmen du tryckt.
+			</p>
+			<p>
+				Med felrapportering påslagen får Sentry även en sessionsrapport när du öppnar appen. Den visar
+				när appen startade, hur länge den var öppen, om den avslutades av en krasch och vilken
+				version det gällde – så att vi kan se hur stor del av användningen som går utan krasch i
+				varje version och märka om en uppdatering har gjort något sämre. Sessionen innehåller
+				ingen position och inget om vad du gör i appen.
+			</p>
+			<p>
+				Rapporter och sessioner märks med ett slumpmässigt id som skapas i appen, skilt från
+				id:t i användningsstatistiken. Inget namn och inget konto kopplas till id:t. Som vilken
+				webbtjänst som helst ser Sentry den IP-adress en rapport eller session kommer ifrån,
+				men den sparas inte. Rapporter och sessioner raderas automatiskt efter högst 90 dagar.
 			</p>
 			<p>
 				Sentry drivs av det amerikanska företaget Functional Software, Inc. och lagrar
@@ -106,39 +166,89 @@ const updated = "25 september 2026";
 				USA (EU–U.S. Data Privacy Framework), som Sentry har anslutit sig till.
 			</p>
 
-			<h2>Ingen spårning, inga konton, ingen reklam</h2>
+			<h3>Användningsstatistik</h3>
 			<p>
-				Varken webbplatsen eller appen har användarkonton, inloggning, reklam eller
-				analys- och spårningsverktyg från tredje part. Vi säljer inga personuppgifter och
-				delar inga uppgifter med tredje part i marknadsförings- eller spårningssyfte. Det
-				enda vi sparar om dig är det du själv skickar in via rättelseformuläret nedan.
+				Om du delar användningsstatistik skickar appen uppgifter om hur den används till Mixpanel, en tjänst för
+				användningsstatistik. Vi använder uppgifterna för att se vilka delar av appen som används,
+				om nya användare kommer igång och kommer tillbaka, och vad som behöver förbättras.
+			</p>
+			<p>
+				Det som skickas är att appen öppnas och vilka skärmar som visas, vilka steg i
+				introduktionen som visas och om den slutförs eller hoppas över, och vad du svarar när
+				appen frågar om plats och notiser. Vi registrerar när en första bönetid och erbjudanden om
+				påminnelser eller widget visas, om telefonen har bekräftat en framtida påminnelse och
+				om Android tillåter exakta alarm. Appen registrerar också om startskärmen stöder att fästa en widget och om telefonen kan bekräfta att widgeten lagts till eller tagits bort. Under första besöket registreras när appen är öppen. Om telefonen är offline sparas händelserna med sin ursprungliga tid tills statistiktjänsten har tagit emot dem. Vid slutet av första besöket och efter sju dagar redovisas bekräftade, uteblivna och okända resultat separat. Widgetens system-ID stannar på telefonen. Själva bönetiden skickas aldrig. Appen skickar också när en påminnelse eller widgeten
+				öppnar appen, och några enstaka händelser till, till exempel att qiblariktningen hittades
+				eller att en rättelse av en moské skickades. Med varje händelse följer tekniska uppgifter
+				som appens version, vilken dag appen installerades och enhetens modell och
+				operativsystem. Händelserna kopplas till ett slumpmässigt id som skapas i appen. Inget
+				namn, ingen e-postadress och inget konto kopplas till id:t.
+			</p>
+			<p>
+				Med händelserna följer också några grova uppgifter om hur appen är inställd: om
+				påminnelserna är på och om telefonen släpper fram dem, hur många påminnelser per dag du
+				har valt, om någon av dem spelar adhan och hur platsen är vald – med GPS, som en ort du
+				valt eller Stockholm som standard. Ändrar du en påminnelse skickas vilken bön det gäller
+				och det nya valet, till exempel hur många minuter i förväg den kommer eller att den är
+				tyst.
+			</p>
+			<p>
+				Appen skickar aldrig enhetens position, kartans position eller den plats du har valt till
+				Mixpanel, och inte heller vilken beräkningsmetod eller Asr-metod (madhhab) du använder.
+				Mixpanel räknar själv fram ungefärlig ort, region och land utifrån den IP-adress som
+				uppgifterna skickas från. IP-adressen sparas inte.
+			</p>
+			<p>
+				Mixpanel drivs av det amerikanska företaget Mixpanel, Inc. Uppgifterna lagras inom EU.
+				När du stänger av delningen upphör insamlingen av ny statistik. Id:t tas bort när du
+				avinstallerar appen.
 			</p>
 
-			<h2>Rättelseformuläret</h2>
+			<h2>Inga konton, ingen reklam, ingen spårning mellan appar</h2>
+			<p>
+				Varken webbplatsen eller appen har användarkonton, inloggning eller reklam. Webbplatsen
+				räknar besök med Cloudflare Web Analytics och appen kan skicka användningsstatistik till
+				Mixpanel, som beskrivs ovan. Inget av detta används för att följa dig mellan webbplatser
+				eller mellan appar. Vi säljer inga personuppgifter och delar inga uppgifter med tredje
+				part i marknadsförings- eller spårningssyfte.
+			</p>
+
+			<h2>Rättelseformulären</h2>
 			<p>
 				På islam.se finns ett <a href="/ratta/">formulär där du kan föreslå en rättelse</a> av en
 				text. Skickar du in
 				ett förslag sparar vi det du skrivit: vilken sida det gäller, meningen du pekat ut, vad du
-				menar är fel och den källa du eventuellt angett. Det behöver vi för att kunna rätta
-				texten och för att kunna hålla reda på vad som ändrats och varför.
+				menar är fel och den källa du eventuellt angett.
 			</p>
 			<p>
-				E-postadressen är frivillig. Lämnar du den använder vi den enbart för att svara dig om
-				något behöver redas ut, och vi raderar den när ärendet är avslutat. Den lämnas aldrig
+				I appen kan du rapportera fel i uppgifterna om en moské. Då skickas moskéns namn och id,
+				kommun och län, adressen som visas i appen, vilket fel du valt, din text och appens
+				version. Din plats skickas inte.
+			</p>
+			<p>
+				Uppgifterna behöver vi för att kunna rätta texten eller moskédatan och för att kunna hålla
+				reda på vad som ändrats och varför. Varje rättelse sparas och skickas även med e-post till
+				redaktionen.
+			</p>
+			<p>
+				E-postadressen är frivillig i båda formulären. Lämnar du den använder vi den enbart för att svara dig om
+				något behöver redas ut, och vi raderar den ur databasen när ärendet är avslutat. E-postkopian
+				av rättelsen finns kvar i redaktionens inkorg. Adressen lämnas aldrig
 				vidare och används inte till utskick.
 			</p>
 			<p>
 				Din IP-adress sparas inte. Av den räknas ett envägsvärde fram som bara går att jämföra
-				med sig självt, och som vi använder för att hindra att formuläret översvämmas. Formuläret
-				skyddas dessutom av Cloudflare Turnstile, en kontroll som skiljer människa från robot
-				utan att spåra dig mellan webbplatser. Uppgifterna lagras hos Cloudflare inom EU.
+				med sig självt, och som vi använder för att hindra att formulären översvämmas. Formuläret
+				på webbplatsen skyddas dessutom av Cloudflare Turnstile, en kontroll som skiljer människa
+				från robot utan att spåra dig mellan webbplatser. Rättelserna lagras i en databas hos
+				Cloudflare inom EU. E-posten till redaktionen hanteras av Google.
 			</p>
 
 			<h2>Barn</h2>
 			<p>
-				Både webbplatsen och appen är lämpliga för alla åldrar. Utöver en frivillig
-				e-postadress i rättelseformuläret samlas inga personuppgifter in, varken från barn
-				eller vuxna.
+				Både webbplatsen och appen är lämpliga för alla åldrar. Vi samlar inte in namn eller
+				kontaktuppgifter, varken från barn eller vuxna, utöver en frivillig e-postadress i
+				rättelseformulären. Appens användningsstatistik och felrapporter beskrivs ovan.
 			</p>
 
 			<h2>Ändringar i policyn</h2>
@@ -163,6 +273,6 @@ const updated = "25 september 2026";
 	.policy-updated {
 		letter-spacing: 0.04em;
 		text-align: center;
-		margin-top: var(--space-unit);
+		margin-block-start: var(--space-unit);
 	}
 </style>

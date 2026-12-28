@@ -19,15 +19,19 @@ export interface Option<T extends string> {
 }
 
 // Sweden-first and Sweden-only by intent: a Swedish-Muslim user is realistically
-// served by one of MWL / Diyanet / Umm al-Qura / Egyptian / Moonsighting / ISNA.
+// served by one of Diyanet / MWL / Umm al-Qura / Egyptian / Moonsighting / ISNA.
 // Gulf-specific methods stay in CalculationMethodKey for back-compat but aren't offered.
 export const METHOD_OPTIONS: readonly Option<CalculationMethodKey>[] = [
 	{
+		value: "Turkey",
+		label: "Turkiet (Diyanet)",
+		description: "Fajr 18°, Isha 17° · några minuters säkerhetsmarginal",
+	},
+	{
 		value: "MuslimWorldLeague",
 		label: "Muslim World League",
-		description: "Fajr 18°, Isha 17° · rekommenderad i Sverige",
+		description: "Fajr 18°, Isha 17° · utan Diyanets marginal",
 	},
-	{ value: "Turkey", label: "Turkiet (Diyanet)", description: "Fajr 18°, Isha 17°" },
 	{
 		value: "UmmAlQura",
 		label: "Umm al-Qura (Mecka)",

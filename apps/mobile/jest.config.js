@@ -7,6 +7,20 @@ module.exports = {
   // Every run in Europe/Stockholm, whatever the machine's zone (see the file).
   globalSetup: '<rootDir>/jest.global-setup.js',
   setupFiles: ['<rootDir>/jest.setup.js'],
+  // Reanimated's own Jest support (its resolver + setUpTests), in place of a hand-written
+  // mock of the library. See jest.resolver.js and jest.setup-after-env.js.
+  resolver: '<rootDir>/jest.resolver.js',
+  // site-parity.test.ts runs the site's own code, which asks for adhan from apps/web. CI installs
+  // the app's packages alone, so what is not found there is looked for here.
+  modulePaths: ['<rootDir>/node_modules'],
+  setupFilesAfterEnv: ['<rootDir>/jest.setup-after-env.js'],
+  // fast-check 5 and its pure-rand 8 ship ESM only, and Jest 30 loads require(esm) only
+  // under --experimental-vm-modules: let Babel compile them like the preset's own list.
+  transformIgnorePatterns: [
+    ...require('jest-expo/jest-preset').transformIgnorePatterns.map((pattern) =>
+      pattern.startsWith('/node_modules/(?!(') ? pattern.replace('/node_modules/(?!(', '/node_modules/(?!(fast-check|pure-rand|') : pattern,
+    ),
+  ],
   // Half the cores, not all but one. The whole-map suites (screens, day-navigation, the soft-ask
   // and lesson tests) each mount the full map and run 15–20 s alone. With a worker per core they
   // compete with each other as well as with whatever else the machine is doing, and run past
@@ -23,12 +37,30 @@ module.exports = {
   // conscious decision to hold it to this bar.
   collectCoverageFrom: [
     'src/lib/coordinates.ts',
+    'src/lib/fajr-alarm.ts',
     'src/lib/intro.ts',
+    // What analytics may say, and when an open counts: the place where a coarse state could
+    // quietly become a precise one, and where a background launch could become a user.
+    'src/lib/analytics/properties.ts',
+    'src/lib/analytics/lifecycle.ts',
+    // What a crash report's trail may hold: the allow-list that keeps the reader's position
+    // (console coordinates, tile URLs, touches) out of every report sent to Sentry.
+    'src/lib/sentry-breadcrumbs.ts',
     'src/lib/prayer-times.ts',
+    'src/lib/prayer-preview.ts',
+    'src/lib/prayer-summary.ts',
+    'src/lib/reporting.ts',
+    'src/lib/first-run.ts',
+    'src/lib/first-run-flow.ts',
     'src/lib/night-times.ts',
+    'src/lib/settings/high-latitude.ts',
+    'src/lib/map/home-frame.ts',
     // What every alert says, shared with the Live Activity's stale view.
     'src/lib/alert-copy.ts',
+    'src/lib/day-line.ts',
+    'src/lib/useAnnouncement.ts',
     'src/lib/hijri.ts',
+    'src/lib/umm-al-qura.ts',
     // The Moon. Every one of these is pure and deterministic — the phase bands, the day
     // marks, the crescent geometry, Odeh's criterion and the sentences built from them —
     // and each is a place a silent miscalculation reaches the reader as a confident claim
@@ -52,6 +84,22 @@ module.exports = {
     'src/lib/location/resolve.ts',
     'src/lib/settings/store.ts',
     'src/lib/settings/compute-signature.ts',
+    'src/lib/settings/reminder-intent.ts',
+    'src/lib/settings/useSettingsClock.ts',
+    'src/lib/map/label-place.ts',
+    'src/lib/weather/forecast.ts',
+    'src/lib/weather/hourly.ts',
+    'src/lib/weather/useWeather.ts',
+    // What the weather screen SAYS and what its sky is coloured by. All pure: the sentences
+    // about the hours ahead and the walk to a prayer, the day's occasions, the cloud over a
+    // crescent evening, when a duʿāʾ is offered, and the sky model keyed on the prayer angles.
+    'src/lib/weather/adhkar.ts',
+    'src/lib/weather/derive.ts',
+    'src/lib/weather/hilal-sky.ts',
+    'src/lib/weather/occasions.ts',
+    'src/lib/weather/sky-model.ts',
+    'src/lib/weather/summary.ts',
+    'src/lib/moon/hilal-watch.ts',
     'src/widget/payload.ts',
     'src/widget/timeline.ts',
     // What the Android widget is handed and which entry it shows: the guard against a home
@@ -64,12 +112,16 @@ module.exports = {
     // Where a prayer line is drawn, how far it has drifted and where its pill and taps
     // land: three consumers, one module, so a disagreement between them is a red test.
     'src/lib/map/line-geometry.ts',
+    'src/lib/map/segment-bounds.ts',
     'src/lib/map/layer-slots.ts',
     'src/lib/map/scrub-pipeline.ts',
+    // What a tap on a prayer line says, and which town and which day it may say it about.
+    'src/lib/map/line-answer.ts',
     // The rest of the map's pure core: where a line may be drawn in float32, how often the
     // drawing clock samples, where a label and the visible stretch of a line fall, the dust
     // curves, the lean-in, camera travel and the scrubber's grab.
     'src/lib/map/path-precision.ts',
+    'src/lib/map/map-motion.ts',
     'src/lib/map/solar-render-clock.ts',
     'src/lib/map/visible-line.ts',
     'src/lib/map/visible-line-label.ts',
@@ -81,7 +133,11 @@ module.exports = {
     'src/lib/solar/field.ts',
     'src/lib/solar/contour.ts',
     'src/lib/solar/palette.ts',
+    'src/lib/solar/sky-track.ts',
+    'src/lib/solar/twilight.ts',
     'src/lib/solar/useSolarClock.ts',
+    'src/lib/useDayStepper.ts',
+    'src/lib/useHapticFeedback.ts',
     'src/lib/solar/grid-cache.ts',
   ],
   coverageThreshold: {

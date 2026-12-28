@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cityPlanning } from "./city-planning";
-import { computePrayerTimes, stockholmDateParts } from "./prayer-times";
+import { computePrayerTimes, nextPrayer, nextTimeLead, stockholmDateParts } from "./prayer-times";
 import { DEFAULT_SETTINGS } from "./settings";
 
 const location = { latitude: 59.3293, longitude: 18.0686 };
@@ -35,5 +35,24 @@ describe("city prayer planning", () => {
 		expect(plan.today.maghrib.getTime() - baseline.today.maghrib.getTime()).toBe(7 * 60_000);
 		expect(plan.times.maghrib.getTime() - baseline.times.maghrib.getTime()).toBe(7 * 60_000);
 		expect(plan.times.fajr).toEqual(computePrayerTimes(location, plan.tomorrow, settings).fajr);
+	});
+});
+
+describe("next time on city pages", () => {
+	const now = new Date("2026-12-12T12:00:00Z");
+	const today = computePrayerTimes(location, now, DEFAULT_SETTINGS);
+	function leadAfter(at: Date) {
+		const next = nextPrayer(location, today, new Date(at.getTime() + 1000), DEFAULT_SETTINGS);
+		return nextTimeLead(next.key, next.at.getTime(), today);
+	}
+
+	it("distinguishes sunrise from prayers", () => {
+		expect(leadAfter(today.fajr)).toBe("Nästa tid");
+		expect(leadAfter(today.sunrise)).toBe("Nästa bön");
+	});
+
+	it("identifies tomorrow's Fajr after Isha", () => {
+		expect(leadAfter(today.isha)).toBe("Nästa bön i morgon");
+		expect(nextTimeLead("fajr", Number.NaN, today)).toBe("Tid saknas");
 	});
 });

@@ -2,8 +2,8 @@
 //
 // The app stands in front of two OS permission dialogs — location and notifications — and
 // each is spent exactly once per install. Both are therefore offered by a card that
-// explains first, and both cards land on the same piece of screen after the daybreak
-// intro. That makes their interaction, not either card on its own, the thing most likely
+// explains first, and both cards land on the same piece of screen, one beat after the map
+// settles. That makes their interaction, not either card on its own, the thing most likely
 // to go wrong: two unprompted cards stacking, or the second one's single retry being
 // silently burned on launches where it was never rendered.
 //
@@ -13,7 +13,9 @@
 //      wrong time, so the position question is a prerequisite for the reminder question.
 //   3. A deferred card is DEFERRED, not consumed: its own record is untouched.
 //   4. A user who already named their city is never asked for GPS on top of it.
-//   5. Nothing fires behind the introduction, which asks the same two questions itself.
+//   5. Nothing fires under the first run, which asks the same two questions itself, nor in
+//      the session that finishes it. A question the reader walked past there is asked by
+//      its card on a later launch.
 //
 // (The cards themselves are covered in components/map/{Location,Notification}Hint.test.tsx;
 // the frequency policy in lib/__tests__/{hints,notification-hint}.test.ts. This file only
@@ -24,8 +26,10 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import type { ReactNode } from 'react';
+import { AppState } from 'react-native';
 
 import Bonetider from '@/app/bonetider';
+import { analytics } from '@/lib/analytics';
 import { IntroProvider } from '@/lib/intro-context';
 import { LocationProvider } from '@/lib/location/context';
 import { resetLocationLaunchCountForTests } from '@/lib/location-hint';
@@ -40,11 +44,14 @@ const NOTIFICATION_HINT_KEY = 'notificationHintSeen:v1';
 // test asserts the SEQUENCE, not the numbers — if a beat is retuned, this still passes.
 const HINT_DELAY_MS = 1000;
 
+const APP_STATE = Object.getOwnPropertyDescriptor(AppState, 'currentState');
+
 const MAP_RENDER_TIMEOUT = 20_000;
 
 /** `introSeen` decides whether the map may arm its queue at all. The default is the
  *  settled world these tests are about: the introduction is behind the user. Passing
- *  false stands the wizard back up in front of the map. */
+ *  false mounts the provider, and storage then decides: a fresh install gets the first run
+ *  over the map. */
 function withProviders(node: ReactNode, introSeen = true) {
   return (
     <SettingsProvider>
@@ -113,12 +120,26 @@ describe('the map offers at most one soft ask per launch', () => {
     jest.clearAllMocks();
     resetNotificationLaunchCountForTests();
     resetLocationLaunchCountForTests();
+    Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'active' });
     jest.useFakeTimers();
   });
 
   afterEach(() => {
+    if (APP_STATE) Object.defineProperty(AppState, 'currentState', APP_STATE);
     jest.useRealTimers();
   });
+
+  it('does not spend a showing while the app is in the background', async () => {
+    Object.defineProperty(AppState, 'currentState', { configurable: true, value: 'background' });
+    setPermissions('undetermined', 'undetermined');
+    await launchMap();
+    await runOfferSequence();
+
+    expect(locationCard()).toBeNull();
+    expect(notificationCard()).toBeNull();
+    expect(await AsyncStorage.getItem(LOCATION_HINT_KEY)).toBeNull();
+    expect(await AsyncStorage.getItem(NOTIFICATION_HINT_KEY)).toBeNull();
+  }, MAP_RENDER_TIMEOUT);
 
   it(
     'asks for location first and leaves the notification hint completely untouched',
@@ -179,6 +200,28 @@ describe('the map offers at most one soft ask per launch', () => {
     MAP_RENDER_TIMEOUT,
   );
 
+  // Permission Card Shown / Closed: how often each card is seen, which of its two showings
+  // it was, and whether the reader sent it away before answering.
+  it(
+    'reports the card it shows, which showing it is, and a dismissal by its state',
+    async () => {
+      const track = jest.spyOn(analytics, 'track').mockResolvedValue(undefined);
+      setPermissions('undetermined', 'undetermined');
+
+      await launchMap();
+      await runOfferSequence();
+      await fireEvent.press(screen.getByLabelText('Stäng'));
+
+      const cardEvents = track.mock.calls.filter(([event]) => String(event).startsWith('Permission Card'));
+      expect(cardEvents).toEqual([
+        ['Permission Card Shown', { permission: 'location', showing: 1 }],
+        ['Permission Card Closed', { permission: 'location', state: 'ask' }],
+      ]);
+      track.mockRestore();
+    },
+    MAP_RENDER_TIMEOUT,
+  );
+
   // Contract 4. Someone who has picked a city by hand has answered the location question
   // in the way the app offered them; asking for GPS on top of that second-guesses them.
   it(
@@ -219,26 +262,81 @@ describe('the map offers at most one soft ask per launch', () => {
     MAP_RENDER_TIMEOUT,
   );
 
-  // Contract 5, added with the introduction (src/app/valkommen). The intro asks these same
-  // two questions with a screen of context in front of them, and covers the map while it
-  // does. If the queue armed anyway it would spend a showing on a card nobody can see —
-  // and could put the OS dialog on screen BEHIND the wizard, which is the exact failure
-  // the soft asks exist to prevent. index.tsx already routes a pending intro away from the
-  // map; this asserts the second guard, for any path that doesn't go through it.
+  // Contract 5. The first run asks these same two questions with a beat of context in front
+  // of each, on this very screen. If the queue armed anyway it would spend a showing on a
+  // card under the sheet — and could put the OS dialog on screen BEHIND it, which is the
+  // exact failure the soft asks exist to prevent.
   it(
-    'never fires behind the introduction',
+    'never fires under the first run',
     async () => {
       setPermissions('undetermined', 'undetermined');
 
       await launchMap(false);
       await runOfferSequence();
 
+      expect(screen.getByRole('header', { name: 'Välj ort' })).toBeTruthy();
       expect(locationCard()).toBeNull();
       expect(notificationCard()).toBeNull();
-      // Deferred, not consumed — the introduction has not answered anything on the user's
+      // Deferred, not consumed — the first run has not answered anything on the user's
       // behalf, so neither card may have spent one of its two showings.
       expect(await AsyncStorage.getItem(LOCATION_HINT_KEY)).toBeNull();
       expect(await AsyncStorage.getItem(NOTIFICATION_HINT_KEY)).toBeNull();
+    },
+    MAP_RENDER_TIMEOUT,
+  );
+
+  /** A town from the list, then past reminders and the widget without answering either. */
+  async function walkPastTheQuestions(): Promise<void> {
+    for (const label of ['Sök ort', /^Malmö,/, 'Fortsätt', 'Inte nu', 'Klar']) {
+      await fireEvent.press(screen.getByLabelText(label));
+    }
+  }
+
+  it(
+    'asks nothing more in the session that finishes the first run',
+    async () => {
+      setPermissions('undetermined', 'undetermined');
+
+      await launchMap(false);
+      await walkPastTheQuestions();
+      // The run has handed over: the map and its dock are the reader's.
+      expect(screen.queryByRole('header', { name: 'Välj ort' })).toBeNull();
+      expect(screen.getByLabelText(/^(Dölj bönetider|Visa alla bönetider)$/)).toBeTruthy();
+      await runOfferSequence();
+
+      // The reader passed the reminder question a moment ago. Its card waits for another day,
+      // and has not spent one of its showings on this one.
+      expect(locationCard()).toBeNull();
+      expect(notificationCard()).toBeNull();
+      expect(await AsyncStorage.getItem(NOTIFICATION_HINT_KEY)).toBeNull();
+      expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+    },
+    MAP_RENDER_TIMEOUT,
+  );
+
+  // The asymmetry that lets the two surfaces coexist: answering the OS closes a question for
+  // good, walking past it in the first run leaves it open for the map's calmer card.
+  it(
+    'offers the reminder card on the next launch to a reader who walked past it in the first run',
+    async () => {
+      setPermissions('undetermined', 'undetermined');
+      await launchMap(false);
+      await walkPastTheQuestions();
+      await runOfferSequence();
+      await screen.unmount();
+
+      // A new process: the introduction is on record, and the launch counts as one.
+      resetNotificationLaunchCountForTests();
+      resetLocationLaunchCountForTests();
+      await launchMap(false);
+      expect(screen.queryByRole('header', { name: 'Välj ort' })).toBeNull();
+      await runOfferSequence();
+
+      // The town was named by hand, so GPS is not asked for on top of it (contract 4).
+      expect(locationCard()).toBeNull();
+      expect(notificationCard()).toBeTruthy();
+      const stored = JSON.parse((await AsyncStorage.getItem(NOTIFICATION_HINT_KEY)) as string);
+      expect(stored).toEqual({ launches: 1, shown: 1, resolved: false });
     },
     MAP_RENDER_TIMEOUT,
   );

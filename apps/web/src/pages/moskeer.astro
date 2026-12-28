@@ -1,7 +1,8 @@
 ---
+import "../components/finder/finder.css";
 import { getImage } from "astro:assets";
 import { ChevronDown } from "@lucide/astro";
-import JsonScript from "../components/JsonScript.astro";
+import MosqueMap from "../components/moskeer/MosqueMap.astro";
 import SectionLink from "../components/SectionLink.astro";
 import TitledSection from "../components/TitledSection.astro";
 import SearchInput from "../components/finder/SearchInput.astro";
@@ -11,10 +12,9 @@ import RelatedLinks from "../components/finder/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
 import { formatDate } from "../lib/articles";
 import { breadcrumbList, dataset, webPageJsonLd } from "../lib/jsonld";
-import { directionsLinks, getMosques, lanSlug, locationLabel, mosqueUrl, mosquesByLan, swedishAddress } from "../lib/moskeer";
+import { getMosques, lanSlug, locationLabel, mosqueUrl, mosquesByLan, swedishAddress } from "../lib/moskeer";
 import { MOSQUE_PHOTOS } from "../lib/moskeer/art";
 import { MOSKEER_DATA_DATE } from "../lib/moskeer/meta";
-import { burialLocationLabel, getBurialGrounds, sectionLabel } from "../lib/begravningsplatser";
 import { BURIAL_GLYPH_GRID, BURIAL_GLYPH_PATH } from "../lib/begravningsplatser/glyph";
 import { fold } from "../lib/search-text";
 // ⚠️ maplibre-gl.css is NOT imported here. In the frontmatter it joins the page's
@@ -33,55 +33,13 @@ const updated = formatDate(MOSKEER_DATA_DATE);
 const cardPhoto = MOSQUE_PHOTOS[0];
 const card = cardPhoto ? await getImage({ src: cardPhoto.src, width: 1200, format: "webp" }) : undefined;
 
-// The per-mosque detail the map callout needs, looked up by id on click. Kept lean and
-// embedded once as JSON; `<` is escaped so a name can never break out of the script tag.
-const payload = mosques.map((m) => {
-	const d = directionsLinks(m);
-	return {
-		id: m.id,
-		name: m.name,
-		lng: m.lng,
-		lat: m.lat,
-		location: locationLabel(m),
-		// The address as the list beside the map writes it (»Fridhemsgatan 21, 374 41
-		// Karlshamn«), not OpenStreetMap's raw form (»21, Fridhemsgatan, Högadal, …«).
-		address: swedishAddress(m) ?? undefined,
-		opened: m.opened,
-		organisation: m.organisation,
-		google: d.google,
-		apple: d.apple,
-		geo: d.geo,
-	};
-});
-
-// The Muslim burial grounds, drawn on the same map as a second kind of place (see
-// lib/begravningsplatser). The list beside the map stays the mosques': that is the directory
-// this page is, and a cemetery filed among the mosques of its län would be a wrong answer to
-// "which mosques are in Skåne". The map is where the two meet.
-const burialPayload = getBurialGrounds().map((b) => {
-	const d = directionsLinks(b);
-	return {
-		id: b.id,
-		name: b.name,
-		section: sectionLabel(b),
-		lng: b.lng,
-		lat: b.lat,
-		lan: b.lan,
-		location: burialLocationLabel(b),
-		address: b.address,
-		opened: b.opened,
-		source: b.source,
-		google: d.google,
-		apple: d.apple,
-	};
-});
-
-const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sverige. Karta, adresser och vägbeskrivningar, ordnade efter län. Uppdaterad ${updated}.`;
+const description = `Karta över ${total} moskéer på ${cityCount} orter i Sverige. Sök efter en moské eller välj län för att se adresser och vägbeskrivningar. Uppdaterad ${updated}.`;
 
 
 ---
 
 <Base
+	preloadFonts={["body", "sans", "display"]}
 	title="Moskéer i Sverige – karta och adresser län för län"
 	description={description}
 	{...(card === undefined ? {} : { ogImage: card.src })}
@@ -121,7 +79,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 		]),
 	]}
 >
-	<main id="main" class="home moskeer">
+	<main id="main" class="home moskeer" data-view="list">
 		<PageHead title="Moskéer" />
 		<label class="sr-only" for="mk-search">Sök moské eller ort</label>
 
@@ -135,7 +93,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 				</select>
 				<ChevronDown class="mk-lan-chevron" size={16} />
 			</label>
-			<LocationButton id="mk-geo" class="mk-geo" aria-describedby="mk-geo-status">Nära mig</LocationButton>
+			<LocationButton id="mk-geo" class="mk-geo" aria-describedby="mk-geo-status">Min plats</LocationButton>
 		</div>
 		<div class="mk-result-bar">
 			<p id="mk-count" class="mk-count" aria-live="polite">{total} moskéer</p>
@@ -147,7 +105,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 				<svg class="mk-graves-glyph" viewBox={`0 0 ${BURIAL_GLYPH_GRID} ${BURIAL_GLYPH_GRID}`} aria-hidden="true"><path d={BURIAL_GLYPH_PATH} /></svg>
 				Muslimska gravkvarter
 			</label>
-			<div class="mk-view-switch" role="group" aria-label="Visning" hidden>
+			<div class="mk-view-switch" role="group" aria-label="Visning">
 				<button type="button" data-mk-view="list" aria-pressed="true" aria-controls="mk-results-pane">Lista</button>
 				<button type="button" data-mk-view="map" aria-pressed="false" aria-controls="mk-stage">Karta</button>
 			</div>
@@ -156,21 +114,13 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 		<p id="mk-geo-status" class="mk-geo-status" role="status"></p>
 
 		<div class="mk-explorer">
-		<div class="mk-stage" id="mk-stage">
-			<p class="mk-loading" role="status">Laddar kartan …</p>
-			{/* role="region", inte "application". `application` säger åt skärmläsaren att lämna
-			    över ALLA tangenttryck till widgeten och stänga av sitt eget läsläge — rimligt
-			    för en redigerare, fel för en karta som inte har någon egen tangentmodell. Följden
-			    var att pil- och läskommandon slutade fungera i en 700 px hög ruta utan innehåll
-			    att läsa. `region` ger etiketten och landmärket utan att kapa tangentbordet. */}
-			<div id="moskeer-map" class="mk-map" role="region" aria-label="Karta över moskéer och muslimska gravkvarter i Sverige"></div>
-			<aside id="mk-callout" class="mk-callout" aria-label="Vald moské" aria-live="polite" hidden></aside>
-		</div>
+		<MosqueMap />
 		<noscript>
+			<style is:global>.moskeer .mk-view-switch, .moskeer .mk-stage { display: none !important; }</style>
 			<p class="mk-noscript">Den interaktiva kartan kräver JavaScript. Alla moskéer finns i länslistan.</p>
 		</noscript>
 
-		<TitledSection class="mk-results" sectionId="mk-results-pane" id="mk-find" title="Län och moskéer">
+		<TitledSection register="bare" class="mk-results" sectionId="mk-results-pane" id="mk-find" title="Län och moskéer">
 			<div class="mk-lan-groups">
 				{groups.map((g) => (
 					<details class="mk-lan disclosure" data-lan={g.lan}>
@@ -181,7 +131,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 									<a
 										href={mosqueUrl(m)}
 										class="mk-item"
-										data-id={m.id}
+										data-id={m.id} data-lat={m.lat} data-lng={m.lng}
 										data-lan={g.lan}
 										data-search={fold(`${m.name} ${locationLabel(m)} ${m.address ?? ""}`)}
 									>
@@ -201,7 +151,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 				))}
 			</div>
 			<div id="mk-empty" class="mk-empty" hidden>
-				<p class="mk-empty-msg">Inga moskéer matchar din sökning.</p>
+				<p class="mk-empty-msg">Inga träffar. Prova en annan ort eller välj ett annat län.</p>
 				<button type="button" id="mk-clear" class="mk-clear">Rensa filter</button>
 			</div>
 		</TitledSection>
@@ -218,31 +168,13 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 		</p>
 	</main>
 
-	<JsonScript id="moskeer-data" data={payload} />
-	<JsonScript id="begravning-data" data={burialPayload} />
 </Base>
 
 <script>
 	import "../scripts/moskeer-view";
-	import "../scripts/moskeer-map";
 </script>
 
 <style>
-
-	/* Controls row above the map — one cohesive toolbar: the search field, län filter and
-	   the geolocation CTA share a shape, height and focus treatment. */
-
-	/* stretch, not center: the search box carries its border outside a 3rem input and so stands
-	   50px, while the select and the button keep their border inside 3rem and stand 48. Centred,
-	   the three drew six edges at four different heights; stretched, the shorter two take the
-	   row's height and the ends line up. The bönetider finder has always done it this way. */
-	.mk-controls {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: stretch;
-		gap: var(--space-half);
-		margin-bottom: var(--space-half);
-	}
 
 	/* The label is the flex item that stretches; the select inside has to fill it, or it keeps
 	   its own 48 inside a 50px box and nothing is gained. */
@@ -257,9 +189,9 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 	   top of the select. */
 	.mk-lan-chevron {
 		position: absolute;
-		top: 50%;
-		right: 0.8rem;
-		transform: translateY(-50%);
+		inset-block-start: 50%;
+		inset-inline-end: 0.8rem;
+		translate: 0 -50%;
 		color: var(--color-accent);
 		pointer-events: none;
 	}
@@ -267,13 +199,13 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 	#mk-lan {
 		appearance: none;
 		font-family: var(--font-heading);
-		/* 16px, the input floor (DESIGN.md): below it iOS Safari zooms the page on focus. */
-		font-size: 1rem;
+		font-size: var(--input-size);
 		color: var(--color-accent);
 		background: var(--color-bg);
 		border: var(--border-row);
 		border-radius: var(--radius-sm);
-		padding: 0.55rem 2.4rem 0.55rem 1rem;
+		padding-block: 0.55rem;
+		padding-inline: 1rem 2.4rem;
 		cursor: pointer;
 	}
 
@@ -308,7 +240,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 		font-size: var(--step--3);
 		color: var(--color-muted);
 		margin: 0;
-		margin-left: auto;
+		margin-inline-start: auto;
 		font-variant-numeric: lining-nums tabular-nums;
 	}
 
@@ -327,78 +259,10 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 		display: none;
 	}
 
-	/* The map stage — mirrors the Bönetider field's framing. */
-	.mk-stage {
-		position: relative;
-	}
-
-	.mk-map {
-		/* Taller than wide-ish: Sweden is a portrait country, so give it vertical room
-		   (the dimension that bounds the fit) and it fills the frame instead of floating
-		   in sea. */
-		height: 540px;
-		min-height: 360px;
-		border-radius: var(--radius-lg);
-		overflow: hidden;
-		/* Anchors .is-error before maplibre sets it on the container itself. */
-		position: relative;
-		/* Water tone from PALETTE in scripts/moskeer-map.ts — keep in step. */
-		background: light-dark(#bcd0de, #15171a);
-		/* Framed by its hairline and laid flat on the page, as the bönetider map is
-		   (PrayerField.astro says why). */
-		border: var(--border-row);
-	}
-
-	/* In fullscreen the stage fills the screen; the map (normally a fixed height) and its
-	   callout must grow to fill it. FullscreenControl targets .mk-stage so the callout +
-	   controls stay inside the fullscreen subtree. */
-	.mk-stage:fullscreen {
-		width: 100%;
-		height: 100%;
-		background: var(--color-bg);
-	}
-
-	.mk-stage:fullscreen .mk-map {
-		height: 100%;
-		min-height: 0;
-		border: 0;
-		border-radius: 0;
-	}
-
-	.mk-callout {
-		position: absolute;
-		/* Bottom-right: clear of the top-right control stack and of Sweden's dense
-		   south-west cluster (the attribution sits bottom-left). */
-		right: 0.75rem;
-		bottom: 0.75rem;
-		width: min(22rem, calc(100% - 1.5rem));
-		padding: 0.85rem 1rem 0.95rem;
-		border-radius: var(--radius-lg);
-		background: var(--glass);
-		backdrop-filter: blur(10px);
-		max-height: 60%;
-		overflow-y: auto;
-		border: var(--border-row);
-		box-shadow: 0 1px 14px -4px rgb(var(--hero-black) / 0.45);
-		z-index: 2;
-	}
-
-	/* On phones the card becomes a bottom sheet pinned to the foot of the map. */
-	@media (width <= 37.5rem) {
-		.mk-callout {
-			right: 0;
-			left: 0;
-			bottom: 0;
-			width: 100%;
-			border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-			padding-bottom: calc(0.95rem + env(safe-area-inset-bottom, 0px));
-		}
-	}
-
 	.mk-noscript {
 		font-family: var(--font-body);
 		color: var(--color-muted);
-		margin-top: var(--space-half);
+		margin-block-start: var(--space-half);
 	}
 
 
@@ -410,12 +274,13 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 		display: flex;
 		flex-direction: column;
 		gap: 0.05rem;
-		width: 100%;
-		text-align: left;
+		inline-size: 100%;
+		text-align: start;
 		background: none;
 		border: none;
-		border-left: 2px solid transparent;
-		padding: 0.3rem 0.2rem 0.3rem 0.6rem;
+		border-inline-start: 2px solid transparent;
+		padding-block: 0.3rem;
+		padding-inline: 0.6rem 0.2rem;
 		cursor: pointer;
 	}
 
@@ -431,7 +296,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 	}
 
 	.mk-item.is-active {
-		border-left-color: var(--color-warm);
+		border-inline-start-color: var(--color-warm);
 	}
 
 	.mk-item.is-active .mk-item-name {
@@ -459,7 +324,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 
 	/* Placement only — the rest is `.section-link .arrow-link`. */
 	.mk-lan-all {
-		margin-top: var(--space-half);
+		margin-block-start: var(--space-half);
 	}
 
 	/* Shown by the map script when a search/filter matches nothing. */
@@ -475,7 +340,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 	}
 
 	.mk-clear {
-		min-height: var(--btn-size);
+		min-block-size: var(--btn-size);
 		font-family: var(--font-heading);
 		font-size: var(--step--2);
 		font-weight: 600;
@@ -485,7 +350,7 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 		border-radius: var(--radius-sm);
 		padding: 0.45rem 1.1rem;
 		cursor: pointer;
-		transition: border-color var(--dur-fast) ease;
+		transition: border-color var(--dur-fast) var(--ease-standard);
 	}
 
 	.mk-clear:hover {
@@ -493,229 +358,74 @@ const description = `Hitta bland ${total} moskéer på ${cityCount} orter i Sver
 	}
 
 
- .mk-result-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; min-height: var(--tap-target); }
+ .mk-result-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; min-block-size: var(--tap-target); }
  .mk-result-bar .mk-count { margin: 0; font-family: var(--font-heading); font-size: var(--step--2); }
- .mk-graves:not([hidden]) { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--tap-target); font: var(--step--2) var(--font-heading); color: var(--color-muted); cursor: pointer; }
- .mk-graves input { accent-color: var(--color-brass); width: 1rem; height: 1rem; margin: 0; }
- .mk-graves-glyph { width: 1.15rem; height: 1.15rem; fill: var(--color-brass); flex: none; }
- .mk-result-bar .mk-reset { margin-left: auto; padding: .5rem 0; border: 0; text-decoration: underline; text-underline-offset: .2em; min-height: var(--tap-target); }
+ .mk-graves:not([hidden]) { display: inline-flex; align-items: center; gap: .45rem; min-block-size: var(--tap-target); font: var(--step--2) var(--font-heading); color: var(--color-muted); cursor: pointer; }
+ .mk-graves input { accent-color: var(--color-muted); inline-size: 1rem; block-size: 1rem; margin: 0; }
+ .mk-graves-glyph { inline-size: 1.15rem; block-size: 1.15rem; fill: var(--color-muted); flex: none; }
+ .mk-result-bar .mk-reset { margin-inline-start: auto; padding: .5rem 0; border: 0; text-decoration: underline; text-underline-offset: .2em; min-block-size: var(--tap-target); }
  .mk-list-jump { font-family: var(--font-heading); font-size: var(--step--2); padding-block: .5rem; }
- @media (width >= 50rem) { .mk-list-jump { display: none; } }
- #mk-lan { min-height: 3rem; }
+ @media (width >= 48rem) { .mk-list-jump { display: none; } }
+ #mk-lan { min-block-size: 3rem; }
 
- .mk-explorer { display: grid; gap: var(--space-unit); margin-top: var(--space-half); }
- .mk-results { min-width: 0; padding: 1rem; border: var(--border-row); border-radius: var(--radius-lg); }
- .mk-results :global(h2) { font-family: var(--font-heading); font-size: var(--step--2); font-weight: 500; color: var(--color-muted); margin: 0 0 .75rem; }
+ .mk-explorer { display: grid; gap: var(--finder-gap); margin-block-start: var(--space-half); }
+ .mk-results { min-inline-size: 0; padding: 0; border-block: var(--border-row); border-block-start: 2px solid var(--color-text); }
+ .mk-results :global(h2) { font: 600 var(--step-1)/1.2 var(--font-body); color: var(--color-text); margin: .75rem 0; }
  .mk-lan-groups { display: block; }
- .mk-lan { margin-bottom: 0; padding-bottom: .25rem; }
- .mk-lan summary { min-height: var(--tap-target); align-items: center; font-size: var(--step--2); font-weight: 500; }
- .mk-lan-list li + li { border-top: var(--border-row); }
- .mk-lan-name { min-width: 0; overflow-wrap: anywhere; }
- .mk-lan-count { margin-left: auto; flex: none; }
- .mk-item { min-height: var(--tap-target); padding: .85rem .5rem; gap: .2rem; }
- .mk-item:hover, .mk-item.is-active { background: var(--wash-hover); }
- @media (width >= 50rem) {
-  .mk-explorer { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; }
-  .mk-stage { grid-column: 2; grid-row: 1; }
-  .mk-results { grid-column: 1; grid-row: 1; max-height: 540px; overflow-y: auto; padding-right: .75rem; scrollbar-gutter: stable; }
+ .mk-lan { margin-block-end: 0; padding-block-end: .25rem; }
+ .mk-lan summary { min-block-size: var(--tap-target); align-items: center; font-size: var(--step--1); font-weight: 500; }
+ .mk-lan-list li + li { border-block-start: var(--border-row); }
+ .mk-lan-name { min-inline-size: 0; overflow-wrap: anywhere; }
+ .mk-lan-count { margin-inline-start: auto; flex: none; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+ .mk-lan[open] .mk-lan-name { font-weight: 600; }
+ .mk-lan summary:is(:hover, :focus-visible) .mk-lan-name { text-decoration: underline; text-underline-offset: var(--underline-offset); }
+ .mk-item { min-block-size: var(--tap-target); padding: .85rem .5rem; gap: .2rem; }
+ .mk-item:hover { background: var(--wash-hover); }
+ /* The mosque on the map: the selection wash, not the hover's. */
+ .mk-item.is-active { background: var(--wash-selected); }
+ @media (width >= 48rem) {
+  .mk-explorer { grid-template-columns: var(--finder-columns); align-items: start; }
+  :global(.mk-stage) { grid-column: 2; grid-row: 1; }
+  .mk-results { grid-column: 1; grid-row: 1; max-block-size: var(--finder-height); overflow-y: auto; padding-inline-end: .75rem; scrollbar-gutter: stable; }
  }
- @media (width < 50rem) { .mk-map { height: 26.25rem; } }
- @media (width <= 30rem) { .mk-search-wrap { flex-basis: 100%; } .mk-lan-filter { flex: 1 1 calc(50% - .5rem); } #mk-lan { width: 100%; max-width: 100%; } .mk-geo { flex: 1 1 calc(50% - .5rem); } }
+
+ @media (width <= 30rem) { .mk-search-wrap { flex-basis: 100%; } .mk-lan-filter { flex: 1 1 calc(50% - .5rem); } #mk-lan { inline-size: 100%; max-inline-size: 100%; } .mk-geo { flex: 1 1 calc(50% - .5rem); } }
 
 	@media (width <= 30rem) {
 		.mk-count {
-			margin-left: 0;
+			margin-inline-start: 0;
 		}
 	}
 
-	.mk-loading { position: absolute; inset: 1rem 3rem auto 1rem; z-index: 1; margin: 0; color: var(--color-muted); font: var(--step--2) var(--font-heading); }
-	.mk-stage:has(.is-ready) .mk-loading { display: none; }
-	/* Third-party basemap: on failure `.is-ready` never arrives, so the status line says
-	   why (moskeer-map.ts writes it), where a screen reader hears it too. It was drawn by
-	   CSS over the map, and the live status that could have said it was hidden. The list
-	   is server-rendered and still works. */
-	.mk-stage:has(.is-error) .mk-loading {
-		inset: 0;
-		display: grid;
-		place-content: center;
-		padding: var(--space-unit);
-		text-align: center;
-		font: var(--step--2) / 1.5 var(--font-body);
-	}
 	.mk-view-switch { display: none; }
 	.mk-item { text-decoration: none; }
-	@media (width < 50rem) {
-		.mk-view-switch:not([hidden]) { display: flex; border: var(--border-rule); border-radius: var(--radius-sm); padding: .2rem; }
-		.mk-view-switch button { min-height: var(--tap-target); padding: .5rem 1rem; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--color-text); font: var(--step--2) var(--font-heading); cursor: pointer; }
-		.mk-view-switch button[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); }
-		.moskeer[data-view="list"] .mk-stage,
+	/* Lista or Karta: a two-way switch, drawn as the theme picker draws its three ways
+	   (ThemePicker.astro) — one hairline capsule, the chosen segment in the accent on the
+	   selection wash. It was the one chosen state on the site filled solid ink. */
+	@media (width < 48rem) {
+		.mk-view-switch:not([hidden]) { display: inline-flex; padding: 3px; border: var(--border-row); border-radius: var(--radius-pill); }
+		.mk-view-switch button { min-block-size: var(--tap-target); padding-inline: 1.1rem; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-muted); font: 500 var(--step--2) var(--font-heading); cursor: pointer; }
+		.mk-view-switch button:hover { color: var(--color-accent); background: var(--wash-hover); }
+		.mk-view-switch button[aria-pressed="true"] { color: var(--color-accent); background: var(--wash-selected); }
+		.moskeer[data-view="list"] :global(.mk-stage),
 		.moskeer[data-view="map"] .mk-results { display: none; }
 	}
-</style>
-
-<!-- Callout internals are injected by JS (innerHTML), so scoped styles can't reach
-     them — style them globally, scoped by the .mk-callout prefix. -->
-<style is:global>
-	/* A 44px square, the principal touch size (DESIGN.md), with the glyph about where it
-	   stood: on a phone this is the bottom sheet's only way to close, and it was a 22px
-	   target. */
-	.mk-callout-close {
-		position: absolute;
-		top: 0;
-		right: 0;
-		display: grid;
-		place-items: center;
-		inline-size: var(--btn-size);
-		block-size: var(--btn-size);
-		padding: 0;
-		background: none;
-		border: none;
-		font-size: var(--step-0);
-		line-height: 1;
-		color: var(--color-muted);
-		cursor: pointer;
+	.mk-count::before {
+		content: "";
+		display: inline-block;
+		background: var(--dot-gold);
+		inline-size: .6rem;
+		block-size: .6rem;
+		border-radius: 50%;
+		margin-inline-end: .5rem;
 	}
-
-	.moskeer .maplibregl-ctrl-scale { background: var(--color-bg); color: var(--color-text); border-color: var(--color-text); }
-
-	.mk-callout-close:hover {
-		color: var(--color-accent);
+	.mk-lan summary { padding-inline: .5rem; }
+	.mk-lan[open] summary { background: var(--wash-hover); }
+	.mk-item.is-preview { background: var(--wash-hover); }
+	@media (width < 48rem) {
+		.mk-result-bar { gap: .25rem .75rem; justify-content: space-between; }
+		.mk-graves { order: 2; }
+		.moskeer[data-view="list"] .mk-graves { display: none; }
+		.mk-view-switch button { padding-inline: .8rem; }
 	}
-
-	.mk-callout-name {
-		font-family: var(--font-heading);
-		font-weight: 600;
-		font-size: var(--step--1);
-		color: var(--color-text);
-		/* Clear of the close button: its 2.75rem less the panel's 1rem padding. */
-		margin: 0 1.75rem 0.25rem 0;
-		line-height: 1.25;
-	}
-
-	.mk-callout-meta {
-		font-family: var(--font-body);
-		font-size: var(--step--3);
-		color: var(--color-muted);
-		margin: 0 0 0.4rem;
-	}
-
-	.mk-callout-org {
-		font-family: var(--font-body);
-		font-size: var(--step--3);
-		color: var(--color-text);
-		margin: 0 0 0.5rem;
-	}
-
-	.mk-callout-org .label {
-		display: block;
-		margin-bottom: 0.1rem;
-	}
-
-	.mk-dir {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.4rem;
-		margin-bottom: 0.4rem;
-	}
-
-	.mk-dir .label {
-		flex-basis: 100%;
-		margin-bottom: 0.1rem;
-	}
-
-	/* Keep the OSM/OpenMapTiles credit quiet: a small, muted ⓘ that expands on click. */
-	.maplibregl-ctrl-attrib {
-		font-size: var(--step--5);
-		background: var(--glass-thin);
-	}
-
-	.maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) {
-		background: var(--glass-thin);
-	}
-
-	.maplibregl-ctrl-attrib a,
-	.maplibregl-ctrl-attrib {
-		color: var(--color-muted);
-	}
-
-	.maplibregl-ctrl-attrib-button {
-		opacity: 0.6;
-	}
-
-	/* Theme the built-in control group (zoom, reset-view, fullscreen) to the warm palette so
-	   the controls read as designed rather than generic white chips. Scoped to .moskeer. */
-	.moskeer .maplibregl-ctrl-group {
-		background: var(--glass);
-		border: var(--border-row);
-		box-shadow: 0 1px 10px -4px rgb(var(--hero-black) / 0.4);
-	}
-
-	.moskeer .maplibregl-ctrl-group button {
-		background: transparent;
-		color: var(--color-accent);
-	}
-
-	.moskeer .maplibregl-ctrl-group button + button {
-		border-top: var(--border-row);
-	}
-
-	.moskeer .maplibregl-ctrl-group button:hover {
-		background: var(--wash-hover);
-	}
-
-	/* MapLibre's background-image icons cannot inherit currentColor. Follow the site's
-	   explicit theme first, falling back to the system preference, like our palette. */
-	@media (prefers-color-scheme: dark) {
-		:root:not([data-theme="light"]) .moskeer :is(.maplibregl-ctrl-icon, .maplibregl-ctrl-attrib-button) {
-			filter: invert(1) brightness(1.4);
-		}
-	}
-
-	:root[data-theme="dark"] .moskeer :is(.maplibregl-ctrl-icon, .maplibregl-ctrl-attrib-button) {
-		filter: invert(1) brightness(1.4);
-	}
-
-	/* The labelled »Nära mig« button is the visible geolocation trigger; hide
-	   the GeolocateControl's own corner button (we still use the control for the location
-	   dot + accuracy ring, driven via trigger()). */
-	.moskeer .maplibregl-ctrl-group:has(.maplibregl-ctrl-geolocate) {
-		display: none;
-	}
-
-	/* Desktop hover tooltip — a clean tail-less name chip in the warm palette. */
-	.mk-hover .maplibregl-popup-content {
-		background: var(--glass);
-		border: var(--border-row);
-		border-radius: var(--radius-sm);
-		padding: 0.3rem 0.6rem;
-		box-shadow: 0 2px 12px -4px rgb(var(--hero-black) / 0.5);
-	}
-
-	.mk-hover .maplibregl-popup-tip {
-		display: none;
-	}
-
-	.mk-hover-name {
-		font-family: var(--font-heading);
-		font-size: var(--step--3);
-		font-weight: 600;
-		color: var(--color-text);
-		white-space: nowrap;
-	}
-
-	/* Hold the map canvas hidden until the base style is recolored (moskeer-map.ts adds
-	   .is-ready on first render), so the light Positron palette never flashes — most
-	   visible as a white blink when entering the page in dark mode. The .mk-map container
-	   keeps its dark water background underneath during load, so the reveal is a calm fade
-	   from the dark box into the dark map, not a white flash. */
-	#moskeer-map .maplibregl-canvas {
-		opacity: 0;
-		transition: opacity 0.3s ease;
-	}
-
-	#moskeer-map.is-ready .maplibregl-canvas {
-		opacity: 1;
-	}
-
 </style>

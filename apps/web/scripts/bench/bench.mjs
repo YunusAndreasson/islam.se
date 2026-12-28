@@ -25,7 +25,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { chromium, lighthouse, median, probeInPage, serveDist, spread, WEB } from "./lib.mjs";
+import { launchBrowser, lighthouse, median, probeInPage, serveDist, spread, WEB } from "./lib.mjs";
 
 const { values: opt } = parseArgs({
 	options: {
@@ -163,7 +163,7 @@ function print(rows) {
 }
 
 const { url: base, close } = await origin();
-const browser = await (await chromium()).launch();
+const browser = await launchBrowser();
 try {
 	const headers = (await fetch(`${base}/`)).headers;
 	const lh = await lighthouseRuns(base);

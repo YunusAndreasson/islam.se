@@ -1,5 +1,5 @@
 // The excerpt gate. Model motivations are quoted verbatim on reader-facing pages, and the
-// models do not know the site's rules (CLAUDE.md): no shia or sufi content left standing,
+// models do not know the site's rules: no shia or sufi content left standing,
 // no school labels, and never the pronoun »hen«. Quoted text is never edited, so a
 // motivation that trips the gate is simply not quoted unless a human has approved it with
 // `pnpm ai-barometern review --approve`.
@@ -9,17 +9,17 @@
 // `(?<!\p{L})` / `(?!\p{L})` test for a real letter on either side, which keeps »henne«,
 // »hennes« and »Henrik« out while still catching »hen« and »hens«.
 
+const apostrophe = "['ʿ‘’ʼ]";
 const GATE = new RegExp(
 	[
 		"shia\\p{L}*",
 		"shiit\\p{L}*",
-		"jaʿfar\\p{L}*",
-		"ja'far\\p{L}*",
+		`ja${apostrophe}far\\p{L}*`,
 		"jafarit\\p{L}*",
 		"tolvshi\\p{L}*",
 		"imamit\\p{L}*",
 		"khamsa",
-		"marjaʿ",
+		`marja${apostrophe}`,
 		"sufi\\p{L}*",
 		"tariqa\\p{L}*",
 		"tasawwuf",
@@ -38,7 +38,9 @@ const GATE = new RegExp(
 
 /** Every gate word in `text`, lower-cased, in order of appearance. */
 export function gateHits(text: string): string[] {
-	return [...text.matchAll(GATE)].map((m) => m[0].toLowerCase());
+	// Only fold the comparison copy. The published quotation remains verbatim.
+	const searchable = text.replace(/[\u00ad\u200b]/gu, "").normalize("NFC");
+	return [...searchable.matchAll(GATE)].map((m) => m[0].toLowerCase());
 }
 
 export function passesGate(text: string): boolean {

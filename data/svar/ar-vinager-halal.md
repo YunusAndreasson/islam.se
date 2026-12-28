@@ -1,9 +1,9 @@
 ---
 title: "Är vinäger halal i islam? Ja, med ett förbehåll"
 question: "Är vinäger halal i islam?"
-description: "Ren ättika är halal och profeten Muhammed prisade den – men vin som blir vinäger följer en egen regel. Så skiljer islam på tillåten och otillåten vinäger."
+description: "Vinäger är halal, även av vin som har surnat av sig självt. Här är vad rättsskolorna säger om vinäger som är gjord av vin med flit, och om den som säljs i butiken."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "är vinäger halal"
   - "vinäger islam"
@@ -14,15 +14,15 @@ keywords:
   - "innehåller vinäger alkohol"
 faq:
   - q: "Är äppelcidervinäger halal?"
-    a: "Ja. Äppelcidervinäger framställs av äppeljuice och har aldrig varit vin, så den är tillåten utan förbehåll enligt samtliga rättsskolor."
+    a: "Ja. Äppeljuicen jäser visserligen först till cider, men de lärda är överens om att vinäger av annat än vin är tillåten."
   - q: "Är balsamvinäger halal?"
-    a: "Balsamvinäger görs på druvmust som kan passera ett vinstadium, men eftersom den färdiga produkten genomgått full förvandling (istihāla) till ättika räknar de flesta lärda den som tillåten."
+    a: "Vanlig balsamvinäger från Modena är en blandning av druvmust och vinvinäger. Den bedöms därför på samma sätt som rödvinsvinäger, och många lärda tillåter den."
   - q: "Innehåller vinäger alkohol, och gör det den haram?"
-    a: "Eventuella spår av alkohol efter jäsningen är försumbara och berusar inte. Substansen har övergått till ättiksyra, så vinägern förblir halal."
+    a: "Det kan finnas lite alkohol kvar. I EU får vinvinäger innehålla högst 1,5 procent och annan vinäger högst 0,5. Vinägern berusar inte och räknas därför inte som en rusdryck."
   - q: "Vad är skillnaden mellan ättika och vinäger?"
-    a: "Ättika är utspädd ättiksyra (spritvinäger) utan koppling till vin. Vinäger kan vara gjord på frukt eller vin. Båda är tillåtna, men ättika väcker aldrig någon fråga."
+    a: "I svenska butiker är ättika bara ättiksyra och vatten. Vinäger görs av till exempel vin eller äpplen och har smak av dem. Ättika är tillåten, och om vinäger av vin finns det olika åsikter."
   - q: "Är rödvinsvinäger halal?"
-    a: "Ja enligt majoriteten, eftersom vinet fullständigt förvandlats till ättika innan det säljs. Vissa väljer ändå äppelcider- eller spritvinäger för säkerhets skull."
+    a: "Ja, enligt hanafiter och malikiter och enligt nutida lärda som Ibn Uthaymin. Många shafiʿiter och hanbaliter anser att den är tillåten bara om vinet har surnat av sig självt."
 sources:
   - name: "Koranen 5:90"
     url: "https://quran.com/5/90?translations=48"
@@ -32,37 +32,61 @@ sources:
     url: "https://sunnah.com/muslim:2052"
   - name: "Sunan Abī Dāwūd 3675"
     url: "https://sunnah.com/abudawud:3675"
-  - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Vin som blir vinäger"
+  - name: "An-Nawawī, al-Minhāj sharh Sahīh Muslim 13:152 (rättsskolorna om vin som blir vinäger) och 14:6–7 (berömmet av ättikan)"
+  - name: "Ibn Qudama, al-Mughnī 9:172–173 (vin som blir vinäger, Umar och följeslagarna)"
+  - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Vin som blir vinäger, med Ibn Uthaymins utlåtande"
     url: "https://islamqa.info/en/answers/191176"
+  - name: "Callejón m.fl., Vinegar (Eurofins) – tillverkning och gränsvärden för alkohol"
+    url: "https://cdnmedia.eurofins.com/european-west/media/12153894/26_chapter-vinegars_final.pdf"
 related:
   - "far-muslimer-dricka-alkohol"
   - "vad-ar-halalslakt"
   - "vad-ar-sunna"
+  - "ar-gelatin-haram"
+essays:
+  - "kaffet-infor-ratta"
+  - "forradshusens-vaktare"
 ---
 
-**Vinäger är halal i islam.** Ren ättika och vinäger av äpplen eller korn är tillåtna enligt samtliga klassiska rättsskolor, och profeten Muhammed prisade uttryckligen ättikan som sovel. Det enda som kräver eftertanke är *vinäger* gjord på *vin*, eftersom vin (*khamr*) i sig är förbjudet.
+**Vinäger är halal, även om den från början var vin och har surnat av sig själv. De lärda är oense om vinäger som någon med flit har gjort av vin.** Ättika är också tillåten.
 
 ## Är vinäger halal i islam?
 
-Ja. Ättika i sig betraktas som ren och nyttig, och inom *fiqh* (islamisk rättslära) råder enighet (*ijmāʿ*) om att den får ätas. Vinäger uppstår när en jäst vätska syresätts så att alkoholen oxiderar till ättiksyra: slutprodukten berusar inte och har förlorat vinets natur helt. Vinäger som aldrig varit vin, som äppelcidervinäger, maltvinäger eller spritvinäger framställd ur ren etanol, väcker ingen invändning alls. Det enda de lärda har diskuterat är den vinäger som faktiskt gjorts på vin – rödvinsvinäger, vitvinsvinäger och balsamvinäger – och även den räknar de flesta som tillåten.
+Ordet vinäger kommer av franskans *vin aigre*, "surt vin", men vinäger görs också av bland annat äpplen och malt. Först jäser sockret i råvaran till alkohol. Sedan gör bakterier om alkoholen till ättiksyra. I vinvinäger får det enligt EU:s regler finnas kvar högst 1,5 procent alkohol, och vinägern berusar inte.
+
+På arabiska heter både ättika och vinäger *khall*. De lärda är överens om att *khall* är tillåten. Det är bara vinäger av vin som de har diskuterat.
 
 ## Vad sa profeten Muhammed om ättika?
 
-Profeten Muhammed prisade ättikan med egna ord. Aisha återger att han sade: "Vilket utmärkt sovel ättika är" (Sahīh Muslim 2051). I en närliggande hadith ber profeten sin familj om något att doppa brödet i; de har inget utom ättika, varpå han äter av den och upprepar berömmet (Sahīh Muslim 2052). Att äta ättika är alltså mer än tillåtet: det är att följa profetens *sunna*, det vägledande exempel som *ahl as-sunna* har fått sitt namn efter.
+En dag tog Muhammed med sig Jabir ibn Abd Allah hem. De fick några bitar bröd, och Muhammed frågade efter något att äta till. Det enda de hade hemma var lite ättika. "Vilket utmärkt sovel ättika är", sade han. Jabir berättade senare att han hade tyckt om ättika ända sedan den dagen.[^1] Samma ord av Muhammed återges av hans hustru Aisha.[^2]
+
+En del lärda trodde att Muhammed egentligen ville berömma enkel mat. An-Nawawī håller inte med utan skriver att det var själva ättikan han berömde.
 
 ## Är vinäger gjord på vin halal?
 
-Vin, *khamr*, är otvetydigt förbjudet i Koranen:
+Vin och andra rusdrycker är förbjudna i Koranen:
 
 > TROENDE! Rusdrycker och spel om pengar, alla hedniska bruk och spådomskonst är ingenting annat än Djävulens skamliga påfund; håll er borta från allt sådant, för att det skall gå er väl i händer.
 > — Koranen 5:90
 
-Men när vin av sig självt surnar till ättika inträffar det de lärda kallar *istihāla*: ämnets natur förvandlas helt. Det berusande ämnet oxiderar bort, en ny och syrlig substans uppstår, och det som var förbjudet är inte längre samma sak. Just vin som blir vinäger är klassikernas standardexempel på denna princip. De fyra rättsskolorna – hanafī, mālikī, shāfiʿī och hanbalī – är eniga om att vin som på egen hand övergår i ättika är rent och tillåtet att äta.
+Vin som får stå kan bli vinäger utan att någon gör något åt det. De fyra rättsskolorna är överens om att sådan vinäger är ren och får ätas. Vinet var förbjudet för att det berusade, och den egenskapen har försvunnit. När ett ämne på det sättet övergår i ett annat talar de lärda om *istihāla*, förvandling. Flera av Muhammeds följeslagare, bland dem Ali och Aisha, doppade brödet i vinäger som hade varit vin.[^3]
 
 ## Får man förvandla vin till vinäger med flit?
 
-Skillnaden gäller avsikten. Det är förbjudet för en muslim att äga vin och medvetet göra ättika av det i stället för att hälla ut det. Anas ibn Malik berättar att Abu Talha frågade profeten om föräldralösa barn som ärvt vin: "Häll ut det", svarade han. "Får jag inte göra ättika av det?" "Nej", sade profeten (Sunan Abī Dāwūd 3675, autentisk enligt al-Albānī). Här går rättsskolorna isär: shāfiʿī och hanbalī tillåter bara att vinet surnar på naturlig väg, hanafī tillåter även avsiktlig förvandling, och mālikī ogillar handlingen men anser ändå slutprodukten ren. Vinägern i handeln, oftast framställd industriellt och inte av en muslim som lagrar förbjudet vin, faller utanför själva förbudet.
+Abu Talha frågade Muhammed om några föräldralösa barn som hade ärvt vin. "Häll ut det", svarade Muhammed. "Får jag inte göra ättika av det?" frågade Abu Talha. "Nej", sade Muhammed.[^4] Rättsskolorna har dragit olika slutsatser av svaret:
 
-## Hur vet jag om vinäger i butiken är tillåten?
+- Shafiʿiter och hanbaliter förbjuder det. Om man till exempel har hällt salt i vinet för att det ska surna är också den färdiga vinägern förbjuden.
+- En del malikiter ogillar det och andra förbjuder det, men vinägern räknas ändå som ren.
+- Hanafiter tillåter det.
 
-I svenska butiker lönar det sig att skilja på två ord. *Ättika* är utspädd ättiksyra, ofta kallad spritvinäger, och har inget med vin att göra. Den är helt oproblematisk. *Vinäger* kan vara gjord på frukt (äppelcidervinäger) eller på vin (rödvinsvinäger, vitvinsvinäger, balsamvinäger). Även vinbaserad vinäger räknar de flesta lärda som tillåten, eftersom förvandlingen till ättika redan är fullbordad när produkten når hyllan. Samtida lärda har uttryckligen tillåtit importerad vinäger från icke-muslimer av just det skälet. Spår av alkohol som kan finnas kvar efter jäsningen är försumbara och berusar inte. Vill man vara extra försiktig väljer man äppelcider- eller spritvinäger, men vinägern på salladen är [halal](/fordjupning/halal/) oavsett.
+## Är vinägern i butiken tillåten?
+
+Det som säljs som *ättika* i Sverige består av ättiksyra och vatten. Sådan ättika är tillåten, liksom äppelcidervinäger och maltvinäger.
+
+Rödvinsvinäger och vitvinsvinäger tillverkas av vin, och vanlig balsamvinäger innehåller vinvinäger. Hanafiter och malikiter räknar dem ändå som tillåtna, eftersom vinet har blivit vinäger. Kalifen Umar sade att muslimer fick köpa vinäger av judar och kristna, så länge säljarna inte själva hade gjort om vin till vinäger.[^5] Den saudiske rättslärde Ibn Uthaymin (död 2001) tillät vinäger som tillverkas av vin i icke-muslimska länder, eftersom tillverkarna där anser att vin är tillåtet. Muslimer som följer en strängare bedömning kan köpa vinäger av äpplen eller [halalmärkt](/fordjupning/halal/) vinäger.
+
+[^1]: Sahīh Muslim 2052.
+[^2]: Sahīh Muslim 2051.
+[^3]: Ibn Qudāma, *al-Mughnī* 9:173.
+[^4]: Sunan Abī Dāwūd 3675.
+[^5]: Ibn Qudāma, *al-Mughnī* 9:173.

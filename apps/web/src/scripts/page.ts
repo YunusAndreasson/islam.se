@@ -20,25 +20,25 @@
 // A module first evaluated during a client navigation runs after that navigation's swap,
 // so its first run is the module's own and the swap event it missed is not needed.
 
-/** Binds the page; may return its cleanup. Any other return value is ignored. */
-type Setup = (signal: AbortSignal) => unknown;
+type Cleanup = () => void;
+// Setup must return synchronously so navigation can always dispose of its resources.
+// biome-ignore lint/suspicious/noConfusingVoidType: setup functions returning void are valid, async functions are not.
+type Setup = (signal: AbortSignal) => void | Cleanup;
 
 export function onPage(setup: Setup, { when = "ready" }: { when?: "ready" | "load" } = {}): void {
 	let controller: AbortController | null = null;
-	let cleanup: (() => void) | undefined;
 
 	const teardown = (): void => {
 		controller?.abort();
 		controller = null;
-		cleanup?.();
-		cleanup = undefined;
 	};
 
 	const run = (): void => {
 		teardown();
 		controller = new AbortController();
-		const result = setup(controller.signal);
-		cleanup = typeof result === "function" ? (result as () => void) : undefined;
+		const { signal } = controller;
+		const cleanup = setup(signal);
+		if (cleanup) signal.addEventListener("abort", () => cleanup(), { once: true });
 	};
 
 	document.addEventListener("astro:before-swap", teardown);

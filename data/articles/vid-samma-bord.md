@@ -1,130 +1,55 @@
 ---
 title: "Kan man vara norrlänning och pianist?"
 publishedAt: "2026-08-05T21:42:45.394Z"
-wordCount: 2960
+updatedAt: "2026-12-25T12:00:00.000Z"
+wordCount: 1517
 qualityScore: 8.6
-description: "Ingen skulle ställa den frågan, men om svensk och muslim ställs den gång på gång, som om tron gick i blodet. Sverige lagstiftade i mer än trehundra år om tro som medborgerlig gemenskap, medan islams grundtexter avskaffade härkomst som grund för rang. Misstanken skapar till sist den grupp den varnar för."
+description: "År 1858 landsförvisades sex kvinnor för att de hade blivit katoliker. Hundra år senare sökte en rödhårig svensk upp landets första muslimska förening och möttes av samma fråga från andra hållet."
 audioFile: "vid-samma-bord.mp3"
 audioDuration: 1194
-imageAlt: "Två män samtalar över kaffe vid ett köksbord i vinterljus, med en inramad arabisk kalligrafi på väggen och ett svenskt flerfamiljshus utanför fönstret."
-imageCaption: "Ett kök i vinterljus. Den som redan sitter vid bordet får sällan frågan om han hör hemma där."
+imageAlt: "I omklädningsrummet i en ishall står en skäggig pappa med vit kalott under jackans luva på knä och drar åt snörena på sin sons skridsko med båda händerna. Pojken sitter på bänken i full hockeyutrustning och gäspar stort bakom hjälmgallret, och bredvid honom ångar en pappmugg med kaffe."
+imageCaption: "Klockan sex en lördagsmorgon i ishallen. Skridskorna ska sitta hårt."
 category: "Samhälle"
 ---
-Kan man vara svensk och muslim? Frågan återkommer i svensk offentlighet så regelbundet att den knappt längre behöver något att haka upp sig på. Den ställs i tidningar, i partiprogram, i kommentarsfält, ibland vänligt och ibland inte, men alltid med samma underförstådda premiss: att svaret är osäkert, att det behöver utredas, att någon någonstans måste redovisa bevis.
+Osman Soukkan var 27 år när han satte sig på sin cykel i Izmir för att se världen. Två år senare var han i Finland, där han så småningom blev lärare i turkiska, historia och islam bland landets tatarer. Han gifte sig, fick tre barn och gav ut tre diktsamlingar på turkiska. Sommaren 1947 besökte han Stockholm, och på båten hem skrev han en dikt till "Nordens i mitt tycke vackraste stad". Den slutar med något som liknar ett löfte: "Stockholm! Tro mina ord jag kommer igen".
 
-Frågan är fel ställd, och felet är mer upplysande än svaret. Svenskhet är antingen en rättslig ställning, medborgarskap reglerat i lag, eller en kulturell hemhörighet som ingen myndighet utfärdar. Islam är en trosbekännelse. Att fråga om de är förenliga är som att fråga om man kan vara norrlänning och pianist.
+Nästa gång var han på genomresa. Hans mor hade dött och familjen skulle flytta hem till Turkiet, men de blev kvar i Stockholm och öppnade en stryk- och mangelaffär på Surbrunnsgatan. När några tatarer bildade landets första muslimska förening på Kjellsons café 1949 blev mannen i strykaffären dess imam. År 1952 försökte familjen en gång till och kom faktiskt i väg. Efter några månader var de tillbaka. Barnen vantrivdes i den turkiska skolan, och fadern hade märkt att han kände sig mer hemma i Sverige. Fyra år senare blev de svenska medborgare.[^1]
 
-Men under kategorimisstaget ligger en bättre fråga: varför uppfattar ett av Europas mest sekulariserade länder envist en tro som ett ärftligt drag?
+Kan man vara svensk och muslim? Man kan lika gärna fråga om någon kan vara norrlänning och pianist. Det ena säger var man hör hemma och det andra vad man ägnar sig åt. Ändå är det många som tvekar om svaret, och länge stod det ett nej i lagen.
 
-## Det gudlösa folkets teologi
+## Sex kvinnor
 
-Ett samhälle som förklarat tron privat och betydelselös borde rimligen ha svårt att uppfatta en trosbekännelse som något man föds in i. Om religion inte spelar roll, varför skulle det spela roll vilken religion någon har? Ändå är det just detta svensk forskning beskriver. Diskrimineringsombudsmannens kunskapsöversikt över svensk forskning 2000–2011 konstaterar att muslimer i allt högre grad uppfattas som ett *folk* och islam allt mindre som en lära: individer tillskrivs en härkomst utifrån hudfärg eller religiösa symboler, och misstron riktas mot folkgruppen, inte mot trossatserna.[^1] Man behöver inte tro på något för att bli betraktad som muslim. Det räcker med ett namn på en jobbansökan som aldrig besvaras.
+Enligt Örebro stadga från 1617 skulle den som gick över till katolicismen landsförvisas och förlora arvsrätten. Sju år senare avrättades borgmästaren i Södertälje, Zacharias Anthelius, och den kungliga sekreteraren Göran Bähr på Stortorget i Stockholm, sedan det hade kommit fram att de hade konverterat i sin ungdom.[^2]
 
-David Thurfjell har satt ord på företeelsen: svenskar är inte religionslösa, de är postlutherska. De bär en oreflekterad luthersk kulturform som blivit så självklar att den upphört att synas som form. Därför framstår all synlig religiositet som främmande, som något andra har.[^2] Grace Davie har beskrivit samma sak i två spegelvända formler: att tro utan att tillhöra, och att tillhöra utan att tro.[^3] Sverige har landat i det senare. Kyrkan står kvar som kulturarv medan tron har lämnat den, och en tillhörighet utan innehåll är svår att förklara. Man betalar kyrkoavgiften i åratal och tvekar först när ett barn frågar varför. Då blir den lätt något man ärver.
+Straffet fanns kvar när de första järnvägarna byggdes. Den 19 maj 1858 dömde Svea hovrätt Hanna Olivia Andersson, Carolina Christina Funk, Sofia Wilhelmina Lundegren, Maria Charlotta Offerman, Anna Schütze och Hedvig Catharina Wåhlander till landsförvisning. De hade blivit katoliker. Ingen av dem överklagade och ingen sökte nåd. "En dom, som kommer att göra sin rund öfver hela den civiliserade verlden", skrev Aftonbladet samma dag, och franska tidningar hjälpte till att samla in pengar till kvinnornas uppehälle. I Blekingeposten misstänkte man att "Jesuitismen och qvinnoslugheten" hade gått ihop för att dra den svenska allmänheten vid näsan.[^3]
 
-Ellen Key hade sett det långt tidigare:
+Två år senare fick en svensk lämna statskyrkan utan att straffas, men bara för ett annat samfund som staten hade godkänt. Islam fanns inte på den listan. Den som ville stå utanför alla samfund fick vänta tills religionsfrihetslagen trädde i kraft den 1 januari 1952, samma år som familjen Soukkan kom tillbaka från Turkiet. "Ej må någon vara skyldig tillhöra trossamfund", heter det i fjärde paragrafen.[^4] En svensk som blev muslim på 1940-talet stod alltså kvar i Svenska kyrkan, vare sig han ville eller inte.
 
-> Världens fosterlandskärlek är stark just emedan den är folkets religion.[^4]
+I dag säger medborgarskapslagen ingenting om tro. Kraven för att bli medborgare skärptes den 6 juni 2026. Det behövs som regel åtta år i landet, egen försörjning, ett skötsamt och hederligt levnadssätt och kunskaper i svenska och om samhället,[^5] men ingen frågar vilken gud den sökande ber till.
 
-Den sekuläre som försvarar folket mot tron försvarar själv en tro; han har bara slutat kalla den så.
+## En riktig svensk
 
-## Ett juridiskt spöke
+Våren 2018 lät opinionsföretaget Ipsos människor i 27 länder avgöra vem som var en riktig landsman. Av de svenska svarande tyckte 39 procent att en muslim är en riktig svensk. Nästan lika många, 36 procent, sade nej, och resten var osäkra. En ateist godtogs av 67 procent och en kristen av 72.[^6] Om språk, pass och födelseort fick de svarande inte veta något. De hade bara ordet muslim att gå på.
 
-Det svenska arvet ligger närmare i tiden än de flesta tror. I mer än tre hundra år lagstiftade Sverige om trosgemenskap som medborgerlig gemenskap. Örebro religionsstadga 1617 föreskrev landsförvisning och arvsförlust för den som gick över till katolicismen. År 1624 avrättades Zacharias Anthelius, borgmästare i Södertälje, och kungliga sekreteraren Göran Bähr på Stortorget för att de i sin ungdom hade konverterat.[^5] Judereglementet 1782 tillät judar att bo i tre städer, begränsade deras yrkesval, förbjöd dem att delta i val av riksdagsmän och att gifta sig utanför den egna gruppen.[^6] Gustav III:s toleransedikt tillät katolsk gudstjänst men förbjöd svenska medborgare att delta i den.
+Sverigedemokraterna har skrivit ned vad som krävs. För att räknas till den svenska nationen ska man, om man inte är född in i den, tala flytande svenska, uppfatta sig som svensk, leva i enlighet med den svenska kulturen, se den svenska historien som sin egen och känna "större lojalitet med den svenska nationen än med någon annan nation". I samma principprogram står det att islam "och i synnerhet dess starka politiska och fundamentalistiska gren" är den religiösa åskådning som har "svårast att harmoniskt samexistera med den svenska och västerländska kulturen".[^7] Här räcker det inte att jämföra med pianister. Islam har mycket att säga om hur livet ska levas, och då kan man undra om en muslim måste välja mellan sin tro och sitt land.
 
-Man ska vara noggrann här. Medborgarskapet som sådant villkorades inte av bekännelse. Villkoren låg någon annanstans, och de vägde tyngre: bekännelsetillhörigheten var i princip obligatorisk, och behörigheten till offentligt ämbete var konfessionsbunden enligt 1809 års regeringsform. Från 1860 kunde man lämna Svenska kyrkan, men bara i sidled, in i ett annat godkänt kristet samfund. Man kunde byta kyrka; man kunde inte kliva ut ur bekännelseordningen. Rätten att inte tillhöra något alls kom först med religionsfrihetslagen, som trädde i kraft den 1 januari 1952.[^7] Och ända fram till 1996 blev den som förvärvade svenskt medborgarskap och var evangelisk-luthersk automatiskt medlem i Svenska kyrkan, utan någon egen handling.
+Samma misstanke riktades länge mot katolikerna, vars övernationella kyrka ansågs hota rikets säkerhet,[^8] och få skulle i dag säga att en katolik inte kan vara svensk. Muslimska jurister tog upp frågan redan på medeltiden. En muslim som har släppts in i ett icke-muslimskt land med löfte om säkerhet får inte svika folket där, skriver Ibn Qudāma, som dog i Damaskus 1223. Löftet gavs på det villkoret även om ingen sade det högt, "och svek duger inte i vår religion".[^9] Partiprogrammet talar om lojalitet med en annan nation, och islam är ingen nation. En familj som två gånger var på väg till Turkiet och båda gångerna valde Stockholm borde uppfylla kravet.
 
-Sverige övergav ordningen där tro och medborgerlig ställning hängde ihop för mindre än ett människoliv sedan. Den som i dag kräver trosbevis av en svensk muslim ställer därför ingen invandringsfråga utan väcker ett spöke ur en ordning det egna landet avskaffade – och avskaffade därför att den var oförenlig med just det medborgarskap kravet säger sig försvara. Det finns svenskar i livet som är födda innan rätten att inte tillhöra något alls fanns.
-
-Gällande lag känner ingen sådan kategori. Enligt medborgarskapslagen förvärvas medborgarskap vid födelsen, genom adoption, anmälan eller ansökan, och naturalisationskraven rör hemvist och hederligt levnadssätt.[^8] Ingen bestämmelse rör tro. Kapitlet är inte stängt: den pågående medborgarskapsreformen med förslag om längre hemvisttid, språk- och samhällsprov samt skärpta krav på levnadssätt aktualiserar samma fråga i ny form. Vad ett samhälle kräver som bevis på tillhörighet är alltid ett svar på frågan vad tillhörighet är.
-
-## Ett vägrat giftermål
-
-Anklagelsen lyder ofta att islam är ett främmande folks religion, något arabiskt, importerat, blodsburet. Det är en märklig anklagelse att rikta mot just denna tradition: islams grundtexter avskaffar uttryckligen härkomst som grund för rang.
-
-I al-Qurtubis kommentar till al-Hujurat 49:13 återges flera berättelser om versens uppenbarelseanledning. En av dem, återgiven via Abu Dawuds *al-Marasil* och alltså med avbruten kedja, gäller Abu Hind. Profeten ﷺ befallde Banu Bayada att gifta bort en av sina kvinnor med honom. Deras svar kom utan omskrivningar:
-
-> Ska vi gifta bort våra döttrar med våra frigivna slavar?[^9]
-
-Då kom versen:
-
-> Människor! Vi har skapat er av en man och en kvinna och gjorde er sedan till folkslag och stammar för att ni skall lära känna varandra. Den ärorikaste av er hos Allah är den gudfruktigaste.[^10]
-
-Al-Qurtubi anför också andra tillfällen: Thabit ibn Qays, och, enligt Ibn Abbas, Bilal när han kallade till bön från Kabas tak. Gemensamt för de tre är att versen varje gång kommer som en *rättelse*: någon har just rangordnat efter börd, och uppenbarelsen upphäver rangordningen. Normen formulerades alltså inte som en beskrivning av hur församlingen betedde sig, utan mot den. Avståndet mellan bud och praktik är därmed inget senare förfall: det finns med från första dagen, och budet är svaret på det.
-
-Versen säger inte att folkslag och stammar är onda eller overkliga. Den säger att de är till för igenkännande, *li-taʿarafu*, inte för rangordning. Skillnaden mellan människor hör i Koranen till tecknen: "Och till Hans tecken hör skapelsen av himlarna och jorden och olikheterna i era tungomål och hudfärger."[^11] Härkomst finns; den bär bara ingen vikt i rangordningen.
-
-Vid Mina, mitt under tashriq-dagarna, talade Profeten ﷺ från kamelryggen:
-
-> Er Herre är en, och er fader är en. Ingen arab har företräde framför en icke-arab, och ingen icke-arab framför en arab; ingen svart framför en röd och ingen röd framför en svart – utom genom gudsfruktan.[^12]
-
-Ali drog slutsatsen i vers: om människorna har någon ära från sitt ursprung att skryta med, så är den lera och vatten.[^13]
-
-## Jag känner ingen far i islam
-
-Tydligast blir normen där någon bryter mot den.
-
-Sa'd ibn Abi Waqqas – kurayshit, erövrare av Persien, en av de tio som fått paradiset utlovat – hamnade i ordväxling med Salman al-Farisi, persern som kommit till Medina som slav. Sa'd tog till det vapen som alltid låg närmast: "Räkna upp din härstamning, Salman!"
-
-Salman svarade:
-
-> Jag känner ingen far i islam – jag är Salman, islams son.[^14]
-
-Salman förnekar inte sin persiska börd; han förklarar den betydelselös för det frågan gällde. Och Umar gick, när saken nådde honom, längre än så: han sökte upp Sa'd och krävde att *han* skulle räkna upp sin härstamning. Sa'd bönföll honom vid Gud att slippa, och Umar vägrade lämna honom i fred förrän han gjort det.
-
-När perserna som följt Badhan in i islam frågade Profeten ﷺ vart de nu hörde, löd beskedet: "Ni är av oss och till oss – husets folk."[^15] Salman blev en av husets folk. Inget släktled, ingen naturalisationstid och ingen prövning av levnadssätt: bekännelsen räckte.
-
-Salman, islams son, är obekväm för båda sidor. Han besvärar var och en som gör svenskheten till ett pass. Han besvärar lika mycket muslimen som gör arabiskhet, turkiskhet eller somaliskhet till inträdesbiljett i den egna församlingen, eller som säger till en svensk konvertit att hon är muslim men inte riktigt av de våra. Svaret gäller alltså inte majoritetssamhället i första hand; det gäller varje tillhörighet som grundas i blod.
-
-## Kalifens oro
-
-Normen mötte motstånd, och motståndet kom inifrån. Ordet *mawali*, de frigivna, är inget jämlikhetsord. Det namnger ett beroende: icke-araben knöts till en arabisk beskyddare och blev kvar i hans hushålls skugga. Under umayyaderna behöll man i praktiken skatten på icke-muslimer, jizya, även för konvertiter; araber gick före i understödslistorna, och giftermål över gränsen förblev känsligt. Det var i denna glipa mellan norm och praktik som shu'ubiyya-rörelsen föddes, den icke-arabiska kulturella motreaktion som skulle prägla abbasidisk litteratur i århundraden.
-
-Den mest berömda mawali-berättelsen förtjänar därför att läsas med öppna ögon. När kalifen Abd al-Malik ibn Marwan bad al-Zuhri räkna upp de religiösa auktoriteterna stad för stad, visade det sig att nästan alla var mawali. I Mecka Ata ibn Abi Rabah, i Basra Hasan al-Basri, i Medina Nafi, Maliks lärare. Kalifen utbrast: "Vid Gud, mawali kommer att leda araberna tills de predikar från predikstolarna medan araberna sitter under dem." Al-Zuhri svarade:
-
-> De troendes ledare, detta är Guds sak och Hans religion – den som bevarar den råder, och den som förlorar den förnedras.[^16]
-
-Berättelsen bevisar inte att arabisk företrädesrätt saknades, utan att kalifen blev orolig – ett vittnesmål om en bestridd överhöghet, inte om dess frånvaro. Al-Zuhri medgav själv att kunskapen hade övertagits av mawali. Ibn Khaldun konstaterade långt senare att de som bar kunskapen till övervägande del var icke-araber.
-
-Mönstret går igen: normen avskaffade härkomsten, samhället föll gång på gång tillbaka i den, och normen fortsatte att döma samhället. Detsamma gäller Sverige: ett samhälle kan avskaffa blodets ordning i lag och ändå bära den i vanan. Det är ingen anmärkning mot islam, utan mot den bekväma tanken att ett samhälle någon gång blir färdigt med frågan.
-
-Ibn Khaldun visste varför den är seg: "Människan är ett barn av sedvana och det hon har blivit van vid. Hon är inte produkten av sin naturliga anlag och temperament."[^17] Han ogillade också det överdrivna sysslandet med avlägsna släktled, sådana som bara nås genom indicier och gissningar därför att tiden är lång: "att uppta människan med det som inte angår henne", som han skriver med hänvisning till Malik.[^18]
-
-## Vad kravet tillverkar
-
-Läsningen som följer är min, inte Ibn Khalduns, men den stöder sig på hans begrepp.
-
-Ibn Khaldun härleder *asabiyya*, gruppsammanhållningen, ur blodsband, men lika gärna ur skyddsförhållanden och förbund. Sammanhållning byggs av relationer; blodet är bara det vanligaste materialet.
-
-Om detta stämmer följer något obehagligt för den som kräver trosbevis. En grupp som permanent behandlas som villkorligt tillhörig, vars medlemmar oavsett medborgarskap, språk och födelseort får frågan om de *egentligen* hör hit, utvecklar med tiden en sammanhållning inåt. Ingen har valt den; det är vad gruppgränser gör med människor. Man slutar rätta uttalet av sitt eget namn och söker sig till bordet där ingen frågar. Kravet på trosbevis utger sig för att vara ett värn mot parallella gemenskaper, och är ett av de säkraste sätten att tillverka dem.
-
-Ellen Key beskrev rörelsen från motsatt håll:
-
-> Ur blodsfrändskapen växer begreppet om en andlig stamförvantskap; ur denna växer känslan för äfven de icke befryndade, hvilka tillhöra samma folk.[^19]
-
-Kretsen vidgas, men rörelsen går lika lätt baklänges: ständigt tal om vilka som *inte* är av folket driver den andliga stamförvantskapen tillbaka mot blodsfrändskapen den växte ur.
-
-Man kan hålla med om allt ovanstående och ändå invända mot bestämda lärosatser i islam: familjerätten, avfallet, könens ordning. Sådana invändningar handlar om lärosatser, inte om härkomst, och de har rätt att prövas i sak. Att avfärda varje kritik av islam som etnisk missläsning är i sig ett retoriskt grepp, och ett dåligt. Men gränsen går att urskilja, och den är oftast tydlig. Invändningen mot en lärosats efterfrågar argument, och argument kan bemötas. Misstanken mot en folkgrupp efterfrågar bevis på lojalitet och godtar inget svar som slutgiltigt; den är en dom som ständigt skjuts upp.
-
-Koranen ålägger den troende samma krav: "Allah förbjuder er inte att vara goda och rättvisa mot dem som inte krigar mot er på grund av er religion och inte driver ut er ur era hem."[^20] Och: "När ni yttrar er skall ni vara opartiska, även om det berör en nära anhörig."[^21] Rättvisa mot den som står utanför den egna gruppen är inte ett medgivande utan ett bud.
-
-## Det osynliga folket
-
-Hur många muslimer finns i Sverige? Ingen vet. Uppskattningarna av hur många som identifierar sig som muslimer spänner från omkring 260 000 i SOM-institutets mätning 2019 till en halv miljon i en studie från 2020 och 810 000 i Pew Research Centers beräkning från 2017, en spridning på det tredubbla.[^22]
+Hur många muslimer som bor i Sverige vet ingen. Den senaste folkräkning som frågade om tro gjordes 1930, och uppskattningarna går från omkring 200 000 till 810 000.[^10]
 
 ```chart
 type: bars
 unit: personer
-caption: Uppskattningar av hur många i Sverige som identifierar sig som muslimer.
-source: SOM-institutets mätning 2019, en studie från 2020 och Pew Research Center 2017
-note: De tre talen mäter inte samma sak. De låga bygger på tro och självidentifikation, det höga på ursprungsland – spridningen är oenigheten om vad en muslim är, omräknad till statistik.
+caption: Uppskattningar av antalet muslimer i Sverige.
+source: SOM-institutets enkät 2019 och Wadensjö och Tibajev, båda enligt Willander och Stockman 2020, samt Pew Research Center 2017
+note: De tre talen mäter inte samma sak. Det lägsta räknar dem mellan 16 och 85 år som i en enkät svarade att de var muslimer. Det mellersta gäller bara utrikes födda. Det högsta avser hela befolkningen och bygger till stor del på vilka länder människor har kommit från.
 data:
   Pew Research Center, 2017: 810000
-  Studie, 2020: 500000
-  SOM-institutet, 2019: 260000
+  Utrikes födda, 2020: 500000
+  SOM-institutet, 2019: 203801
 ```
 
-Att siffran är okänd beror på att Sverige förbjöd religiös registrering. Det är en anständig ordning: staten vet inte vad medborgarna tror, därför att den beslutat att inte veta. Räkningen måste därför bli uppskattning, och varje sådan tvingas först välja vad en muslim är: den som bekänner sig, eller den som kommer från ett land där andra gör det. De låga siffrorna räknar tro, de höga räknar härkomst.[^23] Spridningen är alltså inget mätfel utan själva oenigheten om huruvida islam är en lära eller ett folk, omräknad till statistik. Gruppen rymmer dessutom så många språk, härkomster, klasser och sätt att praktisera att kategorin blir svår att hålla samman. Simon Sorgenfrei har visat att islams historia i Sverige mäts i mer än tusen år, inte i decennier.[^24]
+Skillnaden beror till en del på vilka som räknas: de som själva kallar sig muslimer, eller alla med släkt från ett land där de flesta är muslimer. Det amerikanska forskningsinstitutet Pew vill egentligen bara räkna den första gruppen. Men sådana uppgifter saknas till stor del, och då utgår institutet från vilka länder människor har kommit från.
 
 ```chart
 type: bars
@@ -147,60 +72,38 @@ data:
   Egypten: 11108
 ```
 
-Erik Gustaf Geijer, som få skulle misstänka för mångkulturell iver, skrev:
+Yezidier från Irak och ateister från Iran är inte muslimer. I Sverige kan de bli räknade som muslimer i alla fall.[^11] När forskare vid Södertörns högskola och Uppsala universitet lät svenskar skriva ned vad de tänkte på vid olika ord, beskrevs "kristen" och "sekulär" ofta som något en person har tagit ställning till, medan "muslim" oftare uppfattades som en grupp man tillhör. Samma undersökning visade att svenskar från muslimska familjer hade svagare band till islam än svenskar från kristna familjer hade till kristendomen.[^12]
 
-> Föraktet för det heliga är döden i samhället och upplöser alla band. Ty samhället är sjelfvt en förening på god tro; och ingen tro finnes utan tron på det högsta.[^25]
+## Helsvensk och rödhårig
 
-Ständigt förnyade trosbevis upplöser just en sådan förening på god tro, eftersom kravet är dess motsats: misstro satt i system, handen som räcks fram en halv sekund för sent.
+I mitten av 1950-talet sökte en man som hette Gunnar Eriksson upp föreningen i Stockholm och ville bli muslim. Didar Samaletdin, dotter till ordföranden Ali Zakerov, minns vad som sades: "Han är ju helsvensk och rödhårig, kan han bli muslim?" Medan medlemmarna diskuterade saken tröttnade Eriksson och gick till ahmadiyya, en rörelse som tror på en profet efter Muhammed och därför enligt de lärda inte hör till islam. Då blev Samaletdins far "väldigt arg", berättar hon, för föreningen hade begått "en stor synd" när den inte tog emot någon som ville konvertera. Osman Soukkans son, som också träffade Eriksson, minns inte att föreningen skulle ha avvisat någon.[^13]
 
-## Räkningen
+Zakerov hade goda skäl att bli arg. När Mecka hade intagits lät Profeten ﷺ Bilāl stiga upp på Kabas tak och kalla till bön. Bilāl var svart och hade varit slav där. En av stadens män tackade Gud för att hans far var död och slapp se den dagen, och en annan undrade om Muhammed inte hade hittat någon annan än "den här svarta korpen" som kunde ropa ut bönen. Det var då den här versen kom, enligt Ibn ʿAbbās:[^14]
 
-Vad förlorar Sverige på att villkora tillhörighet med tro?
+> Människor! Vi har skapat er av en man och en kvinna, och Vi har samlat er i folk och stammar för att ni skall lära känna varandra. Inför Gud är den av er den bäste vars gudsfruktan är djupast.[^15]
 
-Ett skikt av ständigt misstänkta: människor födda här, med svenskt medborgarskap och svenskt språk, som ändå får frågan på nytt varje gång något händer i världen. Och därtill, om min läsning av Ibn Khaldun håller, en asabiyya man byggt själv och sedan pekar på som bevis för att misstänksamheten var berättigad.
+Folken blev kvar. Bilāl kallades abessiniern i hela sitt liv, Ṣuhayb kallades romaren och Salmān persern, och ingen begärde att de skulle lägga av namnen när de blev muslimer.
 
-Hjalmar Söderberg, sällan anklagad för sentimentalitet, skrev:
+Vanan att räkna upp sina anfäder satt i, också hos de främsta. Saʿd ibn Abī Waqqāṣ, en av de tio som hade fått löfte om paradiset, kom enligt en berättelse med bruten kedja en gång i gräl med Salmān och uppmanade honom att räkna upp sina förfäder. "Jag känner ingen far i islam", svarade persern, "men jag är Salmān, islams son." Saken nådde ʿUmar, som sökte upp Saʿd och bad honom räkna upp sin egen härstamning. Saʿd bad för Guds skull att få slippa, men ʿUmar gav sig inte förrän det var gjort. Sedan påminde han om att hans egen far, al-Khaṭṭāb, hade varit den mäktigaste i Quraysh innan islam kom. "Och jag är ʿUmar, islams son, bror till Salmān, islams son."[^16]
 
-> Hemkänslan, liksom religionen, är mystik. De trådar, som binda oss vid hemmets jord, äro av ogripbart stoff; kanhända är det därför de äro så svåra att slita.[^26]
-
-Om trådarna är av ogripbart stoff, varför skulle de vara ärftliga? Ellen Key drog samma slutsats om tvånget: "lika litet som fosterlands- eller föräldrakärlek inpräglas genom tvångsmedel, kan gudsfruktan sålunda inpräglas."[^27] Ingen tillhörighet som är värd namnet kan framtvingas, varken av staten från den troende eller av gruppen från konvertiten.
-
-En mening av August Blanche håller ännu: "En man bör vara medborgare innan man blir affärsman."[^28] Medborgare först, inte trosfrände, inte stamfrände, inte kandidat på prövotid.
-
-Profeten ﷺ sade: "Gud ser inte till era anor, inte till era härkomstled, inte till era kroppar och inte till era ägodelar – Han ser till era hjärtan."[^29] Meningen är svårare än den låter i en strid om tillhörighet, eftersom den flyttar avgörandet till en plats dit ingen granskare når.
-
-Frågan om man kan vara svensk och muslim behöver inte besvaras utan upplösas, och till det räcker två meningar: att ingen arab har företräde framför en icke-arab utom genom gudsfruktan, och att ingen människa vet vad som ryms i en annans hjärta.
-
-Salman hade sitt svar färdigt den dag någon bad honom räkna upp sina fäder, och svenska muslimer har sitt. Det som återstår att förklara är varför frågan fortfarande ställs.
+Osman Soukkan ledde högtidsbönerna i Medborgarhuset på Södermalm tills han fick Parkinsons sjukdom. En av dem som var med har berättat hur han läste sin predikan på turkiska från ett papper som fladdrade mellan händerna. Han dog 1975 och begravdes i Helsingfors. Sonen Türker gick i svensk skola på 1950-talet. Under skolans morgonböner sade pojken den muslimska trosbekännelsen tyst för sig själv. "Jag kände mig inte som invandrare förrän termen dök upp", säger han.[^17]
 
 ---
 
-[^1]: Diskrimineringsombudsmannen, *Forskning om diskriminering av muslimer i Sverige. En kunskapsöversikt över svensk forskning 2000–2011*.
-[^2]: David Thurfjell, *Det gudlösa folket. De postkristna svenskarna och religionen* (Molin & Sorgenfrei, 2015).
-[^3]: Grace Davie, *Religion in Britain since 1945: Believing without Belonging* (Oxford: Blackwell, 1994). Formuleringarna på engelska: "believing without belonging" och "belonging without believing".
-[^4]: Ellen Key, *Lifslinjer*, andra delen.
-[^5]: Zacharias Anthelius och Göran Bähr avrättades på Stortorget i Stockholm den 11 september 1624 sedan det uppdagats att de i sin ungdom övergått till katolicismen; Gustav II Adolf och Axel Oxenstierna var delaktiga i rättegången.
-[^6]: Judereglementet av den 27 maj 1782.
-[^7]: Religionsfrihetslag (1951:680), i kraft den 1 januari 1952. Om utvecklingen 1809–1951, se den samlade forskningen om religionsfrihetens rättshistoria i Sverige.
-[^8]: Lag (2001:82) om svenskt medborgarskap, 1 kap. och 11 §.
-[^9]: al-Qurtubi, *al-Jamiʿ li-ahkam al-Quran*, kommentar till 49:13. Berättelsen återges via Abu Dawuds *al-Marasil* och är alltså *mursal*. Översatt från arabiska.
-[^10]: al-Hujurat 49:13.
-[^11]: ar-Rum 30:22.
-[^12]: al-Qurtubi, *al-Jamiʿ li-ahkam al-Quran*, kommentar till 49:13; jfr avskedspredikan. Översatt från arabiska.
-[^13]: Ali ibn Abi Talib, återgiven hos al-Qurtubi, kommentar till 49:13.
-[^14]: al-Dhahabi, *Siyar aʿlam al-nubala*, biografin över Salman al-Farisi, på Maʿmars auktoritet från Qatada. Översatt från arabiska.
-[^15]: Ibn Hisham, *as-Sira an-nabawiyya*, på al-Zuhris auktoritet. Översatt från arabiska.
-[^16]: Berättelsen om al-Zuhri och Abd al-Malik ibn Marwan återges i den klassiska biografiska litteraturen. Översatt från arabiska.
-[^17]: Ibn Khaldun, *Muqaddimah*. Översatt från arabiska.
-[^18]: Ibn Khaldun, *Tarikh*, om härstamningsforskningens gränser. Översatt från arabiska.
-[^19]: Ellen Key, *Barnets århundrade*.
-[^20]: al-Mumtahana 60:8.
-[^21]: al-Anʿam 6:152.
-[^22]: SOM-institutets mätning 2019 (ca 260 000), en studie från 2020 (ca 500 000) och Pew Research Center 2017 (ca 810 000). Skattningar av antalet personer med bakgrund i muslimska miljöer ligger betydligt högre, omkring en miljon.
-[^23]: Statistiska centralbyrån, Utrikes födda efter födelseland, tabell TAB6658, 2025.
-[^24]: Simon Sorgenfrei, *Islam i Sverige – de första 1300 åren* (Myndigheten för stöd till trossamfund, 2018). Se även Göran Larsson, *Islam och muslimer i Sverige – en kunskapsöversikt* (MUCF).
-[^25]: Erik Gustaf Geijer, *Tal vid jubelfesten 1817*.
-[^26]: Hjalmar Söderberg, recensionstext om Heidenstam.
-[^27]: Ellen Key, *Lifslinjer*, andra delen.
-[^28]: August Blanche, *Sonen af söder och nord*.
-[^29]: Abu Malik al-Ashʿari, återgiven hos al-Qurtubi, *al-Jamiʿ li-ahkam al-Quran*, kommentar till 49:13. En besläktad lydelse finns i Sahih Muslim ("era gestalter och era ägodelar … era hjärtan och era handlingar"). Översatt från arabiska.
+[^1]: Simon Sorgenfrei, *Islam i Sverige – de första 1300 åren* (Myndigheten för stöd till trossamfund, 2018), avsnitten om Osman Soukkan och om Turk-Islam Föreningen i Sverige för Religion och Kultur. Dikten, daterad ombord den 30 juli 1947, i sonen Türker Soukkans översättning.
+[^2]: Zacharias Anthelius och Göran Bähr avrättades på Stortorget i Stockholm den 11 september 1624 sedan det uppdagats att de i sin ungdom övergått till katolicismen; Gustav II Adolf och Axel Oxenstierna var delaktiga i rättegången.
+[^3]: Folke K. Stenring, *Landsförvisningen som försvann. Straffrättsreformen 1864*, masteruppsats, Södertörns högskola, 2025, s. 37 och 70–71, med hänvisning till Aftonbladet 19 maj 1858 och Svenska Tidningen 6 juli 1858, som citerade Blekingeposten.
+[^4]: Religionsfrihetslag (1951:680), 4 §. Om dissenterlagarna 1860 och 1873 och de godkända samfunden, se Sorgenfrei, avsnittet om Turk-Islam Föreningen; han påpekar att det såvitt han vet aldrig prövades om en muslimsk församling kunde godkännas.
+[^5]: Lag (2001:82) om svenskt medborgarskap i lydelsen från den 6 juni 2026; prop. 2025/26:175 och bet. 2025/26:SfU28. Proven i svenska införs stegvis.
+[^6]: Ipsos, *The Inclusiveness of Nationalities*, juni 2018. Webbpanel med personer mellan 16 och 64 år, intervjuade mellan den 20 april och den 4 maj 2018. På engelska heter det "a real" följt av nationaliteten.
+[^7]: Sverigedemokraterna, *Principprogram 2023*, avsnitten om nationen och om religionen.
+[^8]: Yvonne Maria Werner, "Katolicism och religionsfrihet. Den svenska religionsfrihetslagen 50 år", *Signum* 2002:9.
+[^9]: Ibn Qudāma, *al-Mughnī* 9:295–296.
+[^10]: Erika Willander och Max Stockman, *Ett mångreligiöst Sverige i förändring* (Myndigheten för stöd till trossamfund, 2020). I SOM-institutets enkät 2019 svarade 2,5 procent att de var muslimer, omräknat 203 801 personer mellan 16 och 85 år. Rapporten återger också Eskil Wadensjös och Andrev Tibajevs undersökning, där 23 procent av de utrikes födda var muslimer, omräknat ungefär en halv miljon människor. Pew Research Center, 2017 (ca 810 000 år 2016), räknar dem som själva kallar sig muslimer och uppskattar antalet med hjälp av folkräkningar, enkäter och migranternas ursprungsländer. Räknar man alla med ursprung i muslimska länder blir talet högre, omkring en miljon.
+[^11]: Sorgenfrei, avsnittet om vem som är muslim och hur många muslimer det finns i Sverige.
+[^12]: David Thurfjell, Erika Willander och Emil Frisk, "Den muslimska majoriteten", SOM-institutet, 2021. Deltagarna kom från Medborgarpanelen.
+[^13]: Sorgenfrei, avsnittet "Ahmadiyya – en minoritet i minoriteten".
+[^14]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* 16:341, som också återger två andra berättelser om varför versen uppenbarades.
+[^15]: Koranen, al-Ḥujurāt 49:13.
+[^16]: al-Dhahabī, *Siyar aʿlām al-nubalāʾ* 3:334, från Maʿmar från Qatāda, som inte själv hade träffat dem.
+[^17]: Sorgenfrei, avsnitten om Osman Soukkan och om Turk-Islam Föreningen. Beskrivningen av predikan kommer från Björn Ismail Ericssons opublicerade levnadsteckning.

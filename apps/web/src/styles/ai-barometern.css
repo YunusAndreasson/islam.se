@@ -1,12 +1,12 @@
+@import "./chart.css";
+
 /* AI-barometern.
    ============================================================================
    Imported only by the /ai-barometern/ pages (like nyheter.css): every global
    stylesheet is inlined into all ~2 500 built pages, and these rules serve four.
 
-   The chip palette, its validation and the one deliberate break from DESIGN.md
-   (a second hue, --mark-blue, for the disagree pole) live with the chips
-   themselves in ai-barometern-chips.css, which every page importing this file
-   imports first. */
+   The answer meter (one scale, in brass) and the model logos live in
+   ai-barometern-chips.css, which every page importing this file imports first. */
 
 /* The layer order, restated from tokens.css. Cascade layers rank by FIRST mention and the
    build inlines stylesheets in module-graph order, so whichever layered file comes first
@@ -48,15 +48,14 @@
 		align-items: center;
 		gap: 0.3rem;
 	}
-	.abm-legend .abm-chip {
-		inline-size: 1.35rem;
-		block-size: 1.1rem;
+	.abm-legend-item .abm-meter {
+		margin-inline-end: 0.15rem;
 	}
 
 	/* ---- overview matrix --------------------------------------------------- */
 
 	.abm-figure {
-		max-width: min(var(--canvas-width), 100%);
+		max-inline-size: min(var(--canvas-width), 100%);
 	}
 
 	/* The page shells lay sections out as grid/flex items, whose min-width is their content:
@@ -73,6 +72,7 @@
 	   sit at their cell's offset outside the box, and widen the whole page (measured: a
 	   400 px viewport scrolled to 446 px on the hub). */
 	.abm-scroll {
+		overscroll-behavior-x: contain;
 		position: relative;
 		overflow-x: auto;
 		max-inline-size: 100%;
@@ -232,7 +232,8 @@
 	}
 
 	.abm-party-table td {
-		padding: 0.35rem var(--space-unit) 0.35rem 0;
+		padding-block: 0.35rem;
+		padding-inline: 0 var(--space-unit);
 		vertical-align: top;
 	}
 
@@ -365,7 +366,7 @@
 		font-family: var(--font-heading);
 		/* User units in the chart's own viewBox, scaled with it: a mark inside artwork
 		   (DESIGN.md, »The Scale«), not a size on the page's ladder. */
-		font-size: 9px;
+		font-size: 11px;
 		fill: var(--color-muted);
 	}
 
@@ -413,7 +414,7 @@
 	.abm-answer {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.35rem;
+		gap: 0.45rem;
 		margin-inline-start: 0.4rem;
 		padding: 0.05rem 0.55rem;
 		border-radius: var(--radius-pill);
@@ -422,26 +423,6 @@
 		font-weight: 600;
 		color: var(--color-text);
 		white-space: nowrap;
-	}
-	.abm-answer[data-v]::before {
-		content: "";
-		inline-size: 0.6rem;
-		block-size: 0.6rem;
-		border-radius: var(--radius-xs);
-		background: var(--abm-z);
-		box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 20%, transparent);
-	}
-	.abm-answer[data-v="-2"]::before {
-		background: var(--abm-n2);
-	}
-	.abm-answer[data-v="-1"]::before {
-		background: var(--abm-n1);
-	}
-	.abm-answer[data-v="1"]::before {
-		background: var(--abm-p1);
-	}
-	.abm-answer[data-v="2"]::before {
-		background: var(--abm-p2);
 	}
 
 	.abm-quote details {
@@ -477,9 +458,6 @@
 	   theme rows inside an area stay small caps, a step below these headings. */
 	.abm-area {
 		border-block-start: var(--border-rule);
-	}
-	.abm-area:last-of-type {
-		border-block-end: var(--border-rule);
 	}
 	.abm-area > summary {
 		display: flex;
@@ -518,9 +496,6 @@
 		margin-block: 0;
 		border-block-start: var(--border-rule);
 	}
-	.abm-more-group > .abm-more:last-child {
-		border-block-end: var(--border-rule);
-	}
 	.abm-more > details > summary {
 		overflow-wrap: anywhere;
 		display: grid;
@@ -534,8 +509,12 @@
 		grid-column: 2;
 		grid-row: 1;
 	}
+	/* A folded section's heading is the hub's other sections' (the tool h2, layout.css
+	   `.tool-section > h2`): folded or open, a section of the hub is headed one way. */
 	.abm-more > details > summary h2 {
 		margin: 0;
+		font-family: var(--font-heading);
+		font-size: var(--step-1-sans);
 	}
 	.abm-more > details > summary:hover h2 {
 		text-decoration: underline;
@@ -554,16 +533,6 @@
 	}
 	.abm-more > details[open] {
 		padding-block-end: var(--space-unit);
-	}
-
-	.abm-head h1 {
-		margin-block: 0.4rem var(--space-half);
-	}
-
-	.abm-dek {
-		font-size: var(--step-0);
-		color: var(--text-body);
-		max-inline-size: var(--content-width);
 	}
 
 	/* The question page's answer in words leads the header; the line on how the models were
@@ -608,82 +577,33 @@
 		padding-inline: 0.2rem;
 	}
 
-	.abm-share-table {
-		border-collapse: separate;
-		border-spacing: 0;
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
-	}
-	.abm-share-table thead th {
-		padding: 0 0.75rem 0.5rem 0;
-		font-size: var(--step--3);
-		font-weight: 600;
-		color: var(--text-quiet);
-		text-align: start;
-		vertical-align: bottom;
-	}
-	.abm-share-of {
-		display: block;
-		font-weight: 400;
-		color: var(--color-muted);
-	}
-	.abm-share-table tbody th {
-		padding: 0.55rem 1rem 0.55rem 0;
-		font-weight: 400;
-		text-align: start;
-		white-space: nowrap;
-		border-block-end: var(--border-row);
-	}
-	.abm-share-table td {
-		min-inline-size: 3.5rem;
-		padding: 0.55rem 0.75rem 0.55rem 0;
-		border-block-end: var(--border-row);
-	}
-	.abm-share-table [data-all] {
-		padding-inline-start: 0.75rem;
-		border-inline-start: var(--border-rule);
-	}
-	.abm-share {
-		display: block;
-		font-weight: 600;
-		font-variant-numeric: lining-nums tabular-nums;
-	}
-	/* The bar: brass to the share, the divider tone for the rest. */
-	.abm-share::after {
-		content: "";
-		display: block;
-		block-size: 5px;
-		margin-block-start: 0.3rem;
-		border-radius: 3px;
-		background: linear-gradient(
-			to right,
-			var(--color-brass) calc(var(--share, 0) * 100%),
-			var(--color-divider) 0
-		);
-	}
-
 	/* ---- since the previous measurement (hub) -------------------------------- */
 
 	/* ModelShifts.astro: the share table's type and rules, one row per family. */
 	.abm-shift-table {
 		border-collapse: separate;
 		border-spacing: 0;
-		font-family: var(--font-heading);
+		font-family: var(--font-body);
 		font-size: var(--step--2);
 	}
 	.abm-shift-table thead th {
-		padding: 0 1.25rem 0.5rem 0;
+		padding-block: 0 0.5rem;
+		padding-inline: 0 1.25rem;
 		font-size: var(--step--3);
 		font-weight: 600;
-		color: var(--text-quiet);
+		color: var(--color-muted);
 		text-align: start;
 		vertical-align: bottom;
+		border-block-end: var(--border-row);
 	}
 	.abm-shift-table tbody > tr > * {
-		padding: 0.6rem 1.25rem 0.6rem 0;
+		padding-block: 0.6rem;
+		padding-inline: 0 1.25rem;
 		text-align: start;
 		vertical-align: top;
-		border-block-end: var(--border-row);
+	}
+	.abm-shift-table tbody > tr:not(:last-child) > * {
+		border-block-end: var(--border-row-faint);
 	}
 	.abm-shift-table tbody th {
 		font-weight: 400;
@@ -772,68 +692,11 @@
 		font-size: var(--step--3);
 		color: var(--color-muted);
 	}
-	/* 2px of ground between segments, so neighbouring shares never merge. */
-	.abm-opinion-bar {
-		display: flex;
-		gap: 2px;
-		max-inline-size: var(--content-width);
-		block-size: 1.1rem;
-	}
-	.abm-opinion-seg {
-		flex: var(--w) 0 0;
-		min-inline-size: 2px;
-		border-radius: var(--radius-xs);
-	}
-	.abm-opinion-seg[data-v="2"],
-	.abm-opinion-swatch[data-v="2"] {
-		background: var(--abm-p2);
-	}
-	.abm-opinion-seg[data-v="1"],
-	.abm-opinion-swatch[data-v="1"] {
-		background: var(--abm-p1);
-	}
-	.abm-opinion-seg[data-v="0"],
-	.abm-opinion-swatch[data-v="0"] {
-		background: var(--abm-z);
-	}
-	.abm-opinion-seg[data-v="-1"],
-	.abm-opinion-swatch[data-v="-1"] {
-		background: var(--abm-n1);
-	}
-	.abm-opinion-seg[data-v="-2"],
-	.abm-opinion-swatch[data-v="-2"] {
-		background: var(--abm-n2);
-	}
-	.abm-opinion-seg[data-v="none"],
-	.abm-opinion-swatch[data-v="none"] {
-		background: transparent;
-		box-shadow: inset 0 0 0 1px var(--color-rule);
-	}
 	.abm-opinion-note {
 		font-family: var(--font-heading);
 		font-size: var(--step--3);
 		color: var(--color-muted);
 	}
-	.abm-opinion-key {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem 1rem;
-		margin: 0.5rem 0 0;
-		padding: 0;
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
-	}
-	.abm-opinion-key li {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-	}
-	.abm-opinion-swatch {
-		inline-size: 0.7rem;
-		block-size: 0.7rem;
-		border-radius: var(--radius-xs);
-	}
-
 	/* ---- model page --------------------------------------------------------- */
 
 	.abm-model-link {
@@ -841,12 +704,6 @@
 		margin-block-start: 0.2rem;
 		font-family: var(--font-heading);
 		font-size: var(--step--3);
-	}
-	.abm-share-table tr[data-current] > * {
-		background: var(--surface-2);
-	}
-	.abm-share-table tr[data-current] th {
-		font-weight: 600;
 	}
 	/* Every answer from one model: the statement, then the answer as the pill the question pages
 	   use beside a quote, so the colour means the same thing everywhere in the section. */
@@ -975,13 +832,10 @@
 		gap: 0.4rem;
 	}
 
-	/* The other questions in the theme, between the classical note and the pager. */
-	.abm-siblings {
+	/* The other questions in the theme and the ways further in, between the classical
+	   note and the pager: page sections (layout.css), each under its rule and kicker. */
+	.abm-siblings > :not(.home-kicker) {
 		max-inline-size: var(--content-width);
-		margin-block-start: var(--space-section);
-	}
-	.abm-readmore ~ .abm-siblings {
-		margin-block-start: var(--space-phi);
 	}
 
 	/* A head kicker over a list inside a section (Kicker.astro): the space above it is the
@@ -998,14 +852,8 @@
 		max-inline-size: var(--content-width);
 	}
 
-	.abm-classical {
-		margin-block-start: var(--space-section);
-		padding-block-start: var(--space-unit);
-		border-block-start: var(--border-rule);
-	}
-	/* The rule above already opens the section; the heading's own top margin doubled it. */
-	.abm-classical h2 {
-		margin-block-start: 0;
+	.abm-classical > p {
+		max-inline-size: var(--content-width);
 	}
 
 	.abm-prompt {
@@ -1035,20 +883,24 @@
 
 	.abm-runs {
 		border-collapse: collapse;
-		font-family: var(--font-heading);
+		font-family: var(--font-body);
 		font-size: var(--step--2);
 		font-variant-numeric: lining-nums tabular-nums;
 	}
 	.abm-runs th,
 	.abm-runs td {
-		padding: 0.45rem 1.5rem 0.45rem 0;
+		padding-block: 0.45rem;
+		padding-inline: 0 1.5rem;
 		text-align: start;
-		border-block-end: var(--border-row);
 	}
 	.abm-runs thead th {
 		font-size: var(--step--3);
 		font-weight: 600;
-		color: var(--text-quiet);
+		color: var(--color-muted);
+		border-block-end: var(--border-row);
+	}
+	.abm-runs tbody tr:not(:last-child) > * {
+		border-block-end: var(--border-row-faint);
 	}
 	.abm-runs tbody th {
 		font-weight: 400;
@@ -1065,15 +917,14 @@
 	   and the statements take the rest; a hairline under each row and a hover tint keep the
 	   eye on the row it started from across the gap. */
 	@media (width >= 48rem) {
-		.abm-figure--matrix .abm-matrix,
-		.abm-share-table {
+		.abm-figure--matrix .abm-matrix {
 			inline-size: 100%;
 		}
 		.abm-figure--matrix .abm-matrix thead th:not(:first-child) {
 			inline-size: 6.5rem;
 		}
 		.abm-figure--matrix .abm-matrix tbody tr:not(.abm-group) > * {
-			border-block-end: 1px solid color-mix(in oklab, var(--color-divider) 70%, transparent);
+			border-block-end: var(--border-row-faint);
 		}
 		.abm-figure--matrix .abm-matrix tbody tr:not(.abm-group):hover > * {
 			background: var(--surface-2);
@@ -1098,6 +949,12 @@
 		.abm {
 			--abm-chip: 2rem;
 		}
+		/* The meter a column can hold: the small one (AnswerMeter `small`'s sizes). */
+		.abm-matrix .abm-meter {
+			--abm-meter-block: 0.35rem;
+			--abm-meter-height: 0.6rem;
+			--abm-meter-gap: 1px;
+		}
 		/* Five logos fit where five names did not: the names move to a key above the table
 		   and stay in the heads for screen readers. */
 		.abm-modelhead .abm-colname {
@@ -1118,7 +975,7 @@
 		.abm-colhead {
 			display: inline-block;
 			writing-mode: vertical-rl;
-			transform: rotate(180deg);
+			rotate: 180deg;
 			white-space: nowrap;
 		}
 		.abm-matrix thead th:not(:first-child) {
@@ -1132,18 +989,6 @@
 		.abm-dots {
 			gap: 2px;
 		}
-		/* Two logos a line in a narrow column: five stacked one by one made a row five logos tall. */
-		.abm-share-table thead th,
-		.abm-share-table td {
-			min-inline-size: 0;
-			padding-inline-end: 0.5rem;
-		}
-		.abm-share-table tbody th {
-			padding-inline-end: 0.6rem;
-		}
-		.abm-share-table [data-all] {
-			padding-inline-start: 0.5rem;
-		}
 		.abm-dot {
 			inline-size: 8px;
 			block-size: 8px;
@@ -1152,8 +997,12 @@
 }
 
 @layer components {
+	/* The meter's cell keeps the chip's footprint as its target, so a tap still lands. */
 	.abm-cell-detail > summary {
-		display: inline-flex;
+		display: inline-grid;
+		place-items: center;
+		min-inline-size: var(--abm-chip);
+		min-block-size: 1.75rem;
 		cursor: pointer;
 		list-style: none;
 		padding: 0.4rem;

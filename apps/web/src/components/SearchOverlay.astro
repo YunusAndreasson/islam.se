@@ -69,7 +69,7 @@ const here = (href: string) => href === currentHref;
     can be opened without the caret landing in the search field (see the script:
     on touch that would raise the keyboard over the menu it just opened). */}
 <dialog
-	class="palette fullscreen-dialog"
+	class="palette sheet fullscreen-dialog"
 	id="search-overlay"
 	aria-label="Sök och bläddra"
 	tabindex="-1"
@@ -78,13 +78,16 @@ const here = (href: string) => href === currentHref;
 	{/* The open menu covers the mast, and with it the only way home. The wordmark
 	    is repeated here, in the same corner it occupies underneath, so the overlay
 	    reads as the mast expanded rather than as a screen that replaced it. */}
+	{/* The page's own line lies under an open dialog. */}
+	<div class="page-progress motion-safe" aria-hidden="true"></div>
+	<div class="sheet-body">
 	<div class="palette-topbar">
-	<a class="palette-home" href="/" aria-current={path === "/" ? "page" : undefined}>
-		<Wordmark />
-	</a>
-	<button class="palette-close" type="button" aria-label="Stäng">
-		<X size={18} stroke-width={1.75} />
-	</button>
+		<a class="palette-home" href="/" aria-current={path === "/" ? "page" : undefined}>
+			<Wordmark />
+		</a>
+		<button class="palette-close" type="button" aria-label="Stäng">
+			<X size={18} stroke-width={1.75} />
+		</button>
 	</div>
 	<div class="palette-inner">
 		<div class="palette-field">
@@ -105,13 +108,13 @@ const here = (href: string) => href === currentHref;
 			/>
 			<button class="palette-clear" type="button" aria-label="Rensa sökning" hidden><X size={20} aria-hidden="true" /></button>
 		</div>
-		<p class="palette-hint label" aria-live="polite"></p>
+		<p class="palette-hint" aria-live="polite"></p>
 
 		{/* Typed results. Empty and hidden until the reader types — the listbox
 		    semantics belong here and nowhere else. */}
 		<div class="palette-results" id="palette-results" role="listbox" aria-label="Resultat" hidden></div>
-		<button class="palette-more" type="button" hidden>Visa fler</button>
-		<button class="palette-retry" type="button" hidden>Försök igen</button>
+		<button class="pill palette-more" type="button" hidden>Visa fler</button>
+		<button class="pill palette-retry" type="button" hidden>Försök igen</button>
 
 		<section class="palette-start" aria-label="Sök och hitta" hidden>
 			<p class="palette-start-help">Sök bland essäer, frågor, ämnen och sidor.</p>
@@ -131,7 +134,7 @@ const here = (href: string) => href === currentHref;
 					<ul class="palette-dests">
 						{section.links.map((d) => (
 							<li>
-								<a class="palette-dest" href={d.href} aria-current={here(d.href) ? "page" : undefined} data-astro-prefetch="tap">
+								<a class="palette-dest" href={d.href} aria-current={here(d.href) ? "page" : undefined}>
 									<span class="palette-dest-label">{d.label}</span>
 									<span class="palette-dest-sub">{d.sub}</span>
 								</a>
@@ -146,7 +149,7 @@ const here = (href: string) => href === currentHref;
 					<h2 class="palette-group-head label">{section.heading}</h2>
 					<div class="palette-chips">
 						{section.links.map((e) => (
-							<a class="palette-chip" href={e.href} aria-current={here(e.href) ? "page" : undefined} data-astro-prefetch="tap">{e.label}</a>
+							<a class="palette-chip" href={e.href} aria-current={here(e.href) ? "page" : undefined}>{e.label}</a>
 						))}
 					</div>
 				</section>
@@ -166,7 +169,7 @@ const here = (href: string) => href === currentHref;
 							<p class="palette-group-head label">{group.heading}</p>
 							<div class="palette-chips">
 								{group.links.map((e) => (
-									<a class="palette-chip" href={e.href} aria-current={here(e.href) ? "page" : undefined} data-astro-prefetch="tap">{e.label}</a>
+									<a class="palette-chip" href={e.href} aria-current={here(e.href) ? "page" : undefined}>{e.label}</a>
 								))}
 							</div>
 						</>
@@ -185,6 +188,7 @@ const here = (href: string) => href === currentHref;
 			</div>
 		</nav>
 	</div>
+	</div>
 </dialog>
 
 <!-- Global, not scoped: the result rows are built at runtime via innerHTML, so
@@ -192,7 +196,8 @@ const here = (href: string) => href === currentHref;
      .palette*-namespaced, so there is no collision risk. -->
 <style is:global>
 	/* One scroll container: the title bar and the search field stick at its top, so
-	   both stay in reach however far the menu scrolls. */
+	   both stay in reach however far the menu scrolls. On a phone it is a sheet
+	   (dialog.css), as tall as the screen however few the results are. */
 	.palette {
 		background: var(--color-bg);
 		/* Keep keyboard-selected results below the sticky title and search bars. */
@@ -203,20 +208,20 @@ const here = (href: string) => href === currentHref;
 
 	.palette-topbar {
 		position: sticky;
-		top: 0;
+		inset-block-start: 0;
 		z-index: 4;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 4.5rem;
+		min-block-size: 4.5rem;
 		padding: 0.75rem var(--padding-inline);
 		background: var(--color-bg);
 	}
 
 	.palette-close {
 		display: flex;
-		min-width: var(--tap-target);
-		min-height: var(--tap-target);
+		min-inline-size: var(--tap-target);
+		min-block-size: var(--tap-target);
 		align-items: center;
 		justify-content: center;
 		padding: 0.75rem;
@@ -233,7 +238,7 @@ const here = (href: string) => href === currentHref;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25em;
-		min-height: var(--tap-target);
+		min-block-size: var(--tap-target);
 		padding-block: 0.5rem;
 		font-family: var(--font-heading);
 		font-size: var(--step--1);
@@ -257,17 +262,17 @@ const here = (href: string) => href === currentHref;
 	/* Search field — magnifier + the large editorial input, on a single rule. */
 	.palette-field {
 		position: sticky;
-		top: 4.5rem;
+		inset-block-start: 4.5rem;
 		z-index: 3;
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
 		padding-block: var(--space-control);
-		border-bottom: var(--border-row);
+		border-block-end: var(--border-row);
 		background: var(--color-bg);
-		transition: border-color var(--dur-fast) ease;
+		transition: border-color var(--dur-fast) var(--ease-standard);
 
-		&:focus-within { border-bottom-color: var(--color-warm); }
+		&:focus-within { border-block-end-color: var(--color-warm); }
 	}
 
 	.palette-field-icon {
@@ -277,7 +282,7 @@ const here = (href: string) => href === currentHref;
 
 	.palette-input {
 		flex: 1;
-		min-width: 0;
+		min-inline-size: 0;
 		font-family: var(--font-heading);
 		font-size: var(--step-2);
 		font-weight: 400;
@@ -291,29 +296,30 @@ const here = (href: string) => href === currentHref;
 		&::placeholder { color: var(--color-muted); }
 	}
 
-	.palette-clear { flex-shrink: 0; min-width: var(--tap-target); min-height: var(--tap-target); display: grid; place-items: center; background: transparent; border: 0; color: var(--color-muted); cursor: pointer; }
-	.palette-clear[hidden] { display: none; }
-	.palette-more, .palette-retry { margin-block: 1rem; padding: .65rem 1rem; cursor: pointer; }
+	.palette-clear { flex-shrink: 0; min-inline-size: var(--tap-target); min-block-size: var(--tap-target); display: grid; place-items: center; background: transparent; border: 0; color: var(--color-muted); cursor: pointer; }
+	/* The site's pills (layout.css): the browser's own buttons until 2026-11-20. */
+	.palette-more, .palette-retry { margin-block: 1rem; }
 
-	.palette-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+	.palette-input::-webkit-search-cancel-button { appearance: none; }
 
 	/* Never `hidden`: a live region that is removed and restored may not announce
 	   when it comes back. It stays in the tree and collapses when empty instead. */
+	/* A status line (»Söker …«, »Inga träffar«, a failure) states a fact, so it reads in
+	   sentence case, in the meta line's face; it wore the tracked capitals of a label. */
 	.palette-hint {
 		margin: var(--space-half) 0 0;
-		min-height: 1.2em;
+		min-block-size: 1.2em;
+		font-family: var(--font-heading);
+		font-size: var(--step--3);
+		color: var(--color-muted);
 	}
 
 	.palette-hint:empty {
 		margin: 0;
-		min-height: 0;
+		min-block-size: 0;
 	}
 
-	.palette-results[hidden],
-	.palette-start[hidden],
-	.palette-browse[hidden] { display: none; }
-
-	.palette-start { margin-top: var(--space-group); }
+	.palette-start { margin-block-start: var(--space-group); }
 	.palette-start-help {
 		margin: 0 0 var(--space-group);
 		font-size: var(--step--1);
@@ -321,8 +327,8 @@ const here = (href: string) => href === currentHref;
 	}
 	.palette-browse-toggle {
 		display: block;
-		min-height: var(--tap-target);
-		margin-top: var(--space-group);
+		min-block-size: var(--tap-target);
+		margin-block-start: var(--space-group);
 		padding: 0;
 		border: none;
 		background: transparent;
@@ -334,10 +340,10 @@ const here = (href: string) => href === currentHref;
 		cursor: pointer;
 	}
 
-	.palette-results { margin-top: var(--space-unit); }
-	.palette-browse { margin-top: var(--space-group); }
+	.palette-results { margin-block-start: var(--space-unit); }
+	.palette-browse { margin-block-start: var(--space-group); }
 
-	.palette-group { margin-bottom: var(--space-unit); }
+	.palette-group { margin-block-end: var(--space-unit); }
 
 	.palette-group-head {
 		margin: 0 0 0.7rem;
@@ -352,17 +358,17 @@ const here = (href: string) => href === currentHref;
 	.palette-dests {
 		margin: 0;
 		padding: 0;
-		border-top: var(--border-row);
+		border-block-start: var(--border-row);
 	}
 
-	.palette-dests > li { border-bottom: var(--border-row); }
+	.palette-dests > li { border-block-end: var(--border-row); }
 
 	.palette-dest {
 		display: block;
 		padding: var(--space-control) 0.6rem;
 		margin-inline: -0.6rem;
 		text-decoration: none;
-		transition: background-color var(--dur-fast) ease;
+		transition: background-color var(--dur-fast) var(--ease-standard);
 	}
 
 	/* Both states declared: these rules are unlayered and would otherwise let the
@@ -371,12 +377,18 @@ const here = (href: string) => href === currentHref;
 	.palette-dest:hover { text-decoration: none; }
 
 	.palette-dest:hover,
-	.palette-dest:focus-visible,
-	.palette-dest[aria-current] {
+	.palette-dest:focus-visible {
 		background: var(--wash-hover);
 	}
 
+	/* Under the finger, and until its page is there. */
+	:is(.palette-dest, .palette-row, .palette-chip):is(:active, [data-pending]) {
+		background: var(--wash-selected);
+	}
+
+	/* The page you are on: the selection wash, not the hover's (one chosen look). */
 	.palette-dest[aria-current] {
+		background: var(--wash-selected);
 		box-shadow: inset 2px 0 var(--color-warm);
 	}
 
@@ -396,7 +408,7 @@ const here = (href: string) => href === currentHref;
 
 	.palette-dest-sub {
 		display: block;
-		margin-top: 0.15rem;
+		margin-block-start: 0.15rem;
 		font-family: var(--font-body);
 		font-size: var(--step--2);
 		line-height: 1.4;
@@ -413,7 +425,7 @@ const here = (href: string) => href === currentHref;
 	.palette-chip {
 		display: inline-flex;
 		align-items: center;
-		min-height: var(--tap-target);
+		min-block-size: var(--tap-target);
 		padding: 0.4rem 0.8rem;
 		font-family: var(--font-heading);
 		font-size: var(--step--2);
@@ -422,25 +434,30 @@ const here = (href: string) => href === currentHref;
 		color: var(--color-text);
 		border: var(--border-row);
 		border-radius: var(--radius-pill);
-		transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+		transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
 	}
 
 	.palette-chip,
 	.palette-chip:hover { text-decoration: none; }
 
-	.palette-chip:hover,
-	.palette-chip[aria-current] {
+	.palette-chip:hover {
 		color: var(--color-accent);
 		border-color: var(--color-warm);
 		background: var(--wash-hover);
+	}
+
+	.palette-chip[aria-current] {
+		color: var(--color-accent);
+		border-color: var(--color-warm);
+		background: var(--wash-selected);
 	}
 
 	/* --- The folded tail ------------------------------------------------ */
 	/* Top rule only: the utility rail below closes the region with its own, and two
 	   hairlines a gap apart read as a mistake rather than a boundary. */
 	.palette-fold {
-		margin-bottom: 0;
-		border-top: var(--border-row);
+		margin-block-end: 0;
+		border-block-start: var(--border-row);
 	}
 
 	.palette-fold-summary {
@@ -466,11 +483,11 @@ const here = (href: string) => href === currentHref;
 		margin-inline-start: auto;
 	}
 
-	.palette-fold-body { padding-bottom: var(--space-half); }
+	.palette-fold-body { padding-block-end: var(--space-half); }
 
-	.palette-fold-body .palette-group-head { margin-top: var(--space-half); }
+	.palette-fold-body .palette-group-head { margin-block-start: var(--space-half); }
 
-	.palette-fold-all { display: inline-block; margin-top: var(--space-half); }
+	.palette-fold-all { display: inline-block; margin-block-start: var(--space-half); }
 
 	/* --- Utility rail --------------------------------------------------- */
 	.palette-foot {
@@ -479,9 +496,9 @@ const here = (href: string) => href === currentHref;
 		align-items: end;
 		justify-content: space-between;
 		gap: var(--space-half) var(--space-unit);
-		margin-top: 0;
-		padding-top: var(--space-half);
-		border-top: var(--border-rule);
+		margin-block-start: 0;
+		padding-block-start: var(--space-half);
+		border-block-start: var(--border-rule);
 	}
 
 	.palette-minor {
@@ -518,18 +535,30 @@ const here = (href: string) => href === currentHref;
 		margin-inline: -0.6rem;
 		border-radius: var(--radius-sm);
 		color: inherit;
-		transition: background-color var(--dur-fast) ease;
+		transition: background-color var(--dur-fast) var(--ease-standard);
 	}
 
 	.palette-row,
 	.palette-row:hover { text-decoration: none; }
 
-	.palette-row.is-active,
 	.palette-row:hover {
 		background: var(--wash-hover);
 	}
 
-	.palette-row-main { min-width: 0; }
+	.palette-row:focus-visible { --focus-offset: -2px; }
+
+	.palette-row:is(:hover, :focus-visible) .palette-row-label {
+		text-decoration: underline;
+		text-underline-offset: var(--underline-offset);
+	}
+
+	/* The result the arrow keys have chosen (aria-selected): the selection wash. */
+	.palette-row.is-active {
+		box-shadow: inset 2px 0 var(--color-warm);
+		background: var(--wash-selected);
+	}
+
+	.palette-row-main { min-inline-size: 0; text-wrap: pretty; }
 
 	.palette-row-label {
 		display: block;
@@ -540,16 +569,16 @@ const here = (href: string) => href === currentHref;
 		color: var(--color-accent);
 	}
 
+	/* The deck's opening sentence (leadSentences), whole, as every list of essays shows it:
+	   a one-line clamp cut it off with »…«, which reads as breakage (DESIGN.md, »Decks in
+	   lists«). The index keeps the whole deck for the search to match against. */
 	.palette-row-sub {
-		display: -webkit-box;
-		-webkit-line-clamp: 1;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
+		display: block;
 		font-family: var(--font-body);
 		font-size: var(--step--2);
 		line-height: 1.4;
 		color: var(--color-muted);
-		margin-top: 0.15rem;
+		margin-block-start: 0.15rem;
 	}
 
 	.palette-row-type {
@@ -559,6 +588,8 @@ const here = (href: string) => href === currentHref;
 	}
 
 	.palette-empty {
+		overflow-wrap: anywhere;
+		text-wrap: pretty;
 		font-family: var(--font-body);
 		font-size: var(--step--1);
 		color: var(--color-muted);
@@ -573,16 +604,16 @@ const here = (href: string) => href === currentHref;
 
 		.palette.fullscreen-dialog {
 			inset: 2rem 0;
-			width: min(56rem, calc(100% - 4rem));
-			height: fit-content;
-			max-height: calc(100dvh - 4rem);
+			inline-size: min(56rem, calc(100% - 4rem));
+			block-size: fit-content;
+			max-block-size: calc(100dvh - 4rem);
 			margin-inline: auto;
 			border: var(--border-rule);
 			border-radius: var(--radius-lg);
-			box-shadow: 0 1rem 4rem rgb(var(--hero-black) / 0.2);
+			box-shadow: var(--shadow-sheet);
 		}
 
-		.palette.fullscreen-dialog::backdrop { background: rgb(0 0 0 / 0.35); }
+		.palette.fullscreen-dialog::backdrop { background: var(--scrim); }
 
 		.palette-browse {
 			display: grid;
@@ -594,6 +625,34 @@ const here = (href: string) => href === currentHref;
 
 		.palette-fold,
 		.palette-foot { grid-column: 1 / -1; }
+	}
+
+	@media (width <= 56.25rem) {
+		/* The room for the sticky bars is on the rows here: as scroll padding it would also
+		   be where the sheet snaps. */
+		.palette { scroll-padding-block: 0; }
+
+		.palette-opt { scroll-margin-block: 10rem 1rem; }
+
+		.palette .sheet-body {
+			min-block-size: calc(100% - var(--sheet-gap));
+			padding-block-end: env(safe-area-inset-bottom, 0px);
+		}
+
+		/* The cross on the margin, under the mast's own button. */
+		.palette-close { margin-inline-end: -0.8rem; }
+
+		.palette-clear { margin-inline-end: -0.8rem; }
+
+		/* A row's wash reaches past the margin, and showed on both sides of the field it
+		   passes under. */
+		.palette-field::before {
+			content: "";
+			position: absolute;
+			inset: 0 -0.75rem;
+			z-index: -1;
+			background: var(--color-bg);
+		}
 	}
 
 	@media (width < 48rem) {
@@ -629,11 +688,11 @@ const here = (href: string) => href === currentHref;
 
 <script>
 	import { navigate } from "astro:transitions/client";
-	// The same fold the build-side index used (lib/search-text) — imported rather
-	// than re-declared so the two can never drift apart.
-	import { fold } from "../lib/search-text";
 	import { escapeXml } from "../lib/xml";
-	import { createPaletteSearch, type PaletteEntry } from "../lib/palette-search";
+	import { leadSentences } from "../lib/format";
+	import { createPaletteSearch, isPaletteIndex, type PaletteEntry } from "../lib/palette-search";
+	import { pageLink } from "../scripts/page-loader";
+	import { bindSheet, openSheet, restSheet } from "../scripts/sheet";
 
 	function initPalette() {
 		// The dialog persists across view transitions (transition:persist), so
@@ -660,23 +719,27 @@ const here = (href: string) => href === currentHref;
 		let search = createPaletteSearch([]);
 		let indexReady = false;
 		let indexPromise: Promise<void> | null = null;
+		async function fetchIndex(): Promise<void> {
+			try {
+				const response = await fetch("/search-index.json", { signal: AbortSignal.timeout(10_000) });
+				if (!response.ok) throw new Error("Search index unavailable");
+				const data: unknown = await response.json();
+				if (!isPaletteIndex(data)) throw new Error("Invalid search index");
+				search = createPaletteSearch(data);
+				indexReady = true;
+			} catch {
+				indexFailed = true;
+			}
+		}
+
 		function loadIndex(): Promise<void> {
-			// A stalled request fails like any other, so »Söker …« gives way to the retry.
-			indexPromise ??= fetch("/search-index.json", { signal: AbortSignal.timeout(10_000) })
-				.then((r) => { if (!r.ok) throw new Error("Search index unavailable"); return r.json(); })
-				.then((d: unknown) => {
-					if (!Array.isArray(d) || !d.every((e) => e && typeof e.label === "string" && typeof e.sub === "string" && typeof e.href === "string" && typeof e.type === "string" && (e.alt === undefined || typeof e.alt === "string"))) throw new Error("Invalid search index");
-					search = createPaletteSearch(d as PaletteEntry[]);
-					indexReady = true;
-				})
-				.catch(() => { indexFailed = true; });
-			return indexPromise;
+			return indexPromise ??= fetchIndex();
 		}
 
 		let opts: HTMLAnchorElement[] = [];
 		let active = -1;
 
-		function setActive(idx: number) {
+		function setActive(idx: number, reveal = true) {
 			const prev = opts[active];
 			if (prev) { prev.classList.remove("is-active"); prev.removeAttribute("aria-selected"); }
 			active = idx;
@@ -685,7 +748,7 @@ const here = (href: string) => href === currentHref;
 				cur.classList.add("is-active");
 				cur.setAttribute("aria-selected", "true");
 				input.setAttribute("aria-activedescendant", cur.id);
-				cur.scrollIntoView({ block: "nearest" });
+				if (reveal) cur.scrollIntoView({ block: "nearest" });
 			} else {
 				input.removeAttribute("aria-activedescendant");
 			}
@@ -703,7 +766,7 @@ const here = (href: string) => href === currentHref;
 		let n = 0;
 		function row(e: PaletteEntry): string {
 			const i = n++;
-			return `<a class="palette-opt palette-row" role="option" id="palette-opt-${i}" data-i="${i}" href="${escapeXml(e.href)}" data-astro-prefetch="tap"><span class="palette-row-main"><span class="palette-row-label">${escapeXml(e.label)}</span><span class="palette-row-sub">${escapeXml(e.sub)}</span></span><span class="palette-row-type label">${escapeXml(e.type)}</span></a>`;
+			return `<a class="palette-opt palette-row" role="option" id="palette-opt-${i}" data-i="${i}" href="${escapeXml(e.href)}"><span class="palette-row-main"><span class="palette-row-label">${escapeXml(e.label)}</span><span class="palette-row-sub">${escapeXml(leadSentences(e.sub, 170))}</span></span><span class="palette-row-type label">${escapeXml(e.type)}</span></a>`;
 		}
 
 		function renderSearch(q: string): { html: string; count: number; total: number; loose: boolean } {
@@ -725,13 +788,12 @@ const here = (href: string) => href === currentHref;
 		// Both share the same results once the reader types.
 		function render() {
 			const raw = input.value.trim();
-			const q = fold(raw);
 			clearBtn.hidden = !input.value;
 			moreBtn.hidden = true;
 			retryBtn.hidden = true;
 			start.hidden = true;
 			browse.hidden = true;
-			if (!q) {
+			if (!raw) {
 				results.innerHTML = "";
 				results.hidden = true;
 				hint.textContent = "";
@@ -757,11 +819,11 @@ const here = (href: string) => href === currentHref;
 			// Normally warmed by the tap that opened the palette, so this is a rare path.
 			if (!indexReady) {
 				hint.textContent = "Söker …";
-				void loadIndex().then(() => { if (fold(input.value.trim()) === q) render(); });
+				void loadIndex().then(() => { if (input.value.trim() === raw) render(); });
 				return;
 			}
 			n = 0;
-			const { html, count, total, loose } = renderSearch(q);
+			const { html, count, total, loose } = renderSearch(raw);
 			moreBtn.hidden = count >= total;
 			results.innerHTML = html || `<p class="palette-empty">Inga träffar för »${escapeXml(raw)}«. Kontrollera stavningen eller prova ett annat sökord.</p>`;
 			// Shortcuts offer a way onward without replacing a miss with a full sitemap.
@@ -788,15 +850,10 @@ const here = (href: string) => href === currentHref;
 			if (dialog.open) return;
 			menuMode = !focusField;
 			if (menuMode) input.value = "";
-			void loadIndex();
-			dialog.showModal();
+			if (focusField) void loadIndex();
 			render();
-			if (focusField) {
-				input.focus();
-				input.select();
-			} else {
-				dialog.focus();
-			}
+			openSheet(dialog, focusField ? input : dialog);
+			if (focusField) input.select();
 		}
 
 		function close() {
@@ -805,15 +862,27 @@ const here = (href: string) => href === currentHref;
 
 		function go(target: HTMLAnchorElement | undefined) {
 			if (!target) return;
-			const href = target.getAttribute("href") || "/";
-			close();
-			navigate(href);
+			leaveFor(target);
+			navigate(target.href, { sourceElement: target });
+		}
+
+		// The menu stays, with the pressed row lit, until the page it leads to is there, and
+		// goes with the swap (below). It used to close first, which put the old page back on
+		// the screen for as long as the new one took. A link the router does not follow to
+		// another page (this page, another site) closes it at once.
+		function leaveFor(link: Element) {
+			if (!pageLink(link, new URL(location.href))) close();
 		}
 
 		// --- wiring (once) -------------------------------------------------
 		// Nothing to do on close: the browser restores focus to whatever opened the
 		// dialog, and the scroll lock is CSS reading [open]. The query stays intact.
-		input.addEventListener("input", () => { expanded = false; render(); });
+		input.addEventListener("input", () => {
+			expanded = false;
+			render();
+			// Another word, another list: from its top, wherever the last one was scrolled to.
+			restSheet(dialog);
+		});
 		browseBtn.addEventListener("click", () => {
 			menuMode = true;
 			input.value = "";
@@ -835,13 +904,15 @@ const here = (href: string) => href === currentHref;
 		});
 		results.addEventListener("mouseover", (e) => {
 			const o = (e.target as HTMLElement).closest<HTMLElement>(".palette-opt");
-			if (o?.dataset.i) setActive(+o.dataset.i);
+			if (o?.dataset.i && +o.dataset.i !== active) setActive(+o.dataset.i, false);
 		});
-		// Clicks on a link: let the router navigate it; just close behind us.
+		// Clicks on a link: the router navigates it.
 		dialog.addEventListener("click", (e) => {
-			if ((e.target as HTMLElement).closest("a[href]")) close();
+			const link = (e.target as HTMLElement).closest("a[href]");
+			if (link) leaveFor(link);
 		});
 		closeBtn.addEventListener("click", close);
+		bindSheet(dialog, close);
 
 		// Escape is the dialog's own — it only has to be kept from reaching the
 		// footnote popovers and the map's callout. Arrows and
@@ -871,7 +942,7 @@ const here = (href: string) => href === currentHref;
 		// Start the index fetch on the press, not the click: it buys the round trip back
 		// that inlining used to hide, so the results pane is ready before the first keypress.
 		document.addEventListener("pointerdown", (e) => {
-			if ((e.target as HTMLElement).closest?.(".search-trigger, [data-open-search]")) void loadIndex();
+			if ((e.target as HTMLElement).closest?.(".palette-input")) void loadIndex();
 		}, { passive: true });
 	}
 

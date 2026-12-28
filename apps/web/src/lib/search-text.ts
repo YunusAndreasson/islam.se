@@ -7,11 +7,9 @@ export function fold(s: string): string {
 	return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
-/** Folded words, punctuation dropped. One-letter leftovers are discarded. */
-export function foldedWords(s: string): string[] {
-	return fold(s)
-		.split(/[^\p{L}\p{N}]+/u)
-		.filter((w) => w.length > 1);
+/** Tokenize already folded text without normalizing it a second time. */
+export function searchWords(text: string): string[] {
+	return text.match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 /** Below this, near-misses are noise rather than help. */

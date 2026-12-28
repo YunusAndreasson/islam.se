@@ -37,7 +37,7 @@ function setAndroidVersion(v: number): void {
 
 beforeEach(() => {
   jest.clearAllMocks();
-  setHapticsEnabled(true); // restore the default so each test is isolated from the last
+  setHapticsEnabled(true); // simulate successful settings hydration
 });
 
 afterEach(() => {
@@ -46,9 +46,25 @@ afterEach(() => {
 });
 
 describe('haptics gate', () => {
+  it('handles synchronous native failures and rejected promises without disabling later cues', async () => {
+    setPlatform('ios');
+    jest.mocked(Haptics.selectionAsync)
+      .mockImplementationOnce(() => { throw new Error('module unavailable'); })
+      .mockRejectedValueOnce(new Error('engine unavailable'));
+    hapticSelection();
+    hapticSelection();
+    await Promise.resolve();
+    hapticSelection();
+    expect(Haptics.selectionAsync).toHaveBeenCalledTimes(3);
+  });
+
   it('stays completely silent once the user turns haptics off (iOS)', () => {
     setPlatform('ios');
     setHapticsEnabled(false);
+    hapticToggle(true);
+    hapticToggle(false);
+    hapticGrab();
+    hapticRelease();
     hapticSelection();
     hapticLight();
     hapticSuccess();
@@ -63,6 +79,10 @@ describe('haptics gate', () => {
     setPlatform('android');
     setAndroidVersion(34);
     setHapticsEnabled(false);
+    hapticToggle(true);
+    hapticToggle(false);
+    hapticGrab();
+    hapticRelease();
     hapticSelection();
     hapticLight();
     hapticSuccess();
@@ -131,7 +151,7 @@ describe('haptics on Android reach the semantic engine (API 30+)', () => {
   });
 
   it('falls back to Clock_Tick for a selection on Android 13, which has no Segment_Tick', () => {
-    // Segment_Tick is API 34. expo-haptics resolves constants by reflection and throws for a
+    // Segment_Tick is API 34. expo-haptics throws for a
     // missing one, so sending it to Android 13 would make every class-3 tick silent.
     setAndroidVersion(33);
     hapticSelection();
@@ -215,7 +235,7 @@ describe('the named class-4 helpers', () => {
 
   it('falls back to Virtual_Key rather than throwing on a device that lacks it', () => {
     // Android 11: Gesture_* landed at API 30 and DO exist; Toggle_* are API 34 and do not.
-    // expo-haptics resolves by reflection and throws for a missing constant, so sending one
+    // expo-haptics throws for a missing constant, so sending one
     // here would be silence — the fallback is what keeps an old phone buzzing at all.
     setPlatform('android');
     setAndroidVersion(30);
@@ -246,6 +266,10 @@ describe('the named class-4 helpers', () => {
     setAndroidVersion(34);
     setHapticsEnabled(false);
     hapticToggle(true);
+    hapticToggle(false);
+    hapticGrab();
+    hapticRelease();
+    hapticToggle(true);
     hapticGrab();
     hapticRelease();
     expect(Haptics.performAndroidHapticsAsync).not.toHaveBeenCalled();
@@ -254,7 +278,7 @@ describe('the named class-4 helpers', () => {
 
 // --- Policy guard: surfaces the 2026-06 consistency pass deliberately made haptic-free.
 // GlassRoundButton is the shared disc behind ALL navigation chrome (open Qibla / Settings,
-// modal ✕ / back ←), and the two accordions are content reveals. Re-introducing a haptic
+// modal ✕), and the two accordions are content reveals. Re-introducing a haptic
 // helper in any of them would silently resurrect the modal open/close/back + accordion
 // buzzing that was removed (see the policy in src/lib/haptics.ts). This reads the source
 // and fails if the haptics module is imported or a helper is *called* there, so the removal
@@ -267,11 +291,12 @@ const IMPORTS_HAPTICS = /import\s[^;]*from\s+['"][^'"]*\/haptics['"]/;
 const CALLS_HELPER = /haptic(?:Selection|Light|Success|Warning|Toggle|Grab|Release)\s*\(/;
 const SILENCED = [
   'components/nav/GlassRoundButton.tsx',
+  'components/ui/CloseButton.tsx',
   'components/settings/DisclosureGroup.tsx',
   'components/about/FaqItem.tsx',
   // 2026-09 pass: each of these only navigates or dismisses — the byt-plats link, the
   // almanac sheet's close, and directions out to a maps app.
-  'components/ui/PlaceHeader.tsx',
+  'components/ui/InstrumentSheet.tsx',
   'components/moon/MoonAlmanacSheet.tsx',
   'components/map/PlaceCard.tsx',
 ] as const;

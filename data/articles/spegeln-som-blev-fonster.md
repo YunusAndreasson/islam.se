@@ -1,156 +1,80 @@
 ---
 title: "Hijaben visar inte vad hon tror"
 publishedAt: "2026-08-23T16:06:58.611Z"
-wordCount: 2831
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1174
 qualityScore: 8.8
 category: "Samhälle"
-imageAlt: "En kvinna i hijab och mörk kappa står på en regnvåt trottoar i en svensk stad. Bakom henne bär en busskur en valaffisch från Sverigedemokraterna med orden Trygghet, Gemenskap, Framtidstro."
-imageCaption: "Regnvåt trottoar, grå eftermiddag, en valaffisch vid busskuren."
-description: "Den 11 juni 2026 föreslog Sverigedemokraterna ett totalförbud mot hijab, med motiveringen att alla vet vad plagget betyder. Islams egen fromhetslitteratur misstror den religiösa dräkten som tecken – men den vänder misstron inåt, mot den troende själv, aldrig mot en främling."
+imageAlt: "I en rulltrappa vid en blåmålad bergvägg i tunnelbanan skrattar en ung kvinna i gul sjal och stora hörlurar åt något som bara hon hör. En äldre man i keps, på väg åt andra hållet, vrider på huvudet och ser på henne."
+imageCaption: "Två rulltrappor, åt var sitt håll."
+description: "Sverigedemokraterna vill förbjuda hijab för att den visar att kvinnan underordnar sig mannen. I Aubervilliers 2003 letade alla efter den mannen. Pappan var ateist."
 ---
-Det finns en gammal regel om hur man känner igen en from människa. Man ser på hennes kläder, hennes hållning, hennes sätt att gå. Det yttre skvallrar om det inre. En hycklare kan förställa sig en stund, men inte länge.
+Skolinspektören kunde tänka sig en kompromiss. Om Lila och Alma Lévy visade hårfästet, örsnibbarna och övre delen av halsen skulle de få gå kvar på gymnasiet Henri-Wallon i Aubervilliers, en förort till Paris. Det var i september 2003 och systrarna var 18 och 16 år. Kravet hade han fått från deras lärare. "Det är det som håller skolan i jämvikt!" hade en av lärarna sagt.[^1] Systrarna ändrade ingenting, och i oktober blev de relegerade.
 
-Regeln är inte svensk. Den är inte heller sekulär. Den predikades i Basra på 700-talet, och den bärs upp av just den tradition som Sverigedemokraterna nu vill lagstifta emot.
+Alla ville veta vem som låg bakom huvuddukarna. En lärare viskade att pappan var en jude som hade konverterat till islam, "och de lär vara värst".[^1] Laurent Lévy var advokat och kallade sig judisk ateist, "en man utan religion". Mamman, som han inte längre levde ihop med, kom från en kabylisk familj och var agnostiker.[^2] Hennes släkt var däremot troende. Alma hade på egen hand sökt sig till släktens religion och i februari samma år börjat bära huvudduk. Inte ens de som ville hjälpa systrarna nöjde sig med Almas ord. Förbundet för mänskliga rättigheter i Frankrike bad att få träffa dem innan det tog ställning, och pappan har beskrivit mötet som ett regelrätt förhör. Man ville försäkra sig om att de var uppriktiga. Klassföreståndaren, som själv satt i politbyrån för ett trotskistiskt parti, frågade skolkamraterna om Alma hade försökt omvända någon. Ingen kunde komma på något sådant. Inför disciplinnämnden kallade han henne ändå för aktivist.[^1]
 
-Den 11 juni 2026 föreslog partiet ett totalförbud mot hijab i Sverige. Sara Gille, partiets talesperson i jämställdhetsfrågor, motiverade det så: "Det är kvinnoförtryckande plagg som handlar om att kvinnan ska underordna sig mannen."[^1] Fram till dess hade debatten gällt burka och niqab, plagg som täcker ansiktet, där man åtminstone kan tala om identifiering. Med hijab faller det argumentet bort. Kvar står ett påstående om vad tyget betyder.
+## Mannen bakom
 
-Om plagget är påbjudet är en annan fråga. Den som ställs här är: vem har rätt till den slutsats som förbudsförespråkarna säger sig kunna dra?
+Den 11 juni 2026 föreslog Sverigedemokraterna ett totalt förbud mot slöja i Sverige. "Det är kvinnoförtryckande plagg som handlar om att kvinnan ska underordna sig mannen", sade Sara Gille, partiets talesperson i jämställdhetsfrågor.[^3] I Aubervilliers hade man letat efter den mannen utan att hitta honom. Fardowsa i Göteborg, som Göteborgs-Posten har intervjuat, bär hijab varje dag och säger att hon har valt det själv.[^4]
 
-## Hycklarnas dräkt
+Svenska domare har uttryckt sig försiktigare än Gille. När Högsta förvaltningsdomstolen 2022 prövade slöjförbud i skolorna i Staffanstorp och Skurup skrev den att en huvudduk kan bäras av kulturell sedvana, att det i många fall kan finnas religiösa skäl och att den då kan vara ett uttryck för religionstillhörighet. Det blev tre "kan" i samma stycke. Båda förbuden föll, eftersom de saknade stöd i lag.[^5]
 
-Det bittraste som sagts om religiös klädsel utan religiöst innehåll kommer inte från svensk sekularism. Det står i islams egen fromhetslitteratur, där polemiken mot ytlig fromhet är oavbruten och obarmhärtig.
+Men ibland finns han, mannen som Gille talar om. GAPF har arbetat mot hedersförtryck sedan 2003, och ordföranden Sara Mohammad anser att plagget betyder samma sak även när en kvinna säger att hon bär det frivilligt.[^6] Marléne Stenman skriver i organisationens namn att slöjan för många flickor är "ett fängelse, en markör, ett 'lås'". Hon vill stå bakom "de som tvingas och saknar valet att ta av den".[^7] Alexandra Anstrell och några partikamrater i Moderaterna har begärt ett förbud i förskolan och grundskolan av samma skäl. Med ett förbud slipper flickorna ta strid hemma. Då är det "samhället som tar konflikten med familjerna", skriver de.[^8]
 
-al-Hasan al-Basri, Basras store predikant, sade det kortast:
+Frankrike röstade i februari 2004 igenom ett förbud i skolan, med 494 röster mot 36. Lila och Alma satt då hemma och försökte läsa på egen hand. "De är instängda i huset, och det skrämmer mig", sade deras pappa till en reporter.[^9] Ett förbud tar sjalen både av den som har blivit tvingad och av den som har valt den, eftersom det inte syns på tyget vem som är vem.
 
-> Klädernas ödmjukhet utan hjärtats ödmjukhet hör till hycklarnas dräkt.[^2]
+Den som hotar går däremot att ställa inför rätta. Olaga hot har länge varit ett brott, och den 1 juli 2026 fick Sverige också en straffbestämmelse om psykiskt våld.[^10] Inför Gud har den som tvingar inte heller vunnit något. "Handlingarna räknas efter avsikterna", sade Profeten ﷺ,[^11] och en flicka som täcker håret av rädsla för sin pappa har inte gjort det för Guds skull.
 
-Abu ad-Darda, en av Profetens ﷺ följeslagare, gjorde det till en bön om skydd: "Sök skydd hos Gud mot hycklarnas ödmjukhet: att kroppen ses ödmjuk medan hjärtat inte är det."[^3] al-Fudayl ibn Iyad gick längre: "Det avgörande är inte fromhetsgärningar med lemmarna, utan hjärtats mjukhet, dess gudsfruktan och dess rening från synder."[^4]
+## Tjuvar i ylle
 
-Ibn al-Jawzi är obeveklig. Om den som bär ylle under de fina kläderna och låter ärmen sticka fram så att askesen syns: "han är en nattjuv." Om den som bär mjukt tyg mot huden och drar ylle utanpå: "han är en dagtjuv, avslöjad." Och om dem som tog på sig askesens dräkt utan att tåla dess slit, eftersom det yttre gav dem deras uppehälle: skjortan och turbanen på en av dem kostade lika mycket som fem sidenplagg.[^5]
+Huvudduken är en plikt i islam. De troende kvinnorna ska "fästa slöjan så att den täcker barmen", står det i Koranen, och de fyra rättsskolorna är överens om att en vuxen kvinna ska täcka håret inför män utanför familjen.[^12] Förskolebarn har ingen sådan plikt, och om ansiktet är rättsskolorna oense.[^13] Men plikten gäller vad man ska ha på sig. Vad kläderna säger om den som bär dem är en annan sak, och där har de lärda varit misstänksamma.
 
-Tolvhundra år av misstro mot den religiösa dräkten som tecken vilar på en enda hadith, kort nog att minnas utantill:
+Ibn al-Jawzī, som predikade i Bagdad på 1100-talet, hade sett tillräckligt av män i ylle. Det var de frommas tyg. En del hade det under finkläderna och lät ärmen sticka fram så att den syntes. En sådan man är "en nattjuv", skrev han. Andra hade något mjukt närmast kroppen och yllet ytterst, och de var dagtjuvar och redan avslöjade. Så fanns det de som tyckte att yllet var för eländigt men som levde på att se fromma ut. På en av dem kostade skjortan och turbanen lika mycket som fem sidenplagg.[^14]
 
-> Gud ser inte till era kroppar och inte till era gestalter, utan Han ser till era hjärtan.[^6]
+Sara Mohammad har rätt i att kläder betyder något, vad den enskilda än säger om saken. I Bagdad betydde ylle fromhet, och det var därför tjuvarna hade det på sig.
 
-Koranen säger detsamma:
+## Khālids misstanke
 
-> Inte är fromhet att ni riktar era ansikten mot öster eller väster, utan fromhet har han som tror på Allah och den Yttersta dagen … och som skänker den egendom han håller kär till nära släktingar, de faderlösa, de behövande.[^7]
+En gång fick Profeten ﷺ guld från Jemen och delade ut det till fyra män. En man med djupt liggande ögon, yvigt skägg, rakat huvud och uppskörtat höftkläde reste sig. "Frukta Gud, Guds sändebud!" sade han. Profeten ﷺ frågade om det inte var han som av alla på jorden hade störst skäl att frukta Gud. Mannen vände sig om och gick, och Khālid ibn al-Walīd ville hugga huvudet av honom.
 
-Inte ens bönens riktning, det mest synliga en muslim gör, räknas som fromhet i sig.
+"Nej", sade Profeten ﷺ, "kanske är han en som ber."
 
-## Dörren som inte öppnas
+"Det är många som ber och säger med tungan vad de inte har i hjärtat", sade Khālid.
 
-Slutsatsen ligger nära: om traditionen själv säger att det yttre inte gäller, är väl slöjan förhandlingsbar?
+"Jag har inte fått i uppdrag att borra i folks hjärtan", svarade Profeten ﷺ, "eller att skära upp deras magar."
 
-Nej.
+Khālid hade inte fel om mannen. Profeten ﷺ såg efter honom och sade att det skulle komma folk av hans slag, som läser Guds bok flytande utan att den når längre ned än till strupen.[^15] Mannen fick gå ändå.
 
-Ibn Rajab al-Hanbali, som samlade denna litteratur och kunde den bättre än de flesta, ställer kravet i båda leden på en gång: "Den som ställer sig inför Honom bör smycka sitt yttre med kläder och sitt inre med gudsfruktans dräkt."[^8] Båda leden krävs, inte det ena i stället för det andra.
+Hycklarna i Medina sade också en sak och trodde en annan. "Du känner dem inte, men Vi känner dem", säger Gud till Profeten ﷺ om några av dem.[^16] Ändå levde de som alla andra. Ingen straffades för det han dolde, påpekar al-Shāfiʿī, och de ärvde, gifte sig med troende och fick sin del av bytet när de hade varit med i strid. Gud hade gett sin profet i uppdrag att döma efter det yttre, och det dolda hade han inte överlåtit åt någon.[^17]
 
-Versen som kravet vilar på bär samma dubbelhet:
+## Hemlighetens man
 
-> Adams barn! Vi har sänt ned till er klädnad, som skyler er nakenhet, och utsmyckning, men gudfruktighetens klädnad är vad som är bäst.[^9]
+Namnen på några av dem hade Profeten ﷺ ändå berättat för en enda person. Det var Ḥudhayfa ibn al-Yamān, som därför kallades hemlighetens man. Han förde dem inte vidare. När någon okänd hade dött väntade ʿUmar med begravningsbönen tills han såg att Ḥudhayfa bad. En gång hade han redan tänkt börja när Ḥudhayfa nöp honom.[^18]
 
-Ibn Qayyim al-Jawziyya läser den ord för ord: första halvan gäller det yttres smycke, andra halvan det inres. Han jämför med "Vi smyckade den nedre himlen med lampor och med bevakning", det yttre med lampor och det inre med skydd, och med "ta med er vägkost, men den bästa vägkosten är gudsfruktan".[^10] I varje fall nämns båda. I inget fall upphäver det inre det yttre. *Bäst* förutsätter något att jämföra med. Stryker man det yttre finns ingen jämförelse kvar.
+Det fanns ett namn som ʿUmar till slut inte kunde låta bli att fråga om. "Jag ber dig vid Gud, Ḥudhayfa. Nämnde Guds sändebud ﷺ mig bland dem?"
 
-Föreskrifterna står kvar. an-Nur 24:31 ålägger de troende kvinnorna att sänka blicken, bevara sin kyskhet och dra sina huvudsjalar över bröstet; al-Ahzab 33:59 talar om ytterplaggen som gör dem igenkännliga.[^11] De fyra rättsskolorna är eniga om att den vuxna kvinnans hår hör till det som täcks. Det är det klassiska läget och det som gäller här; att saken bestrids i modern tid rubbar inte det klassiska läget. Oenigheten gäller ansiktet, och den är verklig, med namngivna parter på båda sidor.
+"Nej", svarade Ḥudhayfa. "Och efter dig frikänner jag ingen."
 
-Det som tvisten gäller heter *ʿawra*, den del av kroppen som skall vara skyld. an-Nawawi redovisar läget i sitt stora shafi'itiska verk, i kapitlet om *ʿawra* i bönen. Den fria kvinnans kropp är *ʿawra* utom ansiktet och händerna: så shafi'iterna, Malik, al-Awza'i och Abu Thawr. Abu Hanifa, ath-Thawri och al-Muzani räknar dessutom bort fötterna. Ahmad ibn Hanbal undantar enbart ansiktet.[^12] Ibn Qudama, hanbalit, bekräftar samma majoritet och lägger till skälen: Ibn Abbas läste "det som syns av den" som just ansiktet och händerna, och Profeten ﷺ förbjöd kvinnan i *iḥrām*, vallfärdens vigda tillstånd, att bära handskar och niqab, vilket vore obegripligt om ansikte och händer vore *ʿawra*. Sedan tillägger han lojalt: "några av våra egna säger: hela kvinnan är *ʿawra*".[^13]
-
-De citerade passagerna gäller *ʿawra* i bönen. Vad som täcks inför icke-*maḥram* (andra än make och nära manliga släktingar) är juridiskt en annan fråga, och hos shafi'iterna är den strängare än böneplikten. I ansiktsfrågan står saken så: hanafiter, malikiter och shafi'iter undantar i huvudsak ansikte och händer, medan den hanbalitiska huvudlinjen håller motsatsen. Det är en oenighet mellan skolor, inte mellan islam och dess kritiker.
-
-Dörren är stängd. Normen står fast. En annan fråga återstår: vem får dra slutsatser av att den efterlevs?
-
-## Tecknet och beviset
-
-Invändningen är stark, och den kommer inifrån samma tradition.
-
-Hos Ibn Qayyim står en sats som säger motsatsen: "Gott uppförande i det yttre är rubriken över gott uppförande i det inre."[^14] Det arabiska ordet är *ʿunwān*: titel, överskrift, kännetecken. Satsen sluter från det synliga till det osynliga. Ibn Rajab gör det till en regel utan undantag: "Ingen har burit på en hemlighet utan att Gud klätt honom i dess mantel inför andra."[^15] Ahmad ibn Khadrawayh menade att hjärtat fyllt av sanning låter sitt ökade ljus visa sig på lemmarna, och hjärtat fyllt av falskhet sitt ökade mörker.[^16] Och al-Ghazali: "När det usla ligger dolt i hjärtat visar sig dess spår på lemmarna."[^17]
-
-Alla fyra räknar med ett samband. Den som vill hävda att det yttre ingenting säger om det inre måste stryka halva litteraturen.
-
-Traditionen har ett motargument: "Akta er för den troendes skarpblick, ty han ser med Guds ljus." Vore det ett fast profetord skulle saken vara avgjord. Men utsagan är svag. at-Tirmidhi återger den från Abu Sa'id al-Khudri och kallar den själv *gharīb*, ensam i sin väg; kedjan bär 'Atiyya ibn Sa'd al-'Awfi, försvagad av Ahmad och Abu Zur'a, och Mus'ab ibn Sallam, försvagad av Ibn al-Madini. al-Albani graderar den som *ḍaʿīf*, svag. Hos Sufyan är den inte ens ett profetord: han återger den som ett anonymt ordspråk, "det brukade sägas".[^18] Och även i sin starkaste form gäller den *firāsa*, den gudsgivna urskillningen, som Ibn Qayyim behandlar utförligt som en gåva, aldrig som en grund för rättsverkan. Ingen domare har någonsin fått döma på sin *firāsa*.
-
-Sambandet står alltså kvar. Frågan är vad man får göra med det.
-
-al-Shafi'is åtskillnad är rättslig innan den är andlig, och därför bindande på ett annat sätt än en from uppmaning. I *al-Umm* drar han gränsen: Gud förbehöll Sig själv domen över det fördolda och gav Sin profet domen över det yttre. Han utvecklar med ett exempel: hycklarna i Medina var namngivna i uppenbarelsen, deras hjärtan beskrivna som sjuka av Gud själv. Profeten ﷺ umgicks ändå med dem. Dödade ingen av dem, fängslade ingen, straffade ingen, vägrade dem inte deras andel av bytet, inte giftermål med de troende, inte arv, inte begravningsbön.[^19] Kunskapen om deras inre kom från Gud och gav ändå ingen rätt att handla mot dem.
-
-al-Ghazali, som ägnade år åt att skilja skenfromhet från fromhet, sammanfattar sin egen ställning i en mening: "Jag dömer efter det yttre; Gud råder över det fördolda."[^20]
-
-Ett tecken är något man prövar sig själv mot. Ett bevis är något man grundar ett omdöme om en annan på. al-Ghazalis sats om det uslas spår gäller den som ska rannsaka sig. Ibn Qayyims *ʿunwān* uppmanar den som vill förbättra sitt inre att inte försumma sitt yttre. Lästa åt andra hållet blir samma satser en teknik för att avläsa främlingar.
-
-Gör man det har man tagit en spegel och hängt den i en vägg som fönster. Man ser fortfarande något. Man ser sig själv. Tecknet löper inifrån och ut: den som känner sitt eget inre kan läsa sitt yttre mot det. Vänder man riktningen har man bara det yttre kvar och måste fylla i det inre själv – och det enda inre någon har tillgång till är sitt eget. Domen över främlingen blir ett självporträtt: hon bär tyget, jag står för hjärtat.
-
-Fredrika Bremer visste vad spegeln är till för: "I den rena spegeln vill man gerna se fläcken i sin egen själ."[^21] Ibn Hibban al-Busti säger vad det kostar: "Den som sysselsätter sig med andras fel i stället för sina egna gör sitt hjärta blint och sin kropp trött."[^22] I al-Hujurat sägs det rent ut: "Undvik alltför många antaganden. Vissa antaganden är en synd. Leta inte efter andras brister."[^23]
-
-## Vad tyget betyder och vad kvinnan menar
-
-Den allvarligaste invändningen kommer från annat håll än partipolitiken: från en organisation som arbetat mot hedersförtryck sedan 2003.
-
-GAPF:s ordförande Sara Mohammad beskriver hijab som en grundpelare i hederskulturens system för att hålla könen åtskilda, och menar att det inte förändrar plaggets innebörd att en kvinna säger sig bära det frivilligt.[^24] Marléne Stenman skriver för organisationen: "Hijab/slöja är inte ett klädesplagg som vilket som helst. För många flickor är det ett fängelse, en markör, ett 'lås'." Och om vilka hon företräder: "Det är de som tvingas och saknar valet att ta av den som jag vill stå bakom."[^25]
-
-Här görs inget anspråk på att läsa hjärtan. Påståendet är samhällsvetenskapligt: ett plagg kan ha en offentlig innebörd oavsett vad den enskilda bäraren avser med det. Och det är sant. Kläder bär betydelser i det gemensamma rummet; ingen väljer ensam vad hennes klädsel säger.
-
-Men mellan det påståendet och ett förbud ligger ett steg som inte tagits. Ett strukturpåstående gäller ett plagg. En lag träffar en person. Den som förbjuder hijab därför att plaggets sociala innebörd är underordning måste tvinga av det på Fardowsa i Göteborg, som bär det varje dag och säger sig göra det av eget val. Och på Bilan Osman, som skrivit att hon valt slöjan som andra väljer att bära ett kors.[^26] I det ögonblicket har man slutat tala om strukturer och börjat tala om en människa: från vad tyget betyder till vad kvinnan menar. Det ledet hänger i luften.
-
-I fråga om tvånget går det islamiska svaret längre än förbudsförespråkarnas.
-
-En påtvingad handling är enligt islamisk rätt ingen fromhetshandling. Profeten ﷺ: "Handlingarna är blott efter avsikterna, och var och en får blott det han avsett."[^27] Och: "Från min gemenskap har misstaget, glömskan och det man tvingats till lyfts bort."[^28] Föräldern som hotar sin dotter med våld om hon tar av sig slöjan, och sådana ärenden finns dokumenterade,[^29] har inte åstadkommit en enda fromhetshandling. Han har fått fram en yttre form som inte räknas, och han har gjort det genom en handling som traditionen fördömer. I sitt kapitel om avsikten anför an-Nawawi den vers som avgör saken: "Varken deras kött eller deras blod når fram till Allah, men er gudsfruktan når Honom."[^30] Tvånget frambringar kött. Det når inte fram.
-
-Den regeringslinje som riktar sig mot tvånget i stället för mot plagget, straffbestämmelsen om psykiskt våld i kraft sedan 1 juli 2026, ligger närmare den klassiska islamiska hållningen än något förbud gör.[^31] Den träffar handlingen. Den låter hjärtat vara.
-
-Det finns ett tredje argument, skilt från de två andra, och hederligare än Sara Gilles. Alexandra Anstrell och andra moderater skriver i sin motion: "Ett förbud gör att det är samhället som tar konflikten med familjerna" – i stället för den enskilda flickan.[^32] Det påstår ingenting om någons inre. Det gäller vem som ska bära kostnaden för en strid som redan pågår, och den som avfärdar det som symbolpolitik har inte läst det. Men det förutsätter att tvång faktiskt föreligger i det enskilda fallet. Det står och faller med om just den flickan tvingas, och det är en fråga om bevis. Det är alltså ett eget argument, och det kan inte luta sig mot SD:s.
-
-## Två namn
-
-Till den som burit tvånget längst sade Zacharias Topelius: "Du har böjts ända till jorden af fattigdom och värnlöshet allt från din späda barndom: därför kan du nu, under yttre tvång, vara rättsligen fri, om du förstår att bevara det bästa af dig själf."[^33] Yttre tvång, inre frihet. Det ena går inte att läsa ur det andra – och oläsbarheten gäller åt båda håll. Hittills har den skyddat den troende mot anklagelsen om hyckleri. Topelius vänder den: också den tvingade är oläsbar. Att tyget sitter kvar visar varken att hon böjt sig eller att hon inte gjort det. Förbudet gör då samma antagande som det anklagar hederskulturen för: att det som syns räcker för att veta vad kvinnan blivit. Carl von Linné citerade en rabbin med samma ärende: "I dömen efter skenet. Jag efter allvetandet."[^34]
-
-Koranen namnger den vars röst rabbinen lånar.
-
-> Han är den Förste och den Siste, den Uppenbare och den Dolde, och Han har kunskap om allting.[^35]
-
-De två namnen mitt i versen är *az-Zāhir* och *al-Bāṭin*. Profeten ﷺ förklarade själv vad de betyder: "Du är den Uppenbare, och intet är ovanför Dig; Du är den Dolde, och intet är närmare än Du."[^36] as-Sajda ger det ett tredje namn: "Detta är Han som känner det fördolda och det uppenbara."[^37]
-
-Det fördolda är alltså namngivet, och det är namngivet som Guds. Där finns ingen vit fläck på kartan. Marken har redan en ägare. Ett omdöme som gör anspråk på det begår inte bara ett misstag om hur mycket en människa går att veta. Det lägger beslag på vad som inte är dess.
-
-August Strindberg frågade: "Kan den ena människan förbjuda den andra att tänka?"[^38] Man kan förbjuda henne mycket. Man kan ta av henne tyget. Vad man inte kan är att veta vad hon menade med det. En politik som grundar sig på att man kan det gör precis vad den anklagar religionen för: den läser det yttre som domslut över det inre. Och den gör det med ett redskap som traditionen själv har vägrat att vända utåt.
+Ibn al-Qayyim hörde sin lärare Ibn Taymiyya förklara svaret. Ḥudhayfa menade inte att de andra var skyldiga. Han ville bara inte öppna den dörren, för då skulle alla komma och fråga.[^19]
 
 ---
 
-[^1]: SVT Nyheter, "Sverigedemokraterna vill se totalt förbud mot slöja i Sverige", 11 juni 2026.
-[^2]: al-Hasan al-Basri, återgiven i Ibn al-Jawzi, *Talbis Iblis*. Originalspråk arabiska; översättning min.
-[^3]: Abu ad-Darda, återgiven i Ibn al-Jawzi, *Sifat as-safwa*. Jfr Ibn Qayyim al-Jawziyya, *Madarij as-salikin*, som ger samma definition av hycklarnas ödmjukhet.
-[^4]: al-Fudayl ibn Iyad, återgiven i Ibn Rajab al-Hanbali, *Lata'if al-ma'arif*.
-[^5]: Ibn al-Jawzi, *Talbis Iblis* ("Djävulens bedrägeri"), kapitlet om sufiernas klädsel.
-[^6]: Sahih Muslim, Kitab al-birr wa-s-sila wa-l-adab, nr 2564c, från Abu Hurayra. Även an-Nawawi, *Riyad as-salihin*, hadith nr 7.
-[^7]: al-Baqara 2:177.
-[^8]: Ibn Rajab al-Hanbali, *Lata'if al-ma'arif*.
-[^9]: al-A'raf 7:26.
-[^10]: Ibn Qayyim al-Jawziyya, *Rawdat al-muhibbin*, med hänvisning till Fussilat 41:12 respektive al-Baqara 2:197.
-[^11]: an-Nur 24:31 och al-Ahzab 33:59. Svensk återgivning enligt Bernström, *Koranens budskap*.
-[^12]: an-Nawawi, *al-Majmu' sharh al-Muhadhdhab*, kapitlet om *ʿawra* – avser täckningsplikten i bönen.
-[^13]: Ibn Qudama, *al-Mughni*, samma rättsfråga.
-[^14]: Ibn Qayyim al-Jawziyya, *Madarij as-salikin*.
-[^15]: Ibn Rajab al-Hanbali, *Lata'if al-ma'arif*.
-[^16]: Ahmad ibn Khadrawayh, återgiven i Ibn al-Jawzi, *Dhamm al-hawa*.
-[^17]: al-Ghazali, *Asnaf al-maghrurin*.
-[^18]: at-Tirmidhi, *Sunan*, nr 3127. Graderingen följer at-Tirmidhis egen anmärkning samt al-Albani, som klassar hadithen som *ḍaʿīf*.
-[^19]: al-Shafi'i, *al-Umm*. Passagen gäller rättstillämpning och statsmakt, det vill säga vad en domare och en härskare får handla på. Utvidgningen till lagstiftning om klädsel är denna essäs, men den är rimligare än en utvidgning till privat omdöme, eftersom det är just statsmakten som ska agera i förbudsfrågan.
-[^20]: al-Ghazali, *al-Munqidh min ad-dalal*.
-[^21]: Fredrika Bremer, *Fredrika Bremers Brev*.
-[^22]: Ibn Hibban al-Busti, *Rawdat al-'uqala' wa-nuzhat al-fudala'*.
-[^23]: al-Hujurat 49:12.
-[^24]: Sara Mohammad, ordförande för GAPF, återgiven i Fokus, 6 juli 2026.
-[^25]: Marléne Stenman, "Vi kommer fortsätta svika de flickor som tvingas bära hijab/slöja ett tag till", Riksorganisationen GAPF.
-[^26]: Göteborgs-Posten, juni 2026, respektive Bilan Osman i Expressen.
-[^27]: Sahih al-Bukhari nr 1 och Sahih Muslim nr 1907, från Umar ibn al-Khattab. Även an-Nawawi, *Riyad as-salihin*, hadith nr 1.
-[^28]: Sunan Ibn Majah nr 2045, graderad *ḥasan*.
-[^29]: Domstolsärenden refererade av Sofie Löwenmark, återgivna i Stenmans text för GAPF.
-[^30]: al-Hajj 22:37, anförd av an-Nawawi som inledning till kapitlet om uppriktighet i *Riyad as-salihin*.
-[^31]: Straffbestämmelsen om psykiskt våld trädde i kraft 1 juli 2026. Jämställdhetsminister Nina Larsson (L) hänvisade till den i svar på skriftlig fråga 2025/26:802 den 20 maj 2026.
-[^32]: Motion 2025/26:3475 av Alexandra Anstrell m.fl. (M), riksmötet 2025/26.
-[^33]: Zacharias Topelius, *Stjärnornas kungabarn*.
-[^34]: Rabbinsk källa, citerad av Carl von Linné i *Nemesis Divina*.
-[^35]: al-Hadid 57:3.
-[^36]: Sahih Muslim, nr 2713, från Abu Hurayra.
-[^37]: as-Sajda 32:6.
-[^38]: August Strindberg, *Götiska rummen*.
+[^1]: Laurent Lévy, *"La gauche", les Noirs et les Arabes* (Paris: La Fabrique, 2010), s. 13–20. På franska säger läraren om pappan: "Le père est un Juif converti à l'islam ; il paraît que ce sont les pires…"
+[^2]: "juif athée, un homme sans religion", *Aujourd'hui le Maroc*, oktober 2003. Tidningen kallar honom Alain Lévy.
+[^3]: SVT Nyheter, "Sverigedemokraterna vill se totalt förbud mot slöja i Sverige", 11 juni 2026.
+[^4]: *Göteborgs-Posten*, juni 2026.
+[^5]: HFD 2022 ref. 51, punkt 28 i avgörandet om Skurup och punkt 25 i avgörandet om Staffanstorp.
+[^6]: Sara Mohammad, återgiven i *Fokus*, 6 juli 2026.
+[^7]: Marléne Stenman, "Vi kommer fortsätta svika de flickor som tvingas bära hijab/slöja ett tag till", Riksorganisationen GAPF.
+[^8]: Motion 2025/26:3475 av Alexandra Anstrell m.fl. (M), "Införande av slöjförbud i grundskolor och förskolor för allas rätt till frihet".
+[^9]: Kimberly Conniff Taber, "Isolation Awaits French Girls in Headscarves", *Women's eNews*, 5 mars 2004.
+[^10]: Straffbestämmelsen om psykiskt våld trädde i kraft den 1 juli 2026. Jämställdhetsminister Nina Larsson (L) hänvisade till den i svar på skriftlig fråga 2025/26:802 den 20 maj 2026.
+[^11]: Sahih al-Bukhari nr 1 och Sahih Muslim nr 1907, från Umar ibn al-Khattab. Även an-Nawawi, *Riyad as-salihin*, hadith nr 1.
+[^12]: Koranen, an-Nūr 24:31. Se även al-Aḥzāb 33:59.
+[^13]: An-Nawawī, *al-Majmūʿ sharḥ al-Muhadhdhab*, och Ibn Qudāma, *al-Mughnī*, i kapitlen om *ʿawra*, den del av kroppen som ska vara täckt. De flesta undantar ansiktet och händerna, men inte alla.
+[^14]: Ibn al-Jawzī, *Talbīs Iblīs* ("Djävulens bedrägeri") 1:168. Citat från arabiska, franska och engelska är översatta för den här texten.
+[^15]: *Ṣaḥīḥ al-Bukhārī* nr 4351 och *Ṣaḥīḥ Muslim* nr 1064, efter Abū Saʿīd al-Khudrī.
+[^16]: Koranen, at-Tawba 9:101.
+[^17]: Al-Shāfiʿī, *al-Umm* 6:179.
+[^18]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿaẓīm* 4:195–196. Berättelsen om nypet kommer från Abū ʿUbayd.
+[^19]: Ibn al-Qayyim, *al-Dāʾ wa-l-dawāʾ* 1:42. Frågan står även i hans *Madārij as-sālikīn* 1:365.

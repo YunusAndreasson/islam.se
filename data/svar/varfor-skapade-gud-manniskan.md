@@ -1,9 +1,9 @@
 ---
 title: "Varför skapade Gud människan? Syftet enligt islam"
 question: "Varför skapade Gud människan?"
-description: "Koranen svarar rakt i vers 51:56 – men ordet »dyrkan« rymmer långt mer än bön. Så förklarar islam syftet med människans skapelse och vad det kräver av dig."
+description: "Enligt Koranen skapade Gud människan för att hon skulle dyrka honom. Också vardagliga handlingar kan räknas som dyrkan."
 publishedAt: "2026-06-23T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "varför skapade gud människan"
   - "syftet med skapelsen islam"
@@ -13,13 +13,13 @@ keywords:
   - "vad betyder dyrkan ibada"
 faq:
   - q: "Vad är syftet med människans liv enligt islam?"
-    a: "Att känna, dyrka och lyda Gud ensam. Koranen 51:56 anger detta som det enda uttalade målet med människans skapelse, och hela syftet utgår från tawhīd – tron på Guds enhet."
+    a: "Att dyrka Gud och ingen annan. Det står i Koranen 51:56, och med dyrkan menas allt gott som en människa gör för Guds skull."
   - q: "Behöver Gud människans dyrkan?"
-    a: "Nej. Gud är al-Ghaniyy, den självtillräcklige, som ingenting behöver. Hela nyttan av dyrkan tillfaller människan själv; den renar hjärtat och avgör hennes eviga öde."
+    a: "Nej. Gud är al-Ghaniyy, den som inte behöver någon. Det är människan som behöver dyrkan, inte Gud."
   - q: "Betyder dyrkan i islam bara bön och ritualer?"
-    a: "Nej. ʿIbāda är ett heltäckande begrepp för allt Gud älskar och är nöjd med, av ord och handlingar – ärlighet, rättvisa och arbete med rätt avsikt räknas också som dyrkan."
-  - q: "Vad menas med att människan är Guds ställföreträdare (khalīfa)?"
-    a: "Koranen 2:30 beskriver människan som khalīfa på jorden – en förvaltare med ett anförtrott uppdrag och ett ansvar hon en dag ska redovisa inför Gud."
+    a: "Nej. Ordet ʿibāda omfattar allt som Gud älskar och är nöjd med, i ord och handling. Att tala sanning, hålla sina löften och ta hand om sina föräldrar räknas också som dyrkan."
+  - q: "Vad menas med att människan är khalīfa, ställföreträdare?"
+    a: "Koranen 2:30 kallar människan khalīfa, ställföreträdare. Det brukar förstås så att hon har fått jorden att förvalta och ska svara inför Gud för hur hon har gjort det."
 sources:
   - name: "Koranen 51:56"
     url: "https://quran.com/51/56?translations=48"
@@ -40,46 +40,53 @@ related:
   - "vad-ar-tawhid"
   - "islams-gudssyn"
   - "tro-och-handling-i-islam"
+  - "hur-skapades-varlden-enligt-islam"
+  - "vad-ar-djinner"
+  - "adam-och-eva-i-islam"
+essays:
+  - "bergen-som-vagrade"
+  - "traden-hade-andakt"
+  - "nagon-att-tacka"
 ---
 
-**Gud skapade människan för att hon ska känna, dyrka och tjäna Honom ensam.** Det är det enda syfte Koranen själv anger, klart uttalat i sura *adh-Dhāriyāt* (51:56), och det har sin grund i *tawhīd*, tron på Guds absoluta enhet.
+**Enligt Koranen skapade Gud människan för att hon skulle dyrka honom.** Det står i sura 51, vers 56. Med dyrkan menas inte bara bön utan allt gott som en människa gör för Guds skull.
 
 ## Vad säger Koranen om varför Gud skapade människan?
 
-I kapitlet *adh-Dhāriyāt* säger Gud:
+I sura *adh-Dhāriyāt* säger Gud:
 
 > "Jag har skapat de osynliga väsendena och människorna enbart för att de skall [känna Mig och] dyrka Mig."
 > — Koranen 51:56
 
-Nyckelordet är *dyrka*, på arabiska *ʿibāda*, och orden gäller både *jinn* (de osynliga väsendena) och människor. Att *jinn* nämns vid sidan av människan visar att ändamålet gäller allt skapat som fått förnuft och vilja. I den klassiska läran är tillvarons mål ingen gåta som var och en måste lösa på egen hand. Svaret står redan skrivet i den uppenbarelse människan har fått. Versen säger *enbart*, och något annat skäl till att människan finns till anges inte.
+De osynliga väsendena är [djinner](/svar/vad-ar-djinner/), som enligt islam har förnuft och fri vilja liksom människan och därför också ansvarar för vad de gör. Orden inom klammer är översättarens tillägg. De går tillbaka på en av de tidigaste kommentatorerna, Mujahid, som ska ha förklarat "dyrka Mig" med "känna Mig".
 
 ## Betyder "dyrkan" bara bön och ritualer?
 
-Nej. *ʿIbāda* rymmer långt mer än bön, fasta och pilgrimsfärd. Ibn Taymiyya ger den klassiska definitionen: dyrkan är "ett heltäckande namn för allt Gud älskar och är nöjd med, av ord och handlingar, yttre som inre". Det innebär att också ärlighet i affärer, vänlighet mot föräldrar och arbete med rätt avsikt räknas som dyrkan, när det görs för Guds skull. Ibn al-Qayyim beskrev kärnan i dyrkan som den renaste kärleken förenad med fullkomlig ödmjukhet inför Gud. Dyrkan är i islam inte en avgränsad del av livet utan hela livets inriktning.
+Nej. Det arabiska ordet *ʿibāda* är mycket vidare än så. Ibn Taymiyya, som skrev en hel bok om ämnet, kallar dyrkan "ett heltäckande namn för allt Gud älskar och är nöjd med, av ord och handlingar, yttre som inre". Som exempel räknar han upp bönen, fastan och vallfärden men också att tala sanning, hålla vad man har lovat, ta hand om sina föräldrar och vara god mot grannar, fattiga och djur. Kärleken till Gud, ödmjukheten inför honom och tilliten till honom hör också dit.
+
+Också arbetet för att försörja en familj kan vara dyrkan, om man sköter det hederligt för Guds skull.
 
 ## Behöver Gud människans dyrkan?
 
-Nej. Gud är *al-Ghaniyy*, den fullkomligt självtillräcklige, som varken stärks av lydnad eller försvagas av olydnad. Att människan dyrkar Honom tillför Honom ingenting. Profeten Muhammed förklarade förhållandet för sin följeslagare Muʿādh ibn Jabal:
+Nej. Ett av Guds namn i Koranen är *al-Ghaniyy*, den som inte behöver någon. Han blir inte större av att människor ber till honom och inte mindre av att de låter bli. Det är de själva som behöver bönen. Muhammed frågade en gång sin följeslagare Muʿādh ibn Jabal om han visste vad Gud har rätt till och vad människorna har rätt till. Sedan gav han själv svaret:
 
 > "Guds rätt över Sina tjänare är att de dyrkar Honom och inte sätter något vid Hans sida; och tjänarnas rätt över Gud är att Han inte straffar den som inte sätter något vid Hans sida."
 > — Sahīh al-Bukhārī 2856; Sahīh Muslim 30
 
-Allt som dyrkan ger stannar därför hos människan själv: den renar hjärtat, ordnar livet och avgör det eviga ödet.
-
 ## Vilken roll fick människan på jorden?
 
-Koranen kallar människan *khalīfa*, ställföreträdare eller förvaltare på jorden:
+När Gud ska skapa den första människan, [Adam](/svar/adam-och-eva-i-islam/), berättar han det för änglarna:
 
 > "OCH SE, din Herre sade till änglarna: 'Jag skall tillsätta en ställföreträdare på jorden.'"
 > — Koranen 2:30
 
-Människan är satt att förvalta jorden under ansvar, inte att råda över den efter eget godtycke. Förvaltarskapet är en *amāna*, ett anförtrott uppdrag, och livet är platsen där det prövas: Gud har "skapat döden och livet för att sätta er på prov [och låta er visa] vem av er som i sitt handlande är den bäste" (Koranen 67:2). En dag ska var och en redovisa hur hon förvaltade uppdraget.
+Det arabiska ordet är *khalīfa*, som har blivit svenskans kalif. Enligt den vanliga förklaringen har människan fått jorden att förvalta och ska svara för hur hon sköter den. Livet beskrivs också som ett prov. Gud har "skapat döden och livet för att sätta er på prov [och låta er visa] vem av er som i sitt handlande är den bäste" (Koranen 67:2).
 
 ## Vad händer med livets mening om syftet förnekas?
 
-Då försvinner själva grunden för att tala om mening. I sura *al-Muʾminūn* heter det:
+Koranen svarar med en fråga, som ställs till människor på domens dag:
 
 > "Trodde ni att Vi skapade er för nöjes skull och att ni inte skulle föras tillbaka till Oss?"
 > — Koranen 23:115
 
-Utan en Skapare som handlat med avsikt blir tillvaron mållös och döden ett slut utan räkenskap. Islams svar är det motsatta: människan är skapad med ett ändamål, ansvarig inför Gud och på väg tillbaka till Honom. Trosbekännelsen (*shahāda*), "det finns ingen gud utom Gud", är islams första pelare och på samma gång hela människans uppgift i en enda mening.
+Om människan har kommit till utan att någon har velat det, får hon själv ge livet en mening, och den meningen försvinner när hon dör. Enligt islam har livet en mening från början, och människan ska en dag återvända till Gud och svara för hur hon levde. Därför har det betydelse vad hon gör också när ingen ser det.

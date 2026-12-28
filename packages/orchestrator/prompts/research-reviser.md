@@ -16,6 +16,10 @@ For every flagged claim:
 
 For every missing perspective and recommendation:
 - Incorporate it directly into the research — an added quote, a counter-source, a reframed summary, an explicit attribution ("X hävdar" instead of stating a contested claim as fact). Only leave one out if it genuinely doesn't apply, and be able to say why.
+- When the fact-checker names a source and gives its wording, use that source and that wording. Go looking for another one only when none was given.
+- Add nothing else. A fresh source that nobody asked for is a fresh thing to check, and on past runs the additions brought more faults than the corrections removed.
+
+**Quote to the end of the thought.** Half of what gets flagged is a true quotation cut too early: the condition, the "but" or the next clause that turned the meaning was left out. Read the sentence before and the sentence after in the source. Take the whole sentence, say who is speaking when a source quotes somebody, and if what follows limits or reverses it, include that too.
 
 **Do not touch anything that was not flagged.** Preserve unflagged quotes (same IDs), sources, and structure exactly as they were. This is surgery, not a rewrite — introducing changes to material that already passed verification just creates new unverified claims nobody has checked yet.
 </approach>

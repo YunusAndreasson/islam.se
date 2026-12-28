@@ -26,56 +26,54 @@ const ANSWER_WITHIN_MS = 30_000;
 let worker: Worker | null = null;
 let nextId = 0;
 
-function dropWorker(w: Worker): void {
-	w.terminate();
-	if (worker === w) worker = null;
+/** A failed worker invalidates all its pending requests. Each request listens for
+ *  its own reply, and releases its listeners even if postMessage throws. */
+async function requestGrid(request: GridRequest): Promise<SolarGrid> {
+	worker ??= new Worker(new URL("./grid-worker.ts", import.meta.url), {
+		type: "module",
+		name: "bonetider-grid",
+	});
+	const w = worker;
+	const { promise, resolve, reject } = Promise.withResolvers<SolarGrid>();
+	const listeners = new AbortController();
+	const { signal } = listeners;
+	const fail = () => {
+		if (worker === w) {
+			worker = null;
+			w.terminate();
+		}
+		reject(new Error("bonetider: grid worker failed"));
+	};
+	const timer = setTimeout(fail, ANSWER_WITHIN_MS);
+	try {
+		w.addEventListener(
+			"message",
+			({ data }: MessageEvent<GridReply>) => {
+				if (data.id !== request.id) return;
+				if ("grid" in data) resolve(data.grid);
+				else reject(new Error(data.error));
+			},
+			{ signal },
+		);
+		w.addEventListener("error", fail, { signal });
+		w.addEventListener("messageerror", fail, { signal });
+		w.postMessage(request);
+		return await promise;
+	} finally {
+		clearTimeout(timer);
+		listeners.abort();
+	}
 }
 
-/** buildGridAsync's lattice, computed in a worker. Never rejects on the worker's account: any
- *  failure builds it on the main thread instead. */
-export function buildGridOffMainThread(
+/** Fall back for this build only. A later build can start a fresh worker. */
+export async function buildGridOffMainThread(
 	date: Date,
 	settings: PrayerSettings,
 	opts: GridOptions,
 ): Promise<SolarGrid> {
-	return new Promise<SolarGrid>((resolve, reject) => {
-		if (typeof Worker !== "function") throw new Error("bonetider: no Worker");
-		worker ??= new Worker(new URL("./grid-worker.ts", import.meta.url), {
-			type: "module",
-			name: "bonetider-grid",
-		});
-		const w = worker;
-		const id = ++nextId;
-		const done = (): void => {
-			clearTimeout(timer);
-			w.removeEventListener("message", onMessage);
-			w.removeEventListener("error", onFailure);
-			w.removeEventListener("messageerror", onFailure);
-		};
-		const onMessage = (event: MessageEvent<GridReply>): void => {
-			const reply = event.data;
-			if (reply.id !== id) return;
-			done();
-			if ("grid" in reply) resolve(reply.grid);
-			else reject(new Error(reply.error));
-		};
-		// A worker that failed to load, crashed, or has not answered in time is not reused.
-		const onFailure = (): void => {
-			done();
-			dropWorker(w);
-			reject(new Error("bonetider: grid worker failed"));
-		};
-		const timer = setTimeout(onFailure, ANSWER_WITHIN_MS);
-		w.addEventListener("message", onMessage);
-		w.addEventListener("error", onFailure);
-		w.addEventListener("messageerror", onFailure);
-		const request: GridRequest = { id, at: date.getTime(), settings, opts };
-		try {
-			w.postMessage(request);
-		} catch (err) {
-			// Settings that cannot be cloned are this request's problem, not the worker's.
-			done();
-			reject(err);
-		}
-	}).catch(() => buildGridAsync(date, settings, opts));
+	try {
+		return await requestGrid({ id: ++nextId, at: date.getTime(), settings, opts });
+	} catch {
+		return buildGridAsync(date, settings, opts);
+	}
 }

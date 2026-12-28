@@ -7,6 +7,8 @@
 // startOfZoneDay() are deterministic regardless of the machine's own timezone — that
 // device-independence is exactly the property under test.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { getCalendars } from 'expo-localization';
+import { updateDeviceClock } from '@/lib/device-zone';
 import { act, renderHook } from '@testing-library/react-native';
 
 import { LIVE_TICK_MS, MAX_DAY_OFFSET, useSolarClock } from './useSolarClock';
@@ -99,26 +101,27 @@ describe('useSolarClock spans the Stockholm day', () => {
   });
 });
 
-describe('useSolarClock setInstant', () => {
+describe('useSolarClock previewInstant', () => {
+  it('moves exact prayer previews to their real day across DST and rejects invalid jumps', async () => {
+    freeze('2026-03-28T15:00:00Z');
+    const { result } = await renderHook(() => useSolarClock());
+    const target = Date.parse('2026-03-28T23:36:00.123Z');
+    await act(() => result.current.previewInstant(target));
+    expect(result.current).toMatchObject({ now: target, mode: 'scrub', dayOffset: 1, dayLength: 23 * HOUR });
+    await act(() => result.current.previewInstant(NaN));
+    await act(() => result.current.previewInstant(target + 400 * 24 * HOUR));
+    expect(result.current.now).toBe(target);
+  });
+
   it('lands `now` on the EXACT instant (no fraction round-trip) and enters scrub mode', async () => {
     freeze('2026-07-01T15:00:00Z');
     const { result } = await renderHook(() => useSolarClock());
     // An odd-millisecond target mid-day: setFraction would round-trip-drift off it, which is
     // what made a tapped prayer land a sub-ms past its time and the NEXT prayer highlight.
     const target = result.current.dayStart + 13 * HOUR + 47 * 60_000 + 123;
-    await act(() => result.current.setInstant(target));
+    await act(() => result.current.previewInstant(target));
     expect(result.current.now).toBe(target);
     expect(result.current.mode).toBe('scrub');
-  });
-
-  it('clamps an instant outside the viewed day to the day bounds', async () => {
-    freeze('2026-07-01T15:00:00Z');
-    const { result } = await renderHook(() => useSolarClock());
-    const { dayStart, dayLength } = result.current;
-    await act(() => result.current.setInstant(dayStart - 5 * HOUR));
-    expect(result.current.now).toBe(dayStart);
-    await act(() => result.current.setInstant(dayStart + dayLength + 5 * HOUR));
-    expect(result.current.now).toBe(dayStart + dayLength);
   });
 });
 
@@ -340,10 +343,10 @@ describe('useSolarClock day navigation', () => {
     await act(() => result.current.setFraction(0.75));
     expect(result.current.now).toBe(viewed + 0.75 * result.current.dayLength);
 
-    // And setInstant clamps to the viewed day's bounds, not today's.
-    await act(() => result.current.setInstant(viewed - 10 * HOUR));
+    // And past either end it stops at the viewed day's bounds, not today's.
+    await act(() => result.current.setFraction(-0.5));
     expect(result.current.now).toBe(viewed);
-    await act(() => result.current.setInstant(viewed + 40 * HOUR));
+    await act(() => result.current.setFraction(1.5));
     expect(result.current.now).toBe(viewed + result.current.dayLength);
   });
 
@@ -485,6 +488,31 @@ describe('useSolarClock across a display-zone change', () => {
     expect(startOfZoneDay(result.current.dayStart)).toBe(result.current.dayStart);
     expect(startOfZoneDay(result.current.todayStart)).toBe(result.current.todayStart);
     expect(result.current.dayLength).toBe(24 * HOUR);
+  });
+
+  it('re-anchors an evening preview on the new civil date immediately', async () => {
+    freeze('2026-11-25T04:51:00Z');
+    const { result } = await renderHook(() => useSolarClock());
+    const fraction = (22 * 60 + 36) / (24 * 60);
+    await act(() => result.current.setFraction(fraction));
+
+    jest.mocked(getCalendars).mockReturnValueOnce([
+      { timeZone: 'America/Los_Angeles', calendar: null, uses24hourClock: true, firstWeekday: 1 },
+    ]);
+    await act(() => updateDeviceClock(true));
+
+    expect(result.current.dayStart).toBe(Date.parse('2026-11-24T08:00:00Z'));
+    expect(result.current.now).toBe(Date.parse('2026-11-25T06:36:00Z'));
+    expect(result.current.fraction).toBeCloseTo(fraction);
+    await act(() => updateDeviceClock());
+  });
+
+  it('updates a live view immediately after a wall clock rollback', async () => {
+    const { result } = await renderHook(() => useSolarClock());
+    freeze('2026-07-13T23:11:00Z');
+    await act(() => updateDeviceClock(true));
+    expect(result.current.now).toBe(Date.now());
+    expect(result.current.dayStart).toBe(startOfZoneDay(Date.now()));
   });
 
   it('survives a shift big enough to round dayOffset to the wrong day', async () => {

@@ -27,6 +27,11 @@ interface FaktaItem {
 	label: string;
 	/** One calm line under the label. */
 	blurb: string;
+	/** The blurb at a gloss's length, for the front page's lists (FaktaBand): one line
+	 *  in a third of the 76rem canvas, which is 348px at the gloss's size: measure a new
+	 *  one before trusting it. The blurb's own words, cut; the lists' heads already say
+	 *  »pelare« and »tron«, so a gloss does not repeat them. */
+	kort: string;
 	/** The same term transliterated, with the site's academic diacritics. */
 	translit: string;
 	/** Essay slug whose hero photo is borrowed when this card has no bespoke art
@@ -62,11 +67,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Trosbekännelsen",
 				translit: "ash-shahāda",
 				blurb: "Vittnesbördet: ingen gud utom Gud, och Muhammed ﷺ är hans sändebud.",
-				// A man under the Nordic night sky, looking up. The shahāda is a
-				// witnessing, and this is what witnessing looks like. It replaced a
-				// café window with coffee and a bun — a fine picture of seeking, which
-				// is what its own essay is about, but the wrong register for the
-				// testimony itself: it read as an ordinary Swedish afternoon.
+				kort: "Vittnesbördet om Gud och hans sändebud.",
 				image: "skapad-ur-ingenting",
 			},
 			{
@@ -74,6 +75,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Bönen",
 				translit: "aṣ-ṣalāt",
 				blurb: "De fem dagliga bönerna, förrättade med ansiktet vänt mot Kaba.",
+				kort: "Fem dagliga böner, med ansiktet mot Kaba.",
 				image: "nattbonens-ansikte",
 			},
 			{
@@ -81,6 +83,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Allmosan",
 				translit: "az-zakāt",
 				blurb: "En årlig andel av förmögenheten som går till de behövande och renar resten.",
+				kort: "En årlig andel av förmögenheten åt behövande.",
 				image: "ater-ni-var-for-sig",
 			},
 			{
@@ -88,6 +91,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Fastan",
 				translit: "aṣ-ṣawm",
 				blurb: "Fastan från gryning till solnedgång under hela ramadan.",
+				kort: "Från gryning till solnedgång hela ramadan.",
 				image: "forlatelsens-pris",
 			},
 			{
@@ -95,8 +99,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Vallfärden",
 				translit: "al-ḥajj",
 				blurb: "Resan till Mecka, en plikt en gång i livet för den som har möjlighet.",
-				// The arch shot, not an aerial of the Grand Mosque: pilgrims at eye level,
-				// people who have travelled, rather than a postcard of a monument.
+				kort: "Resan till Mecka, en gång i livet för den som kan.",
 				image: "kompassnalens-moske",
 			},
 		],
@@ -112,6 +115,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Gud",
 				translit: "Allāh",
 				blurb: "Tron på en enda Gud, utan like och utan någon vid sin sida (tawhid).",
+				kort: "En enda Gud, utan like eller någon vid sin sida.",
 				image: "samma-stjarnhimmel",
 			},
 			{
@@ -119,6 +123,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Änglarna",
 				translit: "al-malāʾika",
 				blurb: "Tron på Guds änglar, skapade av ljus och alltid lydiga mot honom.",
+				kort: "Skapade av ljus och alltid lydiga mot Gud.",
 				image: "nar-natten-inte-faller",
 			},
 			{
@@ -126,6 +131,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Skrifterna",
 				translit: "al-kutub",
 				blurb: "Tron på de uppenbarade skrifterna, fullbordade i Koranen.",
+				kort: "Uppenbarade skrifter, fullbordade i Koranen.",
 				image: "bergen-som-vagrade",
 			},
 			{
@@ -133,6 +139,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Sändebuden",
 				translit: "ar-rusul",
 				blurb: "Tron på alla Guds sändebud, med Muhammed ﷺ som det sista.",
+				kort: "Guds sändebud, Muhammed ﷺ som det sista.",
 				image: "rosten-over-taken",
 			},
 			{
@@ -140,8 +147,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Domedagen",
 				translit: "al-yawm al-ākhir",
 				blurb: "Tron på uppståndelsen och räkenskapen inför Gud.",
-				// A figure waiting before a monumental clock — as-Sāʿah, the Hour, which
-				// is the Quran's own name for this day.
+				kort: "Uppståndelsen och räkenskapen inför Gud.",
 				image: "tid-till-salu",
 			},
 			{
@@ -149,6 +155,7 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
 				label: "Förutbestämmelsen",
 				translit: "al-qadar",
 				blurb: "Tron på att ingenting sker utan Guds vetande och vilja.",
+				kort: "Ingenting sker utan Guds vetande och vilja.",
 				image: "guden-som-bokfor",
 			},
 		],
@@ -164,13 +171,9 @@ export const FAKTA_CLUSTERS: FaktaCluster[] = [
  *  `image` takes over again. No data edit either way. The file is also the
  *  answer page's top picture (svar/[slug].astro).
  *
- *  A card picture joins the series or the card keeps borrowing. The series is made
- *  pictures of lamplit rooms, dark and warm, and Bönen, Vallfärden and Domedagen
- *  borrow essay heroes in that hand on purpose: daylight documentary photographs
- *  were tried on those three cards (2026-10-11 and 2026-10-16), and the user asked
- *  for the old pictures that match (2026-10-17). The photographs now stand in the
- *  texts, beside the sentences they show: the prayer answer, the Kaaba answer and
- *  the burial fördjupning. The pillars overview has no picture of its own either.
+ *  All eleven cards have their own AI-generated illustrations, reviewed as a
+ *  set. The five pillars overview keeps its separate wide view of the Grand
+ *  Mosque. The Hajj card and its answer show two pilgrims walking together.
  *
  *  The subfolder is deliberate: lib/articles.ts globs `images/*` NON-recursively
  *  for essay heroes, so FAKTA art can never collide with an essay slug — which it

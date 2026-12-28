@@ -9,9 +9,10 @@
 //
 // Anything that steps a number off a prop has this shape, which is why the tests below
 // press repeatedly INSIDE one act() — a press per act() commits in between and hides it.
-import { describe, expect, it, jest } from '@jest/globals';
+import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 
 import { Stepper } from './Stepper';
 
@@ -42,7 +43,22 @@ function Controlled({
   );
 }
 
-describe('Stepper', () => {
+describe('Android Stepper', () => {
+  const original = Platform.OS;
+  beforeAll(() => { Object.defineProperty(Platform, 'OS', { configurable: true, value: 'android' }); });
+  afterAll(() => { Object.defineProperty(Platform, 'OS', { configurable: true, value: original }); });
+
+  it('reserves the platform tap target for both buttons and the adjustable value', async () => {
+    await render(<Controlled />);
+    const target = Platform.OS === 'android' ? 48 : 44;
+    for (const button of screen.getAllByRole('button')) {
+      const style = StyleSheet.flatten(button.props.style);
+      expect(style.width).toBeGreaterThanOrEqual(target);
+      expect(style.height).toBeGreaterThanOrEqual(target);
+    }
+    expect(StyleSheet.flatten(screen.getByRole('adjustable').props.style).minHeight).toBeGreaterThanOrEqual(target);
+  });
+
   it('counts every tap in a batch, not just the last one', async () => {
     await render(<Controlled />);
     const plus = screen.getByLabelText('Öka Fajr');
@@ -99,6 +115,42 @@ describe('Stepper', () => {
     await fireEvent.press(minus);
     expect(screen.getByText('2')).toBeTruthy();
     expect(onChange).toHaveBeenLastCalledWith(2);
+  });
+
+  it('adjusts the focused value in its configured units and stops at either limit', async () => {
+    const onChange = jest.fn<(value: number) => void>();
+    function Minutes() {
+      const [value, setValue] = useState(0);
+      return <Stepper label="Fajr" value={value} min={0} max={10} step={5}
+        format={(n) => `${n} min`} onChange={(n) => { setValue(n); onChange(n); }} />;
+    }
+    await render(<Minutes />);
+    const value = screen.getByRole('adjustable', { name: 'Fajr' });
+    const adjust = (actionName: string) => fireEvent(value, 'accessibilityAction', { nativeEvent: { actionName } });
+    await adjust('decrement');
+    await adjust('increment');
+    expect(value).toHaveAccessibilityValue({ text: '5 min', now: 5, min: 0, max: 10 });
+    await adjust('increment');
+    await adjust('increment');
+    await adjust('decrement');
+    expect(onChange.mock.calls).toEqual([[5], [10], [5]]);
+  });
+
+  // "Återställ" puts the value back to where the tap started, from outside the control.
+  it.each([['Öka', 1], ['Minska', -1]] as const)('%s counts from the reset value, not from the tap before it', async (verb, step) => {
+    const onChange = jest.fn<(value: number) => void>();
+    function Resettable() {
+      const [value, setValue] = useState(0);
+      return <>
+        <Stepper label="Fajr" value={value} onChange={(n) => { onChange(n); setValue(n); }} />
+        <Pressable testID="reset" onPress={() => setValue(0)} />
+      </>;
+    }
+    await render(<Resettable />);
+    await fireEvent.press(screen.getByLabelText('Öka Fajr'));
+    await fireEvent.press(screen.getByTestId('reset'));
+    await fireEvent.press(screen.getByLabelText(`${verb} Fajr`));
+    expect(onChange.mock.calls).toEqual([[1], [step]]);
   });
 
   it('reports the value it is showing to a screen reader', async () => {

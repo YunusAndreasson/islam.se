@@ -52,7 +52,7 @@ describe('hilalVerdict — the four zones', () => {
 
   it('has Swedish for every band it can produce', () => {
     for (const arcv of [20, 10, 6, 0]) {
-      expect(HILAL_BAND_TEXT[hilalVerdict(at(arcv)).band]).toBeTruthy();
+      expect(HILAL_BAND_TEXT[hilalVerdict(at(arcv)).band].full).toBeTruthy();
     }
   });
 });

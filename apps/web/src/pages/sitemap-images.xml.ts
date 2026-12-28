@@ -5,6 +5,7 @@ import { articleBody, getArticles } from "../lib/articles";
 import { siteOrigin } from "../lib/config";
 import { resolveHero } from "../lib/fordjupning";
 import { publishedFigures } from "../lib/inline-images";
+import { egenSvarBild } from "../lib/svar-bild";
 import { escapeXml } from "../lib/xml";
 
 // Image sitemap (developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps).
@@ -63,10 +64,17 @@ export async function GET(context: APIContext) {
 		if (images.length > 0) entries.push(urlEntry(`${site}/fordjupning/${entry.id}/`, images));
 	}
 
-	// An answer page's hero is FAKTA art or a borrowed essay photo and is not listed
-	// here; the photographs inside its text are its own.
+	// An answer's hero is listed when it was made for that answer (since 2026-12-26). FAKTA
+	// art and a borrowed essay photo are not, for the same reason as above. The photographs
+	// inside its text are its own.
 	for (const entry of await getCollection("svar")) {
-		const images = await figures(entry.body);
+		const images: string[] = [];
+		const own = egenSvarBild(entry.id);
+		if (own) {
+			const rendition = await getImage({ src: own, width: 1200, format: "webp" });
+			images.push(absolute(rendition.src));
+		}
+		images.push(...(await figures(entry.body)));
 		if (images.length > 0) entries.push(urlEntry(`${site}/svar/${entry.id}/`, images));
 	}
 

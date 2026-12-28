@@ -1,0 +1,10 @@
+[Unit]
+Description=Redaktionen: watch for an essay the owner has pressed Publish on
+
+[Path]
+# publish.py moves request.json aside whatever happens, so this can't loop.
+PathExistsGlob=/opt/redaktion/publish/*/request.json
+Unit=redaktion-publish.service
+
+[Install]
+WantedBy=multi-user.target

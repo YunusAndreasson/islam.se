@@ -58,7 +58,7 @@ console.log("prayer times (Stockholm, 2026-06-21) vs adhan-direct:");
 const date = new Date("2026-06-21T12:00:00Z");
 const coords = { latitude: 59.32938, longitude: 18.06871 };
 const t = computePrayerTimes(coords, date, DEFAULT_SETTINGS);
-const params = adhan.CalculationMethod.MuslimWorldLeague();
+const params = adhan.CalculationMethod.Turkey();
 params.madhab = adhan.Madhab.Shafi;
 params.highLatitudeRule = adhan.HighLatitudeRule.recommended(
 	new adhan.Coordinates(coords.latitude, coords.longitude),

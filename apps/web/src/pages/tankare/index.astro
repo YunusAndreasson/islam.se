@@ -2,14 +2,12 @@
 import CollectionIndexPage from "../../components/CollectionIndexPage.astro";
 import TankareGroups from "../../components/TankareGroups.astro";
 import { breadcrumbList, webPageJsonLd } from "../../lib/jsonld";
-import { RITNINGAR } from "../../lib/ritningar";
 ---
 
 <CollectionIndexPage
 	title="Tänkare"
-	ritning={RITNINGAR.tankare}
 	description="Filosofer, författare och lärda som förekommer i essäerna, från den islamiska traditionen och västerländsk litteratur och filosofi."
-	lead="Filosofer, författare och lärda som förekommer i essäerna. Här finns både klassiska islamiska lärda och svenska och andra västerländska tänkare."
+	lead="Författare, filosofer och lärda i våra essäer, från Ibn Taymiyya till Karin Boye."
 	backHref="/essaer/"
 	backLabel="Alla essäer"
 	jsonLd={[

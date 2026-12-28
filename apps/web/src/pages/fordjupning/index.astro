@@ -3,7 +3,6 @@ import CollectionIndexPage from "../../components/CollectionIndexPage.astro";
 import FordjupningCards from "../../components/FordjupningCards.astro";
 import { FORDJUPNING_INGRESS, getSortedFordjupning, resolveHero } from "../../lib/fordjupning";
 import { breadcrumbList, collectionPageJsonLd } from "../../lib/jsonld";
-import { RITNINGAR } from "../../lib/ritningar";
 
 // FORDJUPNING — the encyclopedic pillar pages. Each covers one broad topic in full
 // (sources, scholarship, history, the Swedish context); the short answers at /svar/
@@ -26,6 +25,13 @@ const entries = await Promise.all(
 // Anything not named here still renders — it falls to the end in the collection's own
 // term order — so adding a fördjupning can never make it disappear from its own index.
 const READING_ORDER = [
+	// What it has to say to a world of its reader's own time
+	"artificiell-intelligens",
+	"rymden",
+	"evolutionen",
+	"klimat-och-miljo",
+	"sjalen",
+	"pengar",
 	// What it is, and how it got here
 	"islam-i-sverige",
 	"koranen",
@@ -69,7 +75,6 @@ const description =
 <CollectionIndexPage
 	title="Fördjupning om islam"
 	description={description}
-	ritning={RITNINGAR.fordjupning}
 	ogImageAlt="Fördjupning om islam – islam.se"
 	mainClass="fordjupning-index home"
 	jsonLd={[
@@ -86,9 +91,9 @@ const description =
 	]}
 >
 	<span slot="lead">
-		{FORDJUPNING_INGRESS} Vill du ha ett kort svar i stället finns{" "}
-		<a href="/svar/">frågor och svar</a>, och grunderna står samlade under{" "}
-		<a href="/vad-ar-islam/">Tro och lära</a>.
+		{FORDJUPNING_INGRESS} Se även{" "}
+		<a href="/svar/">Frågor och svar</a> och{" "}
+		<a href="/vad-ar-islam/">Vad är islam?</a>.
 	</span>
 
 	{ordered.length > 0 ? (
@@ -100,7 +105,7 @@ const description =
 
 <style>
 	.fordjupning-empty {
-		margin-top: var(--space-phi);
+		margin-block-start: var(--space-phi);
 		color: var(--color-muted);
 	}
 </style>

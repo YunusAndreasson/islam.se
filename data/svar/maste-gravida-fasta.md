@@ -1,9 +1,9 @@
 ---
 title: "Måste gravida fasta under ramadan?"
 question: "Måste gravida kvinnor fasta under ramadan?"
-description: "Gravida och ammande får avbryta fastan om de fruktar skada – men måste de fasta igen eller ge mat åt fattiga? Den klassiska regeln, och var de lärda är oense."
+description: "Gravida och ammande får låta bli att fasta om de är rädda att de själva eller barnet tar skada. Måste de sedan ta igen dagarna eller ge mat åt fattiga?"
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-09-25T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "gravid fasta ramadan"
   - "måste gravida fasta"
@@ -13,15 +13,15 @@ keywords:
   - "qada fidya gravid"
 faq:
   - q: "Får en gravid kvinna avbryta fastan?"
-    a: "Ja. Om hon fruktar att fastan skadar henne själv eller fostret får hon avbryta den, eftersom hon behandlas som en sjuk person."
+    a: "Ja. Är hon rädd att fastan skadar henne själv eller barnet får hon avbryta den, på samma sätt som den som är sjuk."
   - q: "Måste hon ta igen de missade dagarna?"
-    a: "Ja. Huvudregeln är att hon fastar igen lika många dagar (qadā) efter ramadan, eftersom graviditet är ett tillfälligt hinder."
+    a: "Ja, enligt alla fyra rättsskolorna. Hon fastar lika många dagar efter ramadan, när hon orkar."
   - q: "Måste gravida ge mat åt fattiga (fidya)?"
-    a: "Här är de lärda oense. Permanenta kommittén kräver enbart qadā, medan ash-Shāfiʿī och Ahmad lägger till fidya när hon fruktade för barnet. Mālik kräver fidya bara av den ammande."
+    a: "Det är de lärda oense om. Avbröt hon för sin egen hälsas skull behövs det inte. Avbröt hon bara för barnets skull ska hon enligt shafiiter och hanbaliter också ge mat åt en fattig för varje dag. Hanafiter kräver det inte, och malikiter bara av den ammande."
   - q: "Måste en frisk gravid kvinna fasta?"
-    a: "Ja. Graviditet i sig upphäver inte fasteplikten; så länge ingen verklig risk finns är fastan obligatorisk (farḍ)."
+    a: "Ja, enligt de lärda, så länge varken hon själv eller vården ser någon risk. Är hon rädd att hon eller barnet tar skada får hon låta bli, och är fastan farlig ska hon avstå."
   - q: "Vad gäller för ammande kvinnor?"
-    a: "Exakt samma regel: hon får avbryta om hon fruktar skada för sig själv eller barnet, och tar normalt igen dagarna senare."
+    a: "Samma sak. Hon får avbryta fastan om hon är rädd att hon själv eller barnet tar skada, och tar sedan igen dagarna."
 sources:
   - name: "Koranen 2:184"
     url: "https://quran.com/2/184?translations=48"
@@ -29,40 +29,54 @@ sources:
     url: "https://quran.com/2/185?translations=48"
   - name: "Sunan at-Tirmidhī 715"
     url: "https://sunnah.com/tirmidhi:715"
+  - name: "Ibn Qudāma, al-Mughnī 3:149–151"
+  - name: "an-Nawawī, al-Majmūʿ 6:268–269"
   - name: "al-ibadah.com – Graviditet och amning (fasta)"
     url: "https://al-ibadah.com/fasta/amning-och-graviditet"
-  - name: "Pew Research Center – Europas muslimska befolkning (2017)"
-    url: "https://www.pewresearch.org/religion/2017/11/29/europes-growing-muslim-population/"
 related:
   - "vad-ar-ramadan"
   - "islams-syn-pa-kvinnan"
+  - "vilka-behover-inte-fasta"
+  - "vad-bryter-fastan"
+essays:
+  - "vintern-ar-den-troendes-var"
+  - "chipet-och-riddjuret"
 ---
 
-**Gravida kvinnor måste fasta under ramadan om de är friska – men de får avbryta fastan om de fruktar att den skadar dem själva eller barnet.** Då tar de normalt igen dagarna senare (*qadā*). Det är faran som ursäktar, aldrig graviditeten i sig.
+**En gravid kvinna får låta bli att fasta under ramadan om hon är rädd att hon själv eller barnet tar skada, och är fastan farlig ska hon avstå.** Graviditeten i sig befriar enligt de lärda inte den som är frisk. Tala gärna med barnmorskan före ramadan. De dagar man inte har fastat tar man igen senare. De lärda är oense om huruvida man dessutom ska ge mat åt fattiga.
 
 ## Får en gravid kvinna avbryta fastan under ramadan?
 
-Ja. De klassiska lärda är eniga om att en gravid eller ammande kvinna som fruktar för sig själv eller barnet får bryta fastan. Det rör sig om en *rukhsa*, en lättnad för nödens skull. Hon räknas till de sjuka, som enligt Koranen får skjuta upp fastan:
+Ja, Muhammed gav själv gravida och ammande lov att låta bli. En man som hette Anas ibn Mālik al-Kaʿbī kom en gång på besök medan Muhammed åt, och blev bjuden på mat. Mannen tackade nej eftersom han fastade. Då svarade Muhammed: "Gud har befriat resenären från halva bönen och från fastan, och den ammande och den gravida kvinnan från fastan".[^1] Långt senare ångrade mannen att han inte hade tagit emot maten.
+
+De lärda jämför den gravida med den som är sjuk. Om de sjuka säger Koranen:
 
 > Men den som är sjuk eller [stadd] på resa [skall fasta därefter] under motsvarande antal dagar.
 > — Koranen 2:185
 
-Till detta kommer profeten Muhammeds ord, återgivna av följeslagaren Anas ibn Mālik al-Kaʿbī: "Gud har befriat resenären från halva bönen och från fastan, och den ammande och den gravida kvinnan från fastan" (Sunan at-Tirmidhī 715, bedömd *hasan*).
-
 ## Måste en frisk gravid kvinna ändå fasta?
 
-Ja. Det är en vanlig missuppfattning att graviditet automatiskt befriar från fastan. Så länge kvinnan är vid god hälsa och varken hon eller läkare ser någon verklig risk, kvarstår fastan som en personlig plikt (*fard*) på samma villkor som för alla andra. Många kvinnor fastar utan problem, särskilt tidigt i graviditeten.
+Graviditeten i sig befriar inte från fastan. Om kvinnan mår bra, och varken hon själv eller läkaren ser någon risk, gäller enligt de lärda samma plikt som för andra vuxna. Vanlig hunger räcker inte som skäl. Giltiga skäl är däremot svår utmattning, uttorkning, en välgrundad oro för barnet eller att vården avråder.
 
-Tillåtelsen att avbryta förutsätter ett verkligt *ʿudhr* (giltigt skäl): kraftig utmattning, uttorkning, medicinsk varning eller välgrundad fruktan för fostret. Inbillad oro eller bekvämlighet räcker inte. Den troende följer här både uppenbarelsen och sitt eget omdöme och står till svars inför Gud, som känner avsikten.
+Hon avgör saken själv, med hjälp av läkare eller barnmorska när hon är osäker. Visar det sig att fastan är farlig för henne eller barnet är hon skyldig att avstå. Att fasta ändå vore då fel, eftersom livet går före fastan.
 
 ## Ska hon ta igen dagarna eller betala lösen (fidya)?
 
-Huvudregeln är *qadā*: hon fastar igen lika många dagar efter ramadan, eftersom graviditet är ett *tillfälligt* hinder (Koranen 2:185). Hon tar igen dagarna när hon orkar – helst före nästa ramadan, men de får skjutas upp om fortsatt graviditet eller amning gör det omöjligt. Det skiljer henne från den kroniskt sjuke och den åldrige, som aldrig kan fasta och i stället ger *fidya* – mat åt en behövande för varje dag. Den som inte längre orkar fasta omfattas av versen "de som har möjlighet skall som offer ge en nödställd att äta" (Koranen 2:184), så som följeslagaren Ibn ʿAbbās förklarade den.
+Enligt alla fyra rättsskolorna ska hon ta igen de dagar som hon har missat (*qadā*). Det gör hon efter ramadan, när hon orkar och helst innan nästa ramadan börjar. Är hon gravid igen då, eller ammar hon, får det vänta.
 
-Oenigheten gäller endast om *fidya* ska läggas till qadā när hon avbröt fastan av fruktan för *barnet*. Skälet till tvisten är att Koranen själv bara nämner den sjuke och resenären, medan stödet för en extra måltid bygger på uttalanden från följeslagare som Ibn ʿAbbās. Permanenta kommittén (al-Lajna ad-Dāʾima) kräver enbart qadā. Abū Hanīfa är av samma åsikt, en ståndpunkt som Ibn ʿUthaymīn kallade stark eftersom ingen tydlig text påbjuder lösen. ash-Shāfiʿī och Ahmad ibn Hanbal lägger däremot till fidya i det fallet, medan Mālik kräver den bara av den ammande och inte av den gravida.
+*Fidya* innebär att man ger mat åt en fattig för varje dag. Har hon avbrutit fastan för sin egen hälsas skull behöver hon inte betala fidya, och det är de lärda eniga om. Men om hon själv mådde bra och bara var orolig för barnet svarar rättsskolorna olika:
+
+- Hanafiterna kräver ingen fidya, bara att dagarna tas igen.
+- Malikiterna kräver fidya av den ammande men inte av den gravida.
+- Shafiiterna och hanbaliterna kräver fidya av både den gravida och den ammande.
+
+Oenigheten går tillbaka på en vers om fastan: "de som har möjlighet skall som offer ge en nödställd att äta" (Koranen 2:184). Följeslagaren Ibn ʿAbbās förklarade att den gäller gamla människor, men också gravida och ammande som är oroliga för sina barn. Han och Ibn ʿUmar ansåg till och med att maten räcker, så att dagarna inte behöver tas igen.[^2] Hanafiterna hänvisar i stället till hadithen ovan, där Muhammed inte nämner någon fidya. Bland nutida lärda kräver den permanenta fatwakommittén i Saudiarabien bara att dagarna tas igen, och Ibn ʿUthaymīn kallade den ståndpunkten stark.
 
 ## Vad gäller ammande kvinnor och fastan i Sverige?
 
-Samma regel gäller den ammande: fruktar hon att fastan skadar henne själv eller barnet får hon avbryta och tar normalt igen dagarna. I Sverige, med uppemot 800 000 muslimer enligt Pew Research Center, blir frågan dessutom särskilt påtaglig, eftersom fastedagen kan variera mellan tio timmar på vintern och långt över tjugo på sommaren. En tjugotimmarsfasta sent i graviditeten är just den sortens påfrestning där fruktan för skada blir konkret snarare än inbillad.
+Ammande kvinnor har samma rätt att avbryta som gravida. Hur svårt det är att fasta beror i Sverige mycket på årstiden. På vintern kan fastedagen vara kortare än tio timmar, på sommaren långt över tjugo, och ramadan infaller ungefär elva dagar tidigare för varje år. De närmaste åren ligger månaden på vintern. På sommaren kan en hel dags fasta vara en stor påfrestning sent i graviditeten.
 
-Här gäller en grundläggande princip: skada ska avlägsnas, och att bevara liv går före. Därför ska kvinnan rådgöra med läkare. Visar undersökningen verklig fara för henne eller barnet blir det en plikt att bryta fastan, och att fasta ändå vore olydnad. Islam begär aldrig att en mor ska riskera det liv hon bär.
+Tycker man att det är svårt att bedöma riskerna är det bäst att tala med barnmorskan eller läkaren redan före ramadan.
+
+[^1]: Sunan at-Tirmidhī 715, bedömd *hasan*, god.
+[^2]: Ibn Qudāma, *al-Mughnī* 3:150.

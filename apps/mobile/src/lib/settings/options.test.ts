@@ -17,8 +17,13 @@ import {
   ROUNDING_OPTIONS,
   SHAFAQ_OPTIONS,
   calculationSummary,
+  compactCalculationSummary,
+  mapSummary,
   madhabLabel,
   methodLabel,
+  notificationSummary,
+  reminderTimeAndSound,
+  signedDays,
   signedMinutes,
 } from './options';
 import {
@@ -115,7 +120,7 @@ describe('OPTIONS — every typed key has exactly one labelled entry', () => {
   it('leaves naming the default to the Standard tag, not to a label or caption', () => {
     // The default was once named only in a grey caption ("· appens standard") and the
     // madhab default was LABELLED "Standard" — so the word meant two things on one screen
-    // and users could not tell which row was the default. OptionGroup's `standard` tag,
+    // and users could not tell which row was the default. ChoiceRow's `standard` marker,
     // fed from DEFAULT_SETTINGS, is now the one place that says it; a caption that says
     // it too will drift the day the default moves again (it did once: MWL → Diyanet).
     const groups = [METHOD_OPTIONS, MADHAB_OPTIONS, HIGHLAT_OPTIONS, POLAR_OPTIONS, SHAFAQ_OPTIONS, ROUNDING_OPTIONS];
@@ -239,8 +244,14 @@ describe('label helpers', () => {
     // The space before "min" is NBSP (Swedish fast mellanslag) so the unit
     // never wraps away from its number.
     expect(signedMinutes(5)).toBe('+5 min');
-    expect(signedMinutes(-3)).toBe('-3 min'); // adhan offsets use ASCII minus
+    expect(signedMinutes(-3)).toBe('−3 min');
     expect(signedMinutes(0)).toBe('0 min');
+  });
+
+  it('signedDays inflects the unit and uses the same signs', () => {
+    expect([-2, -1, 0, 1, 2].map(signedDays)).toEqual([
+      '−2 dagar', '−1 dag', '0 dagar', '+1 dag', '+2 dagar',
+    ]);
   });
 });
 
@@ -249,3 +260,56 @@ describe('label helpers', () => {
 // (src/lib/places/data.ts — ~2,100 tätorter from GeoNames SE), and the
 // invariants live in src/lib/places/nearest.test.ts: every place round-trips
 // to itself, no two share coords, and Markaryd-class small places work.
+
+describe('notificationSummary', () => {
+  const prayers = { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false };
+  const n = { ...DEFAULT_SETTINGS.notifications, enabled: true, prayers };
+  const summary = (patch: Partial<typeof n>) =>
+    notificationSummary({ ...DEFAULT_SETTINGS, notifications: { ...n, ...patch } });
+
+  it('distinguishes no selections, individual markers and combined alerts', () => {
+    expect(summary({})).toBe('Inga valda');
+    expect(summary({ lastThird: true })).toBe('Nattens sista tredjedel');
+    expect(summary({ fajrWindowEnd: true })).toBe('Fajr-tidens slut');
+    expect(summary({ fajrWindowEnd: true, lastThird: true })).toBe('2 påminnelser');
+    expect(summary({ prayers: { ...prayers, fajr: true }, lastThird: true })).toBe('2 påminnelser');
+  });
+
+  it('only compares lead times for selected prayers', () => {
+    const lead = { ...n.lead, dhuhr: 10 };
+    expect(summary({ prayers: { ...prayers, fajr: true }, lead })).toBe('Fajr · vid bönetid');
+    expect(summary({ prayers: { ...prayers, fajr: true, dhuhr: true }, lead }))
+      .toBe('2 av 5 böner · blandade tider');
+  });
+});
+
+describe('Inställningar summaries', () => {
+  it('distinguishes customized times without listing every rule', () => {
+    expect(compactCalculationSummary(DEFAULT_SETTINGS)).toBe('Turkiet (Diyanet)');
+    const adjusted = { ...DEFAULT_SETTINGS, adjustments: { ...DEFAULT_SETTINGS.adjustments, fajr: 12 } };
+    expect(compactCalculationSummary(adjusted)).toBe('Diyanet · Anpassad');
+    expect(calculationSummary(adjusted)).toContain('1 justerad tid');
+  });
+
+  it('counts all five map layers', () => {
+    expect(mapSummary(DEFAULT_SETTINGS)).toBe('Alla');
+    const partial = { ...DEFAULT_SETTINGS, showMosques: false, showQibla: false };
+    expect(mapSummary(partial)).toBe('3 av 5');
+    expect(mapSummary({ ...partial, showMoon: false, showBurialGrounds: false, showWeather: false })).toBe('Ingen');
+  });
+
+  it('names the time and sound of the prayers that are on', () => {
+    const base = { ...DEFAULT_SETTINGS.notifications, enabled: true };
+    const value = (patch: Partial<typeof base>) =>
+      reminderTimeAndSound({ ...DEFAULT_SETTINGS, notifications: { ...base, ...patch } });
+    const none = { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false };
+    const lead = { ...base.lead, dhuhr: 10 };
+    const sound = { ...base.sound, dhuhr: 'silent' as const };
+    expect(value({ enabled: false })).toBe('Av');
+    expect(value({})).toBe('Vid bönetid · Standardljud');
+    expect(value({ lead, sound })).toBe('Blandade tider · Blandade ljud');
+    expect(value({ lead, sound, prayers: { ...none, fajr: true } })).toBe('Vid bönetid · Standardljud');
+    expect(value({ prayers: none })).toBe('Inga valda');
+    expect(value({ prayers: none, lastThird: true })).toBe('Nattens sista tredjedel');
+  });
+});

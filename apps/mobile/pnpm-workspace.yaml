@@ -7,8 +7,9 @@ packages: []
 
 # Dependencies explicitly allowed (or denied) to run install/build scripts (pnpm 11).
 allowBuilds:
-  # Skia 3 reads prebuilt Graphite/Dawn libraries from sibling packages.
-  # Keep lifecycle scripts explicitly allowed for native package updates.
+  # Since 3.11/3.12 Skia has no install script: Gradle and the CocoaPods script phase
+  # download its Graphite/Dawn binaries from GitHub releases (sha256-pinned in
+  # binaries.json) during the native build. Kept allowed for a future install step.
   react-native-skia: true
   # Optional native msgpack accelerator; the pure-JS fallback is fine for us.
   msgpackr-extract: false
@@ -96,7 +97,13 @@ minimumReleaseAgeExclude:
 nodeLinker: hoisted
 
 patchedDependencies:
-  expo-widgets@58.0.26: patches/expo-widgets@58.0.26.patch
+  '@expo/ui@58.2.1': patches/@expo__ui@58.2.1.patch
+  adhan@4.4.6: patches/adhan@4.4.6.patch
+  expo-background-task@58.0.16: patches/expo-background-task@58.0.16.patch
+  expo-location@58.0.24: patches/expo-location@58.0.24.patch
+  expo-notifications@58.1.12: patches/expo-notifications@58.1.12.patch
+  expo-symbols@58.0.5: patches/expo-symbols@58.0.5.patch
+  expo-widgets@58.0.35: patches/expo-widgets@58.0.35.patch
 
 permissions:
   '@swmansion/argent':
@@ -109,3 +116,12 @@ skills:
   dirs:
     - .agents/skills
     - .claude/skills
+
+# Patched releases for transitive tools and Expo CLI certificate handling.
+overrides:
+  'qs@6.15.1': 6.17.1
+  'node-forge@<1.4.4': 1.4.4
+  'glob@>=9 <14.0.6': 14.0.6
+  'minimatch@>=7 <11.0.10': 11.0.10
+  # cmake-js (argent's optional native build) still asks for tar 7, which has no fix.
+  'tar@<8.0.2': 8.0.2

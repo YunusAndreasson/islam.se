@@ -1,0 +1,26 @@
+:is(.bonetider-hub, .bonetider-stad, .moskeer, .moskeer-stad) {
+	--finder-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+	--finder-gap: var(--space-unit);
+	--finder-height: 33.75rem;
+}
+:is(.bonetider-hub, .moskeer) :is(.place-controls, .mk-controls) {
+	display: flex;
+	align-items: stretch;
+	flex-wrap: wrap;
+	gap: var(--space-control);
+	margin-block-end: var(--space-half);
+}
+:is(.bonetider-hub, .moskeer) :is(.finder-location, select) {
+	min-block-size: 3rem;
+}
+:is(.bonetider-hub, .moskeer, .bonetider-stad, .moskeer-stad)
+	:is(button, a, summary, select):focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+@media (width < 48rem) {
+	:is(.bonetider-hub, .moskeer) :is(.place-controls, .mk-controls) {
+		gap: 0.5rem;
+		margin-block-end: 0.375rem;
+	}
+}

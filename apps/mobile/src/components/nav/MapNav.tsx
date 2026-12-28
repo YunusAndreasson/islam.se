@@ -1,11 +1,11 @@
 // The map's floating navigation, replacing the old single hamburger. Bönetider is home, so
 // the things you reach for live right on it as glanceable controls: a ROW OF INSTRUMENTS on
 // the left — the live Qibla compass and, beside it, the Moon at tonight's phase — and the
-// settings cog on the RIGHT, pinned just below the safe-area top, with one map action
+// search and settings discs on the RIGHT, pinned just below the safe-area top, with one map action
 // beside it only when there is one to take (see MapAction). Each opens its
 // screen as a sheet you dismiss back to the map (see the root _layout's modal
 // presentation). `box-none` everywhere so the map stays draggable across the whole top
-// edge — only the discs themselves intercept touches.
+// edge — only the button targets intercept touches.
 //
 // Theming: Apple Maps-style, the discs take their light/dark axis from the OS palette
 // (useColors), and that axis never follows the sun — see PrayerDock for why the sun-driven
@@ -13,21 +13,23 @@
 // painted on: theme/skyChrome hands every card on the map one shared ground colour, so a disc
 // belongs to the sky behind it at every hour. Shared, because these four discs sampling their
 // own backdrops is exactly how the left and right ones came to disagree at dawn.
-import { router } from 'expo-router';
+import type { Href } from 'expo-router';
+import { spoken, type Weather } from '@/lib/weather/forecast';
+import { useMapNavigate } from './useMapNavigate';
 import { useEffect, useRef } from 'react';
 import { AccessibilityInfo, StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/lib/settings/context';
-import { motion, space } from '@/theme/tokens';
-import { useSkyGlass } from '@/theme/skyChrome';
+import { motion } from '@/theme/tokens';
+import { RESTING_TINT, SKY_TINT } from '@/components/ui/GlassSurface';
 import { useColors } from '@/theme/useColors';
 import { CompassButton } from './CompassButton';
 import { GlassRoundButton } from './GlassRoundButton';
-import { useNavMetrics, NAV_TOP_GAP } from './metrics';
+import { useNavMetrics } from './metrics';
 import { MoonButton } from './MoonButton';
-import { Icon } from '@/components/ui/Icon';
+import { Icon, type IconName } from '@/components/ui/Icon';
 
 // The disc diameter, the mark inside it and the lane below the row all live in
 // ./metrics — they scale with the reader's text size, and the map's floating cards
@@ -46,7 +48,44 @@ export interface MapAction {
   onPress: () => void;
 }
 
-export function MapNav({ active, action }: { active: boolean; action?: MapAction }) {
+const MAP_ACTION_APPEARANCE = {
+  reset: {
+    label: 'Återställ kartan – visa hela Sverige',
+    icon: 'mapOverview',
+    rim: 'accent',
+    ink: 'accent',
+    handoffFocus: true,
+  },
+  locate: {
+    label: 'Visa min position',
+    icon: 'myLocation',
+    rim: 'hairline',
+    ink: 'ink',
+    handoffFocus: false,
+  },
+} satisfies Record<MapAction['kind'], {
+  label: string;
+  icon: IconName;
+  rim: keyof ReturnType<typeof useColors>;
+  ink: keyof ReturnType<typeof useColors>;
+  handoffFocus: boolean;
+}>;
+
+export function MapNav({
+  active,
+  weather,
+  weatherHref,
+  action,
+  onLookup,
+}: {
+  active: boolean;
+  weather?: Weather;
+  /** The Väder screen, with the town and the instant the map is showing. */
+  weatherHref?: Href;
+  action?: MapAction;
+  onLookup?: () => void;
+}) {
+  const navigate = useMapNavigate();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   // A screen reader's focus sits on "Återställ kartan" when it is activated, and the disc is
@@ -68,10 +107,10 @@ export function MapNav({ active, action }: { active: boolean; action?: MapAction
   }, [kind]);
   const c = useColors();
   // Discs take their ground from the sky, like the dock below them (theme/skyChrome).
-  const sky = useSkyGlass();
   const { settings } = useSettings();
-  const { disc, glyph } = useNavMetrics();
-  const top = insets.top + NAV_TOP_GAP;
+  const metrics = useNavMetrics();
+  const appearance = action && MAP_ACTION_APPEARANCE[action.kind];
+  const top = insets.top;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
       <View style={[styles.left, { top }]} pointerEvents="box-none">
@@ -80,6 +119,12 @@ export function MapNav({ active, action }: { active: boolean; action?: MapAction
             wide; nothing else measures from the row's WIDTH, so the lane below and the
             chip in it are unaffected either way. */}
         {settings.showMoon && <MoonButton active={active} />}
+        {weather && weatherHref && (
+          <GlassRoundButton metrics={metrics} target="nav" tint={SKY_TINT} tintOpacity={RESTING_TINT} rim={c.hairline}
+            accessibilityLabel="Väder" accessibilityValue={spoken(weather)} onPress={() => navigate(weatherHref)}>
+            <Icon name={weather.icon} size={metrics.glyph} color={c.ink} />
+          </GlassRoundButton>
+        )}
       </View>
       <View style={[styles.right, { top }]} pointerEvents="box-none">
         {/* Only when there is an action to take (see MapAction). This disc used to live here
@@ -87,54 +132,70 @@ export function MapNav({ active, action }: { active: boolean; action?: MapAction
             an arrow in a circle, and one disc-width from the qibla arrow read as a second
             compass (2026-09-19, user feedback). For a reader in Sweden it only zoomed to a
             dot the home view already shows, which a pinch does too; with no location it sent
-            the reader to "Välj plats", which the dock offers itself. For a reader ABROAD it
+            the reader to "Välj ort", which the dock offers itself. For a reader ABROAD it
             is the only way to their dot short of panning across a continent, so it stays
             for them — as a map PIN (`place`), a glyph that names a spot rather than a
             direction. It sits to the LEFT of the cog, so the cog never moves.
 
-            `accent` is the app's "this is a verb" ink (see PrayerDock's "Välj plats" rule) —
+            `accent` is the app's "this is a verb" ink (see PrayerDock's "Välj ort" rule) —
             spent here, not `highlight`, because that gold is reserved for the one "this is
             live right now" state per screen (CompassButton's lock, the dock's next prayer)
             and a second gold control would compete with it rather than read as its own
             thing. Only the reset carries the accent rim: it undoes something the reader
             did, where locate is an ordinary way in. */}
-        {action && (
+        {onLookup && (
+          <GlassRoundButton
+            metrics={metrics}
+            target="nav"
+            tint={SKY_TINT}
+            tintOpacity={RESTING_TINT}
+            rim={c.hairline}
+            accessibilityLabel="Sök bönetider på en annan ort"
+            onPress={() => {
+              onLookup();
+              navigate('/sok-plats');
+            }}
+          >
+            <Icon name="search" size={metrics.glyph} color={c.ink} />
+          </GlassRoundButton>
+        )}
+        {action && appearance && (
           <Animated.View
             entering={reduceMotion ? undefined : FadeIn.duration(motion.base)}
             exiting={reduceMotion ? undefined : FadeOut.duration(motion.fast)}
           >
             <GlassRoundButton
-              tint={sky.surface}
-              tintOpacity={0.86}
-              rim={action.kind === 'reset' ? c.accent : c.hairline}
-              size={disc}
-              accessibilityLabel={
-                action.kind === 'reset' ? 'Återställ kartan – visa hela Sverige' : 'Visa min position'
-              }
+              metrics={metrics}
+              target="nav"
+              tint={SKY_TINT}
+              tintOpacity={RESTING_TINT}
+              rim={c[appearance.rim]}
+              accessibilityLabel={appearance.label}
               onPress={() => {
-                resetPressed.current = action.kind === 'reset';
+                resetPressed.current = appearance.handoffFocus;
                 action.onPress();
               }}
             >
               <Icon
-                name={action.kind === 'reset' ? 'settingsRestore' : 'place'}
-                size={glyph}
-                color={action.kind === 'reset' ? c.accent : c.ink}
+                name={appearance.icon}
+                size={metrics.glyph}
+                color={c[appearance.ink]}
               />
             </GlassRoundButton>
           </Animated.View>
         )}
         <GlassRoundButton
           ref={cogRef}
-          tint={sky.surface}
-          tintOpacity={0.86}
+          metrics={metrics}
+          target="navEnd"
+          tint={SKY_TINT}
+          tintOpacity={RESTING_TINT}
           rim={c.hairline}
-          size={disc}
           accessibilityLabel="Inställningar"
-          onPress={() => router.navigate('/installningar')}
+          onPress={() => navigate('/installningar')}
         >
           {/* Same disc and same mark as the compass opposite, at every text size. */}
-          <Icon name="settings" size={glyph} color={c.ink} />
+          <Icon name="settings" size={metrics.glyph} color={c.ink} />
         </GlassRoundButton>
       </View>
     </View>
@@ -142,6 +203,6 @@ export function MapNav({ active, action }: { active: boolean; action?: MapAction
 }
 
 const styles = StyleSheet.create({
-  left: { position: 'absolute', left: 12, flexDirection: 'row', gap: space.sm },
-  right: { position: 'absolute', right: 12, flexDirection: 'row', gap: space.sm },
+  left: { position: 'absolute', start: 0, flexDirection: 'row' },
+  right: { position: 'absolute', end: 0, flexDirection: 'row' },
 });

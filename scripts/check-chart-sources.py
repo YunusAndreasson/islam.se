@@ -21,8 +21,8 @@ Fem kontroller:
                   bara i bildtexten, och check-source-urls.py granskar den aldrig.
 
   KATEGORIFÄLLA   En etikett, serie eller enhet nämner shia, sufism eller en
-                  rättsskola som en egen kategori. ⛔ Blockerande. Se CLAUDE.md:
-                  en »varav«-uppdelning av samfundsstatistik behöver inte posten
+                  rättsskola som en egen kategori. ⛔ Blockerande.
+                  En »varav«-uppdelning av samfundsstatistik behöver inte posten
                   för att vara korrekt, så den ska utelämnas. Aggregera till
                   `muslimska samfund`, eller låt diagrammet vara.
 
@@ -52,17 +52,15 @@ FENCE = re.compile(r"^```(chart|table|timeline)[ \t]*\n(.*?)^```[ \t]*$", re.M |
 # year, but not one welded to letters, so a table id like TAB6658 is not read as a date.
 YEAR = re.compile(r"(?<![A-Za-z0-9])\d{3,4}(?![0-9])")
 
-# Samma mönster som CLAUDE.md föreskriver att man grepar varje utkast med. Blockerande
+# Blockerande
 # överallt i figuren — etiketter, serier, enhet, bildtext och brasklapp.
 # Matchas mot fold()-ad text, så apostrofvarianterna behöver inte stå med: »Jaʿfarī« är
 # redan »jafari« när mönstret möter det.
 TRAP_ALWAYS = re.compile(r"shia|shiit|jafar|tolvshi|imamit|sufi|tariqa|tasawwuf")
 
 # ⚠️ Rättsskolorna är en KATEGORIFÄLLA I ETT DIAGRAM MEN INTE I EN TABELL, och skillnaden
-# är inte kosmetisk. En stapel per rättsskola gör en trosfråga till marknadsandel — det är
-# den läsningen DIAGRAMFORMER.md förbjuder. En tabell över vad de fyra HÅLLER i en fråga är
-# tvärtom precis den form CLAUDE.md föreskriver: »On a pure doctrine page (»vad säger
-# rättsskolorna om X«) you take the four and stop there.«
+# är inte kosmetisk. En stapel per rättsskola gör en trosfråga till marknadsandel.
+# En tabell kan däremot jämföra de fyra skolornas ståndpunkter.
 #
 # ⚠️ Substantivformerna saknades här till 2026-08-22. Mönstret var `hanafit|malikit|...`,
 # alltså bara adjektivet, så etiketterna en skribent faktiskt skriver — `Hanafi:`,
@@ -205,7 +203,7 @@ def check(path: Path, offline: bool, timeout: float) -> list[dict]:
         if trap:
             hits.append({"sev": ERROR, "line": line, "rule": "kategorifällan",
                          "msg": f"»{trap.group(0)}« förekommer i {kind} — aggregera "
-                                f"eller stryk figuren (CLAUDE.md)"})
+                                "eller stryk figuren"})
 
         if FIVE_SCHOOLS.search(raw):
             hits.append({"sev": ERROR, "line": line, "rule": "fem skolor",

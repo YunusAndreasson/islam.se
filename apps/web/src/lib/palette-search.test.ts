@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPaletteSearch, type PaletteEntry } from "./palette-search";
+import { createPaletteSearch, isPaletteIndex, type PaletteEntry } from "./palette-search";
 
 function entry(label: string, extra: Partial<PaletteEntry> = {}): PaletteEntry {
 	return { type: "Svar", label, sub: "", href: `/${label}/`, ...extra };
@@ -9,6 +9,16 @@ const labels = (search: ReturnType<typeof createPaletteSearch>, query: string) =
 	search(query).flatMap((section) => section.entries.map((e) => e.label));
 
 describe("palette search", () => {
+	it("validates the fetched index before preparing it for search", () => {
+		const valid = entry("Bön", { alt: "Bönen", core: true });
+		expect(isPaletteIndex([valid])).toBe(true);
+		expect(isPaletteIndex([null])).toBe(false);
+		expect(isPaletteIndex([{}])).toBe(false);
+		for (const bad of [{ alt: 1 }, { core: "yes" }, { group: "other" }, { type: "?" }]) {
+			expect(isPaletteIndex([valid, { ...valid, ...bad }])).toBe(false);
+		}
+	});
+
 	it("matches Swedish text, descriptions and alternate questions", () => {
 		const search = createPaletteSearch([
 			entry("Bön"),

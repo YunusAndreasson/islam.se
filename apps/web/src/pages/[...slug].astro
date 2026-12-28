@@ -1,4 +1,6 @@
 ---
+import { publication } from "../lib/editorial";
+import type { InferGetStaticPropsType } from "astro";
 import { getImage } from "astro:assets";
 import { render } from "astro:content";
 import AudioPlayer from "../components/AudioPlayer.astro";
@@ -11,13 +13,13 @@ import PrevNext from "../components/PrevNext.astro";
 import Rattelse from "../components/Rattelse.astro";
 import Base from "../layouts/Base.astro";
 import { amneByName } from "../lib/amnen";
-import type { Article } from "../lib/articles";
 import { articleBody, getArticles, inlineMarkdown } from "../lib/articles";
 import { getVersesByEssay } from "../lib/citations";
 import { figureJsonLd } from "../lib/inline-images";
 import { imageObject } from "../lib/jsonld";
 import { COVER_HERO_SIZES, COVER_HERO_WIDTHS } from "../lib/hero";
 import { pageHeroPreload } from "../lib/hero-preload";
+import { episodeLinks } from "../lib/podcast";
 
 export async function getStaticPaths() {
 	const articles = await getArticles();
@@ -31,13 +33,10 @@ export async function getStaticPaths() {
 	}));
 }
 
-interface Props {
-	article: Article;
-	prev: Article | null;
-	next: Article | null;
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { article, prev, next } = Astro.props;
+const episode = episodeLinks(article.slug);
 
 const heroPreload = await pageHeroPreload(article.heroImage, article.mobileHeroImage, { cover: true });
 const { Content, headings } = await render(article.entry);
@@ -109,7 +108,7 @@ const figureBlocks = await figureJsonLd(
     the picture itself, whose <img> sits 107 kB into the document: it got the shift
     and a 4 s LCP both. Now the picture is preloaded first and the body face after it.
     The sans sets one-line labels that cannot rewrap, so it waits when there is a hero.
-    The display cut sets the h1 only from 48rem (editorial.css). The Arabic face sets
+    The display cut sets the cover title at every width (.cover-title). The Arabic face sets
     verses further down: early, so they do not restyle, but behind everything else. */}
 <Base
 	title={`${article.title}`}
@@ -121,7 +120,7 @@ const figureBlocks = await figureJsonLd(
 	preloadFonts={[
 		"body",
 		...(article.heroImage ? [] : (["sans"] as const)),
-		{ face: "display", media: "(min-width: 48rem)" },
+		"display",
 		{ face: "arabic", low: true },
 	]}
 >
@@ -138,13 +137,14 @@ const figureBlocks = await figureJsonLd(
 			    between the headline and the first paragraph. */}
 			<ArticleHeader
 				title={article.title}
-				{...(amne ? { kicker: amne.name, kickerHref: `/amnen/${amne.slug}/` } : {})}
+				kicker={publication.essay}
+				kickerHref="/essaer/"
 				kickerClass="article-kicker"
 				leadHtml={inlineMarkdown(article.description)}
 				leadClass="article-standfirst"
 				cover
 			>
-				<ArticleMeta
+				<ArticleMeta byline topic={amne}
 					class="label article-meta"
 					publishedAt={article.publishedAt}
 					{...(article.updatedAt === undefined ? {} : { updatedAt: article.updatedAt })}
@@ -175,9 +175,19 @@ const figureBlocks = await figureJsonLd(
 					<AudioPlayer
 						src={`/audio/${article.audioFile}`}
 						title={article.title}
+						episode={episode}
 						{...(article.heroImage ? { artwork: article.heroImage.src } : {})}
 					/>
-					<a class="article-listen-more" href="/podcast/">Fler upplästa essäer i podden</a>
+					{/* The same reading in the listener's own app. On a phone this row is the
+					    only way there: the floating player drops its directory links under
+					    30rem. Each opens this essay's episode, not the show (episodeLinks). */}
+					<span class="article-listen-more">
+						<a href={episode.spotify} target="_blank" rel="noopener" aria-label="Lyssna på essän i Spotify">Spotify</a>
+						<span aria-hidden="true"> · </span>
+						<a href={episode.apple} target="_blank" rel="noopener" aria-label="Lyssna på essän i Apple Podcasts">Apple Podcasts</a>
+						<span aria-hidden="true"> · </span>
+						<a href="/podcast/">Fler upplästa essäer i podden</a>
+					</span>
 				</div>
 			)}
 
@@ -186,7 +196,7 @@ const figureBlocks = await figureJsonLd(
 			</ArticleBody>
 		</article>
 
-		<EssayConnections slug={article.slug} />
+		<EssayConnections slug={article.slug} exclude={[prev?.slug, next?.slug].filter((s) => s !== undefined)} />
 
 		<PrevNext
 			aria-label="Nyare och äldre essä"
@@ -239,7 +249,7 @@ const figureBlocks = await figureJsonLd(
 
 	@media (width < 48rem) {
 		.article-hero {
-			margin-bottom: var(--space-unit);
+			margin-block-end: var(--space-unit);
 		}
 	}
 
@@ -268,7 +278,7 @@ const figureBlocks = await figureJsonLd(
 	@media (width >= 48rem) {
 		.article-hero--cover {
 			--cover-width: min(var(--art-width), 100cqi - 2 * var(--padding-inline));
-			width: var(--cover-width);
+			inline-size: var(--cover-width);
 			margin-inline: calc((100% - var(--cover-width)) / 2);
 		}
 
@@ -279,11 +289,13 @@ const figureBlocks = await figureJsonLd(
 
 
 	/* The newer and older essays stand on the canvas under the end matter, which has
-	   stepped out onto it (EssayConnections.astro), in its two halves. */
-	.reading-shell :global(.article-nav) {
+	   stepped out onto it (EssayConnections.astro), in its two halves; the correction
+	   link closes the page on the same left line. It stood on the prose's line, the one
+	   thing under the end matter that had not stepped out with it (2026-11-20). */
+	.reading-shell :global(:is(.article-nav, .rattelse)) {
 		--cover-width: min(var(--art-width), 100cqi - 2 * var(--padding-inline));
-		width: var(--cover-width);
-		max-width: none;
+		inline-size: var(--cover-width);
+		max-inline-size: none;
 		margin-inline: calc((100% - var(--cover-width)) / 2);
 	}
 
@@ -320,12 +332,16 @@ const figureBlocks = await figureJsonLd(
 		font-family: var(--font-heading);
 		font-size: var(--step--3);
 		color: var(--text-quiet);
+	}
+
+	.article-listen-more a {
+		color: inherit;
 		text-decoration: underline;
 		text-decoration-color: var(--color-divider);
 		text-underline-offset: var(--underline-offset);
 	}
 
-	.article-listen-more:hover {
+	.article-listen-more a:hover {
 		color: var(--color-text);
 		text-decoration-color: currentColor;
 	}
@@ -336,9 +352,9 @@ const figureBlocks = await figureJsonLd(
 	   bottom-right fixed actions (share / back-to-top). */
 	.resume-pill {
 		position: fixed;
-		left: 50%;
-		bottom: calc(var(--safe-bottom) + 1.25rem);
-		transform: translateX(-50%) translateY(0.5rem);
+		inset-inline-start: 50%;
+		inset-block-end: calc(var(--safe-bottom) + 1.25rem);
+		translate: -50% 0.5rem;
 		z-index: 50;
 		padding: 0.6rem 1.1rem;
 		border: var(--border-row);
@@ -346,24 +362,24 @@ const figureBlocks = await figureJsonLd(
 		background: var(--color-bg);
 		color: var(--color-accent);
 		cursor: pointer;
-		box-shadow: 0 2px 14px rgb(var(--hero-black) / 0.14); /* the one shadow ink (tokens.css) */
+		box-shadow: var(--shadow-float);
 		opacity: 0;
-		transition: opacity var(--dur-base) ease, transform var(--dur-base) ease;
+		transition: opacity var(--dur-base) var(--ease-standard), translate var(--dur-base) var(--ease-standard);
 	}
 
-	.resume-pill:not([hidden]) { display: flex; align-items: center; gap: .5rem; max-width: min(32rem, calc(100vw - 2rem)); padding: .25rem .5rem; }
-	.resume-pill button { min-height: var(--tap-target); border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-	.resume-go { min-width: 0; text-align: left; padding-inline: .5rem; }
+	.resume-pill:not([hidden]) { display: flex; align-items: center; gap: .5rem; max-inline-size: min(32rem, calc(100vw - 2rem)); padding: .25rem .5rem; }
+	.resume-pill button { min-block-size: var(--tap-target); border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+	.resume-go { min-inline-size: 0; text-align: start; padding-inline: .5rem; }
 	.resume-title { display: block; font-size: var(--step--3); text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.resume-dismiss { min-width: var(--tap-target); }
+	.resume-dismiss { min-inline-size: var(--tap-target); }
 	.resume-pill[data-visible] {
 		opacity: 1;
-		transform: translateX(-50%) translateY(0);
+		translate: -50% 0;
 	}
 
 	/* Same lift as .fixed-actions: the player owns the bottom edge and shares this z-index. */
 	html[data-player-visible] .resume-pill {
-		bottom: calc(var(--safe-bottom) + 1.25rem + 3.5rem);
+		inset-block-end: calc(var(--safe-bottom) + 1.25rem + var(--player-room));
 	}
 
 	.resume-pill:hover {
@@ -374,17 +390,17 @@ const figureBlocks = await figureJsonLd(
 	@media (prefers-reduced-motion: reduce) {
 		/* A survivor (`motion-safe`): the fade is kept, the slide goes. */
 		.resume-pill {
-			transition: opacity var(--dur-base) ease;
-			transform: translateX(-50%);
+			transition: opacity var(--dur-base) var(--ease-standard);
+			translate: -50% 0;
 		}
 		.resume-pill[data-visible] {
-			transform: translateX(-50%);
+			translate: -50% 0;
 		}
 	}
 </style>
 
 <script>
-	import { navigate } from "astro:transitions/client";
+	import { navigate, type TransitionBeforePreparationEvent } from "astro:transitions/client";
 	import { onPage } from "../scripts/page";
 	import {
 		proseProgress,
@@ -472,7 +488,7 @@ const figureBlocks = await figureJsonLd(
 			// shown as the end matter's kicker. Where the notes stand in the margin
 			// (65rem and up) the whole block is hidden, label and all.
 			const label = footnotes.querySelector("#footnote-label");
-			if (label) label.className = "label home-kicker home-kicker--head";
+			if (label) label.className = "label home-kicker";
 		}
 		// Swipe between articles — guarded so it can't collide with the OS edge
 		// back-gesture, multi-touch, slow drags or text-selection drags.
@@ -493,6 +509,13 @@ const figureBlocks = await figureJsonLd(
 					if (overflowX === "auto" || overflowX === "scroll") return true;
 				}
 				return false;
+			};
+			// The next page comes from the side the finger pulled it in from.
+			const turnTo = (href: string, direction: "forward" | "back") => {
+				document.addEventListener("astro:before-preparation", (event) => {
+					(event as TransitionBeforePreparationEvent).direction = direction;
+				}, { once: true });
+				navigate(href);
 			};
 			document.addEventListener("touchstart", (e) => {
 				const touch = e.touches[0];
@@ -516,8 +539,8 @@ const figureBlocks = await figureJsonLd(
 				const dx = touch.clientX - startX;
 				const dy = touch.clientY - startY;
 				if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 2) {
-					if (dx > 0 && prevLink) navigate(prevLink.href);
-					else if (dx < 0 && nextLink) navigate(nextLink.href);
+					if (dx > 0 && prevLink) turnTo(prevLink.href, "back");
+					else if (dx < 0 && nextLink) turnTo(nextLink.href, "forward");
 				}
 			}, { passive: true, signal });
 		}

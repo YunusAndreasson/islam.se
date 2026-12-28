@@ -9,19 +9,22 @@ import {
   alertsPerDay,
   AVAILABLE_SOUNDS,
   channelIdFor,
-  foregroundPresentation,
   getNotificationPermissionState,
   horizonDays,
   MAX_DAYS_AHEAD,
+  nextAlertAt,
   NOTIFY_PRAYERS,
   requestNotificationPermission,
   resetSyncStateForTests,
   syncPrayerNotifications,
 } from '@/lib/notifications';
+import { foregroundPresentation } from '@/lib/notification-handlers';
+import { analytics } from '@/lib/analytics';
 import { formatTime } from '@/lib/prayer-times';
 import { DEFAULT_ZONE, setDisplayZone, zoneParts } from '@/lib/zone-time';
 import { DEFAULT_SETTINGS, type PrayerSettings } from '@/lib/settings/types';
 import { first } from '@/test-utils/at';
+import { storage } from '@/lib/storage';
 
 // Stockholm — below the Arctic Circle, so all five prayers resolve to valid times
 // across the 7-day scheduling window (no polar-circle NaNs to muddy the comparison).
@@ -99,10 +102,35 @@ function withUniformLead(
   });
 }
 
+// Read the actual one-shot Android date or the UTC components passed to iOS.
+function triggerDate(trigger: unknown): Date {
+  const t = trigger as Notifications.CalendarTriggerInput & { date?: Date };
+  return t.date ?? new Date(Date.UTC(t.year!, t.month! - 1, t.day, t.hour, t.minute, t.second));
+}
+
+// Model the native readback, which uses different trigger fields from a scheduling input.
+function nativeRequest(identifier: string, input: Notifications.NotificationRequestInput) {
+  const t = input.trigger as Notifications.CalendarTriggerInput & { date?: Date };
+  const trigger = t.date ? { type: 'date', value: t.date.getTime(), channelId: t.channelId } :
+    { type: 'calendar', repeats: false, dateComponents: { ...t, timeZone: t.timezone } };
+  return { identifier, content: input.content, trigger } as Notifications.NotificationRequest;
+}
+
+function useNativeQueue() {
+  const pending = new Map<string, Notifications.NotificationRequest>();
+  scheduleMock.mockImplementation(async input => {
+    const id = input.identifier!;
+    pending.set(id, nativeRequest(id, input));
+    return id;
+  });
+  getAllScheduledMock.mockImplementation(async () => [...pending.values()]);
+  jest.mocked(Notifications.cancelScheduledNotificationAsync).mockImplementation(async id => { pending.delete(id); });
+}
+
 /** Sorted epoch-ms of every notification the last sync scheduled. */
 function scheduledTimes(): number[] {
   return scheduleMock.mock.calls
-    .map((call) => call[0].trigger.date.getTime())
+    .map((call) => triggerDate(call[0].trigger).getTime())
     .sort((a, b) => a - b);
 }
 
@@ -116,6 +144,76 @@ describe('syncPrayerNotifications lead time', () => {
     getAllScheduledMock.mockImplementation(async () => []);
     resetSyncStateForTests();
     await AsyncStorage.clear();
+  });
+
+  it('keeps exactly one pending reminder when launched 40 seconds before it fires', async () => {
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(PINNED_NOW);
+    try {
+      const settings = withUniformLead(0);
+      await syncPrayerNotifications(STOCKHOLM, settings);
+      const next = first(scheduleMock.mock.calls.map(([request]) => request)
+        .sort((a, b) => triggerDate(a.trigger).getTime() - triggerDate(b.trigger).getTime()), 'next reminder');
+      const fireAt = triggerDate(next.trigger).getTime();
+      clock.mockReturnValue(fireAt - 40_000);
+      const original = (next as Notifications.NotificationRequestInput).identifier!;
+      getAllScheduledMock.mockResolvedValue([
+        nativeRequest(original, next as Notifications.NotificationRequestInput),
+        nativeRequest('duplicate', next as Notifications.NotificationRequestInput),
+      ]);
+      resetSyncStateForTests();
+      scheduleMock.mockClear();
+
+      expect(await syncPrayerNotifications(STOCKHOLM, settings)).toBe(true);
+      expect(cancelScheduledMock).not.toHaveBeenCalledWith(original);
+      expect(cancelScheduledMock).toHaveBeenCalledWith('duplicate');
+      expect(scheduledTimes()).not.toContain(fireAt);
+      expect(nextAlertAt(STOCKHOLM, settings, Date.now())?.fireAt.getTime()).toBe(fireAt);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('keeps the previous evening’s pending last-third reminder after midnight', async () => {
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-20T21:00:00+01:00'));
+    try {
+      const settings = withNotifications({
+        lastThird: true,
+        prayers: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
+      });
+      await syncPrayerNotifications(STOCKHOLM, settings);
+      const pending = scheduledTimes()[0]!;
+      const afterMidnight = Date.parse('2026-11-21T00:15:00+01:00');
+      expect(pending).toBeGreaterThan(afterMidnight);
+      expect(pending).toBeLessThan(Date.parse('2026-11-21T01:00:00+01:00'));
+
+      clock.mockReturnValue(afterMidnight);
+      scheduleMock.mockClear();
+      await syncPrayerNotifications(STOCKHOLM, settings);
+      expect(scheduledTimes()[0]).toBe(pending);
+      const computed = nextAlertAt(STOCKHOLM, settings, afterMidnight)!.fireAt.getTime();
+      expect(Math.floor(computed / 1000) * 1000).toBe(pending);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('fills the following days when an imminent alert expires at the native bridge', async () => {
+    // iOS rejects a date trigger that has passed by the time the native call runs.
+    // Aborting the horizon there left later days empty after legacy alarms were cleared.
+    const settings = withUniformLead(0);
+    const imminent = nextAlertAt(STOCKHOLM, settings, PINNED_NOW)!.fireAt.getTime();
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(imminent - 10);
+    try {
+      jest.mocked(Notifications.scheduleNotificationAsync).mockImplementationOnce(async () => {
+        clock.mockReturnValue(imminent + 1);
+        throw new Error('Trigger date has passed');
+      });
+      expect(await syncPrayerNotifications(STOCKHOLM, settings)).toBe(true);
+      expect(scheduledTimes()).toContain(imminent);
+      expect(Math.max(...scheduledTimes())).toBeGreaterThan(imminent + 86_400_000);
+    } finally {
+      clock.mockRestore();
+    }
   });
 
   it('fires each alert its lead time before the prayer time', async () => {
@@ -156,15 +254,16 @@ describe('syncPrayerNotifications lead time', () => {
     // afterthought. The space before "min" is NBSP (fast mellanslag) so the
     // unit never wraps away from its number in a narrow banner.
     expect(content.title).toMatch(/ om 15 min$/);
-    // Body: the durable clock time, e.g. "Klockan 14:32".
-    expect(content.body).toMatch(/^Klockan \d{2}:\d{2}$/);
+    // Body: the durable clock time, its town, and what follows, e.g.
+    // "14:32 i Stockholm · sedan Maghrib 16:01".
+    expect(content.body).toMatch(/^\d{2}:\d{2} i Stockholm · (sedan \S+|slutar) \d{2}:\d{2}$/);
   });
 
   it('says it is time now when there is no lead offset', async () => {
     await syncPrayerNotifications(STOCKHOLM, withUniformLead(0));
     const { content } = first(first(scheduleMock.mock.calls, 'schedule calls'), 'schedule arg');
     expect(content.title).toMatch(/^Dags för /);
-    expect(content.body).toMatch(/^Klockan \d{2}:\d{2}$/);
+    expect(content.body).toMatch(/^\d{2}:\d{2} i Stockholm · (sedan \S+|slutar) \d{2}:\d{2}$/);
   });
 
   it('schedules nothing when notifications are disabled', async () => {
@@ -220,6 +319,45 @@ describe('syncPrayerNotifications lead time', () => {
     expect(cancelled).not.toContain('bare');
   });
 
+  it('waits for the OS pending list before replacing reminders and retries a failed read', async () => {
+    // A crash can leave a tagged alarm without a stored ID. Treating an enumeration
+    // failure as an empty list created another horizon and stamped the duplicate as synced.
+    const settings = withUniformLead(0);
+    const orphan: Notifications.NotificationRequest = {
+      identifier: 'old-alarm',
+      trigger: null,
+      content: {
+        title: null, subtitle: null, body: null, sound: null, image: null,
+        categoryIdentifier: null, threadIdentifier: null, data: { source: 'prayer-times' },
+      },
+    };
+    getAllScheduledMock.mockRejectedValueOnce(new Error('OS list unavailable'))
+      .mockResolvedValueOnce([orphan]);
+
+    expect(await syncPrayerNotifications(STOCKHOLM, settings)).toBe(false);
+    expect(scheduleMock.mock.calls).toHaveLength(0);
+    expect(await syncPrayerNotifications(STOCKHOLM, settings)).toBe(true);
+    expect(cancelScheduledMock).toHaveBeenCalledWith('old-alarm');
+    expect(scheduleMock.mock.calls.length).toBeGreaterThan(0);
+  });
+
+  it('retries an unreadable ID list before replacing untagged legacy alarms', async () => {
+    // Builds predating the source tag can be reconciled only by their persisted IDs.
+    // Treating a temporary storage failure as an empty list overwrote their only record.
+    await storage.setItem('prayerNotificationIds:v1', JSON.stringify(['legacy-alarm']));
+    const read = jest.spyOn(storage, 'getItem').mockRejectedValueOnce(new Error('Database busy'));
+    try {
+      const settings = withUniformLead(0);
+      expect(await syncPrayerNotifications(STOCKHOLM, settings)).toBe(false);
+      expect(scheduleMock.mock.calls).toHaveLength(0);
+      expect(await syncPrayerNotifications(STOCKHOLM, settings)).toBe(true);
+      expect(cancelScheduledMock).toHaveBeenCalledWith('legacy-alarm');
+      expect(scheduleMock.mock.calls.length).toBeGreaterThan(0);
+    } finally {
+      read.mockRestore();
+    }
+  });
+
   it('tags every scheduled alert so a later sync can find it without storage', async () => {
     await syncPrayerNotifications(STOCKHOLM, withUniformLead(0));
     expect(scheduleMock.mock.calls.length).toBeGreaterThan(0);
@@ -240,17 +378,18 @@ describe('syncPrayerNotifications lead time', () => {
     const oldSync = syncPrayerNotifications(STOCKHOLM, withUniformLead(0));
     await waitForPermissionRequest();
 
-    await syncPrayerNotifications(STOCKHOLM, {
+    const newSync = syncPrayerNotifications(STOCKHOLM, {
       ...DEFAULT_SETTINGS,
       notifications: { ...DEFAULT_SETTINGS.notifications, enabled: false },
     });
     resolvePermission({
+      ios: { status: Notifications.IosAuthorizationStatus.AUTHORIZED } as NonNullable<Notifications.NotificationPermissionsStatus['ios']>,
       granted: true,
       canAskAgain: true,
       status: PermissionStatus.GRANTED,
       expires: 'never',
     });
-    await oldSync;
+    await Promise.all([oldSync, newSync]);
 
     expect(scheduledTimes()).toHaveLength(0);
   });
@@ -295,6 +434,67 @@ describe('syncPrayerNotifications lead time', () => {
     // And nothing of the stale run survives in storage for a later sync to trip on.
     expect(await AsyncStorage.getItem('prayerNotificationIds:v1')).toBeNull();
   });
+
+  it('waits for successful siblings of a rejected batch and cancels them when superseded', async () => {
+    // ⚠️ PINNED TO A MORNING. The three requests below have to share ONE batch, and a batch is
+    // one day's alerts still ahead of `now`. On the real clock, from mid-afternoon on, today
+    // has fewer than three left: the rejected second request then ends the sync before a
+    // third exists, `started` never resolves, and the test hangs until jest's timeout. It did
+    // exactly that from about 13:00 Stockholm time on an unchanged commit (2026-11-21).
+    jest.useFakeTimers({ now: PINNED_NOW, doNotFake: [...REAL_TIMER_APIS] });
+    const pending = new Set<string>();
+    let nextId = 0;
+    let releaseLate!: () => void;
+    const late = new Promise<void>((resolve) => { releaseLate = resolve; });
+    let batchStarted!: () => void;
+    const started = new Promise<void>((resolve) => { batchStarted = resolve; });
+    scheduleMock.mockImplementation(async () => {
+      const id = `partial-${++nextId}`;
+      if (nextId === 2) throw new Error('OS scheduling failed');
+      if (nextId === 3) {
+        batchStarted();
+        await late;
+      }
+      pending.add(id);
+      return id;
+    });
+    const cancel = Notifications.cancelScheduledNotificationAsync as jest.MockedFunction<
+      typeof Notifications.cancelScheduledNotificationAsync
+    >;
+    cancel.mockImplementation(async (id) => { pending.delete(id); });
+    try {
+      const oldSync = syncPrayerNotifications(STOCKHOLM, withUniformLead(0));
+      await started;
+      const disabledSync = syncPrayerNotifications(STOCKHOLM, withNotifications({ enabled: false }));
+      releaseLate();
+      await Promise.all([oldSync, disabledSync]);
+      expect(nextId).toBeGreaterThanOrEqual(3);
+      expect(pending.size).toBe(0);
+      expect(await AsyncStorage.getItem('prayerNotificationIds:v1')).toBeNull();
+    } finally {
+      cancel.mockImplementation(async () => undefined);
+      jest.useRealTimers();
+    }
+  });
+
+  it('does not replace alarms when cancellation fails, and retries on the next sync', async () => {
+    let nextId = 0;
+    scheduleMock.mockImplementation(async () => `cancel-retry-${++nextId}`);
+    await syncPrayerNotifications(STOCKHOLM, withUniformLead(0));
+    const originalIds = await AsyncStorage.getItem('prayerNotificationIds:v1');
+    scheduleMock.mockClear();
+    const cancel = Notifications.cancelScheduledNotificationAsync as jest.MockedFunction<
+      typeof Notifications.cancelScheduledNotificationAsync
+    >;
+    cancel.mockRejectedValueOnce(new Error('OS cancellation failed'));
+    await syncPrayerNotifications(STOCKHOLM, withUniformLead(15));
+    expect(scheduleMock.mock.calls).toHaveLength(0);
+    expect(await AsyncStorage.getItem('prayerNotificationIds:v1')).toBe(originalIds);
+
+    await syncPrayerNotifications(STOCKHOLM, withUniformLead(15));
+    expect(scheduleMock.mock.calls.length).toBeGreaterThan(0);
+    expect(await AsyncStorage.getItem('prayerNotificationIds:v1')).not.toBe(originalIds);
+  });
 });
 
 // The permission layer guards a resource that cannot be replenished: iOS grants exactly
@@ -315,7 +515,7 @@ describe('notification permission', () => {
   // THE load-bearing invariant. syncPrayerNotifications runs on mount and on every
   // AppState → 'active', so if it ever asks, the OS dialog appears with no tap behind it
   // and a reflexive "Don't allow" permanently kills prayer reminders. It must only ever
-  // READ. (This used to call requestNotificationPermission() internally.)
+  // READ. (This used to call requestNotificationPermission('settings') internally.)
   it('never prompts from a background sync, even when permission is undetermined', async () => {
     getPermissionsMock.mockResolvedValue({
       granted: false,
@@ -329,6 +529,25 @@ describe('notification permission', () => {
     expect(requestPermissionsMock).not.toHaveBeenCalled();
     // And with no permission it must not schedule either.
     expect(scheduledTimes()).toHaveLength(0);
+  });
+
+  // A same-day stamp used to hide a permission change in system settings, so reminders the
+  // system had dropped were not restored on the next grant. What is still in the queue stays:
+  // see »while the phone does not allow reminders« in reminder-set.test.ts.
+  it('registers nothing without permission, and fills the schedule again on grant', async () => {
+    const grant = { granted: true, canAskAgain: true, status: PermissionStatus.GRANTED, expires: 'never' as const };
+    const settings = withUniformLead(0);
+    getPermissionsMock.mockResolvedValue(grant);
+    await syncPrayerNotifications(STOCKHOLM, settings);
+    expect(scheduledTimes().length).toBeGreaterThan(0);
+
+    scheduleMock.mockClear();
+    getPermissionsMock.mockResolvedValueOnce({ ...grant, granted: false, status: PermissionStatus.DENIED });
+    await syncPrayerNotifications(STOCKHOLM, settings);
+    expect(scheduledTimes()).toHaveLength(0);
+
+    await syncPrayerNotifications(STOCKHOLM, settings);
+    expect(scheduledTimes().length).toBeGreaterThan(0);
   });
 
   // iOS provisional ("quiet") authorization delivers everything we schedule but reports
@@ -367,6 +586,25 @@ describe('notification permission', () => {
     expect(await getNotificationPermissionState()).toBe('undetermined');
   });
 
+  // Android 13+ returns the same denied/askable response before the first
+  // dialog and after one refusal. A passive read must remember the difference.
+  it('remembers the Android refusal while allowing a deliberate settings retry', async () => {
+    const refused = {
+      granted: false, canAskAgain: true, status: PermissionStatus.DENIED, expires: 'never' as const,
+    };
+    getPermissionsMock.mockResolvedValue(refused);
+    requestPermissionsMock.mockResolvedValueOnce(refused).mockResolvedValueOnce({
+      ...refused, granted: true, status: PermissionStatus.GRANTED,
+    });
+    await withPlatform('android', async () => {
+      expect(await getNotificationPermissionState()).toBe('undetermined');
+      expect(await requestNotificationPermission('intro')).toBe('denied');
+      expect(await getNotificationPermissionState()).toBe('denied');
+      expect(await requestNotificationPermission('settings')).toBe('granted');
+      expect(requestPermissionsMock).toHaveBeenCalledTimes(2);
+    });
+  });
+
   // Android 13+ shows the POST_NOTIFICATIONS dialog only once a channel exists — expo's
   // own permission example creates the channel first for exactly this reason. Requesting
   // before creating it (the previous order) can leave the prompt unshown, which looks
@@ -387,14 +625,15 @@ describe('notification permission', () => {
     requestPermissionsMock.mockImplementation(async () => {
       order.push('request');
       return {
-        granted: true,
+        ios: { status: Notifications.IosAuthorizationStatus.AUTHORIZED } as NonNullable<Notifications.NotificationPermissionsStatus['ios']>,
+      granted: true,
         canAskAgain: true,
         status: PermissionStatus.GRANTED,
         expires: 'never',
       };
     });
 
-    await withPlatform('android', () => requestNotificationPermission());
+    await withPlatform('android', () => requestNotificationPermission('settings'));
 
     // A sound choice IS a channel (Android freezes a channel's sound at creation), so
     // there is one per available sound now — but the ORDERING contract is unchanged and
@@ -414,7 +653,7 @@ describe('notification permission', () => {
       expires: 'never',
     });
 
-    await requestNotificationPermission();
+    await requestNotificationPermission('settings');
 
     expect(requestPermissionsMock).toHaveBeenCalledWith({
       ios: { allowAlert: true, allowSound: true, allowBadge: false },
@@ -432,20 +671,93 @@ describe('notification permission', () => {
       expires: 'never',
     });
 
-    expect(await requestNotificationPermission()).toBe('denied');
+    expect(await requestNotificationPermission('settings')).toBe('denied');
     expect(requestPermissionsMock).not.toHaveBeenCalled();
   });
 
   it('reports granted without prompting when permission is already held', async () => {
     getPermissionsMock.mockResolvedValue({
+      ios: { status: Notifications.IosAuthorizationStatus.AUTHORIZED } as NonNullable<Notifications.NotificationPermissionsStatus['ios']>,
       granted: true,
       canAskAgain: true,
       status: PermissionStatus.GRANTED,
       expires: 'never',
     });
 
-    expect(await requestNotificationPermission()).toBe('granted');
+    expect(await requestNotificationPermission('settings')).toBe('granted');
     expect(requestPermissionsMock).not.toHaveBeenCalled();
+  });
+
+  // Permission Prompt Shown means the dialog was on screen. An already-answered permission
+  // shows nothing, and counting those asks as prompts would make every surface's opt-in
+  // rate look like a refusal rate.
+/** analytics.track, recorded: what each test reads back is exactly what was sent. */
+const spyOnTrack = () => jest.spyOn(analytics, 'track').mockResolvedValue(undefined);
+
+  describe('what it reports', () => {
+    let track: ReturnType<typeof spyOnTrack>;
+    beforeEach(() => {
+      track = spyOnTrack();
+    });
+    afterEach(() => {
+      track.mockRestore();
+      // Back to jest.setup's granted world: the suites below schedule, and a leftover refusal
+      // would make them schedule nothing.
+      const granted = { granted: true, canAskAgain: true, status: PermissionStatus.GRANTED, expires: 'never' as const };
+      getPermissionsMock.mockResolvedValue(granted);
+      requestPermissionsMock.mockResolvedValue(granted);
+    });
+
+    it('reports the dialog and its answer when the OS will ask', async () => {
+      getPermissionsMock.mockResolvedValue({
+        granted: false,
+        canAskAgain: true,
+        status: PermissionStatus.UNDETERMINED,
+        expires: 'never',
+      });
+      requestPermissionsMock.mockResolvedValue({
+        granted: false,
+        canAskAgain: false,
+        status: PermissionStatus.DENIED,
+        expires: 'never',
+      });
+      await requestNotificationPermission('map_card');
+      expect(track.mock.calls).toEqual([
+        ['Permission Prompt Shown', { permission: 'notifications', primed: true, source: 'map_card' }],
+        [
+          'Permission Result',
+          { permission: 'notifications', granted: false, primed: true, prompted: true, source: 'map_card' },
+        ],
+      ]);
+    });
+
+    it('reports only the answer, unprompted, when the OS has already decided', async () => {
+      getPermissionsMock.mockResolvedValue({
+        ios: { status: Notifications.IosAuthorizationStatus.AUTHORIZED } as NonNullable<Notifications.NotificationPermissionsStatus['ios']>,
+      granted: true,
+        canAskAgain: true,
+        status: PermissionStatus.GRANTED,
+        expires: 'never',
+      });
+      await requestNotificationPermission('settings');
+      getPermissionsMock.mockResolvedValue({
+        granted: false,
+        canAskAgain: false,
+        status: PermissionStatus.DENIED,
+        expires: 'never',
+      });
+      await requestNotificationPermission('intro');
+      expect(track.mock.calls).toEqual([
+        [
+          'Permission Result',
+          { permission: 'notifications', granted: true, primed: false, prompted: false, source: 'settings' },
+        ],
+        [
+          'Permission Result',
+          { permission: 'notifications', granted: false, primed: true, prompted: false, source: 'intro' },
+        ],
+      ]);
+    });
   });
 });
 
@@ -467,7 +779,7 @@ const scheduled = (): ScheduledCall[] =>
 /** How many distinct Stockholm calendar days the last sync covered. */
 function daysSpanned(): number {
   const days = scheduled().map((c) => {
-    const { y, mo, d } = zoneParts(c.trigger.date.getTime());
+    const { y, mo, d } = zoneParts(triggerDate(c.trigger).getTime());
     return `${y}-${mo}-${d}`;
   });
   return new Set(days).size;
@@ -604,7 +916,8 @@ describe('notification horizon', () => {
 
   // syncPrayerNotifications runs on mount AND every foreground. At a 30-day Android
   // horizon an unguarded re-sync is 180 cancels + 180 schedules, a dozen times a day.
-  it('skips a redundant re-sync when nothing relevant changed', async () => {
+  it('skips redundant registrations when the native set is already correct', async () => {
+    useNativeQueue();
     const settings = withUniformLead(0);
     await syncPrayerNotifications(STOCKHOLM, settings);
     expect(scheduleMock.mock.calls.length).toBeGreaterThan(0);
@@ -612,6 +925,50 @@ describe('notification horizon', () => {
     scheduleMock.mockClear();
     await syncPrayerNotifications(STOCKHOLM, settings);
     expect(scheduleMock.mock.calls).toHaveLength(0);
+  });
+
+  it('restores the original schedule when settings change back during a pending replacement', async () => {
+    const pending = new Map<string, Parameters<typeof Notifications.scheduleNotificationAsync>[0]>();
+    let nextId = 0;
+    scheduleMock.mockImplementation(async (request) => {
+      const id = `prayer-${++nextId}`;
+      pending.set(id, request);
+      return id;
+    });
+    const cancel = Notifications.cancelScheduledNotificationAsync as jest.MockedFunction<
+      typeof Notifications.cancelScheduledNotificationAsync
+    >;
+    cancel.mockImplementation(async (id) => { pending.delete(id); });
+    getAllScheduledMock.mockImplementation(async () => [...pending].map(([id, request]) => nativeRequest(id, request)));
+
+    const original = withUniformLead(0);
+    await syncPrayerNotifications(STOCKHOLM, original);
+    const originalDates = [...pending.values()].map((request) =>
+      triggerDate(request.trigger).getTime()).sort((a, b) => a - b);
+    expect(originalDates.length).toBeGreaterThan(0);
+
+    let releaseCancellation!: () => void;
+    const cancellationGate = new Promise<void>((resolve) => { releaseCancellation = resolve; });
+    let signalCancellation!: () => void;
+    const cancellationStarted = new Promise<void>((resolve) => { signalCancellation = resolve; });
+    cancel.mockImplementationOnce(async (id) => {
+      pending.delete(id);
+      signalCancellation();
+      await cancellationGate;
+    });
+    const replacement = syncPrayerNotifications(STOCKHOLM, withUniformLead(15));
+    await cancellationStarted;
+    const countAtCancellation = pending.size;
+    const restored = syncPrayerNotifications(STOCKHOLM, original);
+    releaseCancellation();
+    await Promise.all([replacement, restored]);
+    // Swaps now keep the old or verified new request for each desired slot.
+    expect(countAtCancellation).toBeGreaterThan(0);
+
+    expect([...pending.values()].map((request) =>
+      triggerDate(request.trigger).getTime()).sort((a, b) => a - b)).toEqual(originalDates);
+    expect(new Set(JSON.parse((await AsyncStorage.getItem('prayerNotificationIds:v1'))!))).toEqual(new Set(pending.keys()));
+    cancel.mockImplementation(async () => undefined);
   });
 
   it('re-syncs when a prayer is toggled off', async () => {
@@ -809,7 +1166,7 @@ describe('Fajr-window alert', () => {
     expect(warnings.length).toBeGreaterThan(0);
     // Literal NBSP before the unit, like every other numeral+unit pair in the app.
     expect(first(warnings, 'fajr-window warnings').content.title).toBe('Fajr-tiden slutar om 15 min');
-    expect(first(warnings, 'fajr-window warnings').content.body).toMatch(/^Soluppgång \d{2}:\d{2}$/);
+    expect(first(warnings, 'fajr-window warnings').content.body).toMatch(/^Soluppgång \d{2}:\d{2} i Stockholm$/);
   });
 
   it('says the window is closed when there is no lead', async () => {
@@ -852,10 +1209,9 @@ describe('night’s-last-third alert', () => {
     const alerts = nightAlerts();
     expect(alerts.length).toBeGreaterThan(0);
     expect(first(alerts, 'night alerts').content.title).toBe('Nattens sista tredjedel');
-    expect(first(alerts, 'night alerts').content.body).toMatch(/^Klockan \d{2}:\d{2}$/);
     // The body names the trigger instant itself — there is no lead to reconcile, so any
     // divergence here means the alert is claiming a time it will not fire at.
-    expect(first(alerts, 'night alerts').content.body).toBe(`Klockan ${formatTime(first(alerts, 'night alerts').trigger.date)}`);
+    expect(first(alerts, 'night alerts').content.body).toBe(`${formatTime(triggerDate(first(alerts, 'night alerts').trigger))} i Stockholm`);
   });
 
   it('is a formal reminder like the prayers: time-sensitive, on the chosen channel', async () => {
@@ -984,6 +1340,7 @@ describe('how an alert is delivered and grouped', () => {
   // A read that fails (a headless wake-up, an old OS) must not count as a change, or every
   // background run would cancel and re-create the whole horizon.
   it('treats an unreadable exact-alarm state as unchanged', async () => {
+    useNativeQueue();
     const settings = withNotifications({});
     await withPlatform('android', () => syncPrayerNotifications(STOCKHOLM, settings));
     scheduleMock.mockClear();
@@ -1007,4 +1364,22 @@ describe('how an alert is delivered and grouped', () => {
     await withPlatform('android', () => syncPrayerNotifications(STOCKHOLM, withNotifications({})));
     expect(delivered().some((c) => c.content.threadIdentifier !== undefined)).toBe(false);
   });
+});
+
+// A second tap in ordinary settings used to spend Android's next permission
+// dialog immediately after the first-reading refusal.
+it('keeps an askable refusal quiet for the remainder of its first visit', async () => {
+  const now = Date.now();
+  await storage.setItem('analytics:firstOpen:v1', JSON.stringify({ install_kind: 'new', setupStartedAt: now - 1000 }));
+  await storage.setItem('remindersDeclined:v1', String(now));
+  getPermissionsMock.mockResolvedValueOnce({ canAskAgain: true, granted: false, status: 'denied' } as Notifications.NotificationPermissionsStatus);
+  try {
+    await withPlatform('android', async () => {
+      expect(await requestNotificationPermission('settings')).toBe('denied');
+      expect(requestPermissionsMock).not.toHaveBeenCalled();
+    });
+  } finally {
+    await storage.removeItem('analytics:firstOpen:v1');
+    await storage.removeItem('remindersDeclined:v1');
+  }
 });

@@ -1,94 +1,106 @@
 ---
+import { publication } from "../../lib/editorial";
 import { getCollection } from "astro:content";
 import CollectionIndexPage from "../../components/CollectionIndexPage.astro";
 import FordjupningCards from "../../components/FordjupningCards.astro";
+import FrageOppning from "../../components/FrageOppning.astro";
+import FrageTema from "../../components/FrageTema.astro";
+import SearchInput from "../../components/finder/SearchInput.astro";
 import HomeHead from "../../components/HomeHead.astro";
-import Kicker from "../../components/Kicker.astro";
+import SectionNav from "../../components/SectionNav.astro";
 import TextRowList from "../../components/TextRowList.astro";
-import { FORDJUPNING_INGRESS, getSortedFordjupning, resolveHero } from "../../lib/fordjupning";
-import { leadSentences } from "../../lib/format";
+import { getSortedFordjupning, resolveHero } from "../../lib/fordjupning";
 import { breadcrumbList, collectionPageJsonLd } from "../../lib/jsonld";
-import { RITNINGAR } from "../../lib/ritningar";
-import { groupSvar } from "../../lib/svar";
+import { requireBySlug } from "../../lib/content-refs";
+import { frageTitel, groupSvar, kortSvar, SVAR_FORDJUPNINGAR, SVAR_OPPNING, svarIngress } from "../../lib/svar";
+import { svarBild } from "../../lib/svar-bild";
 
-// FRÅGOR & SVAR — the full, browsable question list. `groupSvar` arranges the
-// corpus into themed sections and drops the cornerstone Five Pillars + six Articles
-// of Faith (they live in the FAKTA hub at /vad-ar-islam/), so this index and the
-// hub never duplicate each other. A category jump-nav lets a reader go straight
-// to a theme, and an observer marks which one they are currently in.
+// FRÅGOR OCH SVAR, in two halves. First a magazine: six questions chosen as an opening,
+// then five themes laid out differently from one another, then the fördjupningar on the same
+// subjects. After it the register: every question there is, by category, folded under its
+// category's name, with the search that acts on it.
+//
+// Until 2026-12-26 the page opened on pork, hijab and death, the three most searched
+// subjects, and so told each visitor that islam is a set of customs to be explained. Those
+// pages are found through a search engine and need no shelf here; they keep their addresses,
+// their links and their lines in the register. `groupSvar` drops the cornerstone Five
+// Pillars and six Articles of Faith (they live at /vad-ar-islam/). No photograph stands
+// twice on the page (lib/svar.test.ts).
 const entries = await getCollection("svar");
-
-// The long reference articles, after the questions: six curated topics as cards, and
-// the way on to the full index in their head row. /fordjupning/ has no mast entry, so
-// this band, the front page's Fördjupning section, the footer and the palette are its
-// doors. On phones the cards become thumbnail rows, so the band stays shorter than the
-// question directory it closes.
-const fordjupningar = await Promise.all(
-	(await getSortedFordjupning()).map(async (entry) => ({ entry, hero: await resolveHero(entry) })),
-);
-// Named, not sliced off the alphabetical list: the first three by letter are Abort,
-// Döden and Griskött — a macabre trio by accident, and the first thing a reader meets.
-// The order answers a Swedish reader's arrival questions in turn — how did it get here,
-// then dress and food, then the book, the law and the man. Ramadan is deliberately not
-// here: fasting is a pillar, so it already has a card with art on Pelare & tro, and the
-// page's own intro sends readers there. Each of the six was also
-// checked at thumbnail size; a page whose art goes muddy small does not belong here
-// however common its question (Moskén and Sunni och shia both fail that test today).
-// ⚠️ Dropping a slug from this list removes its only direct link on /svar/: everything
-// not named here is reachable from this page only through »Alla fördjupningar«.
-const PELAR_KORT = [
-	"islam-i-sverige",
-	"hijab",
-	"halal",
-	"koranen",
-	"sharia",
-	"muhammed",
-];
-const pelarKort = PELAR_KORT.map((id) => {
-	const found = fordjupningar.find((f) => f.entry.id === id);
-	if (!found) {
-		throw new Error(
-			`svar/index.astro: PELAR_KORT names "${id}", which is not a page in data/fordjupning/. ` +
-				"Use a filename without .md, or drop it from the list.",
-		);
-	}
-	return found;
-});
-
+const byId = new Map(entries.map((e) => [e.id, e]));
 const groups = groupSvar(entries);
 const listed = groups.flatMap((g) => g.entries);
 
-// A QUESTION AND ITS ANSWER (2026-11-07). Each answer is an item, as a list is set on
-// this site (a title with something under it, on the grid): the question as the reader
-// would ask it and the first sentence of the answer under it, on the page's thirds. The
-// title's tail after the »?« (»Guds enhet, namn och egenskaper«, »Ja, med ett
-// förbehåll«) is search wording; the answer's own first sentence says it better. The
-// whole description (163 characters for 51 of them) made the list a river; its first
-// sentence is mostly two lines of a third.
-const question = (title: string) => {
-	const end = title.indexOf("?");
-	return end === -1 ? title : title.slice(0, end + 1);
+const pick = (ids: readonly string[], field: string) =>
+	requireBySlug(byId, ids, { sourceFile: "lib/svar.ts", field, dataDir: "data/svar/" });
+
+type Entry = (typeof entries)[number];
+const line = (e: Entry) => ({
+	href: `/svar/${e.id}/`,
+	title: e.data.title,
+	description: kortSvar(e.id, e.data.description),
+});
+const kort = (e: Entry) => ({ ...line(e), title: frageTitel(e.data.title) });
+const words = (e: Entry) => ({ ...kort(e), text: svarIngress(e.body ?? "") });
+const card = async (e: Entry) => ({ ...kort(e), image: await svarBild(e.id) });
+const large = async (e: Entry) => {
+	const bild = await svarBild(e.id);
+	if (!bild) throw new Error(`lib/svar.ts gives "${e.id}" a large photograph and it has none.`);
+	return { ...words(e), image: bild, bild: bild.image, alt: bild.alt };
 };
 
-const svarRows = (items: typeof listed) =>
-	items.map((e) => ({
-		href: `/svar/${e.id}/`,
-		title: question(e.data.title),
-		// The first sentence alone (a max of 0 keeps exactly one): with a second, the
-		// list grew 41 % and most items to four lines.
-		...(e.data.description ? { description: leadSentences(e.data.description, 0) } : {}),
-	}));
+const [oppningLead] = await Promise.all(pick([SVAR_OPPNING.lead], "SVAR_OPPNING").map(large));
+const oppningOrd = pick(SVAR_OPPNING.ord, "SVAR_OPPNING").map(kort);
+const oppningKort = await Promise.all(pick(SVAR_OPPNING.cards, "SVAR_OPPNING").map(card));
+
+// What the page opens on is not repeated under its theme, and a row of fewer than three
+// lines is left to the register.
+const oppnar = new Set([SVAR_OPPNING.lead, ...SVAR_OPPNING.ord, ...SVAR_OPPNING.cards]);
+const RAD = 3;
+const teman = await Promise.all(
+	groups.flatMap(({ category, entries: all }) => {
+		const { lead, cards = [], form } = category;
+		if (!(lead && form)) return [];
+		const shown = new Set([...oppnar, lead, ...cards]);
+		const rows = all.filter((e) => !shown.has(e.id)).map(kort);
+		return [
+			(async () => {
+				const [first] = await Promise.all(pick([lead], "lead").map(large));
+				if (!first) throw new Error(`The theme "${category.slug}" has no lead.`);
+				return {
+					slug: category.slug,
+					name: category.name,
+					short: category.short ?? category.name,
+					intro: category.intro,
+					form,
+					lead: first,
+					cards: await Promise.all(pick(cards, "cards").map(card)),
+					rows: rows.length < RAD ? [] : rows.slice(0, RAD),
+				};
+			})(),
+		];
+	}),
+);
+
+const pelarKort = await Promise.all(
+	requireBySlug(new Map((await getSortedFordjupning()).map((f) => [f.id, f])), SVAR_FORDJUPNINGAR, {
+		sourceFile: "lib/svar.ts",
+		field: "SVAR_FORDJUPNINGAR",
+		dataDir: "data/fordjupning/",
+	}).map(async (entry) => ({ entry, hero: await resolveHero(entry) })),
+);
+
+const CARD_SIZES = "(width >= 79rem) 24rem, (width >= 60rem) 31vw, (width >= 40rem) 42vw, 86vw";
 
 const description =
-	"Svar på vanliga frågor om islam, från tro och bön till mat och familjeliv. Med hänvisningar till Koranen, sunna och klassiska islamiska lärda.";
+	"Svar på frågor om islam: om själen, AI och rymden, om bön, mat och familjeliv. Med hänvisningar till Koranen, sunna och klassiska islamiska lärda.";
 ---
 
 <CollectionIndexPage
-	title="Frågor och svar"
+	title={publication.answer}
 	pageTitle="Frågor och svar om islam"
 	description={description}
-	lead="Svar på frågor om tron, vardagen och livet som muslim, med stöd i Koranen, sunna och klassiska islamiska lärda."
-	ritning={RITNINGAR.svar}
+	lead="Om självkörande bilar, livet på andra planeter och vem som äger vattnet i en brunn. Svar ur Koranen, sunna och de lärdas verk."
 	ogImageAlt="Frågor och svar om islam – islam.se"
 	mainClass="svar-index home"
 	jsonLd={[
@@ -104,224 +116,232 @@ const description =
 		]),
 	]}
 >
+	<Fragment slot="efter">
+		<div class="svar-search" role="search" aria-label="Frågor och svar">
+			<label class="sr-only" for="svar-search">Sök bland frågor</label>
+			<SearchInput id="svar-search" placeholder={`Sök bland ${listed.length} frågor`} controls="svar-results" />
+			<p class="svar-search-status" role="status"></p>
+		</div>
+	</Fragment>
 
+	<div class="svar-magasin">
+		<section class="svar-oppning page-section page-section--first" aria-label="Sex frågor att börja med">
+			{oppningLead && <FrageOppning lead={oppningLead} ord={oppningOrd} cards={oppningKort} cardSizes={CARD_SIZES} />}
+		</section>
 
+		<SectionNav
+			label="På sidan"
+			items={[
+				...teman.map(({ slug, short }) => ({ id: slug, label: short })),
+				{ id: "fordjupning", label: publication.feature },
+				{ id: "alla-fragor", label: "Alla frågor" },
+			]}
+		/>
 
-		{groups.length > 0 ? (
-			<>
+		{teman.map(({ short, ...tema }) => <FrageTema {...tema} cardSizes={CARD_SIZES} />)}
 
+		<section class="svar-pelare svar-kort page-section section-nav-target" id="fordjupning" aria-labelledby="svar-pelare-rubrik">
+			<HomeHead
+				label={publication.feature}
+				id="svar-pelare-rubrik"
+				href="/fordjupning/"
+				linkLabel="Alla fördjupningar"
+				rank="title"
+			/>
+			<p class="home-tab-framing">Längre texter om samma ämnen, med källorna i noter.</p>
+			<FordjupningCards entries={pelarKort} headingLevel={3} sizes={CARD_SIZES} />
+		</section>
+	</div>
 
-				<nav class="svar-nav" aria-label="Kategorier">
-					<ul>
-						{groups.map((g) => (
-							<li data-cat-item={g.category.slug}>
-								<a href={`#${g.category.slug}`} data-cat={g.category.slug} class="filter-chip label">{g.category.short ?? g.category.name}</a>
-							</li>
-						))}
-					</ul>
-				</nav>
-
-				{/* THE QUESTIONS FIRST (DESIGN.md, »Reference and Practical Pages«). Each
-				    category opens like a section on the front page: a rule, its name as
-				    the kicker, its sentence as the framing line; the first stands under
-				    the category row and takes no rule. The questions stay a sans list,
-				    the reference register (TextRowList). */}
-				<div id="svar-results">
-					{groups.map((g, i) => (
-						<section
-							class:list={["svar-section", "page-section", i === 0 && "page-section--first"]}
-							id={g.category.slug}
-							aria-labelledby={`sc-${g.category.slug}`}
-						>
-							<Kicker form="head" as="h2" id={`sc-${g.category.slug}`}>{g.category.name}</Kicker>
-							{g.category.intro && <p class="home-tab-framing">{g.category.intro}</p>}
-							<TextRowList
-								class="svar-list"
-								variant="question"
-								items={svarRows(g.entries)}
-							/>
-						</section>
-					))}
-				</div>
-
-				{/* Then the long reference pages, in the front page's Fördjupning form: the
-				    way on in the head row, the index page's own ingress as the framing line,
-				    the six as cards on the page's thirds. They stood first until
-				    2026-10-16, 1 100px of pictures before the first question at 1440 and
-				    a screen and a half on a phone, on the grounds that /svar/ was their
-				    only door; the front page has had a Fördjupning section since
-				    2026-10-10, and the footer and the palette link the index. */}
-				{fordjupningar.length > 0 && (
-					<section class="svar-pelare page-section" aria-labelledby="svar-pelare-rubrik">
-						<HomeHead
-							label="Fördjupning"
-							id="svar-pelare-rubrik"
-							href="/fordjupning/"
-							linkLabel="Alla fördjupningar"
-						/>
-						<p class="home-tab-framing">{FORDJUPNING_INGRESS}</p>
-						<FordjupningCards
-							entries={pelarKort}
-							headingLevel={3}
-							sizes="(max-width: 42rem) 6rem, (min-width: 79rem) 24rem, (min-width: 63rem) 30vw, (min-width: 42rem) 45vw, 100vw"
-						/>
-					</section>
-				)}
-
-
-			</>
-		) : (
-			<p>Inga frågor publicerade ännu.</p>
-		)}
+	<section class="svar-register page-section section-nav-target" id="alla-fragor" aria-labelledby="alla-fragor-rubrik">
+		<HomeHead label="Alla frågor" id="alla-fragor-rubrik" rank="title" />
+		<p class="home-tab-framing svar-register-ingress">
+			Allt från bön och fasta till mat, familj och historia. Trons och livets grunder står under{" "}
+			<a href="/vad-ar-islam/">Tro och lära</a>.
+		</p>
+		<div id="svar-results">
+			{/* A theme's own address is its section above; a reference category's is its fold here,
+			    which is where the kicker over an answer leads. */}
+			{groups.map(({ category, entries: all }) => (
+				<details class="svar-section disclosure section-nav-target" id={category.form ? `alla-${category.slug}` : category.slug}>
+					<summary>
+						<h3 class="svar-section-name">{category.name}</h3>
+						<span class="svar-section-count">{all.length} frågor</span>
+					</summary>
+					<TextRowList class="svar-list" variant="question" items={all.map(line)} />
+				</details>
+			))}
+		</div>
+	</section>
 </CollectionIndexPage>
 
 <script>
-	// Progressive enhancement: highlight the category chip whose section is in view.
-	// Plain anchors already work without this (jump + scroll-margin handle landing).
+	import { fold, searchWords } from "../../lib/search-text";
+	import { keepInEntry } from "../../scripts/entry-state";
 	import { onPage } from "../../scripts/page";
 
-	function bindSvarNav(): (() => void) | undefined {
-		const sections = Array.from(document.querySelectorAll<HTMLElement>(".svar-section"));
-		const chips = new Map(
-			Array.from(document.querySelectorAll<HTMLAnchorElement>(".svar-nav a")).map((a) => [
-				a.dataset.cat ?? "",
-				a,
-			]),
-		);
-		if (!sections.length || !chips.size) return;
+	onPage((signal) => {
+		// The kicker over an answer leads to its category, which is folded here.
+		const openTarget = () => {
+			const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target instanceof HTMLDetailsElement) {
+				target.open = true;
+				target.scrollIntoView();
+			}
+		};
+		openTarget();
+		window.addEventListener("hashchange", openTarget, { signal });
 
-		const obs = new IntersectionObserver(
-			(items) => {
-				for (const it of items) {
-					if (!it.isIntersecting) continue;
-					const id = (it.target as HTMLElement).id;
-					// Remove rather than set "false": aria-current="false" means
-					// "not current" but still counts as the attribute being present,
-					// and it left ~12 links carrying it on every scroll.
-					for (const [cat, chip] of chips) {
-						if (cat === id) chip.setAttribute("aria-current", "true");
-						else chip.removeAttribute("aria-current");
-					}
+		const search = document.querySelector<HTMLElement>(".svar-search");
+		const input = search?.querySelector<HTMLInputElement>("input");
+		const status = search?.querySelector<HTMLElement>("[role=status]");
+		const magasin = document.querySelector<HTMLElement>(".svar-magasin");
+		const register = document.querySelector<HTMLElement>(".svar-register");
+		if (!(input && status && magasin && register)) return;
+		const sections = Array.from(register.querySelectorAll<HTMLDetailsElement>(".svar-section"), (section) => ({
+			section,
+			wasOpen: section.open,
+			rows: Array.from(section.querySelectorAll<HTMLLIElement>(".svar-list > li"), (row) => ({
+				row,
+				text: fold(Array.from(row.querySelectorAll(".text-row-title, .text-row-desc"),
+					(part) => part.textContent ?? "").join(" ")),
+			})),
+		}));
+
+		let searching = false;
+		const filter = () => {
+			const terms = searchWords(fold(input.value));
+			const now = terms.length > 0;
+			// What the reader had unfolded is put back when the search is cleared.
+			if (now && !searching) for (const s of sections) s.wasOpen = s.section.open;
+			let matches = 0;
+			for (const { section, rows, wasOpen } of sections) {
+				let visible = 0;
+				for (const { row, text } of rows) {
+					const match = terms.every((term) => text.includes(term));
+					row.hidden = !match;
+					if (match) visible++;
 				}
-			},
-			// Trip when a heading reaches the upper third of the viewport.
-			{ rootMargin: "-30% 0px -65% 0px" },
-		);
-		for (const s of sections) obs.observe(s);
-		// The observer holds the sections it watches: let go of them with the page.
-		return () => obs.disconnect();
-	}
-
-	onPage(bindSvarNav);
+				section.hidden = visible === 0;
+				if (now) section.open = visible > 0;
+				else if (searching) section.open = wasOpen;
+				matches += visible;
+			}
+			searching = now;
+			magasin.hidden = now;
+			register.classList.toggle("is-searching", now);
+			status.textContent = !now ? "" :
+				matches === 0 ? "Inga träffar. Prova ett annat sökord eller rensa sökfältet." :
+				matches === 1 ? "1 fråga hittades." : `${matches} frågor hittades.`;
+		};
+		input.addEventListener("input", filter, { signal });
+		window.addEventListener("pageshow", filter, { signal });
+		filter();
+		keepInEntry("search", () => input.value || undefined, (value) => {
+			input.value = value;
+			filter();
+		}, signal);
+	});
 </script>
 
 <style>
-
-	.svar-index :global(.lead--page:empty) { display: none; }
-
-	/* The categories and the fördjupning band are `.page-section`s (layout.css): their
-	   rules, gaps and kickers are the shared grammar's, so none are set here. */
-
-	/* Category jump-nav: a wrapping pill row borrowed from Essäer's filter row so the
-	   two index pages divide their content the same way — but sticky here, because
-	   this page is nine sections deep and the row is its table of contents.
-	   (A sticky section nav was turned down once as too much chrome, against a list
-	   half this many sections that had no way back to the top.) */
-	.svar-nav {
-		/* Published by Header.astro; the fallback is one line of mast plus padding. */
-		--top: var(--mast-height);
-		position: sticky;
-		top: var(--top);
-		/* Under the mast (z-index 10), over the rows. */
-		z-index: 9;
-		background: var(--color-bg);
-		/* Top gap is owned by .page-head's margin-bottom (shared by every section
-		   page); the nav only sets its space down to the first category. */
-		margin: 0 0 var(--space-unit);
-		padding-block: 0.55rem;
-
-		/* No rule at rest — a hairline here sat a few pixels under the one closing
-		   the fördjupning row and read as a double line. This is the mast's own
-		   under-shade instead: it says "content is passing underneath" only while
-		   that is actually true. */
-		&::after {
-			content: "";
-			position: absolute;
-			inset: 100% 0 auto;
-			height: 1.25rem;
-			background: linear-gradient(to bottom, var(--color-bg), transparent);
-			pointer-events: none;
-			opacity: 0;
-			transition: opacity var(--dur-fast) ease;
-		}
+	.svar-search {
+		margin-block-start: var(--space-half);
+		max-inline-size: 24rem;
 	}
 
-	:global(html.page-scrolled) .svar-nav::after {
-		opacity: 1;
+	/* Match the first third of the page's grid. */
+	@media (width >= 60rem) {
+		.svar-search { max-inline-size: calc((100% - 2 * var(--grid-gutter)) / 3); }
 	}
 
-	/* The mast slides away on scroll-down, so the row would otherwise pin below a
-	   strip of nothing. */
-	:global(html.mast-hidden) .svar-nav {
-		--top: 0px;
+	@media (scripting: none) {
+		.svar-search { display: none; }
 	}
 
-	.svar-nav ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
+	.svar-search-status {
+		margin: var(--space-control) 0;
+		color: var(--color-muted);
+		font-size: var(--step--2);
+	}
+
+	.svar-search-status:empty {
 		margin: 0;
-		padding: 0;
 	}
 
-	@media (width <= 42rem) {
-		/* The band that closes the questions stays a short list on a phone, not six
-		   full-width photographs. Keep the 3:2 art beside each title and its line. */
-		.svar-pelare :global(.card-list a:has(.card-list-thumb)) {
-			display: grid;
-			grid-template-columns: 6rem minmax(0, 1fr);
-			column-gap: var(--space-half);
-			align-items: start;
-		}
-		.svar-pelare :global(.card-list-thumb) {
-			grid-row: 1 / span 2;
-			margin: 0;
-		}
-		.svar-pelare :global(.card-list) {
-			margin-bottom: 0;
-		}
-
+	/* The buttons belong to what follows them, not to the cards above. */
+	.svar-magasin > :global(.section-nav) {
+		margin-block-start: var(--space-phi);
 	}
 
-	/* Phones: eight chips wrap to three rows, and three sticky rows eat a quarter of
-	   the viewport. One scrolling row instead — the no-horizontal-scroll rule this
-	   reverses was written for a row that stood still. */
-	@media (width <= 34rem) {
-
-		.svar-nav ul {
-			flex-wrap: nowrap;
-			overflow-x: auto;
-			scrollbar-width: none;
-			scroll-snap-type: x proximity;
-		}
-		.svar-nav li {
-			flex: 0 0 auto;
-			scroll-snap-align: start;
-		}
+	.svar-magasin[hidden],
+	.svar-section[hidden],
+	.svar-register :global(.svar-list li[hidden]),
+	.is-searching .svar-register-ingress {
+		display: none;
 	}
 
-	/* The pill itself is the shared global `.filter-chip` (+ `.label`), identical to
-	   Essäer's filter row. */
-
-	/* Only the anchor offset is the page's: it clears the mast AND the sticky category
-	   row, so a jump doesn't drop the kicker underneath either. A margin or a heading
-	   size here would outrank the shared `.page-section` (this block is unlayered). */
+	/* THE REGISTER. One line to a category, folded: the whole reference half is seen at a
+	   glance and opened where it is wanted. */
 	.svar-section {
-		scroll-margin-top: 3.5rem;
+		border-block-end: var(--border-row);
 	}
 
-	.svar-list {
-		/* The kicker or the framing line above owns the gap: one group-space. */
+	.svar-section:first-child {
+		border-block-start: var(--border-row);
+	}
+
+	.svar-section > summary {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-control);
+		padding-block: 0.8rem;
+
+		&:hover .svar-section-name {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: var(--underline-offset-title);
+		}
+
+		&::after {
+			margin-inline-start: auto;
+		}
+	}
+
+	.svar-section-name {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: var(--step-1);
+		font-weight: 600;
+		line-height: var(--card-title-leading);
+	}
+
+	.svar-section-count {
+		color: var(--color-muted);
+		font-size: var(--step--2);
+		font-variant-numeric: lining-nums tabular-nums;
+		white-space: nowrap;
+	}
+
+	.svar-section > :global(.svar-list) {
+		padding-block: var(--space-half) var(--space-unit);
+	}
+
+	/* Everything below is drawn by FrageOppning, FrageTema and TextRowList, hence :global. */
+
+	/* Under 60rem it is a row that scrolls sideways (editorial.css, »A row of cards«). */
+	@media (width >= 60rem) {
+		:global(.svar-index .svar-kort .card-list) {
+			margin: 0;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	:global(.svar-index .svar-kort .card-list-framing) {
+		text-wrap: balance;
+	}
+
+	:global(.svar-index .svar-list) {
 		--text-row-list-margin: 0;
 		/* Items, not ledger rows: no hairline, the row gap parts them. */
 		--text-row-question-separator: 0;
@@ -331,25 +351,27 @@ const description =
 		gap: var(--space-unit) var(--grid-gutter);
 	}
 
-	/* Halves from 48rem, the page's thirds from 60rem, as every list of items on the
-	   canvas. ⚠️ Bare class, not `.svar-index .svar-list`: `.svar-index` arrives through
-	   CollectionIndexPage's `mainClass` and carries THAT component's scope id, so a
-	   descendant selector written from here silently matches nothing. */
+	/* A theme's last rank, in words, under the cards. */
+	:global(.svar-index .frage-rad + .svar-list) {
+		--text-row-list-margin: var(--space-unit) 0 0;
+	}
+
+	/* Halves from 48rem, the page's thirds from 60rem, as every list on the canvas. */
 	@media (width >= 48rem) {
-		.svar-list {
+		:global(.svar-index .svar-list) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
 	@media (width >= 60rem) {
-		.svar-list {
+		:global(.svar-index .svar-list) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 
 	/* The question in the title face, as every item on the site is named; the answer in
 	   the card's line under it (tokens.css, `--card-*`). */
-	.svar-list :global(.text-row-title) {
+	:global(.svar-index .svar-list .text-row-title) {
 		font-family: var(--font-display);
 		font-size: var(--step-0);
 		font-weight: 600;
@@ -358,9 +380,9 @@ const description =
 		text-wrap: balance;
 	}
 
-	.svar-list :global(.text-row-desc) {
+	:global(.svar-index .svar-list .text-row-desc) {
 		display: block;
-		margin-top: var(--card-text-gap);
+		margin-block-start: var(--card-text-gap);
 		font-family: var(--font-body);
 		font-size: var(--step--2);
 		line-height: var(--card-text-leading);
@@ -368,7 +390,7 @@ const description =
 		text-wrap: pretty;
 	}
 
-	.svar-list :global(a:hover .text-row-title) {
+	:global(.svar-index .svar-list a:hover .text-row-title) {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: var(--underline-offset-title);

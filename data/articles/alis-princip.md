@@ -1,116 +1,73 @@
 ---
 title: "Alis princip"
 publishedAt: "2025-11-04T12:00:00.000Z"
-wordCount: 1859
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1105
 qualityScore: 8.6
-description: "År 1955 avskaffade riksdagen Brattsystemet trots läkarnas varningar. Tjugofem år senare fick väljarna tre alternativ i kärnkraftsfrågan – inget av dem ett rent nej. Koranen hade satt ord på saken långt före båda besluten: de flesta följer antaganden, inte kunskap."
+description: "ʿAlī ibn Abī Ṭālib fick en gång frågan om två av Profetens närmaste män verkligen kunde ha fel. Svaret går att pröva på motboken, högertrafiken och folkomröstningen om kärnkraften."
 category: "Samhälle"
+imageAlt: "Kungsgatan i Stockholm sedd uppifrån i morgongryningen. Personbilar, taxibilar och en lastbil står på båda sidor av gatan, och bakom dem fyller hundratals människor hela körbanan."
+imageCaption: "Kungsgatan i Stockholm klockan 04.50 den 3 september 1967, när trafiken skulle flytta över till höger sida."
+imageDocumentary: true
 ---
-En mening i Koranen borde oroa varje demokrat: "De flesta av dem följer inte annat än antaganden. Men antaganden kan aldrig ersätta sanningen på något sätt."[^1]
+Söndagen den 16 oktober 1955 fick svenskarna säga vilken sida av vägen de ville köra på. Vänstertrafiken fick 2 139 996 röster och högertrafiken 400 061. Regeringen meddelade riksdagen att folket hade uttryckt sig klart och lät saken bero.[^1]
 
-Påståendet är inte förbehållet Koranen. Strindberg gav samma misstanke ord i *Götiska rummen*:
+Ett nej till högertrafik kunde betyda två saker. Den ena var en önskan, och mot den finns det inget att invända. Höger duger lika bra som vänster så länge alla håller sig till samma sida. Den andra var en gissning. Många röstade nej därför att de trodde att olyckorna skulle bli fler med högertrafik.[^2] Om de hade rätt i det kunde ingen omröstning avgöra. Det gick bara att få veta genom att pröva, och 1963 bestämde riksdagen med stor majoritet att så skulle ske.
 
-> Det är majoriteten, det trogna folket, det sunda förståndet som bara är oförstånd; det är de rättänkande, de stilla i landet, kärnan av befolkningen.[^2]
+## Motboken
 
-Ellen Key skrev om "massdumheten, massfegheten och masslögnen" som tillsammans åstadkommer sådant som nästan varje enskild individ i massan skulle rygga för.[^3] Le Bon skildrade hur en människa som träder in i en folkmassa förlorar sin egenart och övertar massans.[^4]
+Två veckor före folkomröstningen hade motboken avskaffats, häftet där Systembolaget skrev in hur mycket sprit var och en köpte. Det var de kunnigas verk. En statlig kommitté från 1944 hade jämfört Sverige med sju andra länder och kommit fram till att kontrollen av den enskilde kunde misstänkas driva upp drickandet, eftersom folk vande sig vid att ta ut sin tilldelning. En av ledamöterna, Utterström, reserverade sig, och Socialstyrelsen fann inte bevisningen övertygande. Drygt tre fjärdedelar av remissinstanserna höll ändå med om att motboken inte gjorde någon större nytta. Kommittén väntade sig att följderna av en fri försäljning skulle bli "ännu mindre framträdande än på något annat håll" och såg inga skäl att samtidigt höja skatten.[^3]
 
-Strindberg iakttog, Key angrep, Le Bon obducerade. Koranen förklarar *varför*.
+När motboken var borta ökade spritkonsumtionen kraftigt. Mot slutet av 1956 höjdes priserna med omkring 25 procent för att få ned den igen, och då sjönk den.[^4]
 
-## Den oprövade premissen
+## Ṭalḥah och al-Zubayr
 
-Den liberala demokratin vilar på en outtalad premiss: att folkviljan, genom rätt förfarande, närmar sig det goda. Förfarandet ger enighet, rättmätighet, det minst skadliga – aldrig sanning. Premissen har aldrig bevisats. Bara antagits.
+År 656 stod ʿAlī ibn Abī Ṭālib, den fjärde kalifen, vid Basra mot en här som leddes av Ṭalḥah och al-Zubayr. Båda hörde till de tio som Profeten ﷺ hade lovat paradiset.[^5] En man som hette al-Ḥārith ibn Ḥawṭ sade till ʿAlī: "Tror du att vi tror att Ṭalḥah och al-Zubayr hade fel?"
 
-Sverige ger två exempel. År 1955 avskaffade riksdagen motbokssystemet, det så kallade Brattsystemet, trots att den medicinska expertisen varnade för konsekvenserna. Alkoholkonsumtionen steg. Skadorna följde. Riksdagen hade talat i folkets namn, och den hade fel.[^5] Men saken är inte enkel: Brattsystemet var också ett redskap för klasskontroll, där läkare och byråkrater godtyckligt begränsade fattiga medborgares inköp medan överklassen drack obehindrat. Experternas sanning var verklig men förmedlades genom förnedring. Demokratin löste ett rättviseproblem och skapade ett folkhälsoproblem, utan medel att hantera konflikten.
+Det är ingen dum invändning. När det egna omdömet säger emot två av Profetens närmaste män är det rimligt att misstro omdömet. ʿAlī svarade: "Ḥārith, saken har blivit oklar för dig. Sanningen känner man inte igen på vem som säger den. Lär känna sanningen, så känner du igen dess folk."[^6]
 
-Tjugofem år senare, 1980, folkomröstade Sverige om kärnkraften. Tre alternativ presenterades. Inget var ett rent nej. Väljarna fick välja mellan tre varianter av ja med olika avvecklingstakt, och resultatet tolkades som en avvecklingsplan som aldrig genomfördes fullt ut.[^6] Demokratin hade gett ett svar men ingen sanning. Förfarandet var oklanderligt; kunskapen obefintlig.
+Svaret har gått från bok till bok, och då glömmer man lätt vem som gav det. ʿAlī var kalif, Profetens kusin och en av de tio. Han kunde ha sagt åt al-Ḥārith att lita på honom, men han åberopade inte ens sitt eget namn.
 
-Koranen skiljer inte mellan rätt och fel som politiska kategorier utan mellan *kunskap* och *antagande*: *ʿilm* och *ẓann*. "Befatta dig inte med det du saknar kunskap om. Hörseln, synen och hjärtat – alla dessa kommer att tillfrågas."[^7] Ibn Kathīr (ca. 1300–1373) anför Profetens ﷺ varning: "Akta er för antaganden, ty antaganden är det mest lögnaktiga av tal."
+Han ringaktade inte sina motståndare. En tid senare sökte al-Zubayrs baneman upp ʿAlī, fick vänta länge vid dörren och beklagade sig över mottagandet. ʿAlī svarade att han hoppades att han själv, Ṭalḥah och al-Zubayr skulle vara bland dem som Gud säger detta om: "Vi skall rensa bort ur deras bröst [alla rester av gammalt] agg."[^7] De lärda har sedan dess talat väl om alla tre. Även den som tog fel, säger de, hade ärligt försökt komma fram till det rätta, och för det får man lön.[^8]
 
-## Två brister och ett begär
+## Ljuset
 
-Ibn Qayyim al-Jawziyyah (1292–1350) urskiljer två grundbrister: brist på klarsyn och brist på tålamod.[^8] Klarsyn kräver ansträngning. Tålamod kräver att man härdar ut obehaget av att stå ensam.
+Ibn al-Jawzī, som levde på 1100-talet, återger ordväxlingen i en uppgörelse med dem som tror för att deras fäder trodde. Det är illa, skriver han, om den som har fått ett ljus att lysa sig med släcker det och går i mörkret. Men han ser också svårigheten. Vanligt folk kan inte reda ut varje fråga på egen hand. Trons grunder är enligt honom så tydliga att var och en kan inse dem, men rättens enskildheter är för många och för svåra. Där gör lekmannen bäst i att följa någon som har undersökt saken, och hans eget omdöme får räcka till att välja vem.[^9]
 
-Men det finns ett djupare skikt. Ibn al-Jawzī (d. 1201): "Begäret förblindar och gör döv för sanning och riktighet."[^9] *Hawā* förvränger omdömet. Människan ser inte fel *trots* sin intelligens utan *på grund av* sina begär.[^10]
+Så gör vi med läkare och brobyggare också, och ʿAlīs ord hindrar det inte. Felet börjar när ett känt namn eller ett stort antal får ersätta undersökningen. Koranen säger om avgudadyrkarna: "De flesta av dem lyssnar bara till antaganden; men antaganden kan aldrig bli en ersättning för sanningen."[^10] Al-Qurṭubī menar att "de flesta" syftar på ledarna. De gissade att gudabilderna kunde gå i förbön, och de övriga gjorde som ledarna.[^11] En stor majoritet kan ha tagit över några få människors gissning.
 
-Le Bon, utan kännedom om denna tradition, landade i samma slutsats:
+## Rådslaget före Uḥud
 
-> I en folkmassa blir skeptikern troende, den ärliga människan en förbrytare, den fege en hjälte.[^11]
+En demokrat kan invända att ingen röstar om vad som är sant. Man röstar om vad man ska göra, och det måste avgöras på något sätt även när ingen vet säkert.
 
-Men hans analys börjar för sent: den utgår från folkmassan som om förvrängningen uppstår i det ögonblick någon träder in i gruppen. *Hawā* verkar redan innan massan samlas. Massan ger en kollektiv ursäkt åt det begär som redan finns.
+Så gjorde också Profeten ﷺ. När mekkanerna närmade sig Medina år 625 med omkring tre tusen man rådfrågade han sina följeslagare. Själv ville han stanna i staden. De flesta ville dra ut och möta fienden, i synnerhet de som inte hade varit med vid Badr året innan. Profeten ﷺ gjorde som de flesta ville, gick in och satte på sig rustningen. Då ångrade de sig och bad honom stanna, men han svarade att en profet som har tagit på sig rustningen inte lägger av den förrän han har stridit.[^12] Sjuttio muslimer stupade vid berget Uḥud.
 
-"Vem är mer vilse än den som följer sitt begär utan någon vägledning från Allah ﷻ?"[^12] Det som fördöms är inte begäret utan begäret *utan vägledning*.
+Man kunde ha väntat sig att det var slut med rådslagen efter det. Versen som kom säger motsatsen: "Inhämta deras råd i de angelägenheter [som är av vikt] och när du väl har fattat ditt beslut, sätt då din lit till Gud."[^13] Nederlaget skyller Koranen inte heller på majoriteten. Det berodde på att en del av männen bröt mot en order under striden.[^14] Rådet hade gällt var man skulle strida, och båda besluten hade varit möjliga.
 
-## Sanningen känns inte igen genom människor
+När svenskarna röstade om kärnkraften 1980 hade två av de tre linjerna samma text på valsedelns framsida. Tillsammans fick de 58 procent. Riksdagen beslöt att den sista reaktorn skulle stängas senast 2010, och i juni 2010 upphävde den i stället avvecklingslagen.[^15] Det var den i sin fulla rätt att göra, för ett beslut kan ändras av dem som har fattat det. Hur farliga reaktorerna var gick det däremot inte att rösta om. Det krävde en undersökning, och på baksidan av linje 2:s valsedel stod det också att en särskild säkerhetsstudie skulle göras för varje reaktor.
 
-Ett uttalande tillskrivet ʿAlī ibn Abī Ṭālib, den fjärde kalifen: "Sanningen känns inte igen genom människor – känn igen sanningen, så känner du igen dess folk."[^13]
+## Klockan 04.50
 
-Grundsatsen kräver motsatsen till vår vana: pröva påståendet först, *sedan* avsändaren.
+Den 3 september 1967 klockan 04.50 skulle alla fordon som var ute på de svenska vägarna stanna, köra över till höger sida och stå stilla där till klockan fem.[^16] De många olyckor som nejsidan hade varnat för uteblev. Året före hade 1 313 människor dött i trafiken, och 1967 blev det 1 077. Riksdagen såg ut att ha fått rätt mot 82,9 procent av väljarna.
 
-Ibn Taymiyyah (1263–1328) fördjupade grundsatsen. Den som gör människor till måttstock för sanningen – i stället för att pröva människors påståenden mot sanningen – begår det mest grundläggande tankefelet.[^14] Varje människa kan ha fel eller rätt, utom Profeten ﷺ.
-
-Det demokratiska samhället gör just detta, genom sin uppbyggnad, inte av illvilja. Omröstningen är en våg som väger röster, inte skäl.
-
-## Sanningen som bro och som börda
-
-Habermas hävdade att rationell diskurs – det herraväldesfria samtalet – kan leda till sanning genom rätt förfarande, om alla deltagare argumenterar ärligt och på lika villkor.[^15]
-
-Men Habermas förutsätter det som Koranen ifrågasätter: att människan, lämnad åt sitt förnuft, dras mot sanning snarare än antagande. *Hawā* är universell. Begäret talar alltid med i rummet, osynligt, förklätt till förnuft. Ibn Taymiyyah påpekade att "fantasin ljuger oftare än den talar sant"[^16] – och fantasin verkar starkast när vi tror oss vara som mest förnuftiga.
-
-"Deras angelägenheter avgörs genom samråd sinsemellan"[^17] – *shūrā*, samråd, är en styrande princip. Men samrådets uppgift är inte att fastställa sanningen genom röstning utan att söka den bästa tillämpningen av en sanning som redan är given. I *shūrā* är sanningen konstant och tillämpningen diskuteras. I demokratin är sanningen det som diskussionen frambringar.
-
-Karin Boye skrev i *Kallocain*:
-
-> Sanningen kunde vara en bro mellan människa och människa – så länge den är frivillig, ja – så länge den ges som en gåva och tas emot som en gåva.[^18]
-
-Sanningen *som bro* förutsätter att den finns oberoende av dem den förbinder. En bro som uppfinns i stunden den beträds är ingen bro.
-
-Koranen väljer ett oväntat ord för livet utan vägledning: *dank* – trånghet, snävhet. "Den som vänder sig bort från Min påminnelse ska sannerligen leva ett trångt liv."[^19] Inte syndigt, inte straffat. *Trångt*. Ibn Kathīr förtydligar:
-
-> Även om han klär sig som han vill, äter vad han vill och bor var han vill – så länge han saknar visshet och vägledning, förblir hans hjärta i ångest, förvirring och tvivel.
-
-Hjalmar Söderberg vände på bilden:
-
-> Sanningen är fattig som Job, ofruktbar som ökensanden och tråkig som en gammal antikvarisk bokhandlare. Men lögnen är rik som påven i Rom![^20]
-
-Söderberg menade det ironiskt, men ironin bär en oavsiktlig sanning. Lögnen *är* rik: rik på löften, bekvämlighet, den tillfälliga lättnaden att slippa tänka. Sanningen ger inget av detta. Den ger bara sig själv.
-
-Lögnens rikedom gör den svår att genomskåda. Ibn Khaldūn (1332–1406) satte ord på sambandet mellan sanningens enhet och lögnens mångfald:
-
-> Sanningen är bara en form, medan falskheten är många former. Därför är det lätt att begå orättvisa men svårt att uppfylla rättvisa.[^21]
-
-Majoriteten följer lögnen inte för att den övertygar utan för att den erbjuder så många skepnader.
-
-Det demokratiska samhället har gjort detta till grundsats och kallat det pluralism. Koranen ställer frågan som pluralismen inte förmår besvara: om alla anspråk är lika giltiga, varför skulle något av dem vara sant?
-
-## De med kärna
-
-Koranen har ett ord för dem som skiljer sanning från antagande: *ūlū al-albāb* – de med kärna:
-
-> Han ger visdom till den Han vill, och den som ges visdom har förvisso getts mycket gott. Men ingen låter sig förmanas utom de med förstånd.[^22]
-
-Ibn Kathīr citerar en profettradition: "Gud ger det världsliga livet till den Han älskar och den Han inte älskar, men Han ger religionen bara till den Han älskar." Sanningen kommer *till* människan, inte från henne.
+Året därpå dog 1 262 människor, år 1969 blev det 1 275 och år 1970 var man uppe i 1 307. Först därefter började siffran gå ned på allvar. Trafikanalys, som för statistiken, skriver att man kan få intrycket att omläggningen var förklaringen till nedgången. Men i de andra nordiska länderna steg och sjönk dödstalen på ungefär samma sätt. I Danmark, Norge och Finland hade man kört till höger hela tiden.[^17]
 
 ---
 
-[^1]: Koranen, Yūnus 10:36.
-[^2]: August Strindberg, *Götiska rummen*, Stockholm, 1904.
-[^3]: Ellen Key, *Lifslinjer*, första delen, Stockholm, 1903.
-[^4]: Gustave Le Bon, *Massans psykologi*, kap. 2.
-[^5]: Brattsystemet avskaffades genom riksdagsbeslut 1954, med verkan från 1 oktober 1955. Systembolagets historik dokumenterar den efterföljande konsumtionsökningen.
-[^6]: Folkomröstningen om kärnkraften genomfördes den 23 mars 1980. De tre alternativen innebar olika tidsplaner för avveckling, men inget alternativ motsvarade ett rent nej till avveckling.
-[^7]: Koranen, al-Isrāʾ 17:36.
-[^8]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ* (Sjukdomen och boten).
-[^9]: Ibn al-Jawzī, *Dhamm al-Hawā* (Fördömandet av begäret).
-[^10]: Ibn al-Jawzī, *Dhamm al-Hawā*.
-[^11]: Gustave Le Bon, *Massans psykologi*, kap. 2.
-[^12]: Koranen, al-Qaṣaṣ 28:50.
-[^13]: ʿAlī ibn Abī Ṭālib, citerad i Ibn al-Jawzī, *Talbīs Iblīs* (Iblīs' bedrägerier).
-[^14]: Ibn Taymiyyah, *Majmūʿ al-Fatāwā* (Samlade rättsutlåtanden) och *al-Radd ʿalā al-Manṭiqiyyīn* (Vederläggning av logikerna). Ibn Taymiyyah betonar upprepade gånger att sanning prövas mot Koranen och Sunnah, inte mot personers status, och att varje människa utom Profeten ﷺ kan ha rätt eller fel.
-[^15]: Jürgen Habermas, *Theorie des kommunikativen Handelns* (1981), eng. *The Theory of Communicative Action* (1984). Begreppet "herrschaftsfreier Diskurs" utvecklades i Habermas tidiga diskursetik, från "Wahrheitstheorien" (1973) och framåt.
-[^16]: Ibn Taymiyyah, *al-Radd ʿalā al-Manṭiqiyyīn*.
-[^17]: Koranen, al-Shūrā 42:38.
-[^18]: Karin Boye, *Kallocain*, Stockholm, 1940.
-[^19]: Koranen, Ṭā Hā 20:124.
-[^20]: Hjalmar Söderberg, *Jesus Barabbas*, Stockholm, 1928.
-[^21]: Ibn Khaldūn, *Muqaddimah*.
-[^22]: Koranen, al-Baqarah 2:269.
+[^1]: Kungl. Maj:ts skrivelse till riksdagen 1955:217, s. 2–3. Bilden överst: Jan Collsiöö, Kungsgatan i Stockholm, 3 september 1967, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kungsgatan_1967.jpg), fri i Sverige som fotografisk bild tagen före 1969. Beskuren.
+[^2]: Jeanette Persson, "Dagen då vi bytte sida", Trivectors tidning *2038*, hösten och vintern 2015–16, efter uppgifter från Trafikverket.
+[^3]: Proposition 1954:151, s. 113, 125, 147 och 183–186. Kommitténs betänkande är SOU 1952:52–53. Motboken avskaffades den 1 oktober 1955.
+[^4]: SOU 1972:91, *Efterfrågan på rusdrycker i Sverige*, s. 17.
+[^5]: *Sunan al-Tirmidhī*, nr 3748.
+[^6]: Ibn al-Jawzī, *Talbīs Iblīs* (1:74).
+[^7]: Koranen, al-Ḥijr 15:47. ʿAlīs ord återges av Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* (4:538).
+[^8]: Ibn Taymiyya, *Majmūʿ al-fatāwā* (3:154–155 och 3:406).
+[^9]: Ibn al-Jawzī, *Talbīs Iblīs* (1:74–75).
+[^10]: Koranen, Yūnus 10:36.
+[^11]: al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān* (8:343).
+[^12]: Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm* (2:109 och 2:149) och *al-Bidāya wa-l-Nihāya* (4:13–15).
+[^13]: Koranen, Āl ʿImrān 3:159.
+[^14]: Koranen, Āl ʿImrān 3:152.
+[^15]: Statistiska centralbyrån, *Resultat från folkomröstningen om kärnkraft den 23 mars 1980*, Be 1980:5, s. 2 och 4–5; näringsutskottets betänkande 1983/84:17; Sveriges Radio, "Fritt fram för ny kärnkraft", 18 juni 2010.
+[^16]: Sveriges Radio, "50 år med högertrafik", 28 augusti 2017.
+[^17]: Trafikanalys, *Vägtrafikskador 2015*, s. 9–10 och bilaga 2.

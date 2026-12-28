@@ -1,4 +1,6 @@
 ---
+import { podcastHeading } from "../lib/editorial";
+import { leadSentences } from "../lib/format";
 import CollectionIndexPage from "../components/CollectionIndexPage.astro";
 import PodcastSubscribeLinks from "../components/PodcastSubscribeLinks.astro";
 import TextRowList from "../components/TextRowList.astro";
@@ -8,6 +10,7 @@ import { CHIP_WIDTHS } from "../lib/hero";
 import { breadcrumbList, ORG_ID } from "../lib/jsonld";
 import {
 	APPLE_PODCAST_URL,
+	episodeLinks,
 	PODCAST_COVER,
 	PODCAST_DESCRIPTION,
 	PODCAST_TITLE,
@@ -41,7 +44,9 @@ function formatDuration(seconds?: number): string | null {
 const episodeRows = episodes.map((ep, i) => ({
 	href: `/${ep.slug}/`,
 	title: ep.title,
-	description: ep.description,
+	// The deck's opening sentences, as every list of essays shows them (EssayArchiveItem,
+	// 170 characters): the whole deck ran each row a paragraph long (2026-11-20).
+	description: leadSentences(ep.description, 170),
 	// No duration here any more — it is the play button's label, which is where a
 	// listener actually weighs it: attached to the control that spends it.
 	meta: `Avsnitt ${episodes.length - i} · ${formatDate(ep.publishedAt)}`,
@@ -53,6 +58,7 @@ const episodeRows = episodes.map((ep, i) => ({
 	audio: {
 		src: `/audio/${ep.audioFile}`,
 		title: ep.title,
+		episode: episodeLinks(ep.slug),
 		...(ep.heroImage ? { artwork: ep.heroImage.src } : {}),
 		// The duration IS the button. An essay with no measured audio falls back to
 		// AudioPlayer's own "Lyssna".
@@ -76,9 +82,9 @@ const description =
     query setting `grid-template-columns` on an element that had not been a grid since
     the cover tile was removed. */}
 <CollectionIndexPage
-	mainClass="home home--text"
-	title="Essäer, inlästa"
-	pageTitle="Essäer, inlästa – podd från islam.se"
+	mainClass="home"
+	title={podcastHeading}
+	pageTitle={`${podcastHeading} – podd från islam.se`}
 	description={description}
 	lead={PODCAST_DESCRIPTION}
 	jsonLd={[
@@ -149,11 +155,11 @@ const description =
 		class="podcast-list"
 		aria-label="Avsnitt"
 		items={episodeRows}
-		style="--podcast-thumb: 15rem; --text-row-list-margin: var(--space-half) 0 0; --text-row-media-separator: var(--border-rule); --text-row-media-separator-padding: var(--space-unit); --text-row-columns: var(--podcast-thumb) minmax(0, var(--content-width)); --text-row-meta-margin: var(--space-half); max-width: calc(var(--podcast-thumb) + var(--space-unit) + var(--content-width))"
+		style="--podcast-thumb: 15rem; --text-row-list-margin: var(--space-half) 0 0; --text-row-media-separator: var(--border-row); --text-row-media-separator-padding: var(--space-unit); --text-row-columns: var(--podcast-thumb) minmax(0, var(--content-width)); --text-row-meta-margin: var(--space-half); max-width: calc(var(--podcast-thumb) + var(--space-unit) + var(--content-width))"
 	/>
 
 	<p class="podcast-note">
-		Avsnitten är essäerna inlästa – läs dem i stället på <a href="/essaer/">essäsidan</a>, eller
+		<a href="/essaer/">Läs essäerna</a> eller
 		klistra in <a href={PODCAST_FEED}>RSS-flödet</a> i valfri poddspelare.
 	</p>
 </CollectionIndexPage>
@@ -167,7 +173,7 @@ const description =
 
 	   φ above, half below: the label belongs to the list it counts, not to the pills. */
 	.podcast-count {
-		margin-top: var(--space-phi);
+		margin-block-start: var(--space-phi);
 	}
 
 	/* No border-top: every episode row already ends in a hairline and the footer opens
@@ -178,7 +184,7 @@ const description =
 		font-family: var(--font-body);
 		font-size: var(--step--2);
 		color: var(--color-muted);
-		max-width: var(--content-width);
+		max-inline-size: var(--content-width);
 		margin: var(--space-phi) 0 0;
 		text-wrap: pretty;
 	}

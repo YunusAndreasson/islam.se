@@ -248,6 +248,12 @@ export function skyGeometry(coords: LatLng, at: Date): SkyGeometry {
   };
 }
 
+/** How far back an eclipse still going on at `from` can have peaked: half the longest umbral
+ *  phase is just under two hours. */
+const ECLIPSE_HALF_MS = 2 * 3_600_000;
+/** Less of an eclipse than this above the horizon is not one the reader can go out to see. */
+const MIN_VISIBLE_ECLIPSE_MS = 10 * 60_000;
+
 /** A lunar eclipse worth going outside for, and whether it can be seen from here. */
 export interface EclipseNote {
   peak: Date;
@@ -259,28 +265,41 @@ export interface EclipseNote {
   kind: 'partial' | 'total';
   /** Peak fraction of the disc inside the umbra, 0–1 — how much of it actually goes dark. */
   obscuration: number;
-  /** The Moon is above the horizon here at peak — the only thing that makes it OURS. */
-  visibleHere: boolean;
+  /** The part of the umbral phase with the Moon above the horizon here, or null when there is
+   *  none — the only thing that makes it OURS. Not decided at the peak: the Moon can set
+   *  before it with an hour of the shadow already seen, as over the whole country on
+   *  28 August 2026. */
+  visible: { from: Date; until: Date } | null;
 }
 
-/** The next partial or total lunar eclipse within `withinDays`, or null. Reported whether or
- *  not it is visible from here: an eclipse nobody here can see is still a true thing to say,
- *  and the copy needs the flag to say it honestly rather than promising an empty sky. */
+function visibleSpan(coords: LatLng, start: Date, end: Date): EclipseNote['visible'] {
+  const { rise, set, alwaysDown } = moonRiseSet(coords, start, end.getTime() - start.getTime());
+  if (alwaysDown) return null;
+  const from = rise && (!set || rise < set) ? rise : start;
+  const until = set ?? end;
+  return until.getTime() - from.getTime() < MIN_VISIBLE_ECLIPSE_MS ? null : { from, until };
+}
+
+/** The partial or total lunar eclipse going on at `from`, or the next one within
+ *  `withinDays`, or null. Reported whether or not it is visible from here: an eclipse nobody
+ *  here can see is still a true thing to say, and the copy needs `visible` to say it honestly
+ *  rather than promising an empty sky. */
 export function nextLunarEclipse(coords: LatLng, from: Date, withinDays: number): EclipseNote | null {
-  const observer = observerFor(coords);
   const limit = from.getTime() + withinDays * DAY_MS;
-  let e = Astronomy.SearchLunarEclipse(from);
+  let e = Astronomy.SearchLunarEclipse(new Date(from.getTime() - ECLIPSE_HALF_MS));
   // Prefer one that is actually visible here; fall back to the first in the window.
   let firstInWindow: EclipseNote | null = null;
   for (let i = 0; i < 12 && e.peak.date.getTime() <= limit; i++) {
-    if (e.kind === Astronomy.EclipseKind.Partial || e.kind === Astronomy.EclipseKind.Total) {
+    const half = e.sd_partial * 60_000;
+    const end = new Date(e.peak.date.getTime() + half);
+    if ((e.kind === Astronomy.EclipseKind.Partial || e.kind === Astronomy.EclipseKind.Total) && end > from) {
       const note: EclipseNote = {
         peak: e.peak.date,
         kind: e.kind === Astronomy.EclipseKind.Total ? 'total' : 'partial',
         obscuration: e.obscuration,
-        visibleHere: horizonOf(Astronomy.Body.Moon, e.peak.date, observer).altitude > 0,
+        visible: visibleSpan(coords, new Date(e.peak.date.getTime() - half), end),
       };
-      if (note.visibleHere) return note;
+      if (note.visible) return note;
       firstInWindow ??= note;
     }
     e = Astronomy.NextLunarEclipse(e.peak);

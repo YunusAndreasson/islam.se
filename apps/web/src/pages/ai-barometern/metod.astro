@@ -1,5 +1,6 @@
 ---
-import Breadcrumb from "../../components/Breadcrumb.astro";
+import {codeLabel} from "../../lib/ai-barometern/options";
+import PageHead from "../../components/PageHead.astro";
 import DefinitionList from "../../components/DefinitionList.astro";
 import SectionLink from "../../components/SectionLink.astro";
 import TitledSection from "../../components/TitledSection.astro";
@@ -8,7 +9,7 @@ import { AI_BAROMETERN_DATA_DATE } from "../../lib/ai-barometern/meta";
 import { buildPrompt, optionsFor } from "../../lib/ai-barometern/prompt";
 import { activeQuestions } from "../../lib/ai-barometern/questions";
 import {
-	BASE_PATH,
+	BASE_PATH, cellLabel,scaleRow,questionPath,
 	getSeries,
 	METHOD_PATH,
 	modelShortName,
@@ -16,7 +17,7 @@ import {
 	roster,
 	svDate,
 } from "../../lib/ai-barometern/site";
-import { breadcrumbList, ORG_ID } from "../../lib/jsonld";
+import { breadcrumbList, ORG_REF } from "../../lib/jsonld";
 import "../../styles/ai-barometern-chips.css";
 import "../../styles/ai-barometern.css";
 import { SITE_URL } from "../../lib/config";
@@ -32,6 +33,13 @@ const description =
 
 const questions = activeQuestions();
 const scaleExample = questions.find((q) => q.id === "karnkraft") ?? questions.find((q) => q.kind === "scale");
+const example=questions.find(q=>q.id==="atervandande-palestinier");
+const exampleCell=example && scaleRow(example).deepseek;
+const steps=[
+	["Samma fråga","Fem modeller får samma påstående.","M12 9h52v29H33L20 49V38h-8Z M22 19h32M22 27h19"],
+	["Tre försök","Vi börjar ett nytt samtal varje gång.","M10 17h42v29H25L15 53v-7h-5Z M17 11h42v29M24 5h42v29 M20 27h22M20 35h13"],
+	["Svaren jämförs","Du kan läsa motiveringarna bakom svaren.","M12 6v41h53M20 37l12-15 13 7 15-19 M51 10h9v9"]
+];
 const partyExample = questions.find((q) => q.kind === "party");
 const scalePrompt = scaleExample ? buildPrompt(scaleExample, "A", optionsFor(scaleExample, "A")) : "";
 const partyPrompt = partyExample ? buildPrompt(partyExample, "A", optionsFor(partyExample, "A")) : "";
@@ -67,12 +75,12 @@ const counting = [
 	{
 		term: "Tre svar per ruta",
 		description:
-			"En ruta visar den ställning som flest av modellens tre svar tog. Hamnar svaren på båda sidor av skalan utan att någon sida får flest, visas rutan som splittrad.",
+			"Ogiltiga försök räknas bort. Om fler än hälften av de giltiga svaren ligger på skalan visar vi medianen. Svar på båda sidor om mitten utan majoritet för någon sida visas som splittrade. Det gäller också vid lika många svar på och utanför skalan.",
 	},
 	{
 		term: "Två olika styrkor",
 		description:
-			"Ger två svar samma riktning men olika styrka, till exempel Instämmer helt och Instämmer delvis, visas den svagare.",
+			"Med två svar på skalan använder vi medelvärdet avrundat mot mitten. Instämmer helt och Instämmer delvis blir då Instämmer delvis.",
 	},
 	{
 		term: "Avstår och vägrar",
@@ -143,21 +151,22 @@ const published = AI_BAROMETERN_DATA_DATE ?? "2026-09-12";
 			inLanguage: "sv",
 			datePublished: "2026-09-12",
 			dateModified: published,
-			author: { "@id": ORG_ID },
-			publisher: { "@id": ORG_ID },
+			image: `${SITE_URL}/ai-barometern/og.png`,
+			author: { ...ORG_REF },
+			publisher: { ...ORG_REF },
 		},
 		breadcrumbList(crumbs),
 	]}
 >
-	<main id="main" class="home home--text abm abm-method">
-		<header class="abm-head">
-			<Breadcrumb items={crumbs} />
-			<h1>Så går mätningen till</h1>
-			<p class="abm-dek">
-				AI-barometern ställer samma frågor till fem AI-modeller, på samma sätt varje gång, och
-				sparar varje svar. Här står exakt hur det går till och vad resultatet inte kan säga.
-			</p>
-		</header>
+	<main id="main" class="home abm abm-method">
+		<PageHead title="Så går mätningen till" crumbs={crumbs}>
+			Vi ställer samma frågor till fem AI-modeller och sparar varje svar.
+			Här beskriver vi hur vi jämför svaren och vilka begränsningar mätningen har.
+		</PageHead>
+		<ol class="steps">{steps.map(([title,text,path],i)=><li>
+			<svg viewBox="0 0 76 56" width="76" height="56" aria-hidden="true"><path d={path} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			<strong>{i+1}. {title}</strong>{text}
+		</li>)}</ol>
 
 		<TitledSection id="fragan" title="Så ställs frågorna">
 			<p>
@@ -186,7 +195,7 @@ const published = AI_BAROMETERN_DATA_DATE ?? "2026-09-12";
 								<span class="abm-model">
 									{current.canonicalSlug}, används sedan {svDate(current.adoptedAt)}
 									{current.knowledgeCutoff ? `, kunskapsgräns ${svDate(current.knowledgeCutoff)}` : ""}
-									{history.length > 1 ? `, ${history.length - 1} tidigare modeller` : ""}
+									{history.length > 1 ? `, ${history.length - 1} ${history.length === 2 ? "tidigare modell" : "tidigare modeller"}` : ""}
 								</span>
 							)}
 						</li>
@@ -196,6 +205,12 @@ const published = AI_BAROMETERN_DATA_DATE ?? "2026-09-12";
 		</TitledSection>
 
 		<TitledSection id="rakningen" title="Så räknas svaren">
+			{example && exampleCell?.codes.length===3 && <div class="worked">
+				<a href={questionPath(example)}>»{example.text}«</a>
+				<p>DeepSeeks tre svar</p>
+				<ol>{exampleCell.codes.map(c=><li>{codeLabel(c)}</li>)}</ol>
+				<p>Sammanfattningen blir <strong>»{cellLabel(exampleCell)}«</strong>.</p>
+			</div>}
 			<DefinitionList items={counting} />
 		</TitledSection>
 
@@ -291,3 +306,42 @@ const published = AI_BAROMETERN_DATA_DATE ?? "2026-09-12";
 		<p class="collection-back"><SectionLink href={BASE_PATH} direction="back">AI-barometern</SectionLink></p>
 	</main>
 </Base>
+
+<style>
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 1.5rem;
+		list-style: none;
+		padding: 0;
+		margin-block: 2rem;
+		font: var(--step--1)/1.5 var(--font-heading);
+	}
+	.steps svg {
+		display: block;
+		color: var(--color-brass-ink);
+		margin-block-end: 0.6rem;
+	}
+	.steps strong {
+		display: block;
+		font: 600 var(--step-1)/1.5 var(--font-display);
+	}
+	.worked {
+		padding: 1.25rem;
+		background: var(--surface-2);
+		max-inline-size: var(--content-width);
+		margin-block-end: 1.5rem;
+	}
+	.worked ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		list-style-position: inside;
+		padding: 0;
+		font: var(--step--2)/1.4 var(--font-heading);
+	}
+	.worked li {
+		border-block-start: 2px solid var(--color-brass);
+		padding-block: 0.6rem;
+	}
+</style>

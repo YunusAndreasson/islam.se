@@ -38,13 +38,13 @@ describe('scrub mailbox', () => {
     expect(mailbox).toEqual({ inFlight: false, held: null, sent: 0.5 });
   });
 
-  it('never loses the final position, never has two in flight, never sends stale ones', () => {
+  it('never loses the final position, never has two in flight, never sends stale ones', async () => {
     // Any interleaving of finger offers and JS acks (acks only arrive for something sent).
     const events = fc.array(
       fc.oneof(fc.record({ offer: fc.double({ min: 0, max: 1, noNaN: true }) }), fc.constant('ack' as const)),
       { maxLength: 60 },
     );
-    fc.assert(
+    await fc.assert(
       fc.property(events, (raw) => {
         let mailbox = EMPTY_SCRUB_MAILBOX;
         let inFlight = 0;

@@ -1,7 +1,8 @@
 ---
-import AppPromo from "../../components/AppPromo.astro";
-import Breadcrumb from "../../components/Breadcrumb.astro";
 import DefinitionList from "../../components/DefinitionList.astro";
+import PageHead from "../../components/PageHead.astro";
+import PoddAppHome from "../../components/PoddAppHome.astro";
+import { APP_CAMPAIGNS } from "../../lib/app";
 import SectionLink from "../../components/SectionLink.astro";
 import TitledSection from "../../components/TitledSection.astro";
 import Base from "../../layouts/Base.astro";
@@ -56,9 +57,12 @@ const rows = CITY_NAMES.map((name) => {
 }).filter((r): r is NonNullable<typeof r> => r !== null);
 
 const first = rows[0];
-const last = rows[rows.length - 1];
+const last = rows.at(-1);
 
-const description = `Ramadan ${ramadan.year} infaller ${span}. Iftar och suhūr för din ort, dag för dag – och hur lång fastan blir från Malmö till Kiruna, beräknat efter solens läge.`;
+// »tider« is the word the searches use (»ramadan 2027 tider«, »ramadan 2027 bönetider«)
+// and it was nowhere in the title. The date leads /det-islamiska-aret/, not this page.
+const title = `Ramadan ${ramadan.year} – tider för iftar och suhūr på din ort`;
+const description = `Tider för iftar och suhūr under ramadan ${ramadan.year}, dag för dag på din ort, och hur lång fastan blir från Malmö till Kiruna. Månaden infaller ${span}.`;
 
 const crumbs = [
 	{ name: "Hem", url: "/" },
@@ -102,13 +106,13 @@ const definitions = [
 ---
 
 <Base
-	title={`Ramadan ${ramadan.year} – iftar och suhūr för din ort`}
+	title={title}
 	description={description}
 	ogImage="/bonetider/og.png"
 	ogImageAlt={`Ramadan ${ramadan.year} – iftar och suhūr för svenska orter, beräknat efter solens läge`}
 	jsonLd={[
 		webPageJsonLd({
-			name: `Ramadan ${ramadan.year} – iftar och suhūr för din ort`,
+			name: title,
 			description,
 			url: "/bonetider/ramadan/",
 			extra: {
@@ -130,19 +134,14 @@ const definitions = [
 		breadcrumbList(crumbs),
 	]}
 >
-	<main id="main" class="home home--text bonetider-ramadan bt-prose">
-		<header class="bt-ramadan-header">
-			<Breadcrumb items={crumbs} />
-			<h1>Ramadan {ramadan.year}</h1>
-			<p class="meta-line">{span} · {ramadan.hijriYear} e.H.</p>
-			<p class="lead lead--page">
-				Ramadan {ramadan.year} infaller {span}. Fastan varar från Fajr till Maghrib varje dag:
-				suhūr tar slut när Fajr går in, och fastan bryts vid Maghrib. Båda tiderna beror på var i
-				landet du är – välj din ort för tiderna dag för dag.
-			</p>
-		</header>
+	<main id="main" class="home bonetider-ramadan bt-prose">
+		<PageHead title={`Ramadan ${ramadan.year}`} crumbs={crumbs}>
+			<Fragment slot="meta">{span} · {ramadan.hijriYear} e.H.</Fragment>
+			Fastan börjar vid Fajr, då tiden för suhūr är slut, och bryts vid Maghrib.
+			Välj din ort för att se tiderna dag för dag.
+		</PageHead>
 
-		<TitledSection class="page-section tool-section page-section--first" id="bt-ramadan-orter" title={`Iftar och fastans längd, ${first?.name} till ${last?.name}`}>
+		<TitledSection first id="bt-ramadan-orter" title={`Iftar och fastans längd, ${first?.name} till ${last?.name}`}>
 			<p>
 				Tiderna gäller ramadans första och sista dag och är beräknade efter solens läge vid varje
 				ort. Eftersom ramadan {ramadan.year} infaller på vinterhalvåret blir fastan
@@ -166,7 +165,7 @@ const definitions = [
 					<tbody>
 						{rows.map((r) => (
 							<tr>
-								<th scope="row"><a href={`/bonetider/${r.slug}/`}>{r.name}</a></th>
+								<th scope="row"><a href={`/bonetider/${r.slug}/#bt-stad-ramadan`}>{r.name}</a></th>
 								<td>{r.first.iftar}</td>
 								<td>{r.first.length}</td>
 								<td>{r.last.iftar}</td>
@@ -177,56 +176,47 @@ const definitions = [
 				</table>
 			</div>
 			<p class="bt-ramadan-note">
-				Suhūr slutar vid Fajr, som står på varje orts egen sida tillsammans med månadens alla
-				tider.
+				Suhūr slutar vid Fajr. Varje orts egen sida har tiderna för alla fastedagar.
 				{" "}<SectionLink href="/bonetider/">Bönetider för din ort</SectionLink>
 			</p>
 		</TitledSection>
 
-		<TitledSection class="page-section tool-section" id="bt-ramadan-ord" title="Orden">
+		<TitledSection id="bt-ramadan-ord" title="Orden">
 			<DefinitionList items={definitions} />
 		</TitledSection>
 
-		<TitledSection class="page-section tool-section" id="bt-ramadan-faq" title="Vanliga frågor">
+		<TitledSection id="bt-ramadan-faq" title="Vanliga frågor">
 			<DefinitionList items={faq} />
 		</TitledSection>
 
-		<TitledSection class="page-section tool-section" id="bt-ramadan-vidare" title="Läs vidare">
+		<TitledSection id="bt-ramadan-vidare" title="Läs vidare">
 			<p>
-				Den här sidan ger klockslagen. Vad fastan är, vem som är befriad från den och vad
-				som bryter den hör hemma i texterna:
+				Vad fastan innebär, vem som är befriad från den och vad som bryter den kan du läsa
+				mer om här:
 			</p>
 			<p><SectionLink href="/fordjupning/ramadan/">Fördjupning: ramadan</SectionLink></p>
 			<p><SectionLink href="/svar/vad-ar-ramadan/">Vad är ramadan?</SectionLink></p>
+			<p><SectionLink href="/svar/vad-ar-iftar-och-suhur/">Vad är iftar och suhur?</SectionLink></p>
 			<p><SectionLink href="/det-islamiska-aret/">Det islamiska året – alla högtider</SectionLink></p>
 			<p><SectionLink href="/bonetider/metod/">Så beräknas bönetiderna</SectionLink></p>
 		</TitledSection>
 
-		<AppPromo variant="section" />
+		{/* The app, in the form the front page closes on: the one thing here that can wake
+		    someone for suhūr. */}
+		<div class="home-promotions">
+			<PoddAppHome only="appen" campaign={APP_CAMPAIGNS.ramadan} />
+		</div>
 	</main>
 </Base>
 
 <style>
-	/* Not the ingress: it is the page's `.lead--page`, which this rule outranked. */
-	.bt-prose p:not(.lead) {
-		font-family: var(--font-body);
-		font-size: var(--step--1);
-		line-height: 1.6;
-		color: var(--text-body);
-		max-width: var(--content-width);
-		margin: var(--space-half) 0;
-		text-wrap: pretty;
-	}
-
-	.bt-prose a {
-		color: var(--color-accent);
-	}
 
 	/* A five-column table has no business forcing the page to scroll sideways on a
 	   phone, and 88 % of this surface's traffic is mobile. The wrapper scrolls; the
 	   document does not. */
 	.bt-table-wrap {
 		overflow-x: auto;
+		overscroll-behavior-x: contain;
 		margin: var(--space-unit) 0;
 	}
 
@@ -235,12 +225,13 @@ const definitions = [
 	   scroll. It was the one table on the site with its heads in tracked capitals and a
 	   full rule under every row. */
 	.bt-ramadan-table {
-		max-width: var(--content-width);
-		min-width: 34rem;
+		max-inline-size: var(--content-width);
+		min-inline-size: 34rem;
 	}
 
+	/* A note to a table: --step--2 in the quiet ink, never larger than the table. */
 	.bt-ramadan-note {
-		font-size: var(--step--1);
-		color: var(--color-muted);
+		font-size: var(--step--2);
+		color: var(--text-quiet);
 	}
 </style>

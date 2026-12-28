@@ -1,85 +1,76 @@
 ---
 title: "Du ansvarar också för det du inte säger"
 publishedAt: "2025-08-12T12:00:00.000Z"
-wordCount: 1350
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1163
 qualityScore: 8.9
-description: "Bryt tystnaden – tre stavelser som blivit vår tids moraliska grundackord. Men övertygelsen har en blind fläck: den frågar aldrig om det som sägs förtjänar att höras. Ibn Qayyim avslöjade den dubbla faran redan på 1300-talet: tungan kan erövras genom lögn, men lika säkert genom tystnad."
+description: "Någon får skulden i sin frånvaro, och den som vet bättre säger inget. Hos Ibn Qayyim förklarar djävulen själv varför han kanske har mest nytta av den som teg."
 category: "Själen"
+imageAlt: "Vid skohyllan i en moské håller en man med svart skägg fram handen och hälsar. Mannen bredvid har hört honom men ser ned på sin sko och knyter den."
+imageCaption: "Han knyter skon en gång till."
 ---
-Bryt tystnaden. Tre stavelser som blivit vår tids moraliska grundackord – vittnesmål, upprop, poddar som lovar att "äntligen säga det ingen vågat." Det finns en hel industri byggd på övertygelsen att det outtalade alltid döljer en orättvisa, att varje tystad röst bär en sanning, att talet i sig befriar.
+Vid Tabuk, många dagsresor norr om Medina, satt Profeten ﷺ bland sina män och frågade vad som hade hänt med Kaʿb ibn Mālik. Det var år 630. Marschen hade gått i svår hetta, och Kaʿb var inte med. En av männen hade svaret redo. Kaʿb hade stannat hemma för sina två fina mantlars skull, sade han, för att kunna vrida på sig och se hur de satt.
 
-Ofta stämmer det. Men övertygelsen har en blind fläck stor nog att genomsyra en hel kultur. Den frågar aldrig om det som *sägs* förtjänar att höras – bara om det var *tystat*. Vi har lärt oss frukta censuren utan att frukta det ohämmade ordet. Vi har ett helt moraliskt språk för att bryta tystnad, men inget för att veta när den borde hållas.
+"Det var illa sagt", svarade Muʿādh ibn Jabal. "Vid Gud, du Guds sändebud, vi vet bara gott om honom."[^1]
 
-Det är halva sanningen. Och en halv sanning kan vara farligare än en hel lögn.
+Varför Kaʿb hade stannat hemma sade han ingenting om. Han sade det han visste, i det enda sällskap där det spelade någon roll, om en man som inte var där och kunde svara för sig.
+
+På de flesta arbetsplatser har någon hört samma samtal, fast utan Muʿādh. En kollega som inte är i rummet får skulden. Den som vet hur det låg till tittar ned i sina papper, och när mötet är slut har han inte yttrat ett osant ord.
 
 ## Krigsrådet
 
-Ibn Qayyim al-Jawziyyah iscensätter i *al-Dāʾ wa-l-Dawāʾ* en scen som avslöjar mer om den mänskliga tungan än de flesta psykologiska avhandlingar. Satan samlar sina trupper och pekar ut målet – tungans gränsfästning, den största av alla fästningar, belägen mitt emot kungens port. Sedan röjer han taktiken:
+Ändå kan han ha något att svara för, menade Ibn Qayyim al-Jawziyya (1292–1350), och i *al-Dāʾ wa-l-Dawāʾ* låter han Satan förklara varför. Hjärtat är där en kung på sin tron, med förståndet till vesir, ögat till spejare och tungan till tolk. Med storm går han inte att ta. Fienden får först köpa någon i kungens närhet, och det blir den egna själen. Sedan får han besätta passen som leder in i landet. Det främsta passet är tungan, eftersom det ligger mitt emot kungen. Satan säger till sina trupper:
 
-> Ställ er vid tungans gränsfästning. I denna fästning erbjuds er två stora segrar – det gör detsamma vilken ni vinner: den första är att han talar falskt, ty den som talar falskt är en av era bröder och bland era största soldater. Den andra är att han tiger om sanningen, ty den som tiger om sanningen är en stum broder till er.[^1]
+> Ställ er vid tungans gränsfästning. […] I denna fästning erbjuds er två stora segrar – det gör detsamma vilken ni vinner: den första är att han talar falskt, ty den som talar falskt är en av era bröder och bland era största soldater. Den andra är att han tiger om sanningen, ty den som tiger om sanningen är en stum broder till er.[^2]
 
-"Det gör detsamma vilken." Formuleringen är kirurgisk. Fienden behöver inte avgöra vilken väg – båda leder till samma fall. Den som talar falskt och den som tiger om sanningen tjänar samma herre, utan att veta om det.
+Kanske är den stumme till och med den nyttigare av de två, tillägger han. Har ni inte hört talesättet, frågar han sina trupper, att den som ljuger är en talande djävul och den som tiger om sanningen en stum? Människan ska alltså med alla medel skrämmas från att säga det som är sant.
 
-Att fästningen ligger mitt emot *kungens port* – hjärtats port – rymmer mer än en metafor. Tungan är passagen mellan det inre och det yttre, den enda kanal genom vilken hjärtats tillstånd blir synligt för världen. En fästning bevakas inte genom att mura igen portarna eller ställa dem på vid gavel. Den bevakas genom urskillning – vad ska släppas ut, vad ska hållas inne, och i vilken stund.
+Hur det ska gå till står strax före, i avsnittet om örat. Sanningen ska kläs ut. Den som ingriper mot en orätt ska framställas som en som lägger sig i, letar fel hos folk, tar sig vatten över huvudet och ställer till med split.[^2] De fyra invändningarna skrevs ned i 1300-talets Damaskus, men mötesdeltagaren som tittar i sina papper har just gått igenom dem, en efter en.
 
-Det är denna urskillning vår tid har tappat greppet om. Vi granskar dem som talar med aldrig sinande energi – desinformation, hatretorik, trollfabriker. Algoritmer flaggar, faktakontrollanter verifierar, lagstiftare reglerar. Men den stumme brodern, den som tiger när sanningen behöver höras, undgår all granskning. Han belönas rentav. Att inte lägga sig i. Att hålla sig till sitt. Att respektera andras rätt att ha fel i fred. I den moderna etiketten är den sortens tystnad inte bara godtagen – den är dygd.
+## Två verb
 
-Fästningen faller tyst.
+Talesättet om den stumme djävulen var gammalt redan då.[^3] Ibn Qayyims lärare Ibn Taymiyya hade använt det för att förklara slutet på en vers i Koranen:
 
-## Ordets tyngdlag
+> Slå vakt om rätten och rättvisan som Guds vittnen, även om det skulle vara till skada för er själva eller era föräldrar och nära anförvanter. […] Och om ni förvanskar sanningen eller undandrar er [att vittna], är Gud väl underrättad om vad ni gör.[^4]
 
-Al-Māwardī beskrev tungans makt i *Adab al-Dunyā wa-l-Dīn*:
+Det första verbet betyder ordagrant att vrida på tungan, skriver han, och det gör den som ljuger. Det andra betyder att vända sig bort, och det gör den som döljer vad han vet.[^5]
 
-> Talet är en tolk som uttrycker det som lagrats i hjärtats kammare och avslöjar samvetets dolda innehåll. Det kan varken återkallas i sina utbrott eller fångas in när det sluppit loss.[^2]
+Utläggningen står i ett svar om lärare och elever som har delat upp sig i läger. En lärare som kräver att hans elever ska ha samma vänner och ovänner som han själv är av samma slag som Djingis khan, heter det där. Uppstår det en tvist får ingen ta parti förrän han har tagit reda på vem som har rätt. När han vet det ska han hjälpa den som har rätt, vare sig det är en av de egna eller en av de andra.[^5]
 
-En tolk – inte en skapare, inte en förvrängare. Talet *avslöjar*. Det ger yttre form åt det som redan formats innanför. Det fruktansvärda: det som sluppit ut kan aldrig fångas in. Profeten ﷺ beskrev det i vertikala termer – en människa kan yttra ett ord utan att begrunda det, och det ordet störtar henne djupare i Elden än avståndet mellan öster och väster.[^3]
+## En tystlåten ung man
 
-Koranen skärper ytterligare: "Hon yttrar inte ett ord utan att vid sig ha en väktare redo."[^4] Inte bara de onda orden. *Varje* ord bokförs.
+Mot allt detta kan man ställa en lång rad varningar av motsatt slag. Säg något gott eller tig, lyder en av Profetens ﷺ mest kända regler.[^6] Ett enda obetänkt ord kan störta en människa djupare i Elden än avståndet mellan öster och väster.[^7] Och enligt Koranen "kommer inte ett ord över hennes läppar utan att en övervakare är hos henne, färdig [att skriva]".[^8] Talet, skriver al-Māwardī (974–1058), "kan varken återkallas när det brutit fram eller fångas in när det sluppit loss".[^9] Är det inte säkrast att hålla mun?
 
-Neurovetenskapen har gett den bokföringen en kropp. Unga vuxna som växt upp med föräldrars verbala aggression bär fjorton procent mer grå substans i vänstra tinninglobens övre vindling – den hjärnbark där språkljud blir betydelse – och avvikelsen följer hur hårt orden fallit.[^5] Träffpunkten är ingen slump. Orden avsätter sig i just den vävnad som hör ord; det som sägs formar organet som lyssnar. Nio sekler före den första hjärnskannern visste al-Māwardī att ordet inte kan återkallas. Nu vet vi att det inte heller kan raderas.
+Al-Māwardī lutade åt det hållet, men han visste också vad tystnaden kan dölja. En ung man satt ofta i kretsen kring den vise al-Aḥnaf ibn Qays utan att säga ett ord, och al-Aḥnaf var imponerad. En dag när de andra hade gått bad han honom säga något.
 
-Det är den fara vi känner igen. Den vi debatterar. Den vi försöker lagstifta bort.
+"Farbror", sade den unge mannen, "om någon ramlar ned från taket på den här moskén, gör han sig illa då?"
 
-Men Ibn Qayyim sade: *det gör detsamma vilken.* Och den andra segern är tystare.
+"Brorson", sade al-Aḥnaf, "om vi ändå hade låtit dig förbli en hemlighet."[^10]
 
-## Den stumme brodern
+För Ibn Qayyim är tystnaden den andra av tungans två stora faror. En människa som har klarat sig undan talets fara kan ha råkat ut för tystnadens, och vilken som är värst beror på stunden.[^11] När tre organisationsforskare för några år sedan gick igenom vad som är känt om anställda som säger ifrån och anställda som tiger fann de att de två sakerna nästan inte hänger ihop. En frispråkig medarbetare kan mycket väl hålla inne med det viktigaste. Tystnaden hade mer att göra med hur trygga människor kände sig, och den hade ett starkare samband med utbrändhet än talet hade.[^12]
 
-Fästningen kan falla utan att ett ord yttras.
+Ett undantag gör Ibn Qayyim. Den tigande är en stum djävul, skriver han, "om han inte fruktar för sig själv".[^11] Hur stort hotet måste vara säger han inte, men *frukta* är ett starkt ord för den som bara är rädd om stämningen.
 
-Forskning publicerad 2024 visar att tystnad och tal inte ens är psykologiska motsatser – de drivs av separata system.[^6] Tal aktiveras av beteendeaktiveringssystemet, riktat mot närmande och handling. Tystnad av beteendeinhibitionssystemet, riktat mot undvikande och flykt. Skillnaden är avgörande: den som tiger *väljer* inte nödvändigtvis klokskap. Han *undviker* obehag.
+## Kaʿbs version
 
-Och flykten kostar. Tystnad visar sig ha en starkare koppling till utbrändhet än tal – den som sväljer sina ord bär dem inåt tills de fräter. Men det verkligt oroande fyndet gäller inte den som tiger utan dem runt honom: tystnad uppmuntrar den som handlar orätt att fortsätta.[^6] Exakt den mekanism Ibn Qayyim beskrev. Den stumme brodern lämnar fältet fritt. Han öppnar ingen port för fienden; han lämnar den obevakad.
+När hären kom tillbaka från Tabuk infann sig de som hade blivit hemma, ett åttiotal män, och svor på att de hade haft förhinder. Profeten ﷺ godtog det de sade och överlät resten åt Gud. Kaʿb hade också funderat på vad han kunde hitta på. När han väl satt där sade han att han inte hade någon ursäkt. Han hade aldrig varit starkare eller haft det bättre ställt än när han stannade hemma.
 
-Här står vår tids hemmablindhet i full storlek. Vi har utvecklat ett finmaskigt ordförråd för talets synder – *mansplaining*, *gaslighting*, *hate speech* – men saknar ett enda ord för tystnadens synd. Den som tiger kallas ansvarsfull. Diskret. Respektfull. Den islamiska traditionen kallar honom Satans stumme broder.
+När han gick därifrån kom män ur hans egen klan, Banū Salima, efter honom och förebrådde honom för att han inte hade ljugit som de andra. De höll på tills han nästan vände om för att ta tillbaka alltihop. I femtio dygn fick sedan ingen tala med honom, och när han klättrade över muren till sin kusin, den människa han höll mest av, fick han inte ens sin hälsning besvarad. Den femtionde morgonen ropade någon från ett berg att Gud hade godtagit hans ånger. Som tack för budet fick den som kom med det kläderna som Kaʿb hade på sig. Några andra ägde han inte den dagen, och för att kunna gå till Profeten ﷺ fick han låna kläder.[^13]
 
-Här ger Koranen ingen enkel utväg – varken "tala alltid" eller "tig alltid":
-
-> Säg till Mina tjänare att de alltid skall säga det som är lämpligast.[^7]
-
-*Det lämpligaste.* Inte det sannaste, inte det behagligaste, inte det mest diplomatiska. Ordet kräver att talaren väger varje yttrande mot dess verkan innan det lämnar munnen – att man ibland talar mot sin bekvämlighet och ibland tiger mot sin lust. Svårare än både tystnaden och talet, för det kräver ständig urskillning utan formler, utan den trygga principen att "allt ska fram" eller den lika trygga att "det angår mig inte."
-
-Den moderna debatten ställer yttrandefrihet mot censur, som om valet stod mellan att tala och att tystas. Koranen ställer en svårare fråga: inte *om* du ska tala, utan *vad* som förtjänar att yttras.
-
-## Fästningens fred
-
-Den nordiska traditionen anade skillnaden. Hávamál: "En man bör veta när han ska tala och när han ska hålla fred."[^8] Torrt, utan moraliskt överslag. Inte allt ska sägas – men inte allt ska sväljas heller. Att rå på båda är att rå på sig själv.
-
-Men det finns en tystnad bortom urskillningens kalkyl – en som varken flyr sanningen eller undviker konflikten. Den kommer ur fullbordan. Karin Boye:
-
-> Gott är att lyss till sin Moders röst – ordlöst bekymmer får ordlös tröst.[^9]
-
-En tystnad som inte saknar ord utan har överskridit dem. Bekymret behöver inga ord. Trösten behöver inga ord. Det som behöver sägas är redan sagt. Närvaron sade det.
-
-Varken den falske broderns tal eller den stumme broderns tystnad. En tredje tystnad: den som uppstår när fästningen är så väl bevakad att portarna varken behöver stängas eller öppnas.
+Kaʿb blev blind på gamla dagar, och det är sonen som ledde honom som har fört berättelsen vidare. Ordväxlingen vid Tabuk hade Kaʿb själv fått höra av andra. Muʿādh ibn Jabal nämner han vid namn. Den andre kallar han "en man av Banū Salima".
 
 ---
 
-[^1]: Ibn Qayyim al-Jawziyyah, *al-Dāʾ wa-l-Dawāʾ* (Sjukdomen och boten).
-[^2]: al-Māwardī, *Adab al-Dunyā wa-l-Dīn* (Etik för religion och världsligt liv).
-[^3]: Ṣaḥīḥ al-Bukhārī, Kitāb al-Riqāq, nr. 6477; Ṣaḥīḥ Muslim, Kitāb al-Zuhd, nr. 2988.
-[^4]: Koranen, Qāf 50:18.
-[^5]: A. Tomoda et al., "Exposure to Parental Verbal Abuse Is Associated with Increased Gray Matter Volume in Superior Temporal Gyrus," *NeuroImage* 54 (2011), s. S280–S286.
-[^6]: Distinguishing Voice and Silence at Work: Unique Relationships with Perceived Impact, Psychological Safety, and Burnout, *Academy of Management Journal*, 2024; Employee Voice and Silence: Taking Stock a Decade Later, *Annual Review of Organizational Psychology*, 2024.
-[^7]: Koranen, al-Isrāʾ 17:53.
-[^8]: *Hávamál*, den poetiska Eddan.
-[^9]: Karin Boye, "Till min mor," *Moln: Dikter* (1922).
+[^1]: Ṣaḥīḥ al-Bukhārī, nr 4418; Ṣaḥīḥ Muslim, nr 2769. Kaʿb ibn Mālik berättar själv, genom sonen ʿAbd Allāh.
+[^2]: Ibn Qayyim al-Jawziyya, *al-Dāʾ wa-l-Dawāʾ* (Sjukdomen och boten), 1:96–100.
+[^3]: Al-Nawawī (d. 1277) återger det i *al-Minhāj*, kommentaren till Ṣaḥīḥ Muslim (2:20), som ett ord av Abū ʿAlī al-Daqqāq.
+[^4]: Koranen, al-Nisāʾ 4:135.
+[^5]: Ibn Taymiyya, *Majmūʿ al-Fatāwā* 28:15–17.
+[^6]: Ṣaḥīḥ al-Bukhārī, nr 6018; Ṣaḥīḥ Muslim, nr 47.
+[^7]: Ṣaḥīḥ al-Bukhārī, Kitāb al-Riqāq, nr. 6477; Ṣaḥīḥ Muslim, Kitāb al-Zuhd, nr. 2988.
+[^8]: Koranen, Qāf 50:18.
+[^9]: al-Māwardī, *Adab al-Dunyā wa-l-Dīn*, kapitlet om tal och tystnad (1:275).
+[^10]: al-Māwardī, *Adab al-Dunyā wa-l-Dīn*, kapitlet om tal och tystnad (1:276).
+[^11]: Ibn Qayyim al-Jawziyya, *al-Dāʾ wa-l-Dawāʾ*, 1:161.
+[^12]: Elad N. Sherf, Michael R. Parke och Sofya Isaakyan, "Distinguishing Voice and Silence at Work: Unique Relationships with Perceived Impact, Psychological Safety, and Burnout", *Academy of Management Journal* 64:1, 2021, s. 114–148.
+[^13]: Ṣaḥīḥ al-Bukhārī, nr 4418. Beskedet om ångern står i Koranen, al-Tawbah 9:118.

@@ -39,7 +39,7 @@ const {
 
 <header class:list={["article-header", { "article-header--cover": cover }]}>
 	{Boolean(kicker) && (
-		<Kicker form="quiet" href={kickerHref} class={kickerClass}>{kicker}</Kicker>
+		<Kicker href={kickerHref} class={kickerClass}>{kicker}</Kicker>
 	)}
 	<h1 class:list={{ "cover-title": cover, "cover-title--long": cover && isLongTitle(title) }}>{title}</h1>
 	{leadHtml ? (
@@ -74,19 +74,6 @@ const {
 	   and the note track beside it), so a forty-character title takes two lines and
 	   not three. The deck keeps the measure (`.lead`), as the lead's does. */
 	.article-header--cover {
-		max-width: calc(var(--content-width) + var(--sn-track, 0rem));
-	}
-
-	.cover-title {
-		font-family: var(--font-headline);
-		font-size: var(--title-cover);
-		font-weight: 560;
-		line-height: 1.04;
-		letter-spacing: -0.012em;
-		text-wrap: balance;
-	}
-
-	.cover-title--long {
-		font-size: var(--title-cover-long);
+		max-inline-size: calc(var(--content-width) + var(--sn-track, 0rem));
 	}
 </style>

@@ -1,114 +1,82 @@
 ---
 title: "Vikingarna hade inte ångest"
 publishedAt: "2026-03-23T12:00:00.000Z"
-wordCount: 1492
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 1055
 qualityScore: 8.6
-description: "Gunnar på Hlíðarendi vände om fast han visste att det skulle kosta honom livet, och han gjorde det utan ångest. Nornorna hade redan avgjort hans öde. Islam ger den troende samma ro, men den som har avgjort utgången är den Barmhärtige."
+description: "I Hávamál ligger en man och grubblar hela natten, och dikten kallar honom dum. Om ödet hos Gunnar på Hlíðarendi och om kalifen som vände om för pesten."
 audioFile: "vikingarna-hade-inte-angest.mp3"
 audioDuration: 411
-imageAlt: "Närbild på en ärrad vikingakrigare med flätat hår och pälsmantel, med långskepp och en dimmig fjord i bakgrunden."
-imageCaption: "Lugnet kom inte av okunskap – krigaren som visste var han stod."
+imageAlt: "En gråskäggig skeppare i isländsk ylletröja står vid ratten i en sliten styrhytt med en emaljmugg i handen, medan en våg slår över hela rutan framför honom."
+imageCaption: "En våg slår över hela rutan. Skepparen har ratten i ena handen och muggen i den andra."
 category: "Norden"
 ---
-Gunnar på Hlíðarendi, dömd till landsflykt, vänder sig i sadeln och ser ut över sin gård. Ängarna lyser klarare än någonsin. Han stiger av hästen och stannar – väl medveten om att beslutet kostar honom livet.
+Mitt bland levnadsreglerna i *Hávamál*, visdomsdikten som lades i Odens mun, ligger en man och kan inte sova:
 
-Ingen tvekan, ingen ångest. Han ser, väljer, handlar.
+> Ovis man  
+> alla nätter vakar,  
+> grubblar och grämer sig för allt;  
+> matt är han,  
+> när morgonen kommer;  
+> vedermödan är, som den var.[^1]
 
-## Nornornas dom
+Han är i dåligt sällskap. Stroferna runt omkring handlar om mannen som tror att alla som ler är hans vänner och om gästen som börjar stirra när han har fått en sup. Nattgrubblet räknas till samma sorts dumheter. Medlidande får den sömnlöse inte, bara upplysningen att det han oroade sig för finns kvar när han stiger upp.
 
-*Orlog* var inte öde i vår vardagliga mening, inte en förutbestämd plan man underkastade sig med en axelryckning. Orlog var urtidslagen, den allomfattande ordning som styrde allt. I *Völuspá* heter det:
+Vikingarna hade alltså sådana nätter, vad de än kallade dem. I dag är de vanliga. I den nationella folkhälsoenkäten 2024 uppgav 45 procent att de sov dåligt och 44 procent att de besvärades av ängslan, oro eller ångest.[^2] Hur många som hade både det ena och det andra framgår inte.
 
-> De norner som väver vid världsträdet, de fastslår lagar, de delar livet åt människornas söner; de utlyser öde.[^1]
+## Liden
 
-Och i *Hávamál*:
+Att nordborna skulle ha varit fria från ångest är en föreställning som mest kommer från sagorna, och få har gjort mer för den än Gunnar på Hlíðarendi. Han har dräpt flera män, och enligt förlikningen på tinget ska han lämna Island i tre år. På väg till skeppet snavar hästen. Gunnar hoppar av och råkar se upp mot gården. "Fager är liden", säger han, "så fager har den aldrig synts mig, åkrarna bleka och gräset slaget hemma. Jag rider tillbaka och far ingenstans."[^3]
 
-> Dödlös är den dom som fälls över varje dödlig människa – den dör aldrig.[^2]
+Han vet vad det kan kosta. Hans vän Njáll, som ser in i framtiden, har varnat honom för att bryta en förlikning. Då har du inte långt kvar, har Njáll sagt, men annars blir du en gammal man. Året därpå kommer fienderna, och folk berättar efteråt att han inte rörde en min vare sig åt såren eller åt döden.[^3]
 
-Nornornas dom är given. Men inom den givna ramen står människan fri att handla. I sin introduktion till den engelska översättningen av *Njáls saga* 1861 formulerade George Webbe Dasent (1817–1896) det:
+Lugnet brukar förklaras med att nornorna redan hade avgjort saken. Men några nornor nämns inte i sagan, och Njálls förutsägelse har ett villkor. Gunnar kunde ha rest. Hans bror Kolskeggur red samma väg, såg samma lid och fortsatte till skeppet, eftersom han hade gett sitt ord. Han slutade som hövding för väringarna i Konstantinopel.
 
-> Där kunde han visa sin fria vilja; och sålunda lämnade ödets blinda, obevekliga natur inget utrymme för något ångestfyllt grubblande över ting som en gång för alla var bestämda att ske.[^3]
+Gunnar åberopar ödet vid ett annat tillfälle, några år tidigare. Kolskeggur har hört att två av broderns fiender har börjat umgås och ber honom vara på sin vakt. Döden hittar mig var jag än är, svarar Gunnar, om det är mig bestämt.[^3] Sedan skickar han i väg alla karlar till höskörden och blir ensam kvar på gården med kvinnorna.
 
-Moderna forskare har ifrågasatt hur absolut denna fatalism var. Magnus Magnusson (1929–2007) menade att Njáll inte är fatalist i hednisk mening; Thorsteinn Gylfason avvisar fatalismen helt. Grundmönstret består ändå: den som godtar en given ram slipper grubblet.
+## Den gröna sidan
 
-## Det tomrum som friheten lämnade
+Samma tanke framfördes på vägen mellan Medina och Syrien i slutet av 630-talet, men där blev den motsagd. Kalifen ʿUmar ibn al-Khaṭṭāb var på resa norrut när hans befälhavare mötte honom med beskedet att pesten hade brutit ut. Han frågade först dem som hade varit med längst, och de var oense. Till sist rådde några gamla män från Mecka honom att vända, och ʿUmar lät ropa ut att han skulle rida hem i gryningen.
 
-Vad hände när nornorna avskaffades, den allomfattande ordningen monterades ned och den moderna människan stod ensam med sitt val?
+"Flyr du från Guds beslut?" frågade Abū ʿUbayda, som förde befälet i Syrien.
 
-I ett av världens friaste och mest sekulariserade samhällen vinner meningslösheten terräng: från sex procent 2003 till tjugofyra procent 2023, enligt Kairos Futures forskning.[^4] Fyra gånger så stor andel på tjugo år. Redan 1844 gav Kierkegaard tillståndet namn: ångesten är frihetens svindel.[^5]
+"Det borde någon annan än du ha sagt", svarade ʿUmar. "Ja, vi flyr från Guds beslut till Guds beslut." Om du kommer med dina kameler till en dal, fortsatte han, och den ena sluttningen är grön och den andra kal, är det då inte enligt Guds beslut de betar, vilken sida du än väljer?[^4]
 
-Karin Boye visste det. I *Kris* skrev hon:
+Att allt är bestämt på förhand hör till muslimernas tro och kallas *al-qadar*. ʿUmar tvivlade inte på det. Men beslutet har inte lästs upp för någon. I Koranen står det:
 
-> Aldrig, aldrig går den förbi, det kommer ny och ny tid med samma ångest, den tar aldrig slut, den är outtömlig.[^6]
+> Men ingen vet vad morgondagen bär i sitt sköte, och ingen vet var på denna jord han skall dö.[^5]
 
-Hjalmar Söderberg gav den en fast gestalt:
+En herde som står i dalen har därför bara sluttningarna att gå efter. Att driva djuren till den kala sidan och skylla på ödet vore dumt av honom. Gunnar valde den vackra sidan, fast han hade fått veta att den var den farliga.
 
-> Det föll över henne en frossbrytning av ångest, var gång hon tänkte på allt det onda, som nästa morgon eller nästa nyår kan hålla i beredskap åt oss, utan att vi vete det och utan att vi kunna göra något.[^7]
+ʿUmar fick snart stöd. En av Profetens ﷺ följeslagare, som hade varit borta i ett ärende, kom tillbaka och berättade vad han hade hört Profeten ﷺ säga: res inte till ett land där det råder pest, och fly inte därifrån om den bryter ut där ni är.[^4]
 
-Den moderna svensken har befriats från ödestron. Men befrielsen lämnade ett tomrum – och i tomrummet bor ångesten.
+## Före sömnen
 
-## Hjärtats tillit
+Tron på *al-qadar* gör inte att alla muslimer sover gott. Anas ibn Mālik, som var pojke när han tjänade i Profetens ﷺ hushåll, hörde honom ofta be: "Gud, jag söker skydd hos Dig mot oro och sorg."[^6] Så ber man när man räknar med att oron kommer.
 
-*Al-qadr*, Allahs ﷻ allomfattande bestämmelse, är den islamiska motsvarigheten till Orlog. Koranen är tydlig:
+Sorgen gäller det som har varit och oron det som ska komma, förklarar Ibn Qayyim al-Jawziyya (1292–1350), och ingendera går att grubbla bort. Det förflutna ändras inte av att man sörjer det. Så långt är han ense med *Hávamál*. När det gäller framtiden kan man antingen göra något, och då ska man göra det, eller också kan man inte det, och då får man rusta sig för det och söka skydd hos Gud.[^7]
 
-> Ingen olycka drabbar någon förutom med Allahs ﷻ tillåtelse. Men den som tror på Allah ﷻ, Han vägleder hans hjärta.[^8]
+Mannen i dikten har bara sig själv att tala med. Profeten ﷺ lärde en av sina följeslagare vad han skulle säga när han hade lagt sig. "Jag överlämnar min sak åt Dig", heter det där, "och jag stöder min rygg mot Dig, i längtan efter Dig och fruktan för Dig."[^8] Fruktan nämns i samma andetag som längtan.
 
-Och:
+Är oron en sjukdom ska man gå till läkare. Någon undrade om botemedel och försiktighet kan hindra det som Gud har bestämt, och Profeten ﷺ svarade att de också är bestämda av Gud.[^9]
 
-> Ingen själ vet vad den skall skörda under morgondagen, och ingen själ vet var på jorden hon skall dö.[^9]
+## Stigbygeln
 
-Över utfallet råder människan inte. Så långt liknar *al-qadr* Orlog. Men Orlog saknar det bärande. Nornornas lag är opersonlig – blind, obeveklig, utan barmhärtighet.
+Året efter mötet på vägen, eller kanske samma år, nådde pesten Abū ʿUbaydas läger vid ʿAmwās i Palestina. ʿUmar skrev till honom att det gällde ett ärende som måste avhandlas öga mot öga, och bad honom ge sig av så snart han hade läst brevet. Abū ʿUbayda förstod vad det var för ärende. Han svarade att han befann sig bland muslimska soldater och inte ville ha det bättre än de. Låt mig stanna, skrev han.
 
-*Tawakkul*, tillit till Allah ﷻ, är människans svar på *al-qadr*, liksom nordiskt lugn var svaret på Orlog. Men den troende vilar i något väsensskilt: en relation till den som är *al-Raḥmān*, *al-Raḥīm* – den Barmhärtige, den Nåderike.
+ʿUmar grät när han läste svaret. De som såg det frågade om Abū ʿUbayda var död. "Nej", sade han, "men det är som om han vore det."
 
-Ibn Qayyim al-Jawziyyah (1292–1350) definierade *tawakkul* som "hjärtats fulla förlitan på Allah ﷻ allena".[^10] Men *tawakkul* har ofta missförståtts som passivitet. Ibn Qayyim avvisade det:
-
-> *Tawakkul* hör till de starkaste orsakerna för att uppnå det man önskar och avvärja det man fruktar – det är den starkaste orsaken överhuvudtaget.[^11]
-
-Ibn al-Jawzī (d. 1201):
-
-> *Tawakkul* upphävs inte genom att vidta tillåtna åtgärder. Den som berövar sig själv nödvändigheter under förevändning av *tawakkul* har brutit mot *sunnah*.[^12]
-
-Vikingen vilar i det obönhörliga, den troende i den Barmhärtige. Att överlåta sitt öde åt en blind lag kräver stoisk hårdhet: man måste tysta den del av sig som frågar *varför*. Att anförtro det åt Allah ﷻ, med Koranens ord "den som sätter sin lit till Allah ﷻ, Han räcker honom"[^13], kräver ingen sådan tystnad. Det ger ro utan hårdhet, mod utan bitterhet, handling utan den kvävande känslan att allt vilar på de egna axlarna. En profettradition sammanfattar grundsatsen:
-
-> Förunderligt är den troendes tillstånd – Allah ﷻ bestämmer inte något för honom utan att det blir till hans bästa. Drabbas han av motgång har han tålamod, och det blir till hans bästa; och får han framgång är han tacksam, och det blir till hans bästa. Och detta gäller ingen annan än den troende.[^18]
-
-## Det obönhörligas ro
-
-Samma Karin Boye som kallade ångesten outtömlig fann ett ögonblicks klarhet i *Kris*:
-
-> Det oundvikligas ro. Det inre ödets ro.[^14]
-
-Boye nådde insikten men kunde inte stanna kvar i den. Överlåtelse utan mottagare är bara uppgivenhet. Dag Hammarskjöld fann ordningen i kristen tro. I *Vägmärken* tecknade han ögonblicket:
-
-> Jag vet ej vem – eller vad – som ställde frågan. Jag vet ej när den ställdes. Jag minns ej att jag svarade. Men en gång svarade jag ja till någon – eller något. Från den stunden härrör vissheten att tillvaron är meningsfylld och att mitt liv därför, i underkastelse, har ett mål.[^15]
-
-Vikingarna vilade i det givna, men deras ordning var kall och opersonlig. Den moderna svensken saknar både vila och ordning. Koranen varnar för vad som händer när tillit fästs vid det skapade i stället för Skaparen:
-
-> Men om de vänder om skall du säga: 'Allah ﷻ är tillräcklig för mig; ingen gud finns utom Han. Till Honom sätter jag min lit, och Han är Herre över den väldiga tronen.'[^16]
-
-I *Tusen och en natt* får följden gripbar gestalt. En besegrad furste uppsöker en eremit och klagar över sitt öde. Eremiten frågar om han vet varför han besegrades, men fursten vet inte. Eremiten svarar:
-
-> Därför att du satte din lit till dina truppernas antal och inte förlitade dig på Allah ﷻ den Allrahögste. Hade du satt din lit till den Allsmäktige, hade din fiende aldrig kunnat besegra dig.[^17]
-
-Gunnar på Hlíðarendi vände sig i sadeln. Hans lugn sprang ur vissheten att nornorna redan avgjort. Den troende vänder sig mot *qiblah*. Hans ro vilar i förvissningen att den som avgjort utgången är *al-Raḥmān* – den Barmhärtige.
+Då skrev han igen. Lägret låg lågt, och Abū ʿUbayda skulle föra folket upp till högre mark med friskare luft. Den ordern lydde han. Kamelen sadlades, och när han satte foten i stigbygeln kände han att han var smittad. Han red i alla fall och ledde folket upp till al-Jābiya, och där upphörde pesten. Själv dog Abū ʿUbayda av den.[^10]
 
 ---
 
-[^1]: *Völuspá* 20, ur *Den poetiska Eddan*.
-[^2]: *Hávamál* 77, ur *Den poetiska Eddan*.
-[^3]: George Webbe Dasent, introduktion till *The Story of Burnt Njal* (1861). Dasents tolkning av det fornnordiska förhållningssättet.
-[^4]: Kairos Future, *Svenskarna, vardagen och meningslöshetens mörker* (2023).
-[^5]: Søren Kierkegaard, *Begreppet ångest* (1844).
-[^6]: Karin Boye, *Kris* (1934).
-[^7]: Hjalmar Söderberg, *Förvillelser* (1895).
-[^8]: Koranen, al-Taghābun 64:11.
-[^9]: Koranen, Luqmān 31:34.
-[^10]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid*.
-[^11]: Ibn Qayyim al-Jawziyyah, *al-Fawāʾid*.
-[^12]: Ibn al-Jawzī, *Talbīs Iblīs*.
-[^13]: Koranen, al-Ṭalāq 65:3.
-[^14]: Karin Boye, *Kris* (1934).
-[^15]: Dag Hammarskjöld, *Vägmärken* (1963).
-[^16]: Koranen, al-Tawbah 9:129.
-[^17]: *Tusen och en natt*, vol. 11. Berättelsen om den besegrade fursten och eremiten.
-[^18]: Ṣaḥīḥ Muslim, Kitāb al-Zuhd wa-l-Raqāʾiq, nr 2999. Berättad av Ṣuhayb ibn Sinān al-Rūmī.
+[^1]: *Hávamál* 23 ("Den Höges sång"), i Erik Brates översättning (1913). De andra stroferna är 17 och 24.
+[^2]: Folkhälsomyndighetens nationella folkhälsoenkät 2024, enligt TV4 Nyheterna den 13 november 2024. De flesta uppgav lindriga besvär.
+[^3]: *Brennu-Njáls saga*, kap. 55, 68, 74–75, 77 och 81. Översatt från isländska för den här texten.
+[^4]: Ṣaḥīḥ al-Bukhārī, nr 5729. Mannen som kom tillbaka var ʿAbd al-Raḥmān ibn ʿAwf.
+[^5]: Koranen, Luqmān 31:34.
+[^6]: Ṣaḥīḥ al-Bukhārī, nr 6363 och 6369.
+[^7]: Ibn Qayyim al-Jawziyya, *Zād al-Maʿād* 2:326–327.
+[^8]: Ṣaḥīḥ al-Bukhārī, nr 6313; jfr nr 6315.
+[^9]: *Sunan al-Tirmidhī*, nr 2065, *ḥasan* enligt al-Tirmidhī.
+[^10]: Ibn Kathīr, *al-Bidāya wa-l-Nihāya* 7:90–91, efter Abū Mūsā al-Ashʿarī. Källorna daterar pesten till år 17 eller 18 efter hijra (638 eller 639).

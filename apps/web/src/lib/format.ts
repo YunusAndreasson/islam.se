@@ -9,6 +9,13 @@ export const nf0 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 });
 /** One decimal (areas, solar-depression degrees). */
 export const nf1 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 1 });
 
+const conjunction = new Intl.ListFormat("sv-SE");
+const disjunction = new Intl.ListFormat("sv-SE", { type: "disjunction" });
+
+export function joinSwedish(items: readonly string[], word: "och" | "eller" = "och"): string {
+	return (word === "och" ? conjunction : disjunction).format(items);
+}
+
 const TALORD = [
 	"noll",
 	"en",
@@ -98,7 +105,7 @@ const ABBREVIATIONS = new Set([
  *  and the first sentence of an essay's deck is its claim.
  *
  *  A sentence ends at . ! or ? (after any closing »«"')] ), before whitespace and a
- *  capital or an opening quote — not after an abbreviation or an initial. Markdown
+ *  capital or an opening quote — not after an abbreviation or a capital initial. Markdown
  *  emphasis (*…*) is left as written for inlineMarkdown(). */
 export function leadSentences(text: string, max: number): string {
 	const source = text.trim();
@@ -107,8 +114,13 @@ export function leadSentences(text: string, max: number): string {
 	const ends: number[] = [];
 	for (let m = boundary.exec(source); m; m = boundary.exec(source)) {
 		const before = source.slice(0, m.index).split(/\s/).at(-1) ?? "";
-		const word = before.replace(/^[»"(*_]+/, "").toLowerCase();
-		if (m[0][0] === "." && (ABBREVIATIONS.has(word) || /^\p{L}$/u.test(word))) continue;
+		const raw = before.replace(/^[»"(*_]+/, "");
+		// An initial is a capital (»J. M. W. Turner«). A lower-case letter alone is a
+		// word, and Swedish ends sentences on one: »… vilken säck de ska läggas i.« was
+		// read as an abbreviation, and the front page's lead kept its whole deck on a
+		// phone (2026-12-18).
+		if (m[0][0] === "." && (ABBREVIATIONS.has(raw.toLowerCase()) || /^\p{Lu}$/u.test(raw)))
+			continue;
 		ends.push(m.index + m[0].length);
 	}
 	let cut = ends.find(() => true) ?? source.length;

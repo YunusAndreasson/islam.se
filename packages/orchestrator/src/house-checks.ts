@@ -94,7 +94,7 @@ const LINE_RULES: LineRule[] = [
 		rule: "sect-mention",
 		kind: "review",
 		pattern:
-			/\b(shia\w*|shiit\w*|jaʿfar\w*|ja'far\w*|jafarit\w*|tolvshi\w*|imamit\w*|sufi\w*|tariqa\w*|tasawwuf)/gi,
+			/(?<!\p{L})(shia|shiit|jaʿfari|ja'fari|jafari|tolvshi|tolvimam|imamit|ismailit|za[iy]dit|sufi|[tṭ]ar[iī]qa|ta[sṣ]awwuf|dervisch|mevlevi|naqshbandi|fanāʾ?(?!\p{L})|baqāʾ?(?!\p{L})|ibn ʿ?arab[iī]|al-[hḥ]all[aā]j|r[uū]m[iī](?!\p{L})|al-junayd|al-saqa[tṭ][iī]|al-ʿ?adawiyya|al-bis[tṭ][aā]m[iī]|al-suhraward[iī]|al-qushayr[iī]|ibn ʿ?a[tṭ][aā]ʾ? all[aā]h)/giu,
 		message:
 			"Shia eller sufism nämns. Tillåtet bara när den klassiska hållningen svarar i samma avsnitt; en neutral omnämning ska bort.",
 	},

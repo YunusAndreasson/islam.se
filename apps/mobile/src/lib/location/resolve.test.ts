@@ -47,6 +47,16 @@ describe('resolveLocation', () => {
     expect(r.place).toBeNull();
   });
 
+  it('names a town only when the reader is by it, on either side of the border', () => {
+    const at = (latitude: number, longitude: number) => resolveLocation('gps', null, { latitude, longitude });
+    // Oslo read as Högsäter (69 km) and Copenhagen as Barsebäckshamn (23 km across the water).
+    for (const abroad of [at(59.913, 10.752), at(55.676, 12.568)]) {
+      expect(abroad).toMatchObject({ label: 'Din plats', place: null });
+    }
+    // Ten kilometres south of Kiruna is still Kiruna.
+    expect(at(KIRUNA_FIX.latitude - 0.09, KIRUNA_FIX.longitude).label).toBe('Kiruna');
+  });
+
   it('gps mode with no fix yet renders Stockholm, flagged as the default standard', () => {
     const r = resolveLocation('gps', null, null);
     expect(r.source).toBe('default');

@@ -1,9 +1,9 @@
 ---
 title: "Vad betyder islams symboler som halvmånen?"
 question: "Vad betyder islams symboler som halvmånen?"
-description: "Halvmånen och stjärnan kallas islams symboler – men de saknar grund i Koranen och i profetens tid. Här är vad de egentligen betyder och varifrån de kom."
+description: "Halvmånen och stjärnan kommer från den osmanska flaggan. Varken Koranen eller Muhammed gav islam någon symbol, men nymånen styr kalendern."
 publishedAt: "2026-06-20T00:00:00Z"
-updatedAt: "2026-10-17T00:00:00Z"
+updatedAt: "2026-12-23T00:00:00Z"
 keywords:
   - "islams symboler"
   - "halvmånen islam betydelse"
@@ -14,26 +14,41 @@ keywords:
   - "muslimska symboler"
 faq:
   - q: "Är halvmånen en islamisk symbol?"
-    a: "Nej. Halvmånen har ingen grund i Koranen eller sunna. Den är ett förislamiskt tecken som blev förknippat med islam först genom Osmanska riket, som gjorde den till rikets kännetecken."
+    a: "Många uppfattar den så, men den nämns inte som symbol i Koranen eller i hadither. Halvmånen är äldre än islam och blev förknippad med religionen genom Osmanska riket."
   - q: "Vilken färg representerar islam?"
-    a: "Grönt förknippas traditionellt med islam och med paradisets dräkter, som Koranen beskriver som grönt siden. Att färgen skulle ha varit profeten Muhammeds favoritfärg vilar däremot på en svag berättarkedja. Det är en sed, inte en föreskrift."
+    a: "Grönt, som i Koranen är färgen på paradisets kläder. Det sägs också ha varit Muhammeds favoritfärg, men de lärda är oense om hur säker den uppgiften är. Att använda grönt är en sed och ingen regel."
   - q: "Vad betyder halvmånen (hilāl)?"
-    a: "Nymånen markerar början på varje islamisk månad och styr Ramadan, Eid och hajj. Koranen 2:189 kallar nymånarna tidsmarkörer för människorna och för vallfärden."
+    a: "Nymånen visar att en ny månad har börjat i den islamiska kalendern. Den avgör alltså när ramadan, eid och vallfärden infaller (Koranen 2:189)."
   - q: "Är det tillåtet att sätta en halvmåne på en moské?"
-    a: "Det finns ingen grund för det i islam, och flera lärda betraktar det som en nyhet (bidʿa) i religionen. Det är vanligt men inte föreskrivet."
+    a: "Det är vanligt, men det finns inget i Koranen eller Muhammeds exempel som säger att man ska göra det. Flera lärda avråder och kallar det bidʿa, en nyhet i religionen."
   - q: "Vad är islams egentliga kännetecken?"
-    a: "Om islam har något kännetecken är det trosbekännelsen (shahada), 'Det finns ingen gud utom Gud'. Islam föreskriver ingen bild eller symbol alls."
+    a: "Någon bild har islam inte. Det som förenar alla muslimer är trosbekännelsen (shahada), som börjar med orden \"Det finns ingen gud utom Gud\"."
 sources:
   - name: "Koranen 2:189"
     url: "https://quran.com/2/189?translations=48"
   - name: "Koranen 18:31"
     url: "https://quran.com/18/31?translations=48"
+  - name: "Koranen 41:37"
+    url: "https://quran.com/41/37?translations=48"
+  - name: "Jāmiʿ at-Tirmidhī 1681 (fanorna)"
+    url: "https://sunnah.com/tirmidhi:1681"
+  - name: "Jāmiʿ at-Tirmidhī 2812 (de gröna plaggen)"
+    url: "https://sunnah.com/tirmidhi:2812"
+  - name: "Jāmiʿ at-Tirmidhī 3451 (bönen vid nymånen)"
+    url: "https://sunnah.com/tirmidhi:3451"
+  - name: "Ibn Kathir, Tafsīr al-Qurʾān al-ʿAzīm (till 2:189)"
   - name: "al-Albānī om berättelsen att grönt var profetens favoritfärg"
     url: "https://thealbaani.site/2011/06/03/the-prophets-favourite-colour/"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Har islam en symbol?"
     url: "https://islamqa.info/en/answers/1528"
   - name: "islamqa.info (Muhammad Sālih al-Munajjid) – Halvmåne på minaret"
     url: "https://islamqa.info/en/answers/575/putting-a-crescent-on-top-of-the-minaret-of-a-mosque"
+  - name: "Wikipedia – Star and crescent"
+    url: "https://en.wikipedia.org/wiki/Star_and_crescent"
+  - name: "Wikipedia – Flag of the Ottoman Empire"
+    url: "https://en.wikipedia.org/wiki/Flag_of_the_Ottoman_Empire"
+  - name: "Wikipedia – International Red Cross and Red Crescent Movement"
+    url: "https://en.wikipedia.org/wiki/International_Red_Cross_and_Red_Crescent_Movement"
   - name: "Bild: nymånen över Manama, september 2006. Foto Ahmed Rabea, Wikimedia Commons, licens CC BY-SA 2.0, beskuren"
     url: "https://commons.wikimedia.org/wiki/File:Welcome_Ramadhan.jpg"
   - name: "Bild: förhänget över Kabas dörr, februari 2024. Foto Bjelica, Wikimedia Commons (fri från upphovsrätt), beskuren"
@@ -42,35 +57,58 @@ related:
   - "trosbekannelsen-shahada"
   - "eid-al-fitr-och-eid-al-adha"
   - "vad-ar-sunna"
+  - "vad-ar-en-minaret"
+essays:
+  - "spegeln-som-blev-fonster"
+  - "forsta-dagen-i-shawwal"
 ---
 
-**Halvmånen och stjärnan är inte islams religiösa symboler utan politiska kännetecken med osmanskt ursprung – islam i sig föreskriver ingen symbol alls.** Det som många i dag uppfattar som trons emblem är i själva verket ett tecken som osmanerna gjorde till sitt, långt efter profeten Muhammeds tid. Tron består av ord och handling och behöver ingen bild.
+**Halvmånen med stjärnan fanns på Osmanska rikets flagga, och det är främst därför den har blivit ett tecken för islam.** I Koranen har månen en annan uppgift. Den visar när en ny månad börjar.
 
 ## Har islam någon officiell symbol?
 
-Nej. En symbol för islam skulle kräva stöd i Koranen eller *sunna*, och något sådant stöd finns inte. Varken halvmånen eller stjärnan var känd som muslimskt märke under profeten Muhammeds tid, under de rättledda kaliferna eller under umayyaderna. Den islamiska lärans kärna är *tawhīd*, Guds absoluta enhet: all dyrkan riktas mot Skaparen ensam, och inget skapat ting får bli föremål för hängivenhet. De tidiga arméerna bar enfärgade fanor, en svart *rāya* och en vit *liwāʾ*, utan skrift eller figurer. Som Muhammad Sālih al-Munajjid fastslår: "Varken halvmånen eller stjärnorna är muslimernas symboler, även om somliga muslimer använder dem så."
+Nej, ingen som Koranen eller Muhammed har bestämt. Muhammeds trupper bar en svart och en vit fana.[^1] Halvmånen var inte i bruk då, och inte heller under de första kaliferna. En nutida lärd skriver: "Varken halvmånen eller stjärnorna är muslimernas symboler, även om somliga muslimer använder dem så."[^2]
+
+I dag sätter många muslimer ändå märket på flaggor, smycken och skyltar.
 
 ## Vad betyder halvmånen (hilāl) i islam?
 
-Halvmånens verkliga roll är praktisk, inte helig. Nymånen, *hilāl*, markerar början på varje månad i den islamiska månkalendern och styr därför Ramadan, Eid och hajj. För att inleda och avsluta fastan spanar muslimer efter nymånen, *ruʾyat al-hilāl*. Koranen knyter månskäran just till tideräkning:
+*Hilāl* är den tunna månskäran som syns på kvällshimlen strax efter nymåne. När den visar sig har en ny månad börjat i den islamiska kalendern. Några frågade Muhammed vad det var för mening med att månen ändrar sig, och svaret står i Koranen:
 
 > DE FRÅGAR dig om innebörden av månens nytändning. Säg: "Den visar människorna tidpunkten då [vissa skyldigheter skall fullgöras] och [tiden för] vallfärden."
 > — Koranen 2:189
 
-Den klassiske kommentatorn Ibn Kathīr förklarar att nymånarna visar när fastan börjar och slutar, när väntetider räknas och när skulder förfaller. Eftersom månåret är ungefär elva dagar kortare än solåret vandrar Ramadan genom årstiderna.
+Med månens hjälp vet man när fastan börjar och slutar, skriver Ibn Kathir, men också när en skuld ska betalas och hur länge en frånskild kvinna ska vänta innan hon gifter om sig. I många länder går folk fortfarande ut och letar efter skäran på kvällen före ramadan. Månåret är ungefär elva dagar kortare än solåret, och därför flyttar sig fastemånaden bakåt genom årstiderna.
+
+När Muhammed själv fick syn på skäran bad han om en månad med trygghet och tro. Sedan talade han till månen: "Min Herre och din Herre är Gud".[^3]
 
 ![En smal månskära högt på en rosa och orange skymningshimmel ovanför två palmer och en rad gatlyktor.](../../apps/web/src/assets/images/inline/nymane-over-manama-2006.webp "Den nya månskäran över Manama, Bahrain, i skymningen den 24 september 2006, i ramadans början.")
 
 ## Varför förknippas halvmånen och stjärnan med islam?
 
-Symbolen kom in i den muslimska världen genom politiken. Halvmånen är ett urgammalt tecken med förislamiska rötter i Mellanöstern och Medelhavsvärlden, och den var bland annat knuten till Konstantinopel. Hur den blev osmansk är omtvistat: den vanliga berättelsen är att osmanerna övertog den erövrade stadens märke 1453, medan andra historiker pekar på att månskäran förekom i turkiskt och tidigt osmanskt bruk redan dessförinnan. Säkert är att den blev rikets kännetecken under osmanerna, sattes på flaggor och moskékupoler, och att den först på 1700- och 1800-talet kombinerades med en stjärna till dagens form. Därifrån spreds den till andra muslimska länders flaggor och till hjälporganisationen Röda halvmånen, som svar på det kristna Röda korset.
+Märket är mycket äldre än islam. Redan omkring 300 f.Kr. användes det i den grekiska stad som senare hette Konstantinopel och nu heter Istanbul. Osmanerna erövrade staden 1453. Det sägs ofta att de tog över märket då, men en ensam halvmåne hade turkarna använt redan tidigare.
+
+År 1793 fick den osmanska flottan order om att segla under röd flagg med vit halvmåne och stjärna, och 1844 blev det hela rikets flagga. I dag finns märket på bland annat Turkiets, Tunisiens, Algeriets, Pakistans och Malaysias flaggor. Under kriget mot Ryssland på 1870-talet bytte Osmanska riket ut det röda korset på sina ambulanser mot en röd halvmåne. Många muslimska länder använder den fortfarande i stället för korset.
+
+Att tecknet inte alltid har hört ihop med islam ser man i Wien. Högst upp på Stefansdomens torn satt en halvmåne med en stjärna. Den byttes mot ett kors först 1686, eftersom den hade börjat påminna wienborna om osmanerna.
 
 ## Är det tillåtet att använda halvmånen som symbol?
 
-Att använda halvmånen är inte i sig en synd, men den saknar religiös grund. Det är skillnad mellan att tillskriva *islam* en symbol, vilket kräver belägg i uppenbarelsen, och att en stat eller förening väljer ett emblem, precis som umayyader och abbasider hade sina. Att sätta en halvmåne överst på minareten har däremot ingen grund i religionen, och flera lärda räknar det som en nyhet, *bidʿa*, som inte hör hemma i tron (Muhammad Sālih al-Munajjid, fatwa 575). Faran är ytterst teologisk: *tawhīd* förbjuder att det skapade, månen och stjärnorna, ges en helig eller dyrkad roll. Att bära halvmånen är en vana; att vörda den vore avguderi.
+Det är ingen synd att ha halvmånen på en flagga eller ett halsband. Men man kan inte säga att islam föreskriver den. Flera lärda är emot att halvmånen sätts på moskéer, eftersom det kan se ut som en del av religionen. En sådan nyhet kallas *bidʿa*.[^4] Att vörda månen vore däremot avguderi, och det varnar Koranen för:
+
+> Fall inte ned på ert ansikte inför solen, inte heller inför månen; fall ned i tillbedjan inför Gud som har skapat dem
+> — Koranen 41:37
 
 ## Vilka tecken använde de tidiga muslimerna?
 
-I stället för bilder höll sig de första muslimerna till färg, ord och skrift. Grönt förknippas traditionellt med islam och med paradiset, där Koranen klär de troende i grönt siden (18:31). Att färgen också skulle ha varit profeten Muhammeds egen favoritfärg har däremot svagare stöd: berättelsen förs tillbaka på Anas ibn Mālik genom en svag kedja. En del lärda stärker den visserligen med stödjande berättelser, men ingen entydig hadith gör grönt till *sunna*. Till och med [Kaba](/fordjupning/kaba/), islams mittpunkt, bär inga bilder – dess svarta täcke (*kiswa*) är broderat med Koranens ord i guld. Om islam har något samlande kännetecken är det trosbekännelsen, *shahada*: orden som gör en människa till muslim och binder samman profetens efterföljare, *ahl as-sunna*. Även kalligrafin av Guds namn fyller den rollen bättre än någon halvmåne. Den enda symbol islam självt reser är en mening: "Det finns ingen gud utom Gud."
+Färger och ord, men inga bilder. Grönt är färgen på paradisets kläder i Koranen (18:31), och en följeslagare hade sett Muhammed i två gröna plagg.[^5] Enligt en hadith var grönt också hans favoritfärg. De lärda är oense om uppgiften går att lita på, men al-Albānī godtog den.
+
+Skriften har fått den plats som bilder har i många andra religioner. På det svarta tyget över [Kaba](/fordjupning/kaba/) är verser ur Koranen broderade i guld. Ofta ser man också Guds namn eller trosbekännelsen, *shahada*, skriven på väggarna i en moské.
 
 ![Uppåtvänd bild av en svart vägg täckt av tyg med broderad arabisk skrift i guld och silver; ett rikt broderat förhänge hänger över en förgylld dubbeldörr.](../../apps/web/src/assets/images/inline/kabas-dorrforhange-2024.webp "Förhänget över Kabas dörr, februari 2024. Bland orden i guld- och silverbroderiet står al-Fātihas Dig tillber vi; Dig anropar vi om hjälp.")
+
+[^1]: Jāmiʿ at-Tirmidhī 1681.
+[^2]: IslamQA, [fråga 1528](https://islamqa.info/en/answers/1528).
+[^3]: Jāmiʿ at-Tirmidhī 3451.
+[^4]: IslamQA, [fråga 575](https://islamqa.info/en/answers/575/putting-a-crescent-on-top-of-the-minaret-of-a-mosque).
+[^5]: Jāmiʿ at-Tirmidhī 2812.

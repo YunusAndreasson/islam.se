@@ -13,9 +13,24 @@
 // `Platform.OS` read that a suite running under the preset's iOS platform cannot flip, and the
 // pixels are drawn by a native view the test renderer never runs — so the rendering itself was
 // verified on a device at 1.0× and 1.6× instead.
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
+import { loadAsync } from 'expo-font';
 
 import { androidGlyphSize } from './Icon';
+
+const mockFontBundled = jest.fn();
+jest.mock('expo-symbols/androidWeights/regular', () => {
+  mockFontBundled();
+  return { __esModule: true, default: { name: 'MaterialSymbols', font: 1 } };
+});
+jest.mock('expo-font', () => ({ loadAsync: jest.fn(async () => undefined) }));
+
+it('brings the 973 kB Android icon font into the Android app alone', () => {
+  // This suite runs as iOS, and importing Icon above is all it takes to bundle what it imports.
+  expect(mockFontBundled).not.toHaveBeenCalled();
+  jest.requireActual('./icon-font.android');
+  expect(loadAsync).toHaveBeenCalledWith({ MaterialSymbols: 1 });
+});
 
 describe('androidGlyphSize', () => {
   it('asks for exactly the requested size when the reader has not changed their text size', () => {

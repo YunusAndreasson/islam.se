@@ -1,8 +1,9 @@
 // The one glass primitive. On iOS 26+ it renders a native Liquid Glass surface
-// (expo-glass-effect's GlassView, a UIVisualEffectView); everywhere else — iOS < 26
-// and Android — it renders expo-blur's BlurView, which is a real native blur
-// (Android 12+ uses RenderEffect for true behind-content blur). No flat-fill
-// fallback: every device gets a real native glass material.
+// (expo-glass-effect's GlassView, a UIVisualEffectView), on iOS < 26 expo-blur's BlurView.
+//
+// ANDROID GETS A SOLID CARD in the same colour. Its blur samples the view tree, and MapLibre
+// draws on a surface outside it, so nothing blurred the map: the town names came through the
+// open dock sharp, among its own words, and the blur was paid for on every frame all the same.
 //
 // Two design decisions worth knowing about:
 //
@@ -28,24 +29,17 @@ import {
   isLiquidGlassAvailable,
   type GlassStyle,
 } from 'expo-glass-effect';
-import { BlurView, BlurTargetView } from 'expo-blur';
+import { BlurView } from 'expo-blur';
 import Animated from 'react-native-reanimated';
-import {
-  createContext,
-  type ComponentProps,
-  type ReactNode,
-  type RefObject,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { DOCK_TINT_OPACITY } from '@/lib/solar/palette';
+import { useSkyGlass } from '@/theme/skyChrome';
+import { type ComponentProps, type ReactNode, useEffect, useState } from 'react';
 import {
   AccessibilityInfo,
+  Platform,
   type StyleProp,
   StyleSheet,
   View,
-  type ViewInstance,
   type ViewStyle,
 } from 'react-native';
 
@@ -54,57 +48,16 @@ import {
 // is active (isLiquidGlassAvailable). The API check matters because some iOS 26 beta builds
 // ship without the underlying API and *crash* if a GlassView is mounted anyway (expo/expo
 // #40911); Expo documents checking it before using GlassView.
-const LIQUID_GLASS = isGlassEffectAPIAvailable() && isLiquidGlassAvailable();
+export const LIQUID_GLASS = isGlassEffectAPIAvailable() && isLiquidGlassAvailable();
 
-// Android blur needs to know WHAT to blur: expo-blur's Dimezis path samples a
-// BlurTargetView's render node rather than "whatever is behind the view" (the
-// behind-content capture iOS gets for free). The two pieces below wire that up
-// without coupling call-sites to expo-blur:
-//
-//   <GlassBackdropProvider>            ← screen root (context carries one ref)
-//     <GlassBackdropTarget>…map…</GlassBackdropTarget>   ← what glass should blur
-//     …GlassSurfaces (dock, nav discs)…                  ← read the ref via context
-//   </GlassBackdropProvider>
-//
-// Screens without a provider (settings/qibla sheets sit on opaque paper, where a
-// behind-blur is invisible anyway) get `blurMethod="none"` — the same flat-tint
-// fallback expo-blur used to silently apply, now stated explicitly instead of
-// warning on every mount.
-const BlurTargetContext = createContext<RefObject<ViewInstance | null> | null>(null);
+/** Cards on the map are solid here: see the top of the file. */
+export const SOLID = Platform.OS === 'android';
 
-/** Provides one blur-target ref to a whole screen. Must wrap BOTH the
- *  GlassBackdropTarget and every GlassSurface that should sample it. */
-export function GlassBackdropProvider({ children }: { children: ReactNode }) {
-  const ref = useRef<ViewInstance>(null);
-  return <BlurTargetContext value={ref}>{children}</BlurTargetContext>;
-}
-
-/** Marks the content that glass surfaces blur (the map + its overlays). Renders a
- *  native blur target on Android, a plain View elsewhere. Glass surfaces must live
- *  OUTSIDE this subtree — a glass inside the target would sample itself. */
-export function GlassBackdropTarget({
-  children,
-  style,
-}: {
-  children: ReactNode;
-  style?: StyleProp<ViewStyle>;
-}) {
-  const ref = useContext(BlurTargetContext);
-  return (
-    <BlurTargetView ref={ref ?? undefined} style={style}>
-      {children}
-    </BlurTargetView>
-  );
-}
-
-// Per-mount because the user can toggle Reduce Transparency at runtime (iOS Settings →
-// Accessibility → Display). When on, a translucent blur is exactly what the setting asks
-// us to drop, so we render a solid surface instead. The initial read works cross-platform
-// (Android resolves false); the `reduceTransparencyChanged` event is iOS-only and simply
-// never fires elsewhere. Everything is optional-chained so a thin RN mock can't throw.
+// iOS can toggle Reduce Transparency while the app is open.
 function useReduceTransparency(): boolean {
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
+    if (Platform.OS !== 'ios') return;
     let mounted = true;
     // Guard on the function reference (not the returned Promise) so the boolean
     // conditional stays Promise-free; the .catch keeps it a handled, non-floating promise.
@@ -124,7 +77,26 @@ function useReduceTransparency(): boolean {
   return reduce;
 }
 
-interface Props {
+// Keep the sky subscription at the paint layer. A time scrub changes this
+// colour frequently, while the blur, icons, gestures and sensors stay put.
+export const SKY_TINT = 'sky';
+
+/** The tint's opacity on glass that rests over the map: the closed dock and the nav discs. */
+export const RESTING_TINT = SOLID ? 1 : DOCK_TINT_OPACITY.collapsed;
+/** …and on the open dock, whose rows need a firmer ground. */
+export const OPEN_TINT = SOLID ? 1 : DOCK_TINT_OPACITY.expanded;
+
+function SkyTint({ borderRadius, tintStyle }: Pick<Props, 'borderRadius' | 'tintStyle'>) {
+  const { surface } = useSkyGlass();
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[StyleSheet.absoluteFill, { borderRadius, backgroundColor: surface }, tintStyle]}
+    />
+  );
+}
+
+type Props = {
   children?: ReactNode;
   style?: StyleProp<ViewStyle>;
   /** Corner radius applied to the native glass layer itself, the tint layer, and the
@@ -135,17 +107,21 @@ interface Props {
   glassEffectStyle?: GlassStyle;
   /** iOS 26+: lets the glass react to touches/scrolls beneath it. */
   interactive?: boolean;
-  /**
-   * Chrome tint painted ON TOP of the native blur (absoluteFill). Pass the active OS
-   * palette's `cardGlass` so the surface's visible colour is decided by the chrome,
-   * not by what the OS sampled under the glass — the only way to keep cog and compass
-   * identical when the wash beneath them differs.
-   */
-  tint?: string;
-  /** Style the tint independently of the native material (for example, gesture-driven
-   * opacity). Ignored with Reduce Transparency so the backing stays fully visible. */
-  tintStyle?: ComponentProps<typeof Animated.View>['style'];
-}
+} & (
+  | {
+      /**
+       * Chrome tint painted ON TOP of the native blur (absoluteFill). Pass the active OS
+       * palette's `cardGlass` so the surface's visible colour is decided by the chrome,
+       * not by what the OS sampled under the glass — the only way to keep cog and compass
+       * identical when the wash beneath them differs.
+       */
+      tint: string;
+      /** Style the tint independently of the native material (for example, gesture-driven
+       * opacity). Ignored with Reduce Transparency so the backing stays fully visible. */
+      tintStyle?: ComponentProps<typeof Animated.View>['style'];
+    }
+  | { tint?: never; tintStyle?: never }
+);
 
 export function GlassSurface({
   children,
@@ -157,7 +133,6 @@ export function GlassSurface({
   tintStyle,
 }: Props) {
   const reduce = useReduceTransparency();
-  const blurTarget = useContext(BlurTargetContext);
   const radius = { borderRadius };
 
   // The native material layer, or nothing. Reduce Transparency drops it entirely and
@@ -166,7 +141,7 @@ export function GlassSurface({
   // surface. Decorative surfaces with no `tint` (halos / pills) then render nothing of
   // their own, which is the right answer — they were pure material.
   let material: ReactNode = null;
-  if (!reduce) {
+  if (!reduce && !SOLID) {
     material = LIQUID_GLASS ? (
       <GlassView
         style={[StyleSheet.absoluteFill, radius]}
@@ -176,15 +151,11 @@ export function GlassSurface({
     ) : (
       // BlurView with a `default` tint so the blur itself is colour-neutral — the chrome
       // tint below provides the warmth/coolness. Intensity 40 is a real blurred backdrop
-      // without going opaque. On Android true behind-content blur requires a
-      // GlassBackdropTarget (see above); without one the explicit "none" renders the flat
-      // translucent fallback. blurMethod is Android-only — iOS < 26 blurs natively.
+      // without going opaque.
       <BlurView
         style={[StyleSheet.absoluteFill, radius]}
         tint="default"
         intensity={40}
-        blurMethod={blurTarget ? 'dimezisBlurViewSdk31Plus' : 'none'}
-        blurTarget={blurTarget ?? undefined}
       />
     );
   }
@@ -192,7 +163,9 @@ export function GlassSurface({
   return (
     <View style={[style, radius, styles.clip]}>
       {material}
-      {tint ? (
+      {tint === SKY_TINT ? (
+        <SkyTint borderRadius={borderRadius} tintStyle={reduce ? undefined : tintStyle} />
+      ) : tint ? (
         <Animated.View
           pointerEvents="none"
           style={[StyleSheet.absoluteFill, radius, { backgroundColor: tint }, !reduce && tintStyle]}

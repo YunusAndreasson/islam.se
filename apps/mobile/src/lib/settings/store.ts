@@ -161,6 +161,18 @@ function sanitizeNotificationSounds(value: unknown): PerPrayerSlot<NotificationS
   return out;
 }
 
+function sanitizeAlarm(value: unknown): PrayerSettings['fajrAlarm'] {
+  const valid = (n: unknown): n is number => typeof n === 'number' && n >= 0 && n <= 60 && n % 5 === 0;
+  if (!isRecord(value) || !valid(value.lead)) return DEFAULT_SETTINGS.fajrAlarm;
+  const once = value.exception;
+  return {
+    daily: value.daily === true,
+    lead: value.lead,
+    exception: isRecord(once) && typeof once.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(once.day)
+      && (valid(once.lead) || once.lead === null) ? { day: once.day, lead: once.lead } : null,
+  };
+}
+
 function sanitizeSettings(parsed: unknown): PrayerSettings {
   const raw = isRecord(parsed) ? parsed : {};
   const rawNotifications = isRecord(raw.notifications) ? raw.notifications : {};
@@ -168,6 +180,7 @@ function sanitizeSettings(parsed: unknown): PrayerSettings {
   const rawManualLocation = isRecord(raw.manualLocation) ? raw.manualLocation : null;
 
   return {
+    ...(typeof raw.reminderOptOutId === 'string' && { reminderOptOutId: raw.reminderOptOutId }),
     calculationMethod: enumValue(raw.calculationMethod, CALCULATION_METHODS, DEFAULT_SETTINGS.calculationMethod),
     madhab: enumValue(raw.madhab, MADHABS, DEFAULT_SETTINGS.madhab),
     highLatitudeRule: enumValue(raw.highLatitudeRule, HIGH_LAT_RULES, DEFAULT_SETTINGS.highLatitudeRule),
@@ -181,6 +194,7 @@ function sanitizeSettings(parsed: unknown): PrayerSettings {
       HIJRI_OFFSET_MIN,
       HIJRI_OFFSET_MAX,
     ),
+    fajrAlarm: sanitizeAlarm(raw.fajrAlarm),
     notifications: {
       enabled: booleanValue(rawNotifications.enabled, DEFAULT_SETTINGS.notifications.enabled),
       fajrWindowEnd: booleanValue(
@@ -214,6 +228,8 @@ function sanitizeSettings(parsed: unknown): PrayerSettings {
       validLongitude(rawManualLocation.longitude)
         ? {
             name: rawManualLocation.name,
+            ...(typeof rawManualLocation.county === 'string' && { county: rawManualLocation.county }),
+            ...(typeof rawManualLocation.population === 'number' && { population: rawManualLocation.population }),
             latitude: rawManualLocation.latitude,
             longitude: rawManualLocation.longitude,
           }
@@ -222,6 +238,7 @@ function sanitizeSettings(parsed: unknown): PrayerSettings {
     showMosques: booleanValue(raw.showMosques, DEFAULT_SETTINGS.showMosques),
     showBurialGrounds: booleanValue(raw.showBurialGrounds, DEFAULT_SETTINGS.showBurialGrounds),
     showQibla: booleanValue(raw.showQibla, DEFAULT_SETTINGS.showQibla),
+    showWeather: booleanValue(raw.showWeather, DEFAULT_SETTINGS.showWeather),
     showMoon: booleanValue(raw.showMoon, DEFAULT_SETTINGS.showMoon),
     showNightTimes: booleanValue(raw.showNightTimes, DEFAULT_SETTINGS.showNightTimes),
     haptics: booleanValue(raw.haptics, DEFAULT_SETTINGS.haptics),

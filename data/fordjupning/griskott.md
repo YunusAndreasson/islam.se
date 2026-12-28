@@ -1,11 +1,11 @@
 ---
 title: "Griskött i islam – förbudet, källorna och svensk praktik"
 term: "Griskött"
-description: "Svinet är det enda djur som Koranen förbjuder vid namn, och förbudet har aldrig varit omtvistat. Striden står någon annanstans: om gelatinet i vitaminkapseln, om hjärtklaffen från gris, om vad nöden upphäver – och om vem som ska betala när 249 elever i en kommun behöver annan mat än fläsk."
-seoDescription: "Koranens fyra verser om svinkött, rättsskolornas gränsdragningar kring gelatin, nöd och orenhet, och den svenska striden om skolmaten."
-blurb: "Gelatinet i vitaminkapseln, hjärtklaffen från gris och 249 portioner specialkost"
+description: "Varför muslimer inte äter griskött, vad som gäller för gelatin, E-nummer, vaccin och jobb med fläsk, och vad svenska skolor är skyldiga att servera."
+seoDescription: "Fyra verser i Koranen förbjuder griskött. Så ser de lärda på gelatin, E-nummer, vaccin och arbete med fläsk, och så säger svensk lag om skolmaten."
+blurb: "Gäller förbudet också gelatin från gris i en vitaminkapsel?"
 publishedAt: "2026-08-03T00:00:00Z"
-updatedAt: "2026-11-06T00:00:00Z"
+updatedAt: "2026-12-25T00:00:00Z"
 keywords:
   - "varför äter muslimer inte griskött"
   - "svinkött förbjudet i islam"
@@ -22,84 +22,80 @@ about:
     - "https://www.wikidata.org/wiki/Q191768"
 faq:
   - q: "Är gelatin från gris tillåtet i mat och läkemedel?"
-    a: "De lärda är oense. Frågan hänger på om orenhet kan upphöra när ett ämne förvandlas kemiskt, det som i klassisk rätt kallas istihāla. Ibn Qudāma och al-Nawawī avvisade tanken, medan Abū Hanīfa enligt al-Nawawī godtog den. Islamiska fiqhrådet i Jidda och den saudiska ständiga kommittén förbjuder grisgelatin; Islamic Organization for Medical Science godtar det. IslamQA kommer fram till förbud och tillägger att växtbaserade alternativ finns, alltså föreligger inget nödläge."
+    a: "De lärda är oense. Islamiska fiqhrådet i Jidda och Saudiarabiens fatwakommitté säger nej, eftersom gelatin också kan göras av växter och tillåtna djur. Islamic Organization for Medical Sciences i Kuwait säger ja, eftersom huden enligt den organisationen har förvandlats till ett nytt ämne."
   - q: "Har en muslim syndat som råkat äta griskött utan att veta om det?"
-    a: "Nej. Ansvaret följer vetskapen och avsikten: enligt Koranen ligger ingen synd i det man gjort av misstag, bara i det hjärtat avsett (33:5). Den som ätit odeklarerat griskött i god tro har alltså inte syndat."
+    a: "Nej. Det man gör av misstag räknas inte som synd. Koranen säger att det avgörande är vad man innerst inne syftar till (33:5)."
   - q: "Får en muslim sälja, laga eller servera fläsk i sitt arbete?"
-    a: "Huvudregeln i de klassiska handböckerna är nej. En hadith hos al-Bukhārī förbjuder handel med vin, självdöda djur, svin och avgudabilder, och Ibn al-Mundhir återger konsensus om att köp och försäljning av svin är otillåtet. Moderna muftier gör olika bedömningar när det gäller anställda i icke-muslimska samhällen, där arbetsuppgiften ingår i en större verksamhet."
+    a: "Att sälja fläsk är förbjudet, och om det är de äldre juristerna eniga. För anställda finns två svar. Islamiska fiqhrådet i Jidda tillåter arbete på en restaurang som serverar fläsk om man inte hittar något annat jobb och inte själv serverar eller säljer det. Saudiarabiens fatwakommitté säger nej också till det."
   - q: "Är det tillåtet att ta emot en hjärtklaff eller ett organ från gris?"
-    a: "Ja, enligt de lärda som kirurgen Muhammad Mohiuddin rådfrågade inför världens första grishjärtstransplantation. Deras besked var att förbudet gäller att äta griskött och ingenting annat, och att det anses rätt att rädda ett liv med ett grisorgan. Bedömningen bygger på nödprincipen darūra."
+    a: "Ja, när det är nödvändigt. Islamiska fiqhrådet i Jidda godtog 2015 hjärtklaffar från gris om det inte finns något annat att välja på. Kirurgen Muhammad Mohiuddin, som ledde arbetet bakom det första grishjärtat i en människa 2022, fick av lärda svaret att det är rätt att rädda ett liv med ett grisorgan."
   - q: "Har en muslimsk elev rätt till skolmat utan fläsk?"
-    a: "Ingen svensk lag säger det uttryckligen. Skollagen kräver avgiftsfria och näringsriktiga skolmåltider, ingenting mer. Diskrimineringsombudsmannen avskrev 2024 ett tjugotal anmälningar mot tre kommuner med motiveringen att ett näringsriktigt och kostnadsfritt vegetariskt alternativ inte utgör diskriminering."
+    a: "Skolan behöver inte servera något annat kött. Diskrimineringsombudsmannen ansåg 2024 att det räcker med ett näringsriktigt och kostnadsfritt vegetariskt alternativ. Grundskolan ska erbjuda näringsriktiga måltider utan kostnad, men skollagen säger inget om religion."
 sources:
-  - name: "Koranen 5:3 (Bernströms översättning)"
-    url: "https://quran.com/5/3?translations=48"
-  - name: "Koranen 2:173 (Bernströms översättning)"
+  - name: "Koranen 6:145 (Knut Bernströms översättning)"
+    url: "https://quran.com/6/145?translations=48"
+  - name: "Koranen 2:173 (Knut Bernströms översättning)"
     url: "https://quran.com/2/173?translations=48"
-  - name: "al-Nawawī, al-Majmūʿ sharh al-Muhadhdhab, kitāb al-atʿima och kitāb al-tahāra"
-  - name: "Ibn Qudāma, al-Mughnī, bāb izālat al-najāsa och kapitlet om jallāla"
-  - name: "Ibn Rushd, Bidāyat al-mujtahid, kitāb al-tahāra"
-  - name: "Ibn al-Qayyim al-Jawziyya, Zād al-maʿād och Madārij al-sālikīn"
-  - name: "IslamWeb, fatwa 131651: All parts of the swine are forbidden"
-    url: "https://www.islamweb.net/en/fatwa/131651/all-parts-of-the-swine-are-forbidden"
-  - name: "IslamQA 219137: Is gelatin halal?"
+  - name: "Koranen 33:5 (Knut Bernströms översättning)"
+    url: "https://quran.com/33/5?translations=48"
+  - name: "Sahih al-Bukhari 2236 och Sahih Muslim 1581 (om handel med vin, svin och avgudabilder)"
+    url: "https://sunnah.com/bukhari:2236"
+  - name: "Sunan Abi Dawud 3839 (Abu Thalaba om kärl som gris har kokats i)"
+    url: "https://sunnah.com/abudawud:3839"
+  - name: "al-Nawawi, al-Majmu sharh al-Muhadhdhab 1:295, 1:576, 2:524, 9:7, 9:37–38 och 9:45"
+  - name: "al-Nawawi, al-Minhaj sharh Sahih Muslim 13:80"
+  - name: "Ibn Qudama, al-Mughni 1:49, 1:53, 4:192 och 9:415–416"
+  - name: "Ibn al-Qayyim, Zad al-maad 5:675"
+  - name: "Ibn Kathir, Tafsir al-Quran al-azim 3:16"
+  - name: "Ibn Taymiyya, Majmu al-fatawa 20:522"
+  - name: "al-Dhahabi, Siyar alam al-nubala 3:347–348"
+  - name: "International Islamic Fiqh Academy, Resolutions and Recommendations (2024), besluten 23 (1986), 198 (2013) och 210 (2015)"
+    url: "https://iifa-aifi.org/wp-content/uploads/2024/07/IIFA-Resolutions-Ebook-2024.pdf"
+  - name: "IslamQA 219137: Is Gelatin Halal?"
     url: "https://islamqa.info/en/answers/219137"
-  - name: "IslamQA 175729: pig bristles and purity"
-    url: "https://islamqa.info/en/answers/175729"
   - name: "IslamQA 49688: Why is pork haram?"
     url: "https://islamqa.info/en/answers/49688"
-  - name: "Hadith om handel med vin, självdöda djur och svin (al-Bukhārī 2236)"
-    url: "https://hadeethenc.com/en/browse/hadith/4556"
-  - name: "SeekersGuidance: Is the Quranic metamorphosis-punishment literal?"
-    url: "https://seekersguidance.org/answers/quran/is-the-quranic-metamorphosis-punishment-literal/"
-  - name: "DO: Diskriminering när skola nekar koshermat (2023-12-12)"
-    url: "https://www.do.se/om-do/pressrum/aktuellt/2023/2023-12-12-diskriminering-nar-skola-nekar-koshermat"
-  - name: "DO: Skola ersätter elev som nekades koshermat (2024-02-02)"
-    url: "https://www.do.se/om-do/pressrum/aktuellt/2024/2024-02-02-skola-ersatter-elev-som-nekades-koshermat"
-  - name: "DO: Anmälningarna om skolmaten i Uddevalla utreds inte (2024-10-10)"
+  - name: "IslamicFiqh.net: Working in Restaurants and Places Offering Wines, Pork and Other Forbidden Foodstuff"
+    url: "https://islamicfiqh.net/en/articles/417"
+  - name: "Livsmedelsverket: Animaliska tillsatser"
+    url: "https://www.livsmedelsverket.se/livsmedel-och-innehall/tillsatser-e-nummer/animaliska"
+  - name: "Livsmedelsverket: Sök E-nummer"
+    url: "https://www.livsmedelsverket.se/livsmedel-och-innehall/tillsatser-e-nummer/sok-e-nummer/"
+  - name: "Europaparlamentets och rådets förordning (EU) nr 1169/2011 om livsmedelsinformation, bilaga VII"
+    url: "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32011R1169"
+  - name: "SVT Nyheter: Griskött i halalmärkt korv (2013)"
+    url: "https://www.svt.se/nyheter/inrikes/griskott-i-halalmarkt-korv"
+  - name: "SVT Nyheter Skåne: Fläskkött i nära var tredje kebabrulle (24 april 2013)"
+    url: "https://www.svt.se/nyheter/lokalt/skane/flaskkott-i-nara-var-tredje-kebabrulle"
+  - name: "Kunskapsstöd för vårdgivare, Region Stockholm: Vaccin mot mässling, påssjuka och röda hund"
+    url: "https://kunskapsstodforvardgivare.se/omraden/barn--och-ungdomars-halsa/riktlinjer-for-bvc/barnhalsovarden/regionala-riktlinjer/vaccination/vaccin-mot-massling-passjuka-och-roda-hund"
+  - name: "UK Health Security Agency: Vaccines and porcine gelatine"
+    url: "https://www.gov.uk/government/publications/vaccines-and-porcine-gelatine/vaccines-and-porcine-gelatine"
+  - name: "Forskning & Framsteg: Är det haram att transplantera hjärta från gris? (10 mars 2022)"
+    url: "https://fof.se/artikel/ar-det-haram-att-transplantera-hjarta-fran-gris/"
+  - name: "Skollag (2010:800)"
+    url: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/skollag-2010800_sfs-2010-800/"
+  - name: "DO: Anmälningarna om skolmaten i Uddevalla utreds inte (10 oktober 2024)"
     url: "https://www.do.se/om-do/pressrum/aktuellt/2024/2024-10-10-anmalningarna-om-skolmaten-i-uddevalla-utreds-inte"
+  - name: "DO: Skola ersätter elev som nekades koshermat (2 februari 2024)"
+    url: "https://www.do.se/om-do/pressrum/aktuellt/2024/2024-02-02-skola-ersatter-elev-som-nekades-koshermat"
   - name: "Göteborgs-Posten: Skolor i Uddevalla ska servera svensk husmanskost och mer kött"
     url: "https://www.gp.se/nyheter/vastsverige/skolor-i-uddevalla-ska-servera-svensk-husmanskost-och-mer-kott-.3dc977ec-b753-4458-adb9-bb20476228b8"
-  - name: "Stefan Jägnert (SD): Nu avskaffar vi religiöst motiverad specialkost i Kungsbacka"
+  - name: "Stefan Jägnert (SD): Nu avskaffar vi religiöst motiverad specialkost i Kungsbacka (6 maj 2026)"
     url: "https://www.kungsbackaposten.se/asikt/nu-avskaffar-vi-religiost-motiverad-specialkost-i-kungsbacka.80616d6f-eca0-4797-a368-8ac10653afce"
-  - name: "Sebastian Lindberg (V): Förbud mot religiöst motiverad specialkost"
+  - name: "Sebastian Lindberg (V): Förbud mot religiöst motiverad specialkost (januari 2026)"
     url: "https://kungsbacka.vansterpartiet.se/2026/01/30/debatt-forbud-mot-religios-motiverad-specialkost-ar-antimuslimskt-och-antisemitiskt/"
-  - name: "SVT Nyheter: Allt fler kommuner skärper kraven för anpassad skolmat"
-    url: "https://www.svt.se/nyheter/inrikes/allt-fler-kommuner-skarper-kraven-for-anpassad-skolmat"
-  - name: "SVT Nyheter: Griskött i halalmärkt korv"
-    url: "https://www.svt.se/nyheter/inrikes/griskott-i-halalmarkt-korv"
-  - name: "SVT Nyheter Skåne: Fläskkött i nära var tredje kebabrulle"
-    url: "https://www.svt.se/nyheter/lokalt/skane/flaskkott-i-nara-var-tredje-kebabrulle"
-  - name: "Göteborgs-Posten: En majoritet får specialkost i svenska fängelser"
-    url: "https://www.gp.se/nyheter/sverige/en-majoritet-far-specialkost-i-svenska-fangelser.d5042974-3b98-54a8-8781-12700d4379ea"
   - name: "Jordbruksverket: Livsmedelskonsumtion av animalier, preliminära uppgifter 2025"
     url: "https://jordbruksverket.se/om-jordbruksverket/jordbruksverkets-officiella-statistik/jordbruksverkets-statistikrapporter/statistik/2026-03-19-livsmedelskonsumtion-av-animalier.-preliminara-uppgifter-2025"
-  - name: "Jordbruksverket: Animalieproduktion, års- och månadsstatistik 2024:12"
-    url: "https://jordbruksverket.se/om-jordbruksverket/jordbruksverkets-officiella-statistik/jordbruksverkets-statistikrapporter/statistik/2025-02-12-animalieproduktion-ars--och-manadsstatistik---202412"
-  - name: "Kunskapsstöd för vårdgivare: Vaccin mot mässling, påssjuka och röda hund"
-    url: "https://kunskapsstodforvardgivare.se/omraden/barn--och-ungdomars-halsa/riktlinjer-for-bvc/barnhalsovarden/regionala-riktlinjer/vaccination/vaccin-mot-massling-passjuka-och-roda-hund"
-  - name: "Forskning & Framsteg: Är det haram att transplantera hjärta från gris?"
-    url: "https://fof.se/artikel/ar-det-haram-att-transplantera-hjarta-fran-gris/"
-  - name: "Archaeology Magazine: On the Origin of the Pork Taboo (mars/april 2025)"
-    url: "https://archaeology.org/issues/march-april-2025/letters-from/on-the-origin-of-the-pork-taboo/"
-  - name: "Tidningen Djurskyddet: Förbud mot slakt utan bedövning kränker inte religionsfriheten"
-    url: "https://tidningen.djurskyddet.se/2024/02/forbud-mot-slakt-utan-bedovning-kranker-inte-religionsfriheten/"
-  - name: "Skäktning (slaktmetod), Wikipedia"
-    url: "https://sv.wikipedia.org/wiki/Sk%C3%A4ktning_(slaktmetod)"
-  - name: "Matkult: Häst (svensk kulturhistoria om hästkött)"
-    url: "https://www.matkult.se/kott/gardens-djur/hast.html"
-  - name: "Nykterhetsrörelsen i Sverige, Wikipedia"
-    url: "https://sv.wikipedia.org/wiki/Nykterhetsr%C3%B6relsen_i_Sverige"
-  - name: "Pew Research Center: Europe's Growing Muslim Population (2017)"
-    url: "https://www.pewresearch.org/religion/2017/11/29/europes-growing-muslim-population/"
-  - name: "Knut Bernström, Koranens budskap, noterna till 6:145 och 5:103"
-  - name: "Apostlagärningarna 10:9–16 och Markusevangeliet 7:14–23"
-  - name: "Europeiska fatwarådet (European Council for Fatwa and Research), grundat 1997"
-  - name: "Christopher Hitchens, God Is Not Great (2007), kapitlet A short digression on the pig"
+  - name: "Tredje Moseboken 11:7 och Apostlagärningarna 10:9–16"
 related:
   - "varfor-ater-muslimer-inte-griskott"
   - "far-muslimer-roka"
   - "vad-ar-sharia"
+  - "ar-gelatin-haram"
+  - "far-muslimer-ata-vildsvin"
+  - "vad-far-muslimer-inte-ata"
+  - "skillnad-halal-och-kosher"
 essays:
   - "kottet-och-tecknet"
   - "lagen-ingen-skrev"
@@ -107,73 +103,85 @@ essays:
 imageAlt: "Kvinna i sjal vid en kyldisk i en svensk livsmedelsbutik, med fläskfärs och bacon i hyllorna"
 ---
 
-**Griskött** är kött och andra delar av tamsvin och vildsvin, och det livsmedel som Koranen förbjuder muslimer i fyra skilda passager. Förbudet hör till de bestämmelser i islamisk rätt där ingen av de klassiska rättsskolorna bestrider huvudsaken. På 1200-talet konstaterar den shāfiʿitiske juristen al-Nawawī att muslimerna är eniga om att fettet, blodet och djurets övriga delar omfattas lika väl, trots att verserna bara nämner köttet.
+**Griskött** är kött från svin, tama såväl som vilda. Koranen förbjuder muslimer att äta det, och förbudet omfattar hela djuret, också fettet och inälvorna. De fyra rättsskolorna är överens om det.
 
-Det som gör ämnet omtvistat ligger utanför den kärnan. De lärda är oense om det levande djurets rituella status, om garvat skinn och borst, om orenhet kan upphöra när ett ämne förvandlas kemiskt, och om hur mycket den som svälter får äta innan han överskrider det som nöden tillåter. Flera av de gamla frågorna har fått moderna motsvarigheter: gelatin i tabletter och vaccin, hjärtklaffar och organ från gris, korskontaminering i storkök.
+I en svensk mataffär finns gris i fler varor än skinka och korv. Gelatin kan vara kokat på grishud och emulgeringsmedlet E 471 gjort av svinfett, och det syns sällan på förpackningen. Svinfett räknas som förbjudet av alla lärda, medan de är oense om gelatin.
 
-I Sverige har frågan antagit en helt annan form. Griskött är landets största enskilda köttslag, 29,3 kilo per person under 2025, och samtidigt ett av de mest omstridda inslagen på skolmatsedeln. Ingen svensk lag ger uttrycklig rätt till religiöst anpassad kost. Frågan avgörs i stället i kommunala måltidspolicyer och i avgöranden från Diskrimineringsombudsmannen, och besluten har gått åt båda hållen inom loppet av ett år. Det enda ärende som var på väg till domstol gjordes upp innan stämningen hann lämnas in.
+## Varför äter muslimer inte griskött?
 
-## Khinzir och lahm al-khinzir: vad Koranen förbjuder vid namn
+Fyra verser i Koranen räknar upp samma förbjudna ting. Förutom svinkött är det självdöda djur, blod och kött som har offrats åt någon annan än Gud.[^1] Bara i en av verserna antyds ett skäl:
 
-Arabiskans ord för gris är *khinzīr*, pluralis *khanāzīr*. Koranen använder genomgående uttrycket *lahm al-khinzīr*, "svinets kött", och aldrig djuret ensamt i en kostregel. Just den preciseringen har gett upphov till hela den senare diskussionen om hur långt förbudet räcker, eftersom en jurist som håller sig till bokstaven måste förklara varför istret också omfattas.
+> Säg [Muhammad]: "I det som har uppenbarats för mig finner jag ingenting ätbart som är förbjudet utom självdöda djur, spillt blod eller svinkött – det är orent – eller det som i synd offrats till någon annan än Gud."[^2]
 
-Till uppräkningen i sura 6 fogas ett omdöme: *rijs*. Knut Bernström återger det med "det är orent". Ordet är kraftigare än den rent rituella beteckningen och används i Koranen också om avgudabilder, vin och lottpilar. Det tekniska uttrycket för rituell orenhet är ett annat, *najāsa*, och kategorierna sammanfaller inte. Ett ämne kan vara förbjudet att förtära utan att göra den som rör vid det oren. Om grisen menar flertalet lärda att båda omdömena gäller samtidigt, och därför blir ämnet juridiskt invecklat.
+Ordet som är översatt med "orent", *rijs*, betyder något smutsigt och motbjudande. Enligt Ibn al-Qayyim, som levde på 1300-talet, syftar det främst på svinköttet. Att blod och kadaver är äckliga visste alla redan, menade han, men en del människor tycker om smaken av gris, och därför behövde det sägas.[^3]
 
-Motbegreppen är *halāl*, det tillåtna, och *tayyib*, det goda och hälsosamma, två ord som ofta står tillsammans i texten.[^1] Deras motsatser är *harām* och *khabāʾith*, det avskyvärda. I kostkapitlen står svinköttet alltid tillsammans med tre andra ting: *mayta*, det självdöda djuret, *dam masfūh*, utgjutet blod, och det som offrats åt någon annan än Gud. Närliggande begrepp är *jallāla*, djuret som livnär sig på orenhet, och *tadhkiya*, den rituella slakten, som gör tillåtet det som över huvud taget kan göras tillåtet men aldrig griskött.
+Många svenskar har hört att förbudet beror på trikiner. Koranen nämner ingen sjukdom. Fatwasajten IslamQA räknar visserligen upp smittor som grisen kan bära på, men först efter att ha sagt att en muslim följer Guds regler också när skälet är okänt.[^4] Förbudet gäller därför även när köttet är kontrollerat.
 
-En regel kallas *taʿabbudī* när dess grund inte är utsagd i texten och den lyds som gudstjänst. Grisförbudet räknas nästan undantagslöst dit.
+Griskött är förbjudet också [i judendomen](/svar/skillnad-halal-och-kosher/). Förbudet står i Tredje Moseboken, och även de första kristna kände sig bundna av det. De släppte det sedan, bland annat med stöd av en berättelse i Apostlagärningarna där Petrus i en syn uppmanas att äta av orena djur.[^5]
 
-## De fyra koranställena om svinkött
+## Fett, skinn och borst
 
-Fyra koranställen nämner svinkött, och alla räknar upp samma fyra förbjudna ting. Den mest citerade står i sura 2:
+Koranen talar om svinets kött, eftersom det är för köttets skull man håller grisar. Muslimer är eniga om att fettet, blodet och resten av djuret också är förbjudna, skrev al-Nawawi på 1200-talet.[^6] Vildsvin räknas som gris, tillägger Ibn Kathir.[^7]
 
-> Vad Han har förbjudit er är kött av självdöda djur, blod och svinkött och sådant som offrats åt en annan än Gud. Men den som [av hunger] tvingas [att äta sådant] – inte den som av trots överträder [förbuden] eller som går längre [än hungern driver honom] – begår ingen synd. Gud är ständigt förlåtande, barmhärtig.[^2]
+Om den levande grisen går meningarna isär. De flesta jurister räknar den som oren. Har den smutsat ned ens kläder ska de tvättas innan man ber. Malik ansåg att den är ren så länge den lever. Al-Nawawi, vars rättsskola räknar grisen som oren, medgav att det saknas tydliga bevis.[^8] En liknande oenighet gäller [hunden](/svar/far-muslimer-ha-hund/).
 
-Formuleringen återkommer nästan ordagrant i sura 16.[^3] I sura 6 tillfogas domen om orenhet, med orden "det är orent", och versen är dessutom formulerad som ett svar: profeten uppmanas säga att han inte finner något ätbart förbjudet utom just dessa ting.[^4] Den längsta och mest utförliga passagen står i sura 5, uppenbarad sent, och räknar också upp de sätt att dö som gör ett djur otillåtet:
+Svinläder blir enligt de flesta inte rent ens när det garvas.[^9] Svinborst såg juristerna mildare på. Skomakare sydde med svinborst, och Abu Hanifa lät dem göra det eftersom de inte klarade arbetet utan.[^10] På 900-talet fick en lärd som hette Abu Zayd frågan om man kan be i sådana skor. "När det blir trångt öppnar det sig", svarade han. Hans elev förstod det som att regeln blir mildare när människor inte har något annat att välja på.[^11]
 
-> FÖRBJUDET för er är kött av självdöda djur och blod och svinkött och sådant [kött] som har slaktats i ett annat namn än Guds; [vidare kött av] djur som strypts eller kvävts eller dödats genom ett hårt slag eller [som] fallit utför ett stup eller stångats ihjäl eller rivits av ett rovdjur – om ni inte har slaktat djuret på föreskrivet sätt [medan det var vid liv] – och djur som slaktats på hedniska offeraltare.[^5]
+## Gelatin, E-nummer och animaliskt fett
 
-Samma sura förklarar två verser senare att födan hos dem som fått del av tidigare uppenbarelse är tillåten för muslimer.[^6] Undantaget för svinköttet ligger redan i uppräkningen och behöver därför inte upprepas.
+När kött ingår i en vara ska djurslaget stå i ingrediensförteckningen, så fläsk och bacon går att upptäcka.[^12] Svårare är det med ämnen som har utvunnits ur djuret:
 
-Hadithlitteraturen utvidgar frågan från konsumtion till handel. Jābir b. ʿAbdallāh berättar att profeten i Mecka sade att Gud och hans sändebud förbjudit försäljning av vin, självdöda djur, svin och avgudabilder. Traditionen finns hos både al-Bukhārī och Muslim.[^7] I samma sammanhang avvisas följdfrågan om huruvida fett från självdöda djur ändå får säljas för att smörja båtar och läder.
+```table
+source: Livsmedelsverket, "Animaliska tillsatser" och Sök E-nummer; förordning (EU) nr 1169/2011, bilaga VII
+sourceUrl: https://www.livsmedelsverket.se/livsmedel-och-innehall/tillsatser-e-nummer/animaliska
+caption: Ingredienser som kan komma från gris.
+note: Tabellen är inte fullständig. Fler tillsatser kan göras av djur, och samma ämnen tillverkas också av växter.
+columns: I ingrediensförteckningen | Vad det kan vara gjort av | Hur man får veta
+data:
+  Gelatin: hud, ben och senor från djur | Fråga tillverkaren. Agar (E 406) görs av alger.
+  Animaliskt fett: fett från djur, bland annat gris | Djurslaget behöver inte anges. Fråga tillverkaren.
+  E 471, mono- och diglycerider av fettsyror: fett från växter eller djur, till exempel gris | Fråga tillverkaren.
+  E 422, glycerol: fett från växter eller djur, till exempel gris, eller syntetiskt | Fråga tillverkaren.
+  E 481 och E 570: fettsyror som kan komma från gris | Fråga tillverkaren.
+```
 
-En annan tradition har fått oväntad betydelse i moderna diskussioner. Ibn ʿUmar berättar att profeten förbjöd att man åt *jallāla*, djuret som äter orenhet, och drack dess mjölk.[^8] Tanken att fodret påverkar köttets status blir senare den analogi som åberopas om boskap som utfodrats med grisprodukter.
+Hos Livsmedelsverket går det att söka på E-nummer och få veta om ämnet kan ha kommit från djur. Tillverkaren får frivilligt skriva att en tillsats är vegetabilisk, och då måste det stämma.[^13]
 
-Ingenstans i de fyra verserna anges något skäl. Det enda omdöme texten fäller är ordet *rijs*, och det är från det ordet de klassiska kommentatorerna utgår.
+Oenigheten om gelatin går tillbaka på en gammal fråga. Jurister på medeltiden diskuterade vad som händer om en gris ramlar ned i en saltgruva och med tiden blir till salt. Är saltet orent? Ja, svarade shafiiterna och de flesta hanbaliter. Det som är orent blir inte rent av att förvandlas, utom när vin blir till vinäger.[^14] Hanafiterna svarade nej, och Ibn Taymiyya höll med dem. Verserna som förbjuder svinkött gäller varken salt eller aska, skrev han.[^15]
 
-## Ibn al-Qayyim och juristerna om hur långt förbudet räcker
+Frågan i dag är om grishud som kokas till gelatin förvandlas lika grundligt. Islamic Organization for Medical Sciences i Kuwait anser det och godtar gelatinet. Islamiska fiqhrådet i Jidda sade nej 1986, eftersom det finns ersättning från växter och tillåtna djur. Saudiarabiens fatwakommitté säger också nej.[^16] År 2015 tog rådet i Jidda upp gelatinet igen men nöjde sig med att begära en ny utredning.[^17] Samma oenighet gäller gelatinkapslar med vitaminer och läkemedel.[^18] I godishyllan är det enklast att välja det som är märkt halal eller veganskt.
 
-Ibn al-Qayyim al-Jawziyya ägnar i *Zād al-maʿād* en passage åt just det ordet. Han skriver att svinet är strängare förbjudet än det självdöda djuret, och att Gud därför skilde ut det med domen att det är *rijs*. Grammatiskt kan pronomenet i uttrycket syfta på alla tre uppräknade ting, men Ibn al-Qayyim anför tre skäl för att det närmast avser svinköttet: närheten i satsen, den maskulina formen, och att konstruktionen markerar en orsak avsedd att få själen att rygga tillbaka. Han tillägger att detta behövs eftersom somliga av naturen finner köttet välsmakande, medan blodets och kadavrets orenhet redan var självklar för åhörarna.[^9]
+## När halalmärkt mat innehöll gris
 
-Att verserna bara nämner köttet har aldrig tolkats inskränkande. al-Nawawī skriver i *al-Majmūʿ* att köttet nämns därför att det är det som huvudsakligen åsyftas, och att muslimerna är eniga om att svinets ister, dess blod och dess övriga delar är förbjudna. Ibn Kathīr uttrycker samma sak i sin kommentar: med svinets kött avses både det tama och det vilda djuret, och ordet kött omfattar alla dess delar, ända till istret.[^10] Uppfattningen att bara muskelköttet skulle vara förbjudet tillskrivs ibland zāhiriterna, men Ibn Hazms egen uppräkning är den utförligaste av alla och nämner kött, ister, hud, senor, brosk, inälvor, hjärna, ben, huvud, lemmar, mjölk och hår.[^11]
+År 2013 undersökte Livsmedelsverket 99 köttprodukter, och i nio av dem fanns gris som inte stod på förpackningen. För det mesta handlade det om mindre än en tusendel. En [halalmärkt](/fordjupning/halal/) salami från Slovenien bestod däremot till omkring tio procent av gris, och det trodde myndigheten inte var ett misstag.[^19]
 
-al-Nawawī delar i renhetskapitlet landdjuren i rena och orena och placerar [hunden](/svar/far-muslimer-ha-hund/) och svinet bland de senare, vilket får konsekvenser långt utanför måltiden. I māliki-traditionen är det levande djuret däremot rituellt rent, och orenheten inträder först med döden, så en māliki kan röra ett blött svin utan rituell följd och ändå räkna köttet som förbjudet.[^12] Ibn Rushd sammanfattar en närliggande tvist: Abū Hanīfa menade att garvning renar alla självdöda djurs hudar utom svinets, medan zāhiriten Dāwūd ansåg att den renar också svinets.[^13]
+Samma vår köpte journalister kebab på tio ställen i Malmö där försäljarna lovade rent nötkött. På tre av ställena fanns det gris i köttet. En grossist hade sålt köttet som halalslaktat, trots att upp till 18 procent av det var gris. Den som åt i god tro har inte syndat.[^20] Koranen säger om misstag, i en vers som egentligen gäller adoption, att det avgörande är "vad ni innerst inne syftar till".[^21]
 
-Ett praktiskt undantag går tillbaka på Abū Hanīfa själv. Enligt al-Nawawī höll han svinets hår och ben utanför renhetsregeln och gav lädersömmarna lov att använda svinborst, eftersom de behövde det i sitt arbete.[^14] Ibn Taymiyya gick längst: allt hår är rent, vare sig det kommer från hund, svin eller andra djur.[^15]
+## När får en muslim äta gris?
 
-Den tvist som fått störst betydelse i vår tid gäller *istihāla*, förvandling. I *al-Mughnī* slår Ibn Qudāma fast att orenhet inte upphör genom förvandling: bränns oren gödsel till aska, eller faller en hund i en saltgruva och blir salt, blir det inte rent. Undantaget är vin som blir vinäger, eftersom vinets orenhet uppstod genom en förvandling och kan hävas av en annan. al-Nawawī redovisar samma linje för sin egen skola och tillägger att skolans lärda återger den motsatta uppfattningen från Abū Hanīfa, att förvandlingen renar i samtliga fall.[^16] Judisk rätt har brottats med samma sak: gelatin ur hudar från icke-koschera djur prövas där mot regeln *panim hadashot ba'u kan*, att ett nytt ting har uppstått, och de lindrigare bedömningarna bygger på samma slags resonemang som Abū Hanīfas.[^17]
+Alla fyra verserna gör undantag för den som svälter. I sura 2 lyder det så här:
 
-För muslimer i Europa har frågan sedan slutet av 1990-talet ett eget forum. Europeiska fatwarådet, grundat 1997, arbetar med det som kallas *fiqh al-aqalliyyāt*, rättstillämpning för muslimska minoriteter, och det är dit frågor om gelatin, livsmedelstillsatser och korskontaminering i storkök förs när de ställs i europeiskt sammanhang.[^18]
+> Men den som [av hunger] tvingas [att äta sådant] – inte den som av trots överträder [förbuden] eller som går längre [än hungern driver honom] – begår ingen synd. Gud är ständigt förlåtande, barmhärtig.[^22]
 
-Om nöden skriver al-Nawawī att den som tvingas äta självdött eller svinkött får äta så mycket att han håller sig vid liv, och redovisar två uppfattningar om huruvida ätandet är en plikt och två om han får äta sig mätt; al-Muzanī valde den strängare. Samma delning löper genom det som överlämnats från de andra skolorna, med två meningar återgivna från både Mālik och Ahmad b. Hanbal, så skiljelinjen går inom skolorna snarare än mellan dem. al-Qurtubī ställer upp en ordning: finner den nödställde ett självdött djur, ett svin och människokött, äter han det självdöda, eftersom det är tillåtet i något läge medan svinet och människan aldrig är det. Det lindrigare förbudet, skriver han, är rimligare att bryta än det tyngre.[^19] Från Ahmad b. Hanbal och Tāwūs återger Ibn al-Qayyim domen att den som nödgas äta självdött men avstår tills han dör träder in i Elden.[^20]
+Att vara mycket hungrig räcker inte, skriver al-Nawawi. Man behöver inte heller vänta tills man ligger för döden, för då hjälper maten inte. Undantaget gäller när man har skäl att tro att man annars dör, blir allvarligt sjuk eller blir så svag att man hamnar efter sitt ressällskap.[^23] Hur mycket man då får äta är juristerna inte överens om. En del tillåter bara så mycket att man håller sig vid liv, andra att man äter sig mätt.[^24]
 
-## Grisens historia i regionen där förbudet formulerades
+Måste man äta? En av Muhammeds följeslagare, Abdullah ibn Hudhafa, togs till fånga av bysantinerna och låstes in i tre dagar med stekt svinkött och vin. Han rörde ingenting. När han av hunger och törst inte längre orkade hålla upp huvudet blev de rädda att han skulle dö och släppte ut honom. "Gud hade tillåtit det för mig", sade han till härskaren, "men jag ville inte ge dig glädjen att håna islam."[^25] Ibn Qudama återger berättelsen som stöd för dem som menar att man får avstå. Andra ansåg att man är skyldig att äta, och Masruq, som levde på 600-talet, sade att den som låter bli och dör går in i elden.[^24]
 
-Grisen hör till de tidigast tämjda djuren i just den region där förbudet senare formuleras. Vid Hallan Çemi i sydöstra Anatolien har arkeologer daterat 51 000 djurben till omkring 10 000 f.Kr., varav nära vart femte kom från vildsvin. Att nästan hälften av vildsvinen var under ett år tyder på att människorna redan skötte hjordarna. Vid Tel Motza utanför Jerusalem finns otvetydiga spår av domesticering kring 7000 f.Kr.[^21]
+**Medicin och vaccin.** Muhammed sade att Gud inte har lagt människornas bot i det han har förbjudit dem. Enligt shafiiterna gäller förbudet bara när det finns en annan medicin som hjälper. Annars får man ta också en oren medicin.[^26] Vaccinet mot mässling, påssjuka och röda hund som regionerna har upphandlat, M-M-RVAXPRO, innehåller bearbetat gelatin. En familj som vill ha ett gelatinfritt vaccin kan i stället erbjudas Priorix, som är medicinskt likvärdigt, enligt riktlinjerna i Region Stockholm.[^27]
 
-Slaktade grisben förekommer också i järnålderns Israel, vid Megiddo och Tel Hazor, och i Jerusalem har ett helt grisskelett daterats till omkring 700 f.Kr. Max Price härleder förbudet ur en pastoral självbild snarare än ur hygieniska hänsyn, medan Yonatan Adler menar att judendomen kodifieras som allmänt efterlevd lag först kring 100-talet f.Kr., delvis som svar på hellenistiskt tryck. Grisen blir i den läsningen en identitetsmarkör i en politisk konflikt.
+**Hjärtan och hjärtklaffar.** I januari 2022 fick en människa för första gången ett hjärta från en gris. Muhammad Mohiuddin, som ledde forskarna bakom operationen, är själv praktiserande muslim, och hans far hade undrat varför det nödvändigtvis måste vara grisar. Mohiuddin frågade en rad lärda. Förbudet gäller att äta griskött, svarade de, och kan man rädda ett liv med ett grisorgan är det rätt att göra det.[^28] Hjärtklaffar från gris får användas när det är nödvändigt, beslutade Islamiska fiqhrådet i Jidda 2015.[^17]
 
-Vad Price och Adler förklarar är det israelitiska tabut. Den koraniska regeln ligger mer än ett årtusende bort, i en annan uppenbarelsehistoria. Adlers sena datering är dessutom omstridd bland arkeologer och religionshistoriker, eftersom benmaterialet från järnåldern går att läsa på flera sätt och frånvaron av grisben på höglandsboplatser också har förklarats med ekologi och boskapsskötsel.
+## Sälja, laga och servera fläsk
 
-Den arabiska halvöns förislamiska samhällen hade sina egna kostförbud. Enligt kommentartraditionen riktar sig svaret i sura 6, att profeten inte finner något ätbart förbjudet utom dessa ting, mot sådana självpåtagna regler; Bernström noterar att araberna hade för sed att förbjuda sig föda från vissa kameler.[^22]
+Det år då Muhammed intog Mecka sade han där att Gud och hans sändebud har förbjudit handel med vin, självdöda djur, svin och avgudabilder.[^29] De äldre juristerna är eniga om att en muslim varken får köpa eller sälja svin.[^30]
 
-Efter Koranen försvinner grisen ur den muslimska ekonomin tämligen snabbt, och rätten påskyndar förloppet. Ibn al-Mundhir återger enligt Ibn Qudāma konsensus om att köp och försäljning av svin är förbjudet, vilket i praktiken utplånar marknaden.[^23] Djuret lever däremot kvar som symbol. En hadith hos al-Bukhārī låter Jesus vid sin återkomst bryta korset och döda svinet, en formulering som inte handlar om kost alls men som ständigt citeras polemiskt av båda sidor.[^24]
+Hur är det då med en anställd? I mitten av 1980-talet fick Islamiska fiqhrådet i Jidda ett brev från Washington. Många muslimska studenter i USA måste arbeta för att klara studierna, stod det, och hittade bara jobb på restauranger med vin och fläsk på menyn. Rådet svarade att de fick ta ett sådant arbete om det inte gick att hitta något annat. Däremot fick de inte själva servera, laga eller sälja det förbjudna.[^31] Saudiarabiens fatwakommitté är strängare och säger nej även till att diska tallrikarna.[^32]
 
-Under de senaste decennierna har frågan politiserats i Europa. Den rättsliga ramen drogs senast upp den 13 februari 2024, när Europadomstolen fann att de belgiska regionala förbuden mot slakt utan bedövning varken kränkte artikel 9 om religionsfrihet eller innebar diskriminering.[^25] Domen avgör dock inte den svenska frågan. Den prövade regionala belgiska dekret mot konventionen, inte den svenska lagen, som är äldre och som saknar religiösa undantag helt.
+Abu Thalaba, en av Muhammeds följeslagare, hade grannar som kokade gris i sina grytor och drack vin ur sina kärl. Fick han äta ur dem? Muhammed svarade att man skulle ta andra kärl om det fanns några, och annars skölja grannarnas med vatten och äta.[^33] Kärlen blir rena när de diskas, förklarar al-Nawawi, men eftersom de brukar användas till gris avråder han från dem när det finns andra.[^34]
 
-## Griskött i Sverige
+## Fläskfri skolmat: vad gäller?
 
-Griskött är Sveriges största enskilda köttslag. Den totala köttkonsumtionen var 79,9 kilo per person under 2025.[^26]
+I Sverige går det åt mer griskött än något annat kött, 29 kilo per person och år.
 
 ```chart
 type: bars
@@ -188,156 +196,51 @@ data:
   Nötkött: 22,4
 ```
 
-Under 2024 slaktades 2 579 100 grisar i landet, med en sammanlagd slaktvikt på 245 700 ton.[^27] Pew Research Center uppskattade 2016 antalet muslimer i Sverige till omkring 810 000, ungefär åtta procent av befolkningen, men siffran mäter religiös bakgrund och säger ingenting om hur många som faktiskt undviker griskött.[^28]
+Grundskolan måste erbjuda näringsriktiga måltider utan kostnad. Mer säger inte skollagen, och för gymnasiet finns inget sådant krav.[^35] Kommunen bestämmer vad som serveras. År 2024 ville politikerna i Uddevalla ha mer fläsk på matsedeln, och elever som inte äter det hänvisades till den vegetariska rätten. "Vi muslimer blir bortglömda", sade gymnasieeleven Mohammed.[^36] Diskrimineringsombudsmannen (DO) fick ett tjugotal anmälningar mot tre kommuner men inledde ingen utredning. Så länge den vegetariska maten är näringsriktig och gratis är det enligt DO inte diskriminering.[^37]
 
-Svensk rätt reglerar inte saken. Skollagen kräver att eleverna utan kostnad erbjuds näringsriktiga skolmåltider, men säger ingenting om innehåll eller religion. Det enda rättsliga verktyget är diskrimineringslagen, och med den som grund gav Diskrimineringsombudsmannen två motsatta besked inom loppet av ett år. I december 2023 meddelade DO att myndigheten avsåg att stämma en skola i Stockholms tingsrätt och kräva 50 000 kronor sedan en elev nekats koschermat; skolan fick ett utkast till stämningsansökan och tid att svara till den 15 januari. Myndighetens formulering var att skolan, genom att som enda alternativ erbjuda vegetarisk mat som inte tillagats enligt koscherreglerna, särskilt missgynnade praktiserande judar.[^29] Att en till synes neutral ordning särskilt missgynnar en grupp är rekvisitet för indirekt diskriminering i lagens mening, även om DO inte använder den termen i sitt pressmeddelande. Någon stämning lämnades aldrig in. Ärendet avslutades i februari 2024, sedan skolan meddelat att eleven skulle få koschermat och betalat ersättningen. Avgörande för DO var kostnaden: ökningen kunde inte anses så hög att den motiverade ett nej.[^30]
+En judisk elev i Stockholmsområdet fick däremot rätt samma år. Den vegetariska maten på skolan var inte tillagad enligt de judiska matreglerna, så eleven kunde inte äta den heller och fick ta med sig mat hemifrån. Skolan betalade ersättning och lovade koschermat.[^38]
 
-I oktober 2024 kom det andra beskedet. Ett tjugotal anmälningar mot tre kommuner, från elever som nekats annat kött än fläsk och hänvisats till det vegetariska alternativet, ledde inte till någon tillsyn. Karin Ahlstrand Oxhamre, chef för DO:s rättsenhet, formulerade linjen: under förutsättning att den vegetariska kosten är näringsriktig och kostnadsfri kan det inte anses utgöra diskriminering i diskrimineringslagens mening.[^31]
-
-Bakgrunden var Uddevalla, som inför skolstarten 2024 antog en måltidspolicy med svensk husmanskost och mer fläsk, och sköt till fem miljoner kronor. Köttalternativet för dem som inte äter griskött togs bort. Kommunstyrelsens ordförande Martin Pettersson (SD) beskrev syftet som en politisk ambition att öka nöjdheten med skolmåltiderna och förklarade begränsningen med kökens kapacitet: de är inte byggda för att hantera tre rätter varje dag. Gymnasieeleven Mohammed sammanfattade den andra sidan med fyra ord: vi muslimer blir bortglömda.[^32]
-
-I Kungsbacka avskaffade nämnden för gymnasium och arbetsmarknad den 18 december 2025 religiöst motiverad specialkost, efter en motion från SD med stöd av M och KD. Beslutet omfattar gymnasieskolan. Enligt Sebastian Lindberg (V) levererar kommunen omkring 13 300 luncher om dagen, varav 249 är religiöst motiverad specialkost till samtliga skolformer, alltså knappt två procent. Knappt fem månader senare, i maj 2026, beskriver Stefan Jägnert (SD) i en debattartikel hur samma ordning införs också i förskola och grundskola.[^33]
-
-Utvecklingen är bred. En enkät från SVT, besvarad av 158 av 290 kommuner, visade att 61 procent av dem skärpt kraven för anpassad skolmat under tre år. Livsmedelsverkets riktlinjer från 2022 skiljer religion från politiska, etiska och filosofiska värderingar och slår fast att någon skyldighet att tillmötesgå de senare inte finns. I Sollentuna sjönk antalet elever med individanpassad kost från 419 till 155 sedan en daglig pastarätt införts som standardalternativ.[^34] I kriminalvården får däremot över hälften av de intagna specialkost, var fjärde av religiösa skäl, utan att myndigheten redovisar det som ett problem.[^35]
-
-```chart
-type: bars
-unit: procent
-caption: Andel som får religiöst motiverad specialkost, 2025.
-source: Sebastian Lindberg (V) om Kungsbacka kommun 2025; Göteborgs-Posten om kriminalvården 2025
-note: Två olika institutioner och två olika underlag – skolsiffran gäller en kommuns samtliga skolformer, anstaltssiffran hela kriminalvården. De är ändå det närmaste en jämförelse som finns, och de pekar åt motsatt håll mot debatten: den anpassning som avskaffas i skolan är rutin i anstalt.
-emphasis: Skolan i Kungsbacka
-data:
-  Kriminalvården: 25
-  Skolan i Kungsbacka: 1,9
-```
-
-Vid sidan av matsalarna finns förtroendefrågan. När Livsmedelsverket 2013 analyserade 99 produkter innehöll nio odeklarerat griskött, åtta av dem under en procent, men en halalmärkt salami från Slovenien låg på omkring tio procent, en nivå myndigheten inte trodde var oavsiktlig.[^36] Samma år visade tester av kebab från tio försäljningsställen i Malmö att tre serverade kött med inslag av gris, i ett fall upp till 18 procent. Professor Mohammad Fazlhashemi konstaterade att tilliten skadas.[^37] Den som ätit i god tro har däremot inte syndat, eftersom ansvaret enligt Koranen följer avsikten (33:5). Halalcertifiering i Sverige sköts av privata aktörer och står inte under myndighetstillsyn.
-
-Vården löser frågan tyst. Gelatin i tabletter kommer oftast från gris, och i vaccinet M-M-RVAXPRO används hydrolyserat gelatin som stabilisator; regionala riktlinjer anger att ett helt gelatinfritt alternativ, Priorix, kan erbjudas om en familj önskar det.[^38] Den enda punkt där svensk lag verkligen kolliderar med muslimsk kostpraxis gäller inte grisen alls. Slakt utan bedövning förbjöds genom lagen 1937:313, efter att ett förslag från 1925 med undantag för judisk slakt fallit i en oenig riksdag. Koscherkött måste därför importeras, medan halalslakt med bedövning är tillåten och enligt Fazlhashemi accepteras av de flesta praktiserande muslimer.[^39]
-
-## Griskött i svensk idéhistoria
-
-Fläsket har varit den svenska hushållsekonomins säkraste kött. Det gick att salta, röka och smälta, och det är fortfarande grunden i husmanskosten. Att en växande minoritet inte äter just detta livsmedel förklarar en del av frågans laddning i matsalarna.
-
-Att fläsket alls kunde bli den självklara basvaran har en kristen förhistoria. Det levitiska förbudet mot svinkött gällde också de första kristna. I Apostlagärningarnas tionde kapitel skildras hur Petrus i en syn uppmanas äta av djur han räknar som orena, och i Markusevangeliets sjunde kapitel dras slutsatsen att det är vad som kommer ur människan som gör henne oren. Den kyrkliga läsningen av de två ställena upphävde matreglerna som bindande lag, och den kristnade delen av Europa lämnade därmed ett förbud som den judiska traditionen behöll.[^40]
-
-Sverige har dessutom haft ett eget förbjudet kött. I förkristen tid hörde hästen till blotet och hästköttet till offermåltiden. Kyrkan förbjöd det just därför, som en hednisk sed, och förbudet fick fäste i större delen av landet. Att slakta häst betraktades som orent arbete och överläts åt rackarna, en vanärad yrkesgrupp; köttet kastades eller gavs åt hundarna. Motviljan levde kvar i flera hundra år, och hästkött återkom först sent och försiktigt som korv och pålägg.[^41]
-
-Jämförelsen räcker inte längre än så. Hästköttsförbudet var en kyrklig disciplinåtgärd mot en kult, ingen uppenbarad kostregel, och det tunnades ut i takt med att kyrkan slutade upprätthålla det. Att ställa de två bredvid varandra förklarar ingendera. Det svenska materialet visar bara att kostförbud har en egen historia också här, och att avsmak kan leva vidare långt efter att skälet glömts bort. Den medeltida fastedisciplinen lämnade på liknande vis kvar orden fastlagen och fettisdagen sedan själva regeln försvunnit.
-
-Avhållsamhet som villkor för medlemskap finns dessutom i nykterhetsrörelsen. Kring 1910 organiserade rörelsen omkring sex procent av befolkningen, i folkomröstningen 1922 röstade 49 procent för ett totalförbud mot alkoholförsäljning, och på 1950-talet tillhörde en majoritet av riksdagsledamöterna en nykterhetsorganisation.[^42] Skillnaden mot en religiös kostregel är att löftet var ett valt reformprogram; ingen ansåg sig ha tagit emot det.
-
-Staten har i regel hanterat religiös matpraxis genom att reglera näringen, och tydligast syns det i slaktlagstiftningen.
-
-## Invändningar och missförstånd: trikinförklaringen och dess svaghet
-
-Den vanligaste förklaringen i svensk offentlighet är hygienisk: grisen bär trikiner, klimatet var varmt, förbudet var en förnuftig sanitär åtgärd. Den förklaringen har svagt stöd i källorna. Ingen av de fyra verserna anger något skäl, och de klassiska kommentarerna argumenterar inte medicinskt. Också i den moderna fatwalitteraturen kommer hälsoargumenten efter domslutet: IslamQA:s svar på frågan varför fläsk är förbjudet slår först fast att en muslim inte får avvisa en föreskrift därför att skälet är oklart, och nämner smittämnen därefter.[^43] Om grunden vore hygien borde kylkedja och veterinärkontroll ha ändrat bedömningen. Det har inte skett.
-
-Christopher Hitchens invändning i *God Is Not Great* har två delar. Först menar han att ett förbud utan angivet skäl är verkningsfullt just därför att skälet saknas: det tränar lydnad och drar en gräns mellan dem som håller regeln och alla andra. Som beskrivning stämmer det med den klassiska litteraturen, som själv räknar grisförbudet till det som lyds som gudstjänst och uttryckligen avstår från att motivera det. Men det Hitchens framställer som en anklagelse är för de lärda själva meningen med en *taʿabbudī*-regel: den lyds därför att Gud har gett den, och lydnaden är i sig gudstjänst.
-
-Därefter spekulerar Hitchens i att tabut har med likheten att göra. Grisens vävnader ligger nära våra, dess hjärtklaffar går att transplantera, huden är oss lik och lukten av stekt spädgris påminner enligt honom obehagligt om bränt människokött. Förbudet skulle då vara en förskjuten fasa för kannibalism. Hypotesen har en viss motsvarighet i den klassiska rätten, där al-Qurtubī räknar upp svin och människokött tillsammans som de två ting som aldrig blir tillåtna. Men Hitchens tanke går inte att pröva, och källorna säger ingenting i den riktningen.[^44]
-
-Den arkeologiska invändningen ska läsas med det förbehåll om avståndet i tid som redan gjorts. Om israeliterna åt fläsk långt in i järnåldern, och förbudet blir en identitetsmarkör först under hellenistiskt tryck, faller föreställningen om en obruten och allmänt efterlevd regel sedan patriarkernas tid. Det undergräver den populära bilden av ett tidlöst regionalt kostförbud, men inte den koraniska regeln, som är uppenbarad lag och inte en beskrivning av sedvänja.
-
-Stefan Jägnert (SD) i Kungsbacka för fram den svenska likabehandlingsinvändningen. Han hävdar att skolmåltiden är en del av den sammanhållning som byggs i skolan, att skolan inte ska organisera sin måltidsverksamhet utifrån religiösa särkrav, och att ett fullgott vegetariskt alternativ för alla är en enkel och rimlig lösning.[^45] DO har i sak gett honom rätt när alternativet är näringsriktigt och kostnadsfritt. Mot honom talar koschermålet, där det vegetariska alternativet föll på tillagningen och inte på ingredienserna, och där gränsen drogs av kostnadens storlek.
-
-Tre vanliga påståenden är felaktiga. Att bara muskelköttet skulle vara förbjudet strider mot den konsensus al-Nawawī och Abū Bakr Ibn al-ʿArabī redovisar, och zāhiriterna åberopas felaktigt för den ståndpunkten.[^11] Att verserna om dem som förvandlades till apor och svin skulle beskriva nu levande judar motsägs av kommentartraditionen själv: majoriteten låter passagerna syfta på en bestämd forntida grupp, och en hadith hos Muslim, som al-Nawawī förklarar, säger att de förvandlade inte fick avkomma, så dagens djur är inte deras ättlingar.[^46] Och den som ätit griskött utan att veta om det har inte syndat, vilket både nödklausulen i verserna och den svenska kebabhistoriens efterspel illustrerar.
-
-Kvar står de två frågor som den moderna medicinen har lagt till. Gelatinet delar de lärda, och de som förbjuder det påpekar att alternativ finns och att något nödläge därför inte föreligger. Om organen råder inte samma oenighet. De lärda som kirurgen Muhammad Mohiuddin rådfrågade inför världens första grishjärtstransplantation svarade att förbudet gäller att äta griskött och ingenting annat, och att det anses rätt att rädda ett liv med ett grisorgan.[^47]
+I Kungsbacka beslutade kommunfullmäktige våren 2026 att avskaffa religiöst motiverad specialkost i förskolor och skolor.[^39] Beslutet berörde få. Av ungefär 13 300 luncher om dagen hade 249 varit utan fläsk och blod.[^40]
 
 ---
 
-[^1]: Koranen, al-Baqara 2:168 och al-Māʾida 5:88.
-
-[^2]: Koranen, al-Baqara 2:173.
-
-[^3]: Koranen, al-Nahl 16:115.
-
-[^4]: Koranen, al-Anʿām 6:145.
-
-[^5]: Koranen, al-Māʾida 5:3.
-
-[^6]: Koranen, al-Māʾida 5:5.
-
-[^7]: Jābir b. ʿAbdallāh; Sahīh al-Bukhārī 2236, även hos Muslim.
-
-[^8]: Ibn ʿUmar; Abū Dāwūd, *Sunan*, kitāb al-atʿima; traditionen återges också av al-Tirmidhī och al-Nasāʾī, den senare med tillägget om att rida jallāla-kameler.
-
-[^9]: Ibn al-Qayyim al-Jawziyya, *Zād al-maʿād*, avsnittet om förbjuden föda. Översättning från arabiskan för denna artikel.
-
-[^10]: al-Nawawī, *al-Majmūʿ sharh al-Muhadhdhab*, kitāb al-atʿima; Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿazīm*, till 5:3. Egna översättningar.
-
-[^11]: Abū Bakr Ibn al-ʿArabī och Ibn Hazm, återgivna i IslamWeb, fatwa 131651.
-
-[^12]: al-Nawawī, *al-Majmūʿ*, kitāb al-atʿima och kitāb al-tahāra; māliki-huvudregeln om det levande djurets renhet sammanfattas i Ibn Rushd, *Bidāyat al-mujtahid*, kitāb al-tahāra.
-
-[^13]: Ibn Rushd, *Bidāyat al-mujtahid*, kapitlet om garvning. Egen översättning.
-
-[^14]: al-Nawawī, *al-Majmūʿ*, kitāb al-tahāra. Egen översättning.
-
-[^15]: Ibn Taymiyya, *al-Ikhtiyārāt al-fiqhiyya* 5/264, återgiven i IslamQA 175729.
-
-[^16]: Ibn Qudāma, *al-Mughnī*, bāb izālat al-najāsa; al-Nawawī, *al-Majmūʿ*, samma kapitel. Egna översättningar.
-
-[^17]: Regeln *panim hadashot ba'u kan*, "ett nytt ting har uppstått", så som den åberopas i kashrutens gelatindiskussion.
-
-[^18]: Europeiska fatwarådet (European Council for Fatwa and Research), grundat 1997, och genren *fiqh al-aqalliyyāt*.
-
-[^19]: al-Nawawī, *al-Majmūʿ*, om den nödställde, med två qawl inom den egna skolan och två överlämnade meningar från både Mālik och Ahmad b. Hanbal; al-Qurtubī, *al-Jāmiʿ li-ahkām al-Qurʾān*, till 5:3. Egna översättningar.
-
-[^20]: Ibn al-Qayyim al-Jawziyya, *Madārij al-sālikīn*. Egen översättning.
-
-[^21]: Archaeology Magazine, "On the Origin of the Pork Taboo", mars/april 2025, med Max Price, Melinda Zeder, Meirav Meiri, Lidar Sapir-Hen och Yonatan Adler.
-
-[^22]: Knut Bernström, *Koranens budskap*, noterna till 6:145 och 5:103.
-
-[^23]: Ibn al-Mundhir, återgiven i Ibn Qudāma, *al-Mughnī*.
-
-[^24]: Abū Hurayra; Sahīh al-Bukhārī 2222.
-
-[^25]: Europadomstolens dom den 13 februari 2024 i målet om de flamländska och vallonska slaktförbuden, refererad i Tidningen Djurskyddet, februari 2024.
-
-[^26]: Jordbruksverket, "Livsmedelskonsumtion av animalier, preliminära uppgifter 2025", 19 mars 2026.
-
-[^27]: Jordbruksverket, "Animalieproduktion, års- och månadsstatistik 2024:12", 12 februari 2025.
-
-[^28]: Pew Research Center, "Europe's Growing Muslim Population", 29 november 2017.
-
-[^29]: DO, "Diskriminering när skola nekar koshermat", 12 december 2023, dnr DO 2023/6870.
-
-[^30]: DO, "Skola ersätter elev som nekades koshermat", 2 februari 2024.
-
-[^31]: DO, "Anmälningarna om skolmaten i Uddevalla utreds inte", 10 oktober 2024.
-
-[^32]: Göteborgs-Posten, "Skolor i Uddevalla ska servera svensk husmanskost och mer kött", 2024.
-
-[^33]: Sebastian Lindberg (V), debattartikel publicerad 28 januari 2026; Stefan Jägnert (SD), Kungsbacka-Posten, 6 maj 2026.
-
-[^34]: SVT Nyheter, "Allt fler kommuner skärper kraven för anpassad skolmat", med hänvisning till Livsmedelsverkets riktlinjer 2022.
-
-[^35]: Göteborgs-Posten, "En majoritet får specialkost i svenska fängelser", 18 augusti 2021, uppdaterad 15 juni 2024.
-
-[^36]: SVT Nyheter, "Griskött i halalmärkt korv", 2013.
-
-[^37]: SVT Nyheter Skåne, "Fläskkött i nära var tredje kebabrulle", 24 april 2013.
-
-[^38]: Kunskapsstöd för vårdgivare, regionala riktlinjer för BVC, "Vaccin mot mässling, påssjuka och röda hund"; om gelatin i läkemedel se även 1177 Vårdguiden.
-
-[^39]: Lagen 1937:313; sammanfattning av lagstiftningshistoriken och Fazlhashemis bedömning i uppslagsordet Skäktning (slaktmetod), Wikipedia, med angivna källor.
-
-[^40]: Apostlagärningarna 10:9–16 och Markusevangeliet 7:14–23; om den kyrkliga läsningen se standardkommentarerna till respektive ställe.
-
-[^41]: Matkult, "Häst"; jämför uppslagsordet Hästkött, Wikipedia.
-
-[^42]: Nykterhetsrörelsen i Sverige, uppslagsord med angivna källor.
-
-[^43]: IslamQA 49688, "Why is pork haram?".
-
-[^44]: Christopher Hitchens, *God Is Not Great* (2007), kapitlet "A Short Digression on the Pig; or, Why Heaven Hates Ham".
-
-[^45]: Stefan Jägnert (SD), "Nu avskaffar vi religiöst motiverad specialkost i Kungsbacka", Kungsbacka-Posten, 6 maj 2026.
-
-[^46]: SeekersGuidance, "Is the Quranic Metamorphosis-Punishment Literal?", med hänvisning till al-Tabarī, Ibn Kathīr, Ibn ʿĀshūr och al-Nawawīs kommentar till Muslim.
-
-[^47]: Forskning & Framsteg, "Är det haram att transplantera hjärta från gris?", 10 mars 2022.
+[^1]: Koranen, al-Baqara 2:173, al-Māʾida 5:3, al-Anʿām 6:145 och al-Nahl 16:115.
+[^2]: Koranen, al-Anʿām 6:145. Versen är förkortad vid meningsgräns.
+[^3]: Ibn al-Qayyim, *Zad al-maad* 5:675.
+[^4]: IslamQA 49688, "Why is pork haram?".
+[^5]: Tredje Moseboken 11:7; Apostlagärningarna 10:9–16.
+[^6]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:7.
+[^7]: Ibn Kathir, *Tafsir al-Quran al-azim* 3:16, till 5:3.
+[^8]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 2:524.
+[^9]: Ibn Qudama, *al-Mughni* 1:49. Abu Yusuf, en av Abu Hanifas elever, lär ha ansett att garvningen renar också svinläder.
+[^10]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 1:295. Ibn Qudama skriver att också Malik tillät det, medan Ahmad ibn Hanbal har fått två olika svar tillskrivna sig (*al-Mughni*, avsnittet om att sy med svinborst).
+[^11]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 1:576. Abu Zayd al-Marwazi var shafiit, och eleven hette al-Qaffal.
+[^12]: Förordning (EU) nr 1169/2011, bilaga VII, del B.
+[^13]: Livsmedelsverket, "Animaliska tillsatser".
+[^14]: Ibn Qudama, *al-Mughni* 1:53. Han nämner också att regeln om vin skulle kunna utvidgas till alla orena ämnen.
+[^15]: Ibn Taymiyya, *Majmu al-fatawa* 20:522. Där står också hur skolorna fördelar sig. Hos malikiter och hanbaliter finns båda uppfattningarna.
+[^16]: De tre uttalandena är samlade i IslamQA 219137. Rådets svar från 1986 finns i dess beslut nr 23 (11/3), fråga 13.
+[^17]: Islamiska fiqhrådet i Jidda (International Islamic Fiqh Academy), beslut nr 210 (6/22), mars 2015.
+[^18]: UK Health Security Agency, *Vaccines and porcine gelatine*.
+[^19]: SVT Nyheter, "Griskött i halalmärkt korv", 2013. I sju av de nio produkterna låg halten under 0,1 procent.
+[^20]: SVT Nyheter Skåne, "Fläskkött i nära var tredje kebabrulle", 24 april 2013. Testet gjordes av TV4 och Kvällsposten.
+[^21]: Koranen, al-Ahzāb 33:5.
+[^22]: Koranen, al-Baqara 2:173. Versen är förkortad vid meningsgräns.
+[^23]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:37–38.
+[^24]: Ibn Qudama, *al-Mughni* 9:415–416.
+[^25]: Ibn Qudama, *al-Mughni* 9:416; al-Dhahabi, *Siyar alam al-nubala* 3:347–348. Han fördes senare till kalifen Umar, som kysste honom på huvudet.
+[^26]: al-Nawawi, *al-Majmu sharh al-Muhadhdhab* 9:45. Det krävs att en kunnig och pålitlig läkare har sagt att inget annat hjälper. Vin undantas även då av de flesta i skolan.
+[^27]: Kunskapsstöd för vårdgivare, Region Stockholm, "Vaccin mot mässling, påssjuka och röda hund", uppdaterat i juni 2026.
+[^28]: Forskning & Framsteg, "Är det haram att transplantera hjärta från gris?", 10 mars 2022. Patienten, David Bennett, levde i två månader med hjärtat.
+[^29]: Sahih al-Bukhari 2236; Sahih Muslim 1581, från Jabir ibn Abdullah.
+[^30]: Ibn al-Mundhir, återgiven av Ibn Qudama, *al-Mughni* 4:192.
+[^31]: Islamiska fiqhrådet i Jidda, beslut nr 23 (11/3), oktober 1986, fråga 10 och 11.
+[^32]: IslamicFiqh.net, "Working in Restaurants and Places Offering Wines, Pork and Other Forbidden Foodstuff".
+[^33]: Sunan Abi Dawud 3839. Hadithen finns också hos al-Bukhari (5478) och Muslim (1930), där grisen inte nämns.
+[^34]: al-Nawawi, *al-Minhaj sharh Sahih Muslim* 13:80.
+[^35]: Skollagen (2010:800), 10 kap. 10 § om grundskolan.
+[^36]: Göteborgs-Posten, "Skolor i Uddevalla ska servera svensk husmanskost och mer kött", 2024.
+[^37]: DO, "Anmälningarna om skolmaten i Uddevalla utreds inte", 10 oktober 2024.
+[^38]: DO, "Skola ersätter elev som nekades koshermat", 2 februari 2024.
+[^39]: Stefan Jägnert (SD), Kungsbackaposten, 6 maj 2026.
+[^40]: Sebastian Lindberg (V), debattartikel i januari 2026.

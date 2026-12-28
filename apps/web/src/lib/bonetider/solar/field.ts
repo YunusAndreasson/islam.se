@@ -9,27 +9,9 @@
 //
 // We compute a grid of prayer times ONCE per (date, settings) — that's the only
 // expensive step — then per displayed instant it's cheap arithmetic on the cache.
+import type { Feature, FeatureCollection, MultiLineString } from "geojson";
 import { computePrayerTimes, PRAYER_ORDER, type PrayerKey } from "../prayer-times";
 import type { PrayerSettings } from "../settings";
-import { solarParams } from "./sun";
-
-// Minimal GeoJSON shapes — the web port carries the few types it needs inline so it
-// pulls in no @types/geojson dependency. Matches the subset field.ts actually emits.
-type Position = [number, number];
-interface MultiLineString {
-	type: "MultiLineString";
-	coordinates: Position[][];
-}
-interface Feature<G = unknown, P = unknown> {
-	type: "Feature";
-	properties: P;
-	geometry: G;
-}
-interface FeatureCollection {
-	type: "FeatureCollection";
-	features: Feature<MultiLineString, { prayer: PrayerKey }>[];
-}
-
 import {
 	catmullRom,
 	chainSegments,
@@ -38,6 +20,12 @@ import {
 	type Segment,
 	smoothChain,
 } from "./contour";
+import { solarParams } from "./sun";
+
+/** GeoJSON lets a position be any list of numbers; ours are always lon and lat. */
+interface PrayerLines extends MultiLineString {
+	coordinates: [number, number][][];
+}
 
 // Generously larger than the camera's Sweden framing so the wash always covers the
 // whole viewport — at the locked zoom-out the visible map spills well past Sweden
@@ -83,7 +71,7 @@ function axis(min: number, max: number, step: number): number[] {
 	// The stepped loop stops at the last whole step <= max (e.g. 72.68 for [50, 73] step
 	// 0.42), leaving an uncovered strip up to the declared bound. Append the exact max so
 	// the grid actually spans the bounds it claims; the final cell is just shorter.
-	const last = out[out.length - 1];
+	const last = out.at(-1);
 	if (last === undefined || last < max - 1e-9) out.push(Number(max.toFixed(4)));
 	return out;
 }
@@ -205,9 +193,8 @@ export function buildGrid(date: Date, settings: PrayerSettings, opts: GridOption
 
 /** Yield the main thread between row batches so the build never becomes a long task. */
 const yieldToMain = (): Promise<void> =>
-	"scheduler" in globalThis &&
-	typeof (globalThis.scheduler as { yield?: () => Promise<void> })?.yield === "function"
-		? (globalThis.scheduler as { yield: () => Promise<void> }).yield()
+	"scheduler" in globalThis && "yield" in scheduler
+		? scheduler.yield()
 		: new Promise((r) => setTimeout(r, 0));
 
 /** The same lattice, built in slices.
@@ -263,7 +250,7 @@ export interface PrayerLineLabel {
 }
 
 export interface SolarLines {
-	lines: FeatureCollection;
+	lines: FeatureCollection<PrayerLines, { prayer: PrayerKey }>;
 	labels: PrayerLineLabel[];
 }
 
@@ -278,7 +265,7 @@ export function buildLines(
 	prayers: readonly PrayerKey[] = PRAYER_ORDER,
 ): SolarLines {
 	const { lats, lons, pt } = grid;
-	const features: Feature<MultiLineString, { prayer: PrayerKey }>[] = [];
+	const features: Feature<PrayerLines, { prayer: PrayerKey }>[] = [];
 	const labels: PrayerLineLabel[] = [];
 	for (const prayer of prayers) {
 		const field = pt.map((row) => row.map((t) => t[prayer] - now));

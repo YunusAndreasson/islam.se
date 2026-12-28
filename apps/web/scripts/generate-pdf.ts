@@ -13,12 +13,13 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { Nodes } from "mdast";
 import { chartCaptionText, renderChartSvg } from "../src/lib/chart/render";
 import { parseChartSpec } from "../src/lib/chart/spec";
 import { housePunctuation } from "../src/lib/figure/caption";
 import { numericColumns, tableCaptionText } from "../src/lib/table/render";
 import { parseTableSpec } from "../src/lib/table/spec";
-import { type Article, loadArticles, type MdastNode } from "./lib/essay-corpus";
+import { type Article, loadArticles } from "./lib/essay-corpus";
 
 // ---------------------------------------------------------------------------
 // Paths
@@ -79,14 +80,14 @@ interface Ctx {
 }
 
 /** First pass: collect all footnote definitions from the AST */
-function collectFootnotes(node: MdastNode, ctx: Ctx): void {
-	if (node.type === "footnoteDefinition" && node.children && node.identifier) {
+function collectFootnotes(node: Nodes, ctx: Ctx): void {
+	if (node.type === "footnoteDefinition") {
 		const content = node.children
-			.map((c) => (c.type === "paragraph" && c.children ? inlinesToTypst(c.children, ctx) : ""))
+			.map((c) => (c.type === "paragraph" ? inlinesToTypst(c.children, ctx) : ""))
 			.join(" ");
 		ctx.footnoteDefs.set(node.identifier, content);
 	}
-	if (node.children) {
+	if ("children" in node) {
 		for (const child of node.children) {
 			collectFootnotes(child, ctx);
 		}
@@ -94,7 +95,7 @@ function collectFootnotes(node: MdastNode, ctx: Ctx): void {
 }
 
 /** Convert block-level MDAST nodes to Typst markup */
-function blocksToTypst(nodes: MdastNode[], ctx: Ctx): string {
+function blocksToTypst(nodes: Nodes[], ctx: Ctx): string {
 	return nodes
 		.filter((n) => n.type !== "footnoteDefinition")
 		.map((n) => blockToTypst(n, ctx))
@@ -153,8 +154,8 @@ function tableToTypst(source: string): string {
 	].join("\n");
 }
 
-function blockToTypst(node: MdastNode, ctx: Ctx): string {
-	const children = node.children ?? [];
+function blockToTypst(node: Nodes, ctx: Ctx): string {
+	const children = "children" in node ? node.children : [];
 	switch (node.type) {
 		case "root":
 			return blocksToTypst(children, ctx);
@@ -176,7 +177,7 @@ function blockToTypst(node: MdastNode, ctx: Ctx): string {
 
 		case "heading": {
 			// Article headings: ## → ==, ### → ===  (level 1 reserved for essay titles)
-			const level = Math.max(node.depth ?? 2, 2);
+			const level = Math.max(node.depth, 2);
 			const prefix = "=".repeat(level);
 			return `${prefix} ${inlinesToTypst(children, ctx)}`;
 		}
@@ -187,13 +188,11 @@ function blockToTypst(node: MdastNode, ctx: Ctx): string {
 		}
 
 		case "list":
-			return children
+			return node.children
 				.map((li) => {
-					const content = (li.children ?? [])
+					const content = li.children
 						.map((c) =>
-							c.type === "paragraph" && c.children
-								? inlinesToTypst(c.children, ctx)
-								: blockToTypst(c, ctx),
+							c.type === "paragraph" ? inlinesToTypst(c.children, ctx) : blockToTypst(c, ctx),
 						)
 						.join("\n  ");
 					return node.ordered ? `+ ${content}` : `- ${content}`;
@@ -214,9 +213,9 @@ function blockToTypst(node: MdastNode, ctx: Ctx): string {
 			// A ```table becomes a real Typst table. Without this branch it falls through to
 			// `return ""` exactly as a chart used to, and the figure vanishes from the printed
 			// book in silence while the prose around it goes on pointing at it.
-			if (node.lang === "table") return tableToTypst(node.value ?? "");
+			if (node.lang === "table") return tableToTypst(node.value);
 			if (node.lang !== "chart") return "";
-			const spec = parseChartSpec(node.value ?? "");
+			const spec = parseChartSpec(node.value);
 			const name = `chart-${chartFiles.length + 1}.svg`;
 			chartFiles.push({ name, svg: renderChartSvg(spec) });
 			return [
@@ -237,13 +236,13 @@ function blockToTypst(node: MdastNode, ctx: Ctx): string {
 }
 
 /** Convert inline MDAST nodes to Typst markup */
-function inlinesToTypst(nodes: MdastNode[], ctx: Ctx): string {
+function inlinesToTypst(nodes: Nodes[], ctx: Ctx): string {
 	return nodes.map((n) => inlineToTypst(n, ctx)).join("");
 }
 
-function inlineToTypst(node: MdastNode, ctx: Ctx): string {
-	const children = node.children ?? [];
-	const value = node.value ?? "";
+function inlineToTypst(node: Nodes, ctx: Ctx): string {
+	const children = "children" in node ? node.children : [];
+	const value = "value" in node ? node.value : "";
 	switch (node.type) {
 		case "text":
 			return esc(value);
@@ -257,7 +256,7 @@ function inlineToTypst(node: MdastNode, ctx: Ctx): string {
 			return `\`${value}\``;
 		case "footnoteReference": {
 			ctx.noteCounter++;
-			const content = (node.identifier && ctx.footnoteDefs.get(node.identifier)) || "saknad fotnot";
+			const content = ctx.footnoteDefs.get(node.identifier) || "saknad fotnot";
 			ctx.endnotes.push({ num: ctx.noteCounter, content });
 			return `#h(0.08em)#super[${ctx.noteCounter}]`;
 		}
@@ -268,8 +267,7 @@ function inlineToTypst(node: MdastNode, ctx: Ctx): string {
 		case "delete":
 			return inlinesToTypst(children, ctx);
 		default:
-			if (node.children) return inlinesToTypst(node.children, ctx);
-			return esc(value);
+			return "children" in node ? inlinesToTypst(children, ctx) : esc(value);
 	}
 }
 
@@ -336,7 +334,7 @@ function buildDocument(articles: Article[]): string {
 			firstParagraph: true,
 		};
 		collectFootnotes(article.ast, ctx);
-		const body = blocksToTypst(article.ast.children ?? [], ctx);
+		const body = blocksToTypst(article.ast.children, ctx);
 		if (ctx.endnotes.length > 0) {
 			allEndnotes.push({ title: article.meta.title, notes: ctx.endnotes });
 		}

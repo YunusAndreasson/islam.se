@@ -1,0 +1,65 @@
+diff --git a/lib/cjs/SolarTime.js b/lib/cjs/SolarTime.js
+index 53c52f4779f44b655b5db2f68157d3984825d23a..38819313421487853c38762b6c3b2613c606b1ed 100644
+--- a/lib/cjs/SolarTime.js
++++ b/lib/cjs/SolarTime.js
+@@ -14,14 +14,25 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o =
+ function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+ function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
++// The Sun's coordinates depend on the day alone. A map grid asks for the same handful of days
++// at thousands of places, so the last few are kept.
++var solarDays = new Map();
++function solarDay(julianDay) {
++  var solar = solarDays.get(julianDay);
++  if (!solar) {
++    if (solarDays.size >= 16) solarDays.clear();
++    solarDays.set(julianDay, solar = new _SolarCoordinates["default"](julianDay));
++  }
++  return solar;
++}
+ var SolarTime = exports["default"] = /*#__PURE__*/function () {
+   function SolarTime(date, coordinates) {
+     _classCallCheck(this, SolarTime);
+     var julianDay = _Astronomical["default"].julianDay(date.getFullYear(), date.getMonth() + 1, date.getDate(), 0);
+     this.observer = coordinates;
+-    this.solar = new _SolarCoordinates["default"](julianDay);
+-    this.prevSolar = new _SolarCoordinates["default"](julianDay - 1);
+-    this.nextSolar = new _SolarCoordinates["default"](julianDay + 1);
++    this.solar = solarDay(julianDay);
++    this.prevSolar = solarDay(julianDay - 1);
++    this.nextSolar = solarDay(julianDay + 1);
+     var m0 = _Astronomical["default"].approximateTransit(coordinates.longitude, this.solar.apparentSiderealTime, this.solar.rightAscension);
+     var solarAltitude = -50.0 / 60.0;
+     this.approxTransit = m0;
+diff --git a/lib/esm/SolarTime.js b/lib/esm/SolarTime.js
+index 2357cab5d19dc04383f922780a5148de3c5a5043..9ac1696b1ab791839bc7fad18c8eedf5bfc93d68 100644
+--- a/lib/esm/SolarTime.js
++++ b/lib/esm/SolarTime.js
+@@ -1,13 +1,24 @@
+ import Astronomical from './Astronomical.js';
+ import { degreesToRadians, radiansToDegrees } from './MathUtils.js';
+ import SolarCoordinates from './SolarCoordinates.js';
++// The Sun's coordinates depend on the day alone. A map grid asks for the same handful of days
++// at thousands of places, so the last few are kept.
++const solarDays = new Map();
++function solarDay(julianDay) {
++  let solar = solarDays.get(julianDay);
++  if (!solar) {
++    if (solarDays.size >= 16) solarDays.clear();
++    solarDays.set(julianDay, solar = new SolarCoordinates(julianDay));
++  }
++  return solar;
++}
+ export default class SolarTime {
+   constructor(date, coordinates) {
+     const julianDay = Astronomical.julianDay(date.getFullYear(), date.getMonth() + 1, date.getDate(), 0);
+     this.observer = coordinates;
+-    this.solar = new SolarCoordinates(julianDay);
+-    this.prevSolar = new SolarCoordinates(julianDay - 1);
+-    this.nextSolar = new SolarCoordinates(julianDay + 1);
++    this.solar = solarDay(julianDay);
++    this.prevSolar = solarDay(julianDay - 1);
++    this.nextSolar = solarDay(julianDay + 1);
+     const m0 = Astronomical.approximateTransit(coordinates.longitude, this.solar.apparentSiderealTime, this.solar.rightAscension);
+     const solarAltitude = -50.0 / 60.0;
+     this.approxTransit = m0;

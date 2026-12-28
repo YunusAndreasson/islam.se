@@ -1,110 +1,71 @@
 ---
 title: "Sībawayhs brytning"
 publishedAt: "2025-11-16T12:00:00.000Z"
-wordCount: 1710
+updatedAt: "2026-12-23T12:00:00.000Z"
+wordCount: 988
 qualityScore: 8.5
-description: "I en *ḥadīth*-diskussion i 700-talets Basra gjorde den unge persen Sībawayh ett grammatiskt fel. Skammen drev honom till språkvetenskapen, och resultatet blev *al-Kitāb* – den första systematiska arabiska grammatiken, som fjorton århundraden av arabiskfödda grammatiker aldrig har ersatt."
-imageAlt: "Liten oljelampa som lyser upp en pappersbunt och en penna i ett i övrigt mörkt rum."
-imageCaption: "Natten efter felsägningen. Ur den kom al-Kitāb."
+description: "Persern Sībawayh skrev den äldsta bevarade arabiska grammatiken sedan en lärare hade rättat honom. Källorna säger inte att han bröt, men hans bok är full av iakttagelser om hur andra gjorde det."
+imageAlt: "En pojke i vit virkad kalott läser högt och följer med fingret en rad i en uppslagen bok på ett bokstöd av trä, medan en äldre lärares fårade hand pekar bredvid."
+imageCaption: "Ett ord i taget, med lärarens finger bredvid. Så har språket gått vidare i fjorton sekler."
 category: "Koranen"
 ---
-Varje språknationalism bygger på ett outtalat antagande: att ett språk tillhör dem som fötts in i det. Att modersmålet bär en hemlighet som den invandrade aldrig fullt kan nå. Det skarpaste motbeviset var en persisk yngling i 700-talets Basra. Han talade arabiska med brytning.
+I Basra på 700-talet dikterade Ḥammād ibn Salamah hadither för sina elever, och en gång slutade meningen med orden "utom Abū al-Dardāʾ", på arabiska *laysa Abā al-Dardāʾ*. En ung perser bland eleverna rättade honom: *laysa Abū*. Han tänkte förmodligen på att *laysa* brukar betyda "är inte", och då ska namnet ha *ū*. "Nu talade du fel, Sībawayh", sade Ḥammād, för här betydde ordet "utom". "Då ska jag lära mig något där du aldrig mer kan rätta mig", svarade eleven och gick till al-Khalīl ibn Aḥmad för att läsa grammatik.[^1]
 
-Hans namn var Sībawayh.
+Ḥammād var noga med vokalerna. Han hade Profetens ﷺ ord att föra vidare, och han brukade säga att en hadithstudent som inte kan grammatik liknar en åsna med foderpåse men utan korn i påsen.[^2]
 
-## En persers väg till det heliga språket
+Sībawayh skrev så småningom den äldsta arabiska grammatik som finns bevarad. Han hann aldrig ge den någon titel, och den har fått heta *al-Kitāb*, Boken. Den tar upp *laysa* i betydelsen "utom" också. Exemplet handlar om ett sällskap som kom på besök, alla utom Zayd, och namnet Zayd står i samma form som Ḥammād hade använt.[^3]
 
-Abū Bishr ʿAmr ibn ʿUthmān ibn Qanbar – kallad Sībawayh, "äppeldoften", ett persiskt smeknamn – föddes i Shiraz och kom till Basra som ung man.[^1] Han hade tänkt studera islamisk rättsvetenskap, *fiqh*. Men han begick ett grammatiskt fel i en *ḥadīth*-diskussion. Skammen drev honom till språkvetenskapen – och tände en glöd som aldrig släcktes. Att studera grammatik med den glöden är att urskilja språkets skelett i varje yttrande: i poetens vers, i profetens tal, i marknadens rop.
+## Tunghäftan
 
-Hans lärare blev al-Khalīl ibn Aḥmad al-Farāhīdī, en arabisk lingvist från Oman som avlyssnat versmåttens lagar i en kopparslagares hammarslag.[^2] Att al-Khalīl var arab och Sībawayh perser är inte en bisats. Det är poängen.
+Namnet Sībawayh sades betyda "äppeldoft" på persiska. En lärd i Bagdad trodde att det kom av att hans kinder såg ut som äpplen.[^4] De som hade träffat honom mindes en vacker och välvårdad yngling med två flätor.[^5] En av dem hade hört honom debattera och tyckte att han skrev bättre än han talade. Det fanns, sade han, en *ḥubsa* i hans tunga.[^6]
 
-Arabisk grammatik föddes ur samarbete, inte ur arv.
+Det ligger nära till hands att tänka sig att han bröt på persiska. Men *ḥubsa* är ett ord för tal som fastnar. Al-Jāḥiẓ, som skrev en stor bok om vältalighet några årtionden senare, använder det om Mose, som bad Gud: "lös min tungas band så att de förstår mina ord."[^7] Om Sībawayhs uttal säger de gamla biografierna ingenting.
 
-Sībawayh skrev *al-Kitāb* – "Boken". Den behövde inget annat namn. Den var den första systematiska grammatiken för arabiska språket och har aldrig ersatts. I över tusen år har varje seriös arabisk grammatiker utgått från Sībawayh.[^3]
+Ibn Khaldūn tog för givet att han talade som en infödd. I *al-Muqaddimah* förklarar han att en vuxen perser, turk eller berber som börjar lära sig arabiska knappast når ända fram, eftersom det första språket redan har satt sig i tungan. Men Sībawayh då, låter han läsaren invända, var inte han perser? Bara till härstamningen, svarar Ibn Khaldūn. Han hade vuxit upp bland arabisktalande och var i språket en av dem.[^8]
 
-## Den omöjlige auktoriteten
+## Fyrtiotvå ljud
 
-Sībawayh var perser; hans uttal förrådde honom. I en kultur som värderade *faṣāḥah*, språklig renhet och retorisk fulländning,[^17] var det knappast tänkbart att en utlänning kunde sätta reglerna för det heliga språket.
+Om andras brytning visste Sībawayh desto mer. Mot slutet av *al-Kitāb* räknar han upp arabiskans ljud. Tjugonio är de vanliga bokstäverna. Sex är varianter som duger när man läser Koranen och poesi. Resten, upp till fyrtiotvå, hör man enligt honom sällan hos folk med god arabiska, och de ska inte förekomma i Koranläsning. Där finns ett *ṣād* som låter som *s* och ett *ṭāʾ* som låter som *t*, precis som när en svensk läser sina första suror. Där finns ett *b* som drar åt *f*. Hur ljuden låter går inte att beskriva i skrift, påpekar han. Man måste höra någon säga dem.[^9]
 
-Spänningen löstes aldrig helt. Arabiska är Koranens språk; uppenbarelsen kom på "ett tydligt arabiskt tungomål".[^4]
+Drygt hundra sidor tidigare har han gått igenom vad som händer med persiska ord när araber uttalar dem. Persiskan har ett ljud mellan *k* och *j* som arabiskan saknar, vårt *g*, och araberna sätter *j* i stället. Så har de fått *jawrab*, strumpa, och *ājurr*, tegel. Ljudet mellan *b* och *f*, vårt *p*, blir oftast *f*, som i *funduq*, härbärge, i dag det vanliga ordet för hotell. De måste byta, förklarar han, eftersom ljuden "inte hör till deras bokstäver".[^10]
 
-Språkets helighet är odiskutabel. Men vem *äger* det? Om ägandet är etniskt, om arabiskan tillhör araberna genom blodets arv, borde en perser med brytning vara den siste att skriva dess grammatik. Ändå var det en perser som gjorde det. Ingen har gjort det bättre.
+## Getingen
 
-Ibn Khaldūn (1332–1406) konstaterade det i sin *al-Muqaddimah*: de som lade grunden till den arabiska grammatiken – Sībawayh, al-Fārisī och andra – var icke-araber. I samma verk tillade han:
+När Sībawayh hade blivit en erkänd grammatiker reste han till Bagdad för att möta al-Kisāʾī, som undervisade kalifens son. Al-Kisāʾī lade fram en mening: "Jag trodde att skorpionens stick var värre än getingens, men det var likadant." Skulle den sluta med *huwa hiya*, eller gick det också att säga *huwa iyyāhā*? Bara det första är rätt, svarade Sībawayh.[^11] I Koranen, där det står att Mose kastade sin stav "och se, då blev den till en orm", står ordet för orm i den form som Sībawayh höll på.[^12]
 
-> De flesta muslimska lärda inom såväl religiösa som intellektuella vetenskaper har varit icke-araber.[^5]
+De enades om att fråga en beduin med ofördärvat språk. Enligt Ibn Khallikān blev han tillfrågad i förväg och svarade som Sībawayh. Man bad honom då att säga som al-Kisāʾī. "Min tunga lyder mig inte", sade beduinen. "Den går bara till det som är rätt." Då kom man överens om att han skulle slippa uttala meningen. Inför de församlade behövde han bara säga vem av de två som hade rätt, och han sade att det var al-Kisāʾī.[^13]
 
-## Vad språket kräver
+Berättelsen finns i flera versioner, och hos Ibn al-Nadīm är det al-Kisāʾī som har rätt.[^14] För Sībawayh var utslaget hur som helst svårt att överklaga. I *al-Kitāb* hänvisar han gång på gång till araber "vars arabiska man kan lita på".[^15] Han hade själv gjort dem till domare, och nu vittnade en av dem mot honom.
 
-Imām al-Shāfiʿī (d. 820) uttryckte grundsatsen som ren iakttagelse:
+Någon kamp mellan en perser och araberna var det knappast. Al-Kisāʾīs farfars far hette Bahman och dennes far Fayrūz, namn lika persiska som Sībawayhs. Al-Kisāʾī hade börjat med grammatiken sent, sedan några bekanta hade förebrått honom att han satt bland dem och talade fel.[^16]
 
-> Den som lärde sig Koranen ärades i människors ögon, den som lärde sig *ḥadīth* fick starkare argumentation, den som lärde sig grammatik vördades.[^6]
+Sībawayh fick tio tusen dirham och for hem till Fars. Där dog han en kort tid senare, omkring fyrtio år gammal eller yngre, med huvudet i sin brors knä.[^17]
 
-Vördnaden, *haybah*, knyts till lärandet, oavsett ursprung.
-Al-Shāfiʿī lade till:
+## Under kudden
 
-> Lär dig, ty människan föds inte lärd – och den som har kunskap är inte lik den okunnige.[^7]
+Ingen hade hunnit läsa boken med honom. Det blev hans vän al-Akhfash som lärde ut den, och en dag stod al-Kisāʾī i Basra och bad att få gå igenom den. Han betalade femtio dinarer för lektionerna.[^18] En fiskhandlare i staden ska ha begärt två dirham för en fisk och sagt *bi-dirhamān*, när det efter prepositionen *bi*, "för", heter *dirhamayn*. Kunden skrattade. Då kallade fiskhandlaren honom för dumbom, för han hade själv hört Sībawayh säga "priset är *dirhamān*".[^19] Så hade Sībawayh säkert sagt, och i just den satsen är det rätt.
 
-Sībawayh levde detta. Utifrån erövrade han arabiskan, så grundligt att han satte normen för dem som *var* födda in i den. Den som föds in i ett språk bär det som instinkt, vet vad som är rätt men inte varför. Den som erövrar det utifrån måste lära sig *varför*, och det är just det som grammatik är.
-
-Motståndet kom ändå. Det islamiska samhällets tidiga århundraden präglades av *shuʿūbiyyah*-rörelsen, där perser och andra icke-arabiska muslimer hävdade sin jämbördighet med araberna trots arabernas kulturella överhöghet.[^8] Mitt i denna spänning utspelade sig Sībawayhs karriär. Skepsisen gällde mer än accenten: kunde en utlänning gripa arabiskans innersta logik, det som al-Suyūṭī kallade språkets *tawassuʿ*, dess närmast oändliga vidd?[^9]
-
-*Al-Kitāb* var svaret: fem volymer systematisk granskning som visade att arabiskans byggnad kunde gripas, beskrivas och läras av den som lade ner tillräcklig möda. Ett bevis, inte ett argument. Argument besvaras; bevis brukas, och *al-Kitāb* har brukats i varje arabisk lärosal sedan den skrevs. Ingen har skrivit en bättre.
-
-## Stammar för kännedom, inte för rang
-
-Koranen själv undergräver den etniska tolkningen av språklig helighet:
-
-> Människor! Vi har skapat er av en man och en kvinna och gjorde er sedan till folkslag och stammar för att ni skall lära känna varandra. Den ärorikaste av er hos Allah ﷻ är den mest gudfruktiga.[^10]
-
-Stammar och folkslag finns för *taʿāruf*, ömsesidig kännedom. Måttet är *taqwā*, inte härkomst.
-
-Ibn Taymiyyah (1263–1328) drog slutsatsen: "Att lära sig arabiska, som förståelsen av Koranen och *ḥadīth* vilar på, är en kollektiv plikt."[^11] En plikt, *farḍ ʿalā al-kifāyah*, som åligger hela gemenskapen. Vem som bär bördan spelar ingen roll, så länge den bärs.
-
-Han tillade:
-
-> Kunskap om språkens betydelser uppnås av den som umgås med dem som talar språket eller läser deras böcker.[^12]
-
-Språk vinns genom umgänge och möda. Aldrig genom arv.
-
-## Spegeln västerut: Stiernhielm och den svenska paradoxen
-
-År 1658 publicerade Georg Stiernhielm *Hercules*, den svenska skaldekonstens grundsten. Erik Gustaf Geijer (1783–1847) iakttog:
-
-> Språket låg ännu rått och ouppodladt. Man måste känna det barbari, hvari det i följd deraf förfallit, för att rätt värdera allt hvad det blef under Stjernhjelms hand.[^13]
-
-Stiernhielm lyfte svenskan ur tyskt och latinskt beroende. Men i Strindbergs *Röda rummet* utbrister en karaktär i satirisk förtvivlan: "Ner med den dumma hunden Georg Stjernhjelm!" – för att denne drivit fram svenskan och trängt undan tyskan.[^14] Strindberg satiriserar den som vänder sig mot själva den språkliga självständigheten. Det löjliga ligger hos dem som hellre hade behållit det lånade.
-
-Mekanismen *verkar* vara densamma, men fallen är omvända: i Basra motstår man att en utlänning träder in i arabiskan; i Stockholm att främmande ord tränger in i svenskan. Riktningen skiftar, antagandet kvarstår: att ett språk har naturliga ägare. Att motståndet uppstår oavsett riktning avslöjar vad det skyddar: inte språket utan rangordningen.
-
-## Boken som räckte
-
-Sībawayhs omvälvning var inte politisk. Han ledde ingen rörelse, skrev inget manifest. Han skrev en bok. Men boken tvingade fram ett erkännande: att ett språk tillhör den som behärskar det, inte den som fötts in i det.
-
-Om det gäller arabiskan – Koranens språk, det språk Gud valde för sin sista uppenbarelse – gäller det varje språk. Om en perser med brytning kunde bli arabiskans främste auktoritet faller varje argument om språklig blodsrätt.
-
-Mönstret gäller även västerut: Joseph Conrad lärde sig engelska i tjugoårsåldern och formade den moderna engelska romanens språk, utan att vara engelsman.[^15]
-
-ʿAlī ibn Abī Ṭālib sade: "Tungan är kroppens roder – om den rättar sig, rättar sig alla lemmar."[^16] Disciplin, övning, lärande. Aldrig rätt föräldrar.
-
-Sībawayh dog ung, knappt fyrtio år gammal. Han lämnade inga lärjungar i vanlig mening. Han lämnade *al-Kitāb*. Det räckte. Fjorton århundraden senare har hans verk inte ersatts.
+Al-Farrāʾ var al-Kisāʾīs främste elev och hade varit med vid mötet i Bagdad. När han var död såldes hans ägodelar på auktion. Al-Jāḥiẓ gick dit för att hitta en present till en minister men fann ingenting bland böckerna som dög. Till sist lyfte man upp sängen för att sälja den också. Under kudden låg *al-Kitāb*.[^20]
 
 ---
 
-[^1]: Sībawayh (Abū Bishr ʿAmr ibn ʿUthmān ibn Qanbar, d. ca 796 e.Kr.) föddes i Shiraz i provinsen Fars, Persien, och flyttade till Basra för studier. Se Carter, M.G., *Sibawayhi*, I.B. Tauris, 2004.
-[^2]: al-Khalīl ibn Aḥmad al-Farāhīdī (d. ca 786 e.Kr.). Anekdoten om kopparslagaren återges i Ibn Khallikān, *Wafayāt al-Aʿyān*.
-[^3]: *al-Kitāb* ("Boken") omfattar fem volymer och behandlar arabisk syntax (*naḥw*) och morfologi (*ṣarf*). Det förblev den arabiska grammatikens oöverträffade referensverk.
-[^4]: Koranen, al-Shuʿarāʾ 26:195.
-[^5]: Ibn Khaldūn, *al-Muqaddimah*, övers. Franz Rosenthal, vol. III, kap. 6.
-[^6]: Imām al-Shāfiʿī, citerad i Ibn al-Jawzī, *Ṣifat al-Ṣafwah*. Egen översättning från arabiska.
-[^7]: Imām al-Shāfiʿī, *Dīwān al-Imām al-Shāfiʿī*. Egen översättning från arabiska.
-[^8]: *Shuʿūbiyyah* var en rörelse bland icke-arabiska muslimer, främst perser, som hävdade kulturell och intellektuell likvärdighet med araberna. Rörelsen var mest framträdande under abbasidperioden (750–1258 e.Kr.).
-[^9]: al-Suyūṭī, *al-Itqān fī ʿUlūm al-Qurʾān*. Al-Suyūṭī citerar al-Shāfiʿī: "Ingen behärskar språket fullständigt utom en profet."
-[^10]: Koranen, al-Ḥujurāt 49:13.
-[^11]: Ibn Taymiyyah, *Iqtiḍāʾ al-Ṣirāṭ al-Mustaqīm*. Egen översättning från arabiska.
-[^12]: Ibn Taymiyyah, *al-Radd ʿalā al-Manṭiqiyyīn*. Egen översättning från arabiska.
-[^13]: Erik Gustaf Geijer, *Äreminne öfver Georg Stjernhjelm*.
-[^14]: August Strindberg, *Röda rummet* (1879). Passagen är satirisk: karaktären angriper ironiskt Stiernhielm för att ha drivit fram svenska på bekostnad av tyskan.
-[^15]: Joseph Conrad (Józef Teodor Konrad Korzeniowski, 1857–1924) föddes i det ryska imperiets polska territorier och lärde sig engelska som vuxen sjöman. Han räknas bland det engelska språkets mest inflytelserika romanförfattare. Se Najder, Z., *Joseph Conrad: A Life*, Camden House, 2007.
-[^16]: ʿAlī ibn Abī Ṭālib, citerad i *Kitāb al-Ṣamt wa Ādāb al-Lisān*. Egen översättning från arabiska.
-[^17]: *Faṣāḥah* var inte bara korrekt språk utan ett estetiskt ideal knutet till beduinernas tal, som ansågs bära arabiskans renaste form. Talaren bedömdes efter klang, ordval och frånvaro av språkfel (*laḥn*); en enda felböjning kunde förstöra en mans anseende.
+[^1]: al-Sīrāfī, *Akhbār al-naḥwiyyīn al-baṣriyyīn* (1:35). Han återger samtalet utan att gå i god för själva hadithen.
+[^2]: al-Khaṭīb al-Baghdādī, *al-Jāmiʿ li-akhlāq al-rāwī*, nr 1074.
+[^3]: Sībawayh, *al-Kitāb*, utg. ʿAbd al-Salām Hārūn (1:57 och 2:347).
+[^4]: al-Khaṭīb al-Baghdādī, *Tārīkh Baghdād* (14:99). Den lärde är Ibrāhīm al-Ḥarbī. Sībawayh hette egentligen ʿAmr ibn ʿUthmān ibn Qanbar.
+[^5]: al-Dhahabī, *Siyar Aʿlām al-Nubalāʾ* (7:346).
+[^6]: Yāqūt al-Ḥamawī, *Muʿjam al-udabāʾ* (5:2124), och Ibn Khallikān, *Wafayāt al-aʿyān* (3:465).
+[^7]: Koranen, Ṭā Hā 20:27–28. al-Jāḥiẓ, *al-Bayān wa-l-tabyīn* (1:19).
+[^8]: Ibn Khaldūn, *al-Muqaddimah* (1:563–564), i kapitlet om språkkänslan hos dem som har lärt sig arabiska utifrån.
+[^9]: Sībawayh, *al-Kitāb* (4:431–432).
+[^10]: Sībawayh, *al-Kitāb* (4:303–306).
+[^11]: al-Qifṭī, *Inbāh al-ruwāt* (2:358). Hos Ibn Khallikān gäller meningen getingen och biet.
+[^12]: Koranen, Ṭā Hā 20:20.
+[^13]: Ibn Khallikān, *Wafayāt al-aʿyān* (3:464). Hos al-Qifṭī är det flera beduiner som vittnar.
+[^14]: Ibn al-Nadīm, *al-Fihrist*, s. 57.
+[^15]: Till exempel *al-Kitāb* 1:71, 1:124 och 1:313.
+[^16]: al-Dhahabī, *Siyar Aʿlām al-Nubalāʾ* (7:554), och al-Qifṭī, *Inbāh al-ruwāt* (2:257).
+[^17]: al-Qifṭī, *Inbāh al-ruwāt* (2:357–358). Uppgifterna om hans ålder går isär, från 32 år till drygt 40.
+[^18]: al-Sīrāfī, *Akhbār al-naḥwiyyīn al-baṣriyyīn* (1:40–41). Yāqūt uppger sjuttio dinarer.
+[^19]: Yāqūt al-Ḥamawī, *Muʿjam al-udabāʾ* (5:2127).
+[^20]: al-Qifṭī, *Inbāh al-ruwāt* (4:14).

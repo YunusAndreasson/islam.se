@@ -26,11 +26,11 @@ describe("loadSettings never hands out the shared defaults", () => {
 	it("survives a caller mutating what it was given", () => {
 		const first = loadSettings();
 		first.madhab = "hanafi";
-		first.calculationMethod = "Turkey";
+		first.calculationMethod = "Egyptian";
 		first.adjustments.fajr = 7;
 
 		expect(DEFAULT_SETTINGS.madhab, "a mutation reached the shared defaults").toBe("shafi");
-		expect(DEFAULT_SETTINGS.calculationMethod).toBe("MuslimWorldLeague");
+		expect(DEFAULT_SETTINGS.calculationMethod).toBe("Turkey");
 		expect(DEFAULT_SETTINGS.adjustments.fajr).toBe(0);
 		expect(loadSettings().madhab, "the next caller inherited the mutation").toBe("shafi");
 	});

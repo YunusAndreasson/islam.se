@@ -24,8 +24,10 @@ interface Props {
 	ids?: readonly string[];
 	variant?: "routes" | "cards";
 	nested?: boolean;
+	/** For the page's section row (SectionNav). */
+	id?: string;
 }
-const { limit, ids, variant = "routes", nested = false } = Astro.props;
+const { limit, ids, variant = "routes", nested = false, id } = Astro.props;
 /** As many cards as a tab of the essays by ämne shows. */
 const DELAR = 3;
 
@@ -62,8 +64,12 @@ const routes = await Promise.all(threads.map(async (thread) => {
 }));
 ---
 
+{/* On the front page a movement; on /essaer/ (`cards`) a page section, which never takes
+    `.home-movement`: its content-visibility placeholder throws the ämnen's anchor jumps
+    (DESIGN.md, »One grammar off the front page«). */}
 <section
-	class="tradar-home home-movement"
+	class:list={["tradar-home", variant === "cards" ? "page-section" : "home-movement", { "section-nav-target": id }]}
+	id={id}
 	aria-labelledby="tradar-kicker"
 	data-home-tabs={variant === "cards" ? undefined : ""}
 >
@@ -74,8 +80,7 @@ const routes = await Promise.all(threads.map(async (thread) => {
 			threads={threads}
 			headingLevel={3}
 			compact
-			prefetch="viewport"
-			sizes="(min-width: 79rem) 24rem, (min-width: 63rem) 30vw, (min-width: 42rem) 45vw, 100vw"
+			sizes="(width >= 79rem) 24rem, (width >= 63rem) 30vw, (width >= 42rem) 45vw, 100vw"
 		/>
 	) : (
 		/* THE DESIGN OF THE ESSAYS BY ÄMNE, with a series' one difference. A tab per
@@ -115,7 +120,7 @@ const routes = await Promise.all(threads.map(async (thread) => {
 								article={article}
 								variant="card"
 								style={`counter-reset: del ${route.essays.indexOf(article) + 1}`}
-								cardSizes="(min-width: 60rem) 31vw, (min-width: 40rem) 42vw, 80vw"
+								cardSizes="(width >= 60rem) 31vw, (width >= 40rem) 42vw, 80vw"
 							/>
 						))}
 					</ul>
@@ -124,7 +129,7 @@ const routes = await Promise.all(threads.map(async (thread) => {
 						<span data-slug={essay.slug} hidden />
 					))}
 					<p class="home-tab-more">
-						<SectionLink href={`/tradar/${route.id}/`} data-astro-prefetch="viewport">Hela essäserien</SectionLink>
+						<SectionLink href={`/tradar/${route.id}/`}>Hela essäserien</SectionLink>
 						<span class="label article-meta trad-meta">
 							{route.length}
 							<span class="trad-progress" hidden />

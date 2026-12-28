@@ -297,3 +297,11 @@ it('propagates an IO failure instead of reporting empty settings', async () => {
     read.mockRestore();
   }
 });
+
+it('round trips a single Fajr skip and refuses an invalid alarm lead', async () => {
+  const fajrAlarm = { daily: true, lead: 15, exception: { day: '2026-12-14', lead: null } };
+  await saveSettings({ ...DEFAULT_SETTINGS, fajrAlarm });
+  expect((await loadSettings()).fajrAlarm).toEqual(fajrAlarm);
+  await saveSettings({ ...DEFAULT_SETTINGS, fajrAlarm: { ...fajrAlarm, lead: 61 } });
+  expect((await loadSettings()).fajrAlarm).toEqual(DEFAULT_SETTINGS.fajrAlarm);
+});

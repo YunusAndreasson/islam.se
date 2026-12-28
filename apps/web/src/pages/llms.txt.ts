@@ -45,12 +45,12 @@ export async function GET(context: APIContext) {
 
 	const body = `# islam.se
 
-> Långa essäer som utforskar islamisk intellektuell tradition i dialog med svenskt och nordiskt kulturarv. Varje essä bygger på primära arabiska källor (Koranen, klassiska lärde som al-Ghazali, Ibn Khaldun, Ibn al-Qayyim) och svensk litteratur (Strindberg, Lagerlöf, Boye, Key) för att belysa gemensamma teman över traditionsgränser.
+> Långa essäer som utforskar islamisk intellektuell tradition i dialog med svenskt och nordiskt kulturarv. Varje essä bygger på primära arabiska källor (Koranen, klassiska lärda som Ibn Taymiyya, Ibn al-Qayyim, Ibn Khaldun) och svensk litteratur (Strindberg, Lagerlöf, Boye, Key) för att belysa gemensamma teman över traditionsgränser.
 
 ## Om
 - Språk: svenska (sv)
 - Format: essäer i markdown med YAML-frontmatter (title, publishedAt, description, wordCount)
-- Markdown: varje essä finns även som ren markdown — lägg till \`.md\` på dess URL
+- Markdown: varje essä finns även som ren markdown — lägg till \`.md\` på dess URL (\`/{slug}/\` → \`/{slug}.md\`); övriga sidor har \`index.md\` i sin katalog (\`/svar/\` → \`/svar/index.md\`). Skicka \`Accept: text/markdown\` för att få markdown direkt på sidans vanliga URL
 - Teman: teologi, filosofi, litteratur, etik, psykologi, eskatologi
 - Källor: klassiska islamiska texter, den svenska litterära kanon, nordisk mytologi
 

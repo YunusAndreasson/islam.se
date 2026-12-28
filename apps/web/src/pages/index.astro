@@ -1,20 +1,25 @@
 ---
-import AmnenHome from "../components/AmnenHome.astro";
+import { moreFromSite } from "../lib/editorial";
 import BarometerRail from "../components/ai-barometern/BarometerRail.astro";
 import BookPod from "../components/BookPod.astro";
 import FaktaBand from "../components/FaktaBand.astro";
 import FeatureEssay from "../components/FeatureEssay.astro";
 import FordjupningHome from "../components/FordjupningHome.astro";
+import FragorHome from "../components/FragorHome.astro";
+import FrontInks from "../components/FrontInks.astro";
+import Kicker from "../components/Kicker.astro";
 import PoddAppHome from "../components/PoddAppHome.astro";
+import { APP_CAMPAIGNS } from "../lib/app";
 import Nyheter from "../components/Nyheter.astro";
 import PraktisktHome from "../components/PraktisktHome.astro";
 import SkarmPromo from "../components/SkarmPromo.astro";
-import TradarHome from "../components/TradarHome.astro";
+import SeriePaket from "../components/SeriePaket.astro";
+import UrArkivet from "../components/UrArkivet.astro";
 import { getImage } from "astro:assets";
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { getArticles } from "../lib/articles";
 import { FEATURE_HERO_SIZES, FEATURE_HERO_WIDTHS } from "../lib/hero";
-import { HOME_DOORWAYS } from "../lib/navigation";
 
 const articles = await getArticles();
 
@@ -23,21 +28,26 @@ const articles = await getArticles();
 // identical rows, so every piece after the lead carried the same weight and 55
 // essays read as an undifferentiated list. Three ranks now:
 //
-//   1. the lead      — the newest essay with art: its words and, under them, its
+//   1. the lead      — the newest essay: its words and, under them, its
 //                      photograph, across two thirds of the canvas
-//   2. the second tier — the next seven as a rail of titles beside it (three on a
-//                      phone and a tablet)
+//   2. the second tier — the next six as a rail beside it: one second choice with a
+//                      sentence, five compact titles (three in all on a phone and a
+//                      tablet)
 //   3. the departments — grouped under their ämne and its authored framing line
 //
-// The lead is drawn from the essays that carry art, because it is art-led; falls
-// back to the most recent essay if somehow none carry an image.
-const withImage = articles.filter((a) => a.heroImage);
-const feature = withImage[0] ?? articles[0];
-// The next seven, pictures or not: the rail beside the lead (FeatureEssay says why seven).
-const recent = articles.filter((a) => a.slug !== feature?.slug).slice(0, 7);
+// “Senaste essän” follows publication order even when the newest essay lacks art.
+const [feature, ...older] = articles;
+const recent = older.slice(0, 6);
 
-// Everything already spent above, so a department cannot show the lead twice.
-const used = new Set([feature?.slug, ...recent.map((a) => a.slug)].filter(Boolean) as string[]);
+// The essäserie the front page carries (SeriePaket), named by hand.
+const SERIE = "folkmordet-i-gaza";
+const serie = (await getCollection("tradar")).find((t) => t.id === SERIE);
+
+// Everything already spent above, so no story stands twice on the page: the lead, the
+// rail, and every part of the series (shown or not: its package leads to all of them).
+const used = new Set(
+	[feature?.slug, ...recent.map((a) => a.slug), ...(serie?.data.essays ?? [])].filter(Boolean) as string[],
+);
 
 // The share card: the lead's photograph cut to the card's own 1200×630, as a JPEG.
 // The raw hero went out before (1672×941 WebP) under og:image:width/height of
@@ -64,7 +74,7 @@ const heroPreload = feature?.heroImage
 
 {/* "Vad är islam?" is reserved for /vad-ar-islam/ — do not put it back in this title. */}
 <Base
-	title="Islam: fakta om tron, reglerna och livet som muslim"
+	title="Islam och livet som muslim i Sverige"
 	description="Fakta om islam på svenska: tron, de fem pelarna och livet som muslim i Sverige. Svar om mat, klädsel och bön med hänvisningar till Koranen och sunna."
 	{...(ogImage && feature ? { ogImage: ogImage.src, ogImageAlt: feature.imageAlt ?? feature.title } : {})}
 	{...(heroPreload ? { preloadImageSrcset: heroPreload.srcSet.attribute } : {})}
@@ -78,6 +88,7 @@ const heroPreload = feature?.heroImage
 	    .home is the canvas, here at the mast's 76rem (tokens.css) rather than the
 	    64rem every other collection page uses. */}
 	<main id="main" class="front">
+	<FrontInks />
 	<div class="home">
 		<h1 class="sr-only">islam.se – kunskap om islam på svenska</h1>
 
@@ -85,7 +96,7 @@ const heroPreload = feature?.heroImage
 		    chapters on paper, each followed by a tinted room, and a close:
 
 		      the opening   the lead and the latest essays, the day's news as one bar
-		      chapter 1     the essays two ways: by ämne and by essäserie
+		      chapter 1     the questions, one essäserie as a package, two essays from the archive
 		      room          AI-barometern: what was measured
 		      chapter 2     what Islam is, then the same territory taken all the way down
 		      room          the day and the year as two lines, and the mosques' map
@@ -97,31 +108,24 @@ const heroPreload = feature?.heroImage
 		    layout of its own, "stuffed … looks good in isolation but doesn't read well as
 		    a whole"). Inside a chapter every section opens the same way: a rule, its
 		    kicker, and the way on (editorial.css, »A rule opens a section«). */}
-		{feature && <FeatureEssay article={feature} also={recent} />}
+		{feature && (
+			<FeatureEssay article={feature} also={recent} />
+		)}
 
-		{/* The day's news, at the foot of the opening: the newest thing on the page in
-		    its smallest type, because it is not the site's own. */}
 		<Nyheter />
 
-		{/* Match the header's width-based navigation: these doorways appear only when
-		    the inline mast links are hidden, including on wide touch devices. */}
-		<nav class="home-pillars" aria-label="Sajtens huvudingångar">
-			{HOME_DOORWAYS.map((link) => (
-				<a class="home-pillar" href={link.href}>
-					<span class="home-pillar-title">{link.label}</span>
-					<span class="home-pillar-desc">{link.sub}</span>
-				</a>
-			))}
-		</nav>
-
-		{/* CHAPTER 1. The essays two ways, shelved by ämne and in reading order by
-		    essäserie, in one design: a tab, a framing line, three picture cards. The
-		    third way through them, by tänkare, stands on /essaer/ since 2026-10-10
-		    ("let's move TÄNKARE into a suitable place in the ESSÄER subpage", user
-		    review): it is a way to browse the archive, and that is where the archive is. */}
+		{/* CHAPTER 1. The questions first (2026-12-26): one with its photograph, three in
+		    words, and the way to the rest. Then the essays two more ways, and neither behind a tab: one essäserie as
+		    a package (its photograph, its framing, its first parts in reading order), then
+		    two essays from the archive in halves. Until 2026-12-18 both were tabbed shelves
+		    of three picture cards, the same shape twice; browsing by ämne and by essäserie
+		    is the archive's work and stands on /essaer/ and /tradar/, as browsing by tänkare
+		    has since 2026-10-10. The series is picked by hand: »most parts« or »newest
+		    part« can never be trusted to surface the one on something happening now. */}
 		<div class="home-chapter">
-			<AmnenHome exclude={used} />
-			<TradarHome ids={["folkmordet-i-gaza", "maskinen-och-manniskan", "valet-2026"]} />
+			<FragorHome />
+			<SeriePaket id={SERIE} />
+			<UrArkivet exclude={used} />
 		</div>
 
 		{/* The first room. The site's own reporting stands with the site's own writing,
@@ -136,101 +140,22 @@ const heroPreload = feature?.heroImage
 			<FordjupningHome />
 		</div>
 
-		{/* The second room: time and place. The year stands under the day in it, two
-		    lines in one hand; it was a movement of its own under the room until this
-		    round. */}
+		{/* The second room: time and place. The day's six times, the year as a line
+		    under them, and the map. */}
 		<PraktisktHome />
 
-		{/* One common region for ways to take the publication and its tools elsewhere, on
-		    paper under the second room: four promotions in one grammar (Promo.astro) on
-		    one grid of two halves (editorial.css). The podcast and the app, then the book
-		    and the mosque screen. */}
-		<div class="home-promotions">
-			<PoddAppHome />
-			<BookPod count={articles.length} variant="home" />
-			<SkarmPromo />
-		</div>
+		{/* »Mer från islam.se«: the four things a reader takes away (the podcast, the app, the
+		    book, the mosque screen), in one grammar (Promo.astro) on one row of quarters
+		    (editorial.css). A section like the others: it opens under the room's foot
+		    rule with a kicker of its own, which the four had lacked. */}
+		<section class="home-promotions" aria-labelledby="mer-rubrik">
+			<Kicker as="h2" id="mer-rubrik">{moreFromSite}</Kicker>
+			<div class="home-promotions-grid">
+				<PoddAppHome campaign={APP_CAMPAIGNS.home} nested />
+				<BookPod nested />
+				<SkarmPromo nested />
+			</div>
+		</section>
 	</div>
 	</main>
 </Base>
-
-<style>
-	/* The doorways — the mast's five destinations and AI-barometern, which left the mast
-	   but stays on the front page; set in the site voice, whitespace-grouped rather than
-	   boxed, under one rule.
-
-	   Shown ONLY where the mast's inline links are hidden — at or below 900px, the same
-	   condition the header uses to collapse its nav into the "Meny" trigger. On a wide
-	   pointer screen those links are already visible in the mast, so this row would just
-	   echo the menu directly beneath it; there it is hidden. (The links stay in the DOM
-	   either way, so crawlers still see them, each with the line that says what it is.)
-
-	   Three to a row, two on a phone — never auto-fit: six doorways at an 11rem minimum
-	   drew five on a tablet and left the sixth alone on a row.
-
-	   ON THE PAGE'S GUTTERS, like everything round them: the page's own between the
-	   three, and one group-space between a phone's two, which is what the phone's other
-	   two-ups have (the six beliefs, the footer). They had a fluid gap of their own
-	   (3vw), and on a phone their second column stood 4px left of the two lists' under
-	   it. All of it is here: half of these rules were also written in editorial.css,
-	   where three of the declarations had been losing to these for as long as both
-	   existed (measured 2026-10-11). */
-	.home-pillars {
-		display: none;
-	}
-
-	@media (width <= 56.25rem) {
-		.home-pillars {
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: var(--space-half) var(--grid-gutter);
-			border-top: var(--border-rule);
-		}
-	}
-
-	@media (width <= 37.5rem) {
-		.home-pillars {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--space-group);
-		}
-	}
-
-	.home-pillar {
-		display: flex;
-		align-items: center;
-		text-decoration: none;
-		/* A touch of block padding so the tap target clears WCAG 2.5.8 comfortably. */
-		padding-block: 0.2rem;
-	}
-
-	/* These six are the whole navigation on a phone (the mast drops .site-links),
-	   so they carry the full thumb target rather than the 2.5.8 floor. */
-	@media (hover: none), (pointer: coarse) {
-		.home-pillar {
-			min-height: var(--tap-target);
-		}
-	}
-
-	.home-pillar-title {
-		font-family: var(--font-heading);
-		font-size: var(--step--1);
-		font-weight: 600;
-		letter-spacing: 0;
-		color: var(--color-accent);
-	}
-
-	.home-pillar:hover .home-pillar-title {
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: var(--underline-offset);
-	}
-
-	/* Never painted: where the doorways show there is room for the names only. */
-	.home-pillar-desc {
-		display: none;
-	}
-
-	.home-pillar:focus-visible {
-		--focus-offset: 3px;
-	}
-</style>

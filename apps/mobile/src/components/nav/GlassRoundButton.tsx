@@ -1,22 +1,20 @@
-// The one round glass control — used on the map nav (Qibla compass, settings cog)
-// and on the modal sheets (close X, back arrow). Every disc on every surface in the
-// app reads as one family: same shape, same shadow, same native Liquid Glass on
-// iOS 26+, same real native blur (expo-blur) everywhere else.
-//
-// Callers pick the colours: `tint` paints the chrome on top of the native blur so
-// the surface's colour is decided here, not by what the OS sampled under the glass
-// (which is how left and right discs ended up disagreeing at dawn on the map).
-// Map controls use the shared sky surface with a lighter tint opacity, matching the
-// collapsed prayer dock; modal bars use the OS palette's cardGlass / hairline.
+// Shared glass controls for the map and its cards.
+// Map buttons track the available width and text scale. Card controls
+// keep a compact disc inside a larger touch target.
 import type { ReactNode, Ref } from 'react';
-import { Pressable, StyleSheet, type ViewInstance } from 'react-native';
+import { Platform, Pressable, StyleSheet, type ViewInstance } from 'react-native';
 
-import { shadow } from '@/theme/tokens';
+import { dim, shadow, space } from '@/theme/tokens';
 import { GlassSurface } from '@/components/ui/GlassSurface';
+import { type NavMetrics, NAV_SIDE_INSET, NAV_TOP_GAP } from './metrics';
 
-interface Props {
+interface ButtonProps {
   onPress: () => void;
+  onAccessibilityEscape?: () => void;
+  testID?: string;
   accessibilityLabel: string;
+  accessibilityValue?: string;
+  largeContentTitle?: string;
   children: ReactNode;
   /** Chrome tint painted over the native blur. Locks the colour against backdrop drift. */
   tint: string;
@@ -25,8 +23,6 @@ interface Props {
   tintOpacity?: number;
   /** Hairline rim colour around the disc. */
   rim: string;
-  /** Disc diameter in dp. Defaults to 46 (map discs); 38 reads better on a 44-pt modal bar. */
-  size?: number;
   /** Dims the disc and blocks the press — a control that can go stale within its own
    *  card (MapLessonCard's "Föregående exempel" on the first example) rather than one
    *  that opens or closes a screen, which is what every other caller uses this for. */
@@ -36,46 +32,59 @@ interface Props {
   ref?: Ref<ViewInstance>;
 }
 
+type Props = ButtonProps & (
+  | { target: 'inline'; metrics?: never }
+  | { target: 'nav' | 'navStart' | 'navEnd'; metrics: NavMetrics }
+);
+
 export function GlassRoundButton({
   onPress,
+  onAccessibilityEscape,
+  testID,
   accessibilityLabel,
+  accessibilityValue,
+  largeContentTitle,
   children,
   tint,
   tintOpacity,
   rim,
-  size = 46,
+  target,
+  metrics,
   disabled,
   ref,
 }: Props) {
+  const size = metrics?.disc ?? 36;
   const radius = size / 2;
+  const spacing = target === 'navStart' ? { paddingEnd: metrics.gap / 2 }
+    : target === 'navEnd' ? { paddingStart: metrics.gap / 2 }
+    : target === 'nav' ? { paddingHorizontal: metrics.gap / 2 } : undefined;
+  // Android builds one content description. Updating a label while removing
+  // its value can leave the previous city's timetable in that description.
+  const android = Platform.OS === 'android';
   return (
     <Pressable
       ref={ref}
-      // No haptic: every disc here is navigation chrome (open Qibla / Settings, modal
-      // close ✕ / back ←). Routine transitions don't buzz — the screen change is the
-      // feedback, and buzzing them all drains the signal value of the meaningful haptics
-      // (e.g. the qibla lock, fired separately in CompassButton). See lib/haptics policy.
-      // A caller that DOES want a tick (MapLessonCard's chevrons) fires its own, in the
-      // onPress it hands us — this component still never does it internally.
+      testID={testID}
+      onAccessibilityEscape={onAccessibilityEscape}
+      style={[styles.target, styles[target], spacing]}
+      // Only lesson steps trigger haptics, handled by the caller.
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
+      accessibilityShowsLargeContentViewer={Platform.OS === 'ios'}
+      accessibilityLargeContentTitle={largeContentTitle ?? accessibilityLabel}
+      accessibilityLabel={android && accessibilityValue ? `${accessibilityLabel}, ${accessibilityValue}` : accessibilityLabel}
+      accessibilityValue={!android && accessibilityValue ? { text: accessibilityValue } : undefined}
       accessibilityState={disabled ? { disabled: true } : undefined}
-      hitSlop={8}
     >
       {({ pressed }) => (
         <GlassSurface
           style={[
             styles.button,
             { width: size, height: size, borderRadius: radius, borderColor: rim },
-            // The touch has to land visibly. `interactive` above only does anything on
-            // iOS 26's Liquid Glass, so without this every disc in the app — compass,
-            // cog, each modal ✕ / ←, the lesson chevrons — acknowledged nothing at all
-            // on Android and older iOS: no press state, and no haptic either (by the
-            // policy above). Same dimming the dock rows and the calendar already use.
-            pressed && styles.pressed,
-            disabled && styles.disabled,
+            // Keep press feedback on platforms without interactive glass.
+            pressed && dim.pressed,
+            disabled && dim.disabled,
           ]}
           borderRadius={radius}
           interactive
@@ -89,13 +98,18 @@ export function GlassRoundButton({
   );
 }
 
+// Each neighbour owns half the gap. Outside discs own the full edge inset.
+const nav = { paddingTop: NAV_TOP_GAP, paddingBottom: space.sm };
 const styles = StyleSheet.create({
+  nav,
+  navStart: { ...nav, paddingStart: NAV_SIDE_INSET },
+  navEnd: { ...nav, paddingEnd: NAV_SIDE_INSET },
+  target: { alignItems: 'center', justifyContent: 'center' },
+  inline: { width: 48, height: 48 },
   button: {
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: StyleSheet.hairlineWidth,
     ...shadow.button,
   },
-  pressed: { opacity: 0.6 },
-  disabled: { opacity: 0.3 },
 });

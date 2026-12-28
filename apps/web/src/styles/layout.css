@@ -25,7 +25,7 @@
 		font-size: var(--lead-size, var(--step--1));
 		line-height: 1.6;
 		color: var(--lead-color, var(--text-body));
-		max-width: var(--lead-measure, var(--content-width));
+		max-inline-size: var(--lead-measure, var(--content-width));
 		margin: var(--lead-margin, var(--space-half) 0 0);
 		text-wrap: pretty;
 	}
@@ -60,7 +60,11 @@
 	   reads in sentence case: »23 september 2026 · 21 min läsning«. In tracked caps
 	   it was twenty of the page's sixty-six shouting labels, and a month name in
 	   capitals is not Swedish typography anywhere else. Kickers keep their caps. */
-	.label.article-meta {
+	/* The same for the labels that state a fact rather than name a section or a kind:
+	   the player's episode title, »Fortsätt läsa«, a verse's reference (»Koranen ·
+	   al-Ikhlāṣ 112:1–4«), the pager's »Nyare« and »Äldre« (2026-11-20). Capitals name a
+	   section, a list or a kind and nothing else (DESIGN.md, »Principle 4«). */
+	.label:is(.article-meta, .fp-title, .resume-pill, .qv-cite, .nav-label) {
 		text-transform: none;
 		letter-spacing: 0.01em;
 	}
@@ -107,7 +111,7 @@
 		content: "→";
 		display: inline-block;
 		margin-inline-start: 0.3em;
-		transition: translate var(--dur-fast) ease;
+		transition: translate var(--dur-fast) var(--ease-standard);
 	}
 
 	.arrow-link:hover::after,
@@ -124,7 +128,7 @@
 		content: "←";
 		display: inline-block;
 		margin-inline-end: 0.3em;
-		transition: translate var(--dur-fast) ease;
+		transition: translate var(--dur-fast) var(--ease-standard);
 	}
 
 	.back-link:hover::before,
@@ -144,23 +148,23 @@
 		line-height: 1.7;
 		color: var(--color-muted);
 		margin: var(--space-half) 0 0;
-		padding-left: 0;
+		padding-inline-start: 0;
 	}
 
 	.diamond-list li {
 		position: relative;
-		padding-left: 1.35rem;
+		padding-inline-start: 1.35rem;
 	}
 
 	.diamond-list li::before {
 		content: "";
 		position: absolute;
-		left: 0.15rem;
-		top: 0.63em;
-		width: 0.32em;
-		height: 0.32em;
+		inset-inline-start: 0.15rem;
+		inset-block-start: 0.63em;
+		inline-size: 0.32em;
+		block-size: 0.32em;
 		border: 1px solid var(--color-warm);
-		transform: rotate(45deg);
+		rotate: 45deg;
 	}
 
 	.diamond-list a {
@@ -204,11 +208,11 @@
 		color: var(--text-body);
 		margin: var(--hairline-link-list-margin, 0);
 		padding: 0;
-		max-width: var(--hairline-link-list-measure, var(--content-width));
+		max-inline-size: var(--hairline-link-list-measure, var(--content-width));
 	}
 
 	.hairline-link-list li + li {
-		border-top: var(--border-rule);
+		border-block-start: var(--border-rule);
 	}
 
 	.hairline-link-list a {
@@ -251,9 +255,58 @@
 		font-size: var(--step-1-sans);
 	}
 
+	/* The orter as a directory, in columns from 48rem (three from 72rem): read down,
+	   then across, like a printed index. One long column at the reading measure left
+	   two fifths of the 76rem canvas empty the whole way down (2026-09-26). Padding,
+	   not margin, between groups: a margin at the head of a column is dropped in one
+	   engine and kept in another. */
+	@media (width >= 48rem) {
+		.mk-city-groups {
+			columns: 2;
+			column-gap: var(--grid-gutter);
+			margin-block-start: var(--space-phi);
+		}
+
+		.mk-city-groups .mk-city-group {
+			margin-block-start: 0;
+			padding-block-end: var(--space-phi);
+			break-inside: avoid;
+		}
+	}
+
+	@media (width >= 72rem) {
+		.mk-city-groups {
+			columns: 3;
+		}
+	}
+
+	/* One size for a place over its mosques, on a county's page (h2) and a city's (h3):
+	   it was 24.2px on one and 19px on the other (2026-11-20). */
 	.mk-city-head {
 		font-family: var(--font-heading);
-		font-size: var(--step-1-sans);
+		font-size: var(--step-0);
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin: 0;
+	}
+
+	.mk-city-head a {
+		color: var(--color-accent);
+		text-decoration: none;
+	}
+
+	.mk-city-head a:hover {
+		text-decoration: underline;
+		text-underline-offset: var(--underline-offset);
+	}
+
+	.mk-city-count {
+		font-family: var(--font-body);
+		font-size: var(--step--3);
+		font-weight: 400;
+		color: var(--color-muted);
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 
 	/* THE TOOL REGISTER (DESIGN.md, »One grammar off the front page«: the tool pages keep
@@ -268,6 +321,27 @@
 		font-size: var(--step-1-sans);
 	}
 
+	/* THE GUIDES' RUNNING TEXT — the prayer and mosque guides (/bonetider/metod/,
+	   /bonetider/ramadan/, /moskeer/om/'s history) and a city's »Om bönetiderna«: the body's
+	   size in ink, as the about pages' prose and an answer's. Four copies set it a step under
+	   the body in the second ink, 16.9px under DESIGN.md's 18–20 (2026-11-20). Not the
+	   ingress, nor any paragraph with a class of its own (a note, a meta line, the
+	   caveat): the copies were page-scoped and so never reached a component's paragraphs,
+	   and this one is not. */
+	:is(.bt-prose, .mk-history) p:not([class]) {
+		font-family: var(--font-body);
+		font-size: var(--step-0);
+		line-height: 1.6;
+		color: var(--color-text);
+		max-inline-size: var(--content-width);
+		margin: var(--space-half) 0;
+		text-wrap: pretty;
+	}
+
+	:is(.bt-prose, .mk-history) a {
+		color: var(--color-accent);
+	}
+
 	/* The data caveat that closes a tool page — the mosques' sources and date, the prayer
 	   times' method — in fine print under the section rule. One note: the mosque pages
 	   drew it under a row's hairline, the prayer pages under a section's. The underline
@@ -278,8 +352,8 @@
 		line-height: 1.5;
 		color: var(--color-muted);
 		margin: var(--space-phi) 0 0;
-		padding-top: var(--space-half);
-		border-top: var(--border-rule);
+		padding-block-start: var(--space-half);
+		border-block-start: var(--border-rule);
 	}
 
 	:is(.mk-attrib, .bt-attrib) a {
@@ -297,22 +371,6 @@
 		gap: 0.5rem 0.75rem;
 	}
 
-	.pill-link-list a {
-		font-family: var(--font-heading);
-		font-size: var(--step--2);
-		color: var(--color-text);
-		text-decoration: none;
-		border: var(--border-row);
-		border-radius: var(--radius-pill);
-		padding: 0.3rem 0.85rem;
-		transition: border-color var(--dur-fast) ease;
-	}
-
-	.pill-link-list a:hover {
-		border-color: var(--color-warm);
-		color: var(--color-accent);
-	}
-
 	/* Grouped directory — expandable county/län clusters used by the bönetider and
 	   mosque finders. Item rows stay local because one renders links, the other
 	   map-controlling buttons. */
@@ -324,9 +382,9 @@
 	}
 
 	:is(.bt-county, .mk-lan) {
-		margin-bottom: var(--space-half);
-		border-bottom: var(--border-row);
-		padding-bottom: var(--space-half);
+		margin-block-end: var(--space-half);
+		border-block-end: var(--border-row);
+		padding-block-end: var(--space-half);
 	}
 
 	:is(.bt-county, .mk-lan)[hidden] {
@@ -387,12 +445,16 @@
 		margin-inline-start: 0.6em;
 		border-inline-end: 1.5px solid var(--color-muted);
 		border-block-end: 1.5px solid var(--color-muted);
-		transform: translateY(-0.2em) rotate(45deg);
-		transition: transform var(--dur-fast) ease;
+		translate: 0 -0.2em;
+		rotate: 45deg;
+		transition:
+			translate var(--dur-fast) var(--ease-standard),
+			rotate var(--dur-fast) var(--ease-standard);
 	}
 
 	.disclosure[open] > summary::after {
-		transform: translateY(0.1em) rotate(-135deg);
+		translate: 0 0.1em;
+		rotate: -135deg;
 	}
 
 	.disclosure--smooth {
@@ -400,15 +462,15 @@
 	}
 
 	.disclosure--smooth::details-content {
-		height: 0;
+		block-size: 0;
 		overflow: clip;
 		transition:
-			height var(--dur-base) ease,
+			block-size var(--dur-base) var(--ease-standard),
 			content-visibility var(--dur-base) allow-discrete;
 	}
 
 	.disclosure--smooth[open]::details-content {
-		height: auto;
+		block-size: auto;
 	}
 
 	/* THE TABLE OF FIGURES. Prayer times by day, day lengths by latitude, fasts by place and
@@ -422,7 +484,7 @@
 	   table keeps in its own styles only what is its own: a sticky head, today's row, a
 	   denser step. */
 	.data-table {
-		width: 100%;
+		inline-size: 100%;
 		border-collapse: collapse;
 		font-family: var(--font-body);
 		font-size: var(--step--2);
@@ -443,7 +505,13 @@
 		color: var(--color-muted);
 		font-weight: 600;
 		font-size: var(--step--3);
-		border-bottom: var(--border-row);
+		border-block-end: var(--border-row);
+	}
+
+	@media (hover: hover) {
+		.data-table tbody tr:hover {
+			background: var(--wash-hover);
+		}
 	}
 
 	.data-table tbody th {
@@ -455,7 +523,7 @@
 	}
 
 	.data-table tbody tr:not(:last-child) :is(th, td) {
-		border-bottom: 1px solid color-mix(in srgb, var(--color-divider), transparent 40%);
+		border-block-end: var(--border-row-faint);
 	}
 
 	/* THE LINES. The day (PrayerHorizon) and the year (Arslinje) are one figure drawn twice:
@@ -534,7 +602,10 @@
    mosque. One class: it had two names, and the directions pair had a drifted copy of
    its own (`.map-dir-btn`) at 13px and some 36px tall, under the 44px a principal touch
    control takes (DESIGN.md). */
-	.pill {
+	/* The places nearby (LinkList `pills`) are pills too: a third shape, 30px tall and
+	   hovering the other way, until 2026-11-20. */
+	.pill,
+	.pill-link-list a {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45em;
@@ -544,8 +615,11 @@
 		font-weight: 500;
 		letter-spacing: 0.01em;
 		text-transform: none;
-		min-height: var(--tap-target);
+		min-block-size: var(--tap-target);
 		color: var(--color-accent);
+		/* A <button> drawn as a pill keeps none of the browser's own face. */
+		background: transparent;
+		cursor: pointer;
 		border: var(--border-row);
 		border-radius: var(--radius-pill);
 		text-decoration: none;
@@ -554,10 +628,40 @@
 			color var(--dur-fast);
 	}
 
-	.pill:hover {
+	.pill:hover,
+	.pill-link-list a:hover {
 		border-color: var(--color-warm);
 		color: var(--color-text);
 		text-decoration: none;
+	}
+
+	/* ONE WAY TO A MOSQUE (Directions.astro, the map's callout): the reader's own maps
+	   app. Apple Maps on an iPhone or iPad, Google Maps everywhere else, a desktop and a
+	   page without scripts included; Base.astro stamps the platform before paint. */
+	:root:not([data-platform="ios"]) .directions--apple,
+	:root[data-platform="ios"] .directions--google {
+		display: none;
+	}
+
+	/* A FORM'S ONE ACTION: the pill filled with ink (/ratta/'s »Skicka förslaget«, the
+	   mosque screen's »Öppna skärmen«), written once for the two copies there were. A
+	   switch is a selection and is never filled (ThemePicker, Lista/Karta). */
+	.pill--primary {
+		color: var(--color-bg);
+		background: var(--color-text);
+		border-color: var(--color-text);
+		cursor: pointer;
+	}
+
+	.pill--primary:hover {
+		color: var(--color-bg);
+		background: var(--color-muted);
+		border-color: var(--color-muted);
+	}
+
+	.pill:disabled {
+		opacity: 0.55;
+		cursor: progress;
 	}
 
 	/* The site-wide keyboard focus ring — no class needed. Push it out from a card
@@ -576,7 +680,7 @@
    a box drawn round the input rather than as an affordance. */
 	:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible,
 	:where(.field:has(:focus-visible)) {
-		outline: 2px solid var(--color-accent);
+		outline: var(--focus-ring);
 		outline-offset: var(--focus-offset, 2px);
 		border-radius: var(--radius-xs);
 	}
@@ -584,8 +688,8 @@
 	/* Skip link — visible only on keyboard focus */
 	.skip-link {
 		position: absolute;
-		top: -100%;
-		left: var(--padding-inline);
+		inset-block-start: -100%;
+		inset-inline-start: var(--padding-inline);
 		z-index: 100;
 		padding: 0.5rem 1rem;
 		background: var(--color-bg);
@@ -597,7 +701,7 @@
 		border-radius: var(--radius-pill);
 
 		&:focus {
-			top: var(--padding-inline);
+			inset-block-start: var(--padding-inline);
 		}
 	}
 
@@ -615,24 +719,15 @@
 }
 
 @layer layout {
-	/* Content column — centered, constrained measure (reading + utility pages) */
-	.content-column {
-		max-width: var(--content-width);
-		margin-inline: auto;
-		padding-left: var(--safe-left);
-		padding-right: var(--safe-right);
-	}
-
 	/* ============================================================
    Home shell — a wider editorial canvas than the reading column.
    Modules share this left/right edge and inner measure so the page
    reads as one composition rather than a stack (plan §11 gestalt).
    ============================================================ */
 	.home {
-		max-width: var(--canvas-width);
+		max-inline-size: var(--canvas-width);
 		margin-inline: auto;
-		padding-left: var(--safe-left);
-		padding-right: var(--safe-right);
+		padding-inline: var(--safe-left) var(--safe-right);
 	}
 
 	/* EVERY PAGE ON THE SHELL OPENS ON ONE LINE AND CLOSES AT ONE DISTANCE: one group-space
@@ -648,15 +743,20 @@
 	}
 
 	main.home > .article-header {
-		margin-top: 0;
+		margin-block-start: 0;
 	}
 
-	/* A page that is mostly running text but is built on the browse shell — the method
-	   pages, the Ramadan guide, the mosque guide — keeps the reading frame: its prose is
-	   held to the measure either way, and on the canvas it only left a wider empty
-	   margin beside it. */
-	.home.home--text {
-		max-width: var(--reading-frame);
+	/* The about pages (ArticlePage) are documents: what stands under the opening holds
+	   the measure, as an answer's prose does; only what is many takes the frame (/om/'s
+	   two promotions, on its halves). */
+	.article-page > :where(:not(.page-head, .home-promotions)) {
+		max-inline-size: var(--content-width);
+	}
+
+	/* Separate paragraphs on information pages, keeping book-style indents in essays. */
+	.article-page .prose > p + p:not([class]) {
+		margin-block-start: var(--space-half);
+		text-indent: 0;
 	}
 
 	/* ============================================================
@@ -701,24 +801,29 @@
 	   220px too tall at 1440. A tablet had no estimates at all and was 782px too short.
 	   Re-measure when a movement changes shape (every .home-movement's height, less its
 	   padding). */
-	.amnen.home-movement {
-		--civ-h: 634px;
+	/* Re-measured 2026-12-18, when the two tabbed shelves became the series package and
+	   the archive pair, the pillars one line of gloss to a term, and a phone's barometer
+	   one finding. */
+	/* The questions and the redrawn barometer measured 2026-12-26. */
+	.fragor-home {
+		/* The words in a third, the photograph across two. */
+		--civ-h: 588px;
 	}
-	.tradar-home {
-		/* The essays-by-ämne design since 2026-10-10: tabs and three picture cards. */
-		--civ-h: 732px;
+	.serie-paket {
+		/* The photograph and the words in halves. */
+		--civ-h: 475px;
 	}
-	.tankare-home {
-		/* The opening beside the drawing, on /essaer/. */
-		--civ-h: 337px;
+	.ur-arkivet {
+		/* Two essays in halves, their pictures 3:2. */
+		--civ-h: 596px;
 	}
 	.barometer-rail {
-		/* A room. Three findings behind tabs, one table shown. */
-		--civ-h: 395px;
+		/* A room. Three findings behind tabs, one shown. */
+		--civ-h: 611px;
 	}
 	.fakta-band {
 		/* Three columns, on paper. */
-		--civ-h: 614px;
+		--civ-h: 407px;
 	}
 	.fordjupning-home {
 		/* A framing line and three picture cards on the thirds. */
@@ -730,17 +835,20 @@
 	}
 
 	@media (width < 60rem) {
-		.amnen.home-movement {
-			--civ-h: 850px;
+		.serie-paket {
+			--civ-h: 962px;
 		}
-		.tradar-home {
-			--civ-h: 747px;
+		.ur-arkivet {
+			--civ-h: 508px;
+		}
+		.fragor-home {
+			--civ-h: 995px;
 		}
 		.barometer-rail {
-			--civ-h: 577px;
+			--civ-h: 727px;
 		}
 		.fakta-band {
-			--civ-h: 1056px;
+			--civ-h: 948px;
 		}
 		.fordjupning-home {
 			--civ-h: 454px;
@@ -751,20 +859,23 @@
 	}
 
 	@media (width < 40rem) {
-		.amnen.home-movement {
-			--civ-h: 1483px;
+		.serie-paket {
+			--civ-h: 729px;
 		}
-		.tradar-home {
-			--civ-h: 764px;
+		.ur-arkivet {
+			--civ-h: 899px;
 		}
 		.tankare-home {
 			--civ-h: 654px;
 		}
+		.fragor-home {
+			--civ-h: 813px;
+		}
 		.barometer-rail {
-			--civ-h: 879px;
+			--civ-h: 743px;
 		}
 		.fakta-band {
-			--civ-h: 1022px;
+			--civ-h: 871px;
 		}
 		.fordjupning-home {
 			--civ-h: 458px;
@@ -785,7 +896,7 @@
 	}
 
 	.home-movement:first-child {
-		margin-top: var(--space-phi);
+		margin-block-start: var(--space-phi);
 	}
 
 	/* The gap between movements is set by editorial.css (`.home .home-movement`,
@@ -812,18 +923,40 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: var(--space-half) 1rem;
-		margin-bottom: var(--space-group);
+		margin-block-end: var(--space-group);
 	}
 
 	.home-head .home-kicker {
-		margin-bottom: 0;
+		margin-block-end: 0;
+	}
+
+	/* A SUBJECT IN TITLE RANK, on the two index pages: an ämne on /essaer/, a theme on
+	   /svar/ (HomeHead, `rank="title"`). In the display cut at --step-3, over everything in
+	   its section and under the page's title. Its framing line is its second line, so the
+	   two stand half a step apart and the content one group-space under them. */
+	.home-head--title :is(h2, h3) {
+		margin: 0;
+		font-family: var(--font-headline);
+		font-size: var(--step-3);
+		font-weight: var(--weight-display);
+		line-height: 1.12;
+		letter-spacing: -0.012em;
+		text-wrap: balance;
+	}
+
+	.home-head--title:has(+ .home-tab-framing) {
+		margin-block-end: 0.4rem;
+	}
+
+	.home-head--title + .home-tab-framing {
+		margin-block-start: 0;
 	}
 
 	/* Tabs follow their head closely: they are its second line, and their own padding
 	   is the other half of the step. Said once here; the essays by ämne and the
 	   essäserier each said it in their own file. */
 	.home-movement:has(> .home-tabs) > :is(.home-kicker, .home-head) {
-		margin-bottom: var(--space-control);
+		margin-block-end: var(--space-control);
 	}
 
 	/* Keep the complete destination and arrow together. Flex wrapping moves the
@@ -831,13 +964,13 @@
 	.home-head-all {
 		flex-shrink: 0;
 		white-space: nowrap;
-		min-width: 0;
+		min-inline-size: 0;
 		text-align: end;
 		justify-content: flex-end;
 		font-size: var(--step--3);
 		color: var(--text-meta);
 		text-decoration: none;
-		transition: color var(--dur-fast) ease;
+		transition: color var(--dur-fast) var(--ease-standard);
 		/* WCAG 2.5.8 (target size ≥24px): the small-caps label is only ~22px tall. Pad the
 	   hit area past 24px; the matching negative margin reclaims the space so the
 	   baseline head-row keeps its exact height. */
@@ -847,12 +980,17 @@
 		margin-block: -0.3rem;
 	}
 
-	.home-head-all:hover {
+	.home-head-all:is(:hover, :focus-visible) {
 		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: var(--underline-offset);
 	}
 
-	.home-head-all {
-		--focus-offset: 3px;
+	@media (pointer: coarse) {
+		.home-head-all {
+			min-block-size: var(--tap-target);
+			margin-block: -0.6rem;
+		}
 	}
 
 	/* TABS — one glimpse at a time of a set that has several: the essays by ämne, the
@@ -865,16 +1003,16 @@
 		flex-wrap: wrap;
 		align-items: flex-end;
 		gap: 0 var(--space-group);
-		border-bottom: var(--border-rule);
+		border-block-end: var(--border-rule);
 	}
 
 	.home-tab {
 		display: inline-flex;
 		align-items: baseline;
 		gap: 0.4rem;
-		min-height: var(--tap-target);
+		min-block-size: var(--tap-target);
 		padding-block: var(--space-control);
-		border-bottom: 2px solid transparent;
+		border-block-end: 2px solid transparent;
 		font-family: var(--font-heading);
 		font-size: var(--step--1);
 		font-weight: 500;
@@ -882,13 +1020,18 @@
 		text-decoration: none;
 	}
 
-	.home-tab:hover {
+	.home-tab:is(:hover, :focus-visible) {
 		color: var(--color-text);
+		border-block-end-color: var(--color-rule);
+	}
+
+	.home-tab:active {
+		background: var(--wash-selected);
 	}
 
 	.home-tab[data-selected="true"] {
 		color: var(--color-text);
-		border-bottom-color: var(--color-accent);
+		border-block-end-color: var(--color-accent);
 	}
 
 	/* An unchosen panel is out of the layout, said once for every set (HomeTabs). The
@@ -913,63 +1056,53 @@
 	   labels escaped the clip and the front page panned 234px sideways on a phone
 	   (measured 2026-10-17, both engines). */
 	@media (width < 48rem) {
-		:is(.amnen, .tradar-home) .home-tabs {
+		.tradar-home .home-tabs {
 			position: relative;
 			flex-wrap: nowrap;
 			overflow-x: auto;
 			overscroll-behavior-x: contain;
 			scrollbar-width: none;
 			margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
-			padding: 0 var(--safe-right) 1px var(--safe-left);
+			padding-block: 0 1px;
+			padding-inline: var(--safe-left) var(--safe-right);
 			scroll-padding-inline: var(--safe-left) var(--safe-right);
-			border-bottom: 0;
+			border-block-end: 0;
 			background:
 				linear-gradient(var(--color-rule), var(--color-rule)) no-repeat var(--safe-left) 100% /
 				calc(100% - var(--safe-left) - var(--safe-right)) 1px;
 		}
 
-		:is(.amnen, .tradar-home) .home-tabs::-webkit-scrollbar {
+		.tradar-home .home-tabs::-webkit-scrollbar {
 			display: none;
 		}
 
-		:is(.amnen, .tradar-home) .home-tab {
+		.tradar-home .home-tab {
 			flex: none;
+			padding-inline: 0.35rem;
+			margin-inline: -0.35rem;
+			--focus-offset: -2px;
 		}
 
 		/* Eases the row's scroll to a chosen tab (home-tabs.ts), which passed an explicit
 		   "smooth" and so overrode the reduced-motion kill-switch. */
 		@media (prefers-reduced-motion: no-preference) {
-			:is(.amnen, .tradar-home) .home-tabs {
+			.tradar-home .home-tabs {
 				scroll-behavior: smooth;
 			}
 		}
 	}
 
-	/* Movement label — the kicker that names a section in the site voice. A small
-   warm accent tick + the uppercase label + the generous whitespace between
-   movements mark each section; that quiet tick (not a full-width rule) is the
-   threshold, so the page reads as distinct chapters without a ladder of lines.
-   (The feature hero overrides the tick off — there the kicker is an eyebrow
-   beneath the image, not a section joint.) */
+	/* Shared by linked topics and section headings, regardless of heading level. */
 	.home-kicker {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		gap: 0.7rem;
-		/* margin-top/font-weight are pinned so a section kicker reads identically whether
-	   it is a <p> or a promoted <h2> (the global h2 rule would otherwise add a φ top
-	   margin and 620 weight). The kicker is the section's real heading. */
-		margin-top: 0;
-		margin-bottom: var(--space-group);
+		margin-block: 0 var(--space-group);
 		font-size: var(--step--2);
-		font-weight: 400;
-		/* The body's own leading, pinned for the same reason: a <p> kicker inherited
-		   1.618 and an <h2> one took the headings' 1.2, so two kickers set side by side
-		   (the lead's and the index's under the cover) missed each other by 3px. */
+		font-weight: 600;
 		line-height: 1.618;
 		letter-spacing: 0.09em;
-		/* Navigation labels need more presence than incidental captions. Keep their
-		   scale quiet and use the existing stronger metadata colour in both themes. */
-		color: var(--text-meta);
+		color: var(--color-text);
 	}
 
 	/* WHAT A TAB SHOWS: a framing line, three essays as picture cards on the page's
@@ -995,10 +1128,20 @@
 	   went with the tabs that were NOT chosen, and the section's own sentence was the
 	   faintest prose in it (2026-10-11). */
 	.home-tab-framing {
-		max-width: 42rem;
+		max-inline-size: 42rem;
 		margin: var(--space-group) 0;
 		font-size: var(--step--1);
-		color: var(--text-quiet);
+		line-height: 1.55;
+		text-wrap: pretty;
+		color: var(--text-body);
+	}
+
+	.home-kicker:has(+ .home-tab-framing) {
+		margin-block-end: 0;
+	}
+
+	.home-kicker + .home-tab-framing {
+		margin-block-start: var(--space-half);
 	}
 
 	.home-cards {
@@ -1014,15 +1157,10 @@
 		text-decoration: none;
 	}
 
-	.home-cards .essay-card a:hover .essay-card-title {
-		text-decoration: underline;
-		text-underline-offset: var(--underline-offset);
-	}
-
 	/* An essay without art keeps its place in the row under a rule. */
-	.home-cards .essay-card:not(:has(.essay-card-media)) {
-		border-top: var(--border-row);
-		padding-top: var(--space-half);
+	.home-cards .essay-card--plain {
+		border-block-start: var(--border-row);
+		padding-block-start: var(--space-half);
 	}
 
 	.home-tab-more {
@@ -1035,66 +1173,10 @@
 		font-size: var(--step--2);
 	}
 
-	/* BELOW THE THIRDS a row of three is set by what its three are. The essays by ämne
-	   are a shelf with its newest first: one above the other on a phone, and on a tablet
-	   a lead above a pair (the lead's image at half width, which avoids both an orphan
-	   card and an oversized tablet photograph). The essäserier's parts and the three
-	   fördjupningar are equals in an order, and a lead would rank the first of them
-	   above the others: they keep one row and scroll it sideways (editorial.css, »A row
-	   of cards that scrolls sideways«). */
-	@media (40rem <= width < 60rem) {
-		.amnen .home-cards {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.amnen .home-cards .essay-card:first-child {
-			grid-column: 1 / -1;
-		}
-
-		.amnen .home-cards .essay-card:first-child:has(.essay-card-media) > a {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: auto auto 1fr;
-			column-gap: var(--grid-gutter);
-			align-items: start;
-		}
-
-		.amnen .home-cards .essay-card:first-child .essay-card-media {
-			grid-column: 1;
-			grid-row: 1 / 4;
-			margin: 0;
-		}
-
-		.amnen
-			.home-cards
-			.essay-card:first-child:has(.essay-card-media)
-			:is(.essay-card-title, .essay-card-desc, .archive-meta) {
-			grid-column: 2;
-		}
-	}
-
 	@media (width >= 60rem) {
 		.home-cards {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-	}
-
-	/* A KICKER HAS ONE OF TWO JOBS, and is set by which (Kicker.astro, `form`).
-	   It HEADS a section or a list (»Senast publicerat«, »Nyheter«, »Essäer efter ämne«,
-	   »Essäserier«, »AI-barometern«, »Fakta om islam«, »Fördjupning«, »Praktiskt«; on
-	   /essaer/ »Essäserier« and »Tänkare«; an essay's end matter): then it is the heading,
-	   the one thing that says where on the page a reader is, in ink and a weight up. At the
-	   meta colour and the regular weight it was quieter than the column labels set on its
-	   own line (Grunden's »Islams fem pelare« is 600), so the heading read as the least of
-	   three labels (2026-10-10). Or it stands OVER A TITLE and names its kind (the lead's
-	   ämne; »Podd«, »App«, »E-bok«, »Moskéskärm«; an essay's ämne): then the title is the
-	   heading and the label keeps the quiet form of `.home-kicker` above.
-	   The form is always named. It was decided by context — a bare kicker was a heading
-	   inside `.home` and quiet outside it, and a list of component classes was quieted
-	   again by name — so a kicker moved between pages changed its rank. */
-	.home-kicker--head {
-		font-weight: 600;
-		color: var(--color-text);
 	}
 
 	/* A kicker that is a link (an essay's ämne, an answer's category): the label's own
@@ -1124,6 +1206,7 @@
 	   the gold of the mark measures 1.75:1 on the light ground and would vanish at
 	   this size; brass is the palette's 3:1 non-text fill. */
 	.home-kicker::before {
+		align-self: center;
 		content: "";
 		flex: none;
 		inline-size: 0.45rem;
@@ -1154,7 +1237,7 @@
 		/* Warm undertone while a lazy image decodes — the frame arrives seated in
 	   the palette instead of popping from blank page background. Invisible once
 	   the opaque cover image paints. */
-		background-color: color-mix(in srgb, var(--color-warm) 18%, var(--color-bg));
+		background-color: var(--surface-2);
 	}
 
 	/* Page transitions are written here, as CSS, and not as transition:* directives.
@@ -1189,6 +1272,84 @@
 		animation: 180ms cubic-bezier(0.76, 0, 0.24, 1) both mast-fade-in;
 	}
 
+	/* ON A PHONE THE NEXT PAGE COMES FROM THE SIDE IT LIES ON: a page gone to moves in a
+	   little from the right, the one gone back to from the left, as screens do in the
+	   phone's own apps. The mast and the player stand still. A mouse has the page swap in
+	   place, and so does the browser's own swipe back, which is a motion already (the
+	   router asks `hasUAVisualTransition`). Where the photograph travels it is the motion,
+	   and the page under it keeps still (`data-cover`, scripts/cover-transition.ts). */
+	@media (hover: none) and (width < 48rem) and (prefers-reduced-motion: no-preference) {
+		:root:not([data-cover])::view-transition {
+			background: var(--color-bg);
+		}
+
+		:root:not([data-cover])::view-transition-new(root) {
+			animation: page-from-end 260ms cubic-bezier(0.2, 0, 0.1, 1) both;
+		}
+
+		:root[data-astro-transition="back"]:not([data-cover])::view-transition-new(root) {
+			animation-name: page-from-start;
+		}
+	}
+
+	@keyframes page-from-end {
+		from {
+			translate: 1.75rem 0;
+		}
+	}
+
+	@keyframes page-from-start {
+		from {
+			translate: -1.75rem 0;
+		}
+	}
+
+	/* The player goes on playing across pages (transition:persist) and does not move. */
+	::view-transition-old(player) {
+		animation: none;
+		opacity: 0;
+	}
+
+	::view-transition-new(player),
+	::view-transition-group(player) {
+		animation: none;
+	}
+
+	::view-transition-group(player) {
+		z-index: 1;
+	}
+
+	/* THE PHOTOGRAPH TRAVELS. The picture a reader pressed grows into the essay's cover, and
+	   goes back to its card on the way out: it is the same picture, so it is not drawn
+	   twice. scripts/cover-transition.ts names the two frames, through the CSSOM, which the
+	   CSP allows. A frame with no partner on the other page swaps in place with the rest. */
+	::view-transition-group(cover) {
+		animation-duration: 360ms;
+		animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+	}
+
+	::view-transition-old(cover),
+	::view-transition-new(cover) {
+		block-size: 100%;
+		object-fit: cover;
+		overflow: clip;
+		animation-duration: 240ms;
+	}
+
+	::view-transition-old(cover):only-child {
+		animation: none;
+		opacity: 0;
+	}
+
+	::view-transition-new(cover):only-child {
+		animation: none;
+	}
+
+	/* The photograph passes under the mast, as it does when the page scrolls. */
+	::view-transition-group(mast) {
+		z-index: 1;
+	}
+
 	@keyframes mast-fade-out {
 		from {
 			opacity: 1;
@@ -1218,7 +1379,7 @@
    does not reach the `scale` property this rule set. */
 	.media-frame img {
 		display: block;
-		width: 100%;
+		inline-size: 100%;
 		object-fit: cover;
 	}
 
@@ -1228,36 +1389,35 @@
    ============================================================ */
 	.site-header {
 		padding: var(--padding-inline);
-		padding-left: var(--safe-left);
-		padding-right: var(--safe-right);
+		padding-inline: var(--safe-left) var(--safe-right);
 		display: grid;
 		position: sticky;
-		top: 0;
+		inset-block-start: 0;
 		z-index: 10;
 		background-color: var(--color-bg);
-		transition: transform var(--mast-motion);
+		transition: translate var(--mast-motion);
 		/* Its own transition group; see the page-transition rules above. */
 		view-transition-name: mast;
 
-		&.header-hidden {
-			transform: translateY(-100%);
+		:root.mast-hidden &:not(:has(:focus-visible)) {
+			translate: 0 -100%;
 		}
 
 		/* Under-mast fade — communicates "content passing underneath", so it only
-	   appears once the page is actually scrolled (.is-scrolled from Header.astro).
+	   appears once the page is actually scrolled (.page-scrolled from Header.astro).
 	   At rest it used to wash out faint borders on flush-to-top content. */
 		&::after {
 			content: "";
 			position: absolute;
 			inset: 100% 0 auto;
-			height: 1.5rem;
+			block-size: 1.5rem;
 			background: linear-gradient(to bottom, var(--color-bg), transparent);
 			pointer-events: none;
 			opacity: 0;
-			transition: opacity var(--dur-fast) ease;
+			transition: opacity var(--dur-fast) var(--ease-standard);
 		}
 
-		&.is-scrolled::after {
+		:root.page-scrolled &::after {
 			opacity: 1;
 		}
 	}
@@ -1279,7 +1439,7 @@
 
 	@media (hover: none), (pointer: coarse) {
 		.site-home {
-			min-height: var(--tap-target);
+			min-block-size: var(--tap-target);
 		}
 	}
 
@@ -1301,13 +1461,13 @@
 	   canvas cannot resolve the hashed @font-face name and silently measures Arial
 	   (0.716em) where Source Sans 3 is 0.660em. */
 	.wordmark-dot {
-		width: 0.82em;
-		height: 0.82em;
+		inline-size: 0.82em;
+		block-size: 0.82em;
 		display: inline-block;
 		vertical-align: baseline;
 		/* A wider disc needs more air than a period did, or it crowds the M and S. */
 		margin-inline: 0.15em;
-		transform: translateY(0.08em);
+		translate: 0 0.08em;
 	}
 
 	/* Three tracks: wordmark (left), links (centred in the room between), trigger
@@ -1328,7 +1488,7 @@
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		column-gap: 1rem;
 		align-items: center;
-		width: 100%;
+		inline-size: 100%;
 		font-family: var(--font-heading);
 		font-size: var(--step--1);
 		font-weight: 500;
@@ -1355,6 +1515,35 @@
 		white-space: nowrap;
 		font-size: clamp(1.125rem, 0.5rem + 1.6vw, 1.625rem);
 		letter-spacing: 0.06em;
+	}
+
+	/* THE DATELINE (front page only, Header.astro): »Fredag 18 december 2026 · 9 Rajab
+	   1448« under the wordmark, on the wordmark's left line. Out of flow, in the mast's
+	   own lower padding: the wordmark stays on the row's centre line with the links, and
+	   the mast is not a pixel taller, so the lead stands where it stood. Sentence case
+	   and the meta ink: it is read once, as a paper's date is. */
+	.site-nav {
+		position: relative;
+	}
+
+	.mast-dateline {
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-start: 0;
+		margin: 0.2rem 0 0;
+		font-size: var(--step--4);
+		font-weight: 400;
+		line-height: 1.2;
+		letter-spacing: 0.01em;
+		text-transform: none;
+		font-feature-settings: normal;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: var(--text-meta);
+	}
+
+	.mast-dateline::first-letter {
+		text-transform: uppercase;
 	}
 
 	/* Right track: the next-prayer chip + the palette trigger, packed to the end. */
@@ -1384,13 +1573,13 @@
 		flex: none;
 		display: grid;
 		place-items: center;
-		width: 1.05rem;
-		height: 1.05rem;
+		inline-size: 1.05rem;
+		block-size: 1.05rem;
 	}
 
 	.mast-prayer-icon svg {
-		width: 100%;
-		height: 100%;
+		inline-size: 100%;
+		block-size: 100%;
 	}
 
 	.mast-prayer-icon .mp-sun {
@@ -1406,11 +1595,27 @@
 		display: none;
 	}
 
+	.mast-prayer-readout {
+		display: grid;
+		gap: 0.1rem;
+		line-height: 1.15;
+	}
+
+	.mast-prayer-place {
+		inline-size: 0;
+		min-inline-size: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--color-muted);
+		font-size: var(--step--3);
+	}
+
 	/* The sans prayer name and serif time share a baseline, including fallback fonts. */
 	.mast-prayer-text {
 		display: inline-flex;
 		align-items: baseline;
-		gap: inherit;
+		gap: 0.35rem;
+		min-inline-size: 10ch;
 	}
 
 	.mast-prayer-name {
@@ -1472,12 +1677,11 @@
 		padding: 0;
 	}
 
-	/* Quieter on three axes, none of them colour: one type step down, one weight
-	   down, one rank down the text ramp — plus the site's own structural device, a
-	   hairline, standing between the two groups. */
-	.site-links--util {
+	/* Keep the divider close to the height of the type, centred in the link row. */
+	.site-links--util::before {
+		content: "";
+		block-size: 1.125rem;
 		border-inline-start: var(--border-row);
-		padding-inline-start: var(--mast-gap);
 	}
 
 	/* nowrap: a label that breaks inside its link stands on two lines in a one-line
@@ -1497,18 +1701,26 @@
 	   and current-page rules below, so those still win on a utility. */
 	.site-links.site-links--util a {
 		font-size: var(--step--4);
-		font-weight: 400;
-		color: var(--color-muted);
+		font-weight: 500;
+		color: var(--text-meta);
 	}
 
 	.site-nav a {
 		color: var(--color-text);
 		text-decoration: none;
-		transition: color var(--dur-fast) ease;
+		transition: color var(--dur-fast) var(--ease-standard);
 	}
 
 	.site-nav a:hover {
 		color: var(--color-accent);
+	}
+
+	/* A colour shift alone is too faint in the dark (ink to accent is ΔL* 5.9 there): the
+	   mast's links take a line on hover as well, the current page's line in a hair. */
+	.site-links a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.55em;
 	}
 
 	.site-nav a[aria-current] {
@@ -1540,10 +1752,10 @@
 		align-items: center;
 		gap: 0.45rem;
 		padding: 0.4rem 0.7rem;
-		border: var(--border-row);
+		border: var(--border-rule);
 		border-radius: var(--radius-pill);
 		background: transparent;
-		color: var(--color-muted);
+		color: var(--color-text);
 		font-family: var(--font-heading);
 		font-size: var(--step--2);
 		font-weight: 500;
@@ -1568,6 +1780,7 @@
 
 	/* The menu (☰) icon + "Meny" label belong to touch only; hidden on pointer
    devices, where the magnifier + "Sök" + ⌘K pill stands. */
+	.menu-search,
 	.search-trigger-icon--menu,
 	.search-trigger-label--menu {
 		display: none;
@@ -1632,14 +1845,25 @@
 		}
 
 		.search-trigger {
-			min-height: var(--tap-target);
 			padding-inline: 0.85rem;
 		}
+	}
 
-		/* The pill grows to 2.75rem here, so the chip beside it has to follow or the
-	   mast stops being one row of equal thumb targets. */
-		.mast-prayer {
-			min-height: var(--tap-target);
+	@media (scripting: none) {
+		button.search-trigger {
+			display: none;
+		}
+	}
+
+	@media (26rem <= width <= 56.25rem) {
+		.menu-search {
+			display: inline;
+		}
+	}
+
+	@media (pointer: coarse) {
+		.search-trigger-kbd {
+			display: none;
 		}
 	}
 
@@ -1655,6 +1879,11 @@
 	/* 901–980 px: the pill keeps its magnifier and lets the word go. The word is the
 	   button's accessible name (see Header.astro), so it is clipped, never display: none. */
 	@media (56.25rem < width <= 61.25rem) {
+		button.search-trigger {
+			inline-size: var(--tap-target);
+			justify-content: center;
+		}
+
 		.search-trigger-label--search {
 			position: absolute;
 			inline-size: 1px;
@@ -1675,168 +1904,15 @@
 			flex: none;
 		}
 		.site-nav-end {
-			margin-left: auto;
-			max-width: 100%;
+			margin-inline-start: auto;
+			max-inline-size: 100%;
 			flex-wrap: wrap;
 			justify-content: flex-end;
 		}
 	}
 
-	/* ============================================================
-   Site footer — global, site-wide chrome (rendered from Base on every page).
-   A quiet navigation row then the colophon. ONE row of links is the design —
-   if the list outgrows a line, cut it rather than let it wrap.
-   ============================================================ */
-	.site-footer {
-		position: relative;
-		max-width: var(--canvas-width);
-		margin: var(--space-phi) auto 0;
-		padding-block: var(--space-unit) var(--space-phi);
-		padding-left: var(--safe-left);
-		padding-right: var(--safe-right);
-		text-align: center;
-	}
-
-	/* The rule over the footer spans the CONTENT, the mast's wordmark to its search
-	   button. As a border it ran across the padding too, 24px past both content edges
-	   on a wide window — the one line on every page wider than everything above it. */
-	.site-footer::before {
-		content: "";
-		position: absolute;
-		inset-block-start: 0;
-		inset-inline: var(--safe-left) var(--safe-right);
-		border-top: var(--border-rule);
-	}
-
-	.site-footer-nav {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		/* WCAG 2.5.8: on mobile the 8 links wrap to several rows. axe measures the
-	   safe-clickable space between neighbouring links in BOTH axes, so both the row and
-	   column gap clear 24px (≥24px between adjacent link boxes). The links' own padding
-	   keeps each box well past 24×24. */
-		gap: var(--space-group);
-		font-family: var(--font-heading);
-		/* Quiet secondary chrome: smaller than the mast links (0.875rem) and muted, so
-	   the footer never out-shouts the top menu — it's the crawlable sitemap, not a
-	   second headline nav. */
-		font-size: var(--step--3);
-		font-weight: 500;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		font-feature-settings: "case";
-	}
-
-	.footer-group {
-		min-inline-size: 0;
-		max-inline-size: 100%;
-		overflow-wrap: anywhere;
-	}
-
-	.site-footer-nav a {
-		color: var(--color-muted);
-		text-decoration: none;
-		transition: color var(--dur-fast) ease;
-		/* WCAG 2.5.8 (target size ≥24px): short labels — "AI" was 14px wide, "Om" 23px —
-	   fell under 24px. Pad each link past 24×24; the trimmed nav gap above keeps the
-	   footer's spacing visually identical. */
-		display: inline-flex;
-		align-items: center;
-		padding: 0.2rem 0.5rem;
-	}
-
-	/* min-height rather than padding: the box grows to a thumb target while the
-   centred label stays where it sits, so the footer's rhythm is unchanged. */
-	@media (hover: none), (pointer: coarse) {
-		.site-footer-nav {
-			row-gap: 0.5rem;
-		}
-
-		.site-footer-nav a {
-			min-height: var(--tap-target);
-		}
-	}
-
-	.site-footer-nav a:hover,
-	.site-footer-nav a[aria-current] {
-		color: var(--color-accent);
-	}
-
-	/* Deliberately smaller than the footer's top padding — unequal spacing groups. */
-	.site-footer-colophon {
-		margin-top: var(--space-unit);
-	}
-
-	/* The terminal mark — the page's full stop. 1.5rem measures 2.7× the colophon's
-	   cap height: below ~1.25rem the ring thins to a bead, above ~2rem it reads as a
-	   stamp rather than punctuation. The top margin is phi, not the unit, so the mark
-	   detaches from the colophon instead of hanging off it. */
-	.site-footer-mark {
-		display: block;
-		width: 1.5rem;
-		height: 1.5rem;
-		margin: var(--space-unit) auto 0;
-	}
-
-	/* Sentence case: a place, an address and a feed are not section names, and an
-	   e-mail address in capitals is not one a reader can type. */
-	.site-footer-meta {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: center;
-		gap: 0.5rem;
-		margin: 0;
-		text-transform: none;
-		letter-spacing: 0.01em;
-	}
-
-	/* On a phone the row wrapped one item short, leaving a dot hanging after the e-mail
-	   address and RSS alone underneath. Break it on purpose instead: place and year on
-	   their own line, the three links together below, no separator at either end. */
-	@media (width <= 30rem) {
-		.site-footer-place {
-			flex-basis: 100%;
-			text-align: center;
-		}
-
-		.site-footer-place-dot {
-			display: none;
-		}
-	}
-
-	.site-footer-colophon a {
-		color: var(--color-muted);
-		text-decoration: none;
-		transition: color var(--dur-fast) ease;
-		/* WCAG 2.5.8: these meta links sit at ~22px tall. Pad the hit area past 24px; the
-	   negative margin keeps the baseline-aligned colophon line at its original height. */
-		display: inline-block;
-		min-inline-size: 1.5rem;
-		text-align: center;
-		padding-block: 0.3rem;
-		margin-block: -0.3rem;
-	}
-
-	.site-footer-colophon a:hover {
-		color: var(--color-accent);
-	}
-
-	/* On touch, 24px is the legal floor but not a thumb. Grow the hit area to 2.75rem
-	   the same way — padding out, margin back — so the line itself does not move. The
-	   links share one row at every width, so the taller boxes overlap nothing tappable. */
-	@media (hover: none), (pointer: coarse) {
-		.site-footer-colophon a {
-			padding-block: 0.7rem;
-			margin-block: -0.7rem;
-		}
-	}
-
-	/* Pressed feedback — touch has no hover, so a tap must answer immediately.
-   One restrained shared rule for every pill/circle/play control; the scale
-   snaps (no transition) like a native pressed state. (.resume-pill excluded —
-   it owns a translateX transform.) */
+	/* Keep cards and links opaque through the press and page load. Shaped controls
+	   give way on press with an immediate change of scale. */
 	.search-trigger:active,
 	.palette-chip:active,
 	.pill:active,
@@ -1844,7 +1920,8 @@
 	.fp-play:active,
 	.btn-circle:active,
 	.share-btn:active {
-		transform: scale(0.97);
+		scale: 0.97;
+		opacity: 1;
 	}
 
 	/* ============================================================
@@ -1854,8 +1931,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: var(--btn-size);
-		height: var(--btn-size);
+		inline-size: var(--btn-size);
+		block-size: var(--btn-size);
 		border: 1px solid;
 		border-radius: 50%;
 		background: transparent;
@@ -1867,20 +1944,71 @@
 		}
 	}
 
+	/* A PAGE ON ITS WAY. The router fetches the next page itself, and the browser's own
+	   spinner does not turn for a fetch: on a slow line a tap looked like a miss. After a
+	   quarter of a second, which most pages need less than, a line sets out over the top of
+	   the screen. It slows as it goes and never arrives: the page does. Under reduced motion
+	   it stands there whole (`.motion-safe`: the delay is the point of it). Drawn twice, in
+	   the page and in the menu, which lies over the page. */
+	.page-progress {
+		position: fixed;
+		inset-block-start: env(safe-area-inset-top, 0px);
+		inset-inline: 0;
+		z-index: 30;
+		block-size: 2px;
+		background: var(--color-accent);
+		transform-origin: left;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	[data-loading] .page-progress {
+		animation: page-progress 12s cubic-bezier(0.05, 0.75, 0.2, 1) 250ms both;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-loading] .page-progress {
+			animation: page-progress-still 1ms 250ms both;
+		}
+	}
+
+	@keyframes page-progress {
+		from {
+			opacity: 1;
+			scale: 0 1;
+		}
+		to {
+			opacity: 1;
+			scale: 0.94 1;
+		}
+	}
+
+	@keyframes page-progress-still {
+		to {
+			opacity: 1;
+		}
+	}
+
 	/* Reading progress bar */
 	/* The root scroll timeline drives the bar; JS supplies the unsupported-browser fallback. */
 	.reading-progress {
 		position: fixed;
-		top: 0;
-		left: 0;
+		inset-block-start: 0;
+		inset-inline-start: 0;
 		z-index: 20;
-		width: 100%;
-		height: 2px;
+		inline-size: 100%;
+		block-size: 2px;
 		background: var(--color-warm);
 		transform: scaleX(0);
 		transform-origin: left;
 		transition: none;
 		pointer-events: none;
+
+		/* One line at a time over the page. */
+		[data-loading] & {
+			visibility: hidden;
+			transition: visibility 0s 250ms;
+		}
 	}
 
 	@supports (animation-timeline: scroll(root y)) {
@@ -1902,30 +2030,40 @@
 	/* Fixed action buttons — bottom-right corner */
 	.fixed-actions {
 		position: fixed;
-		right: var(--safe-right);
-		bottom: var(--safe-bottom);
+		inset-inline-end: var(--safe-right);
+		inset-block-end: var(--safe-bottom);
 		z-index: 10;
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		opacity: 0;
 		pointer-events: none;
-		transform: translateY(0.5rem);
+		translate: 0 0.5rem;
 		transition:
-			opacity var(--dur-base) ease,
-			transform var(--dur-base) ease,
-			bottom var(--dur-base) ease;
+			opacity var(--dur-base) var(--ease-standard),
+			translate var(--dur-base) var(--ease-standard),
+			inset-block-end var(--dur-base) var(--ease-standard);
 
 		&.visible {
 			opacity: 1;
 			pointer-events: auto;
-			transform: translateY(0);
+			translate: 0 0;
 		}
 	}
 
-	/* Shift up when floating audio player is visible */
+	/* What stands at the foot of the screen steps up for the player. On a phone the player's
+	   own seek line takes a finger's height over its edge (FloatingPlayer.astro), and a
+	   button inside that would seek instead. */
+	html[data-player-visible] {
+		--player-room: 3.5rem;
+
+		@media (width < 48rem) {
+			--player-room: 5rem;
+		}
+	}
+
 	html[data-player-visible] .fixed-actions {
-		bottom: calc(var(--safe-bottom) + 3.5rem);
+		inset-block-end: calc(var(--safe-bottom) + var(--player-room));
 	}
 
 	/* On a phone the essay's resume pill ([...slug].astro) stands centred at the foot of
@@ -1933,11 +2071,11 @@
 	   actions step up over it instead of under it (2026-10-16). */
 	@media (width < 48rem) {
 		html:has(.resume-pill[data-visible]) .fixed-actions {
-			bottom: calc(var(--safe-bottom) + 4.5rem);
+			inset-block-end: calc(var(--safe-bottom) + 4.5rem);
 		}
 
 		html[data-player-visible]:has(.resume-pill[data-visible]) .fixed-actions {
-			bottom: calc(var(--safe-bottom) + 8rem);
+			inset-block-end: calc(var(--safe-bottom) + 4.5rem + var(--player-room));
 		}
 	}
 
@@ -1951,7 +2089,7 @@
 	/* Beside the circle, at its height and in sentence case: capitals name a section or a
 	   kind and nothing else (DESIGN.md). It stood 35px tall against the circle's 40. */
 	.share-btn {
-		min-height: 2.5rem;
+		min-block-size: 2.5rem;
 		padding: 0.25rem 0.9rem;
 		border: var(--border-row);
 		border-radius: var(--radius-pill);
@@ -1996,7 +2134,7 @@
 		}
 
 		.share-btn {
-			min-height: var(--tap-target);
+			min-block-size: var(--tap-target);
 			padding-inline: 1rem;
 		}
 	}
@@ -2010,7 +2148,7 @@
 	   <style>: the <p> is rendered by Kicker.astro and carries none of their scope, so
 	   a rule there matches nothing. */
 	:is(.collection-kicker, .article-kicker) {
-		margin-bottom: var(--space-half);
+		margin-block-end: var(--space-half);
 	}
 
 	/* The answer's header spaces its title from above (svar/[slug].astro). */
@@ -2036,26 +2174,25 @@
 	/* It closes the list over it, so it stands a group-space under it (DESIGN.md, »After an
 	   Essay«), and the list's own bottom margin is for a list that closes nothing. */
 	.collection-back {
-		margin-top: var(--space-group);
+		margin-block-start: var(--space-group);
 	}
 
 	.archive-list:has(+ .collection-back) {
-		margin-bottom: 0;
+		margin-block-end: 0;
 	}
 
 	/* ============================================================
    Article header
    ============================================================ */
 	.article-header {
-		margin-top: var(--space-phi);
-		margin-bottom: var(--space-unit);
+		margin-block: var(--space-phi) var(--space-unit);
 
 		h1 {
-			margin-bottom: var(--space-half);
+			margin-block-end: var(--space-half);
 		}
 
 		&:has(.archive-stats) h1 {
-			margin-bottom: 0.25rem;
+			margin-block-end: 0.25rem;
 		}
 	}
 
@@ -2067,14 +2204,14 @@
 	}
 
 	.article-body {
-		margin-bottom: 0;
+		margin-block-end: 0;
 	}
 
 	/* Prev/next navigation. After an essay's end matter it is a group of its own (the
 	   chronology, not the essay's neighbours by subject), so it stands a section away
 	   and »Alla essäer« stays with the list it closes (EssayConnections.astro). */
 	.essay-connections + .article-nav {
-		margin-top: var(--space-section);
+		margin-block-start: var(--space-section);
 	}
 
 	/* THE TITLES IN THE TITLE FACE (2026-11-07): the neighbour is an essay (a question, a
@@ -2088,8 +2225,7 @@
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: var(--space-unit) var(--grid-gutter);
-		margin-top: var(--space-unit);
-		margin-bottom: var(--space-phi);
+		margin-block: var(--space-unit) var(--space-phi);
 		font-family: var(--font-display);
 		font-size: var(--step-1);
 		line-height: var(--card-title-leading);
@@ -2097,7 +2233,7 @@
 		a {
 			color: var(--color-text);
 			text-decoration: none;
-			min-width: 0;
+			min-inline-size: 0;
 			flex: 1 1 0;
 			font-weight: 600;
 			text-wrap: balance;
@@ -2125,7 +2261,7 @@
 			font-size: var(--step--3);
 			font-weight: 400;
 			color: var(--color-muted);
-			margin-bottom: 0.35rem;
+			margin-block-end: 0.35rem;
 		}
 	}
 
@@ -2135,14 +2271,15 @@
 		align-items: center;
 		gap: 0.4em;
 
+		&[hidden],
 		&:empty {
 			display: none;
 		}
 
 		&::before {
 			content: "";
-			width: 1rem;
-			height: 1rem;
+			inline-size: 1rem;
+			block-size: 1rem;
 			border-radius: 50%;
 			flex-shrink: 0;
 			background: conic-gradient(
@@ -2157,12 +2294,12 @@
 	   sets `data-read`): its title goes to muted and its meta line says »· läst«. Not a
 	   section of its own (DESIGN.md, »The Essäer Page«). Muted, not --color-warm: the flag
 	   is words, and the warm tier is the 3:1 one for marks. Was /essaer/'s alone. */
-	.archive-item .read-flag {
+	:is(.archive-item, .lead-package) .read-flag {
 		display: none;
 		color: var(--color-muted);
 	}
 
-	.archive-item[data-read] .read-flag {
+	:is(.archive-item, .lead-package)[data-read] .read-flag {
 		display: inline;
 	}
 
@@ -2180,7 +2317,7 @@
 	.part-ordinal,
 	:is(.collection-delar .archive-title, .trad-delar .essay-card-title)::before {
 		display: block;
-		margin-bottom: 0.2rem;
+		margin-block-end: 0.2rem;
 		font-family: var(--font-heading);
 		font-size: var(--step--3);
 		font-weight: 400;
@@ -2219,22 +2356,22 @@
 	   the meta grey, the page's two other sections under kickers 24px under theirs:
 	   three headings for one page (2026-10-16). */
 	.page-section {
-		margin-top: var(--space-section);
-		padding-top: var(--space-group);
-		border-top: var(--border-rule);
+		margin-block-start: var(--space-section);
+		padding-block-start: var(--space-group);
+		border-block-start: var(--border-rule);
 	}
 
 	/* No rule to open under, but still a step from what stands over it: at margin 0 the first
 	   section of /bonetider/ramadan/ and /bonetider/metod/ stood flush under the ingress. */
 	.page-section--first {
-		margin-top: var(--space-group);
-		padding-top: 0;
-		border-top: 0;
+		margin-block-start: var(--space-group);
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 
 	/* A sans h2 opens without a kicker's rank above it, so it takes a φ. */
 	.page-section--first.tool-section {
-		margin-top: var(--space-phi);
+		margin-block-start: var(--space-phi);
 	}
 
 	/* Hide section entirely when its list is empty (e.g. "Lasta" with 0 read articles) */
@@ -2243,29 +2380,34 @@
 	}
 
 	.archive-section .archive-list {
-		margin-bottom: 0;
+		margin-block-end: 0;
 	}
 
 	.archive-section:last-child .archive-list {
-		margin-bottom: var(--space-phi2);
+		margin-block-end: var(--space-phi2);
 	}
 
 	/* Archive list */
 	.archive-list {
-		margin-top: var(--space-unit);
-		margin-bottom: var(--space-phi2);
+		margin-block: var(--space-unit) var(--space-phi2);
+	}
+
+	/* A list of essays in a reading page's end matter (an answer's »Läs vidare»): the
+	   section's head owns the gap above and the next section's rule the one below. */
+	.article-section > .archive-list {
+		margin-block: 0;
 	}
 
 	.archive-item {
 		padding-block: var(--space-unit);
-		border-bottom: var(--border-row);
+		border-block-end: var(--border-row);
 
 		&:first-child {
-			padding-top: 0;
+			padding-block-start: 0;
 		}
 
 		&:last-child {
-			border-bottom: none;
+			border-block-end: none;
 		}
 
 		a {
@@ -2273,14 +2415,21 @@
 			text-decoration: none;
 			color: inherit;
 
+			/* A title's hover, one way on every card, row and pager (2026-11-20): a 1px
+			   line at the title's offset. Rows took the face's own thickness and offset, the
+			   pager 1px, the front page's cards the body offset. */
 			&:hover .archive-title,
 			&:focus-visible .archive-title {
 				text-decoration: underline;
+				text-decoration-thickness: 1px;
+				text-underline-offset: var(--underline-offset-title);
 			}
 		}
 
 		/* An essay title is content, not chrome — it takes the editorial face, the
 		   same one it will be set in when the reader arrives on the page. */
+		/* Balanced, as the picture card's title (CardList) already was: one card design
+		   wrapped two ways (2026-11-20). */
 		.archive-title {
 			display: block;
 			color: var(--color-text);
@@ -2289,12 +2438,12 @@
 			font-weight: 600;
 			line-height: 1.3;
 			letter-spacing: 0;
+			text-wrap: balance;
 		}
 
 		.archive-meta {
 			font-size: var(--step--3);
-			margin-top: 0.25rem;
-			margin-bottom: 0;
+			margin-block: 0.25rem 0;
 		}
 
 		.archive-description {
@@ -2303,15 +2452,11 @@
 			font-weight: 400;
 			color: var(--text-quiet);
 			line-height: 1.45;
-			margin-top: 0.375rem;
+			margin-block-start: 0.375rem;
 			overflow: hidden;
-			transition: color var(--dur-fast) ease;
+			text-wrap: pretty;
 
-			margin-bottom: 0;
-		}
-
-		a:hover .archive-description {
-			color: var(--color-text);
+			margin-block-end: 0;
 		}
 	}
 
@@ -2348,12 +2493,7 @@
 
 	.essay-card {
 		padding-block: 0;
-		border-bottom: none;
-	}
-
-	.essay-card a {
-		display: flex;
-		flex-direction: column;
+		border-block-end: none;
 	}
 
 	.essay-card-media {
@@ -2363,7 +2503,7 @@
 	/* The <img> carries EssayImage's scope, not ours; a plain descendant never reaches it. */
 	.essay-card-media img {
 		aspect-ratio: 3 / 2;
-		width: 100%;
+		inline-size: 100%;
 	}
 
 	/* The card-title step, the front page's (DESIGN.md: --step-1, »list and card
@@ -2382,11 +2522,46 @@
 		font-size: var(--step--2);
 		line-height: var(--card-text-leading);
 		color: var(--text-quiet);
-		margin-top: var(--card-text-gap);
+		margin-block-start: var(--card-text-gap);
 	}
 
 	.essay-card .archive-meta {
-		margin-top: 0.5rem;
+		margin-block-start: 0.5rem;
+	}
+
+	/* AN INDEX OF TITLES: every essay as its title and one line of what it is, on the page's
+	   thirds. The body's size, under every card on the page: a line to look something up in
+	   and not one that competes with what was picked. No hairlines; the row gap parts them,
+	   as it does the questions on /svar/. */
+	.title-index {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-half) var(--grid-gutter);
+		margin: 0;
+		padding: 0;
+	}
+
+	@media (width >= 48rem) {
+		.title-index {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: var(--space-group);
+		}
+	}
+
+	@media (width >= 60rem) {
+		.title-index {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.title-index > .archive-item {
+		padding-block: 0;
+		border-block-end: none;
+	}
+
+	.title-index > .archive-item .archive-title {
+		font-size: var(--step-0);
+		line-height: var(--card-title-leading);
 	}
 
 	/* Filter / category chip — a small pill shared by Essäer's filter row and the
@@ -2404,7 +2579,7 @@
 		border: 1px solid var(--color-warm);
 		border-radius: var(--radius-pill);
 		background: transparent;
-		color: var(--color-muted);
+		color: var(--text-meta);
 		/* Sentence case, the front page's tabs' case. Capitals name a section or a kind
 		   (the kickers) and nothing else; a row of nine tracked-caps pills over a list
 		   of questions was nine more shouting labels (2026-10-16). Overrides `.label`,
@@ -2418,19 +2593,25 @@
 			border-color var(--dur-fast),
 			color var(--dur-fast);
 	}
-	.filter-chip:hover,
-	.filter-chip[aria-pressed="true"],
-	.filter-chip[aria-current="true"] {
-		border-color: var(--color-text);
+	@media (width < 22rem) {
+		.filter-chip {
+			padding-inline: 0.5rem;
+		}
+	}
+
+	.filter-chip:is(:hover, :focus-visible) {
+		background: var(--wash-hover);
 		color: var(--color-text);
 	}
 
-	@media (hover: none), (pointer: coarse) {
-		.filter-chip {
-			display: inline-flex;
-			align-items: center;
-			min-height: var(--tap-target);
-		}
+	.filter-chip:active,
+	.filter-chip[aria-expanded="true"],
+	.filter-chip[aria-pressed="true"],
+	.filter-chip[aria-current="true"],
+	.filter-chip.is-active {
+		background: var(--wash-selected);
+		border-color: var(--color-text);
+		color: var(--color-text);
 	}
 
 	/* Ruled definition list — the "Vanliga frågor" Q/A blocks and the prayer
@@ -2443,24 +2624,25 @@
 	.def-list {
 		overflow-wrap: anywhere;
 		margin: 0;
-		max-width: var(--content-width);
+		max-inline-size: var(--content-width);
 	}
 	.def-item {
 		padding: var(--space-half) 0;
-		border-bottom: var(--border-row);
+		border-block-end: var(--border-row);
 	}
 
-	/* In an article's end matter the next section opens under its own rule, so the last
-	   row's rule would be the same boundary twice, 65px apart. The fördjupning dropped it
-	   in its own <style>; the answers kept both (2026-10-16). */
-	.article-section .def-item:last-child {
-		border-bottom: none;
+	/* A rule between rows, never under the last: the next section opens under its own rule,
+	   so the last row's would be the same boundary twice, 65px apart. It held in an
+	   article's end matter only (2026-10-16); every FAQ on the tool pages drew both until
+	   2026-11-20. */
+	.def-item:last-child {
+		border-block-end: none;
 	}
 	.def-list dt {
 		font-family: var(--font-heading);
 		font-weight: 600;
 		color: var(--color-text);
-		margin-bottom: 0.3rem;
+		margin-block-end: 0.3rem;
 	}
 	.def-list dd {
 		margin: 0;
@@ -2488,10 +2670,19 @@
      approved layout: full-bleed hero, centred column.
    ============================================================ */
 	.reading {
-		max-width: var(--reading-frame);
+		max-inline-size: var(--reading-frame);
 		margin-inline: auto;
-		padding-left: var(--safe-left);
-		padding-right: var(--safe-right);
+		padding-inline: var(--safe-left) var(--safe-right);
+	}
+
+	/* Under 56.25rem the measure all but fills the frame, and centred it stood 19px inside
+	   the mast's line at 768px: a slip, not a centre (2026-11-20). There the column keeps
+	   the line every other page starts on, and the spare width falls to the right. From
+	   56.25rem the margin is 90px or more and reads as the centred column it is. */
+	@media (width < 56.25rem) {
+		.reading {
+			--reading-inline-start: 0;
+		}
 	}
 
 	/* Text blocks stay at the reading measure, centred in the wide frame. The
@@ -2508,8 +2699,9 @@
 	.reading .fordjupning-back,
 	.reading .rattelse,
 	.reading .hero-caption,
+	.reading .article-listen,
 	.reading .footnotes-relocated {
-		max-width: var(--content-width);
+		max-inline-size: var(--content-width);
 		/* `auto auto` centres, which is the default every reading page wants. A page
 		   that projects its notes into the margin sets --reading-inline-start below,
 		   and the whole column shifts left as one — without this list being written
@@ -2524,8 +2716,8 @@
 	   heading as a kicker one group-space under it. They followed the newer/older links
 	   with no rule and no visible heading (2026-10-16). */
 	.article-nav ~ .footnotes-relocated {
-		padding-top: var(--space-group);
-		border-top: var(--border-rule);
+		padding-block-start: var(--space-group);
+		border-block-start: var(--border-rule);
 	}
 
 	/* A quiet editorial caption under a hero — a descriptive line only (never a
@@ -2537,14 +2729,16 @@
 	   ⚠️ Global, not per-template. This lived in the essay template's scoped block,
 	   so /fordjupning/ rendered the same figcaption.hero-caption with no type at all and its captions came out at body size. Both templates emit this
 	   class; one definition serves them. */
-	.hero-caption {
-		max-width: var(--content-width);
+	.hero-caption,
+	.prose-figure-caption {
+		max-inline-size: var(--content-width);
 		margin-inline: auto;
-		margin-top: 0.7rem;
-		font-size: var(--step--3);
-		line-height: 1.45;
+		margin-block-start: var(--space-control);
+		font-size: var(--step--2);
+		line-height: 1.5;
 		font-style: italic;
-		color: var(--color-muted);
+		/* The ramp's tier for captions (DESIGN.md, »The Text Ramp«), not the meta grey. */
+		color: var(--text-quiet);
 		text-wrap: pretty;
 	}
 
@@ -2557,25 +2751,30 @@
 	   hero's, so the line under the picture aligns with the prose that follows it. */
 	.prose-figure {
 		margin: 2.4rem auto;
-		max-width: min(100%, calc(var(--content-width) + 8rem));
+		max-inline-size: min(100%, calc(var(--content-width) + 8rem));
 	}
 
 	.prose-figure img {
 		display: block;
-		width: 100%;
-		height: auto;
+		inline-size: 100%;
+		block-size: auto;
 		border-radius: var(--radius-xs);
 	}
 
-	.prose-figure-caption {
-		max-width: var(--content-width);
-		margin-inline: auto;
-		margin-top: 0.7rem;
-		font-size: var(--step--3);
-		line-height: 1.45;
-		font-style: italic;
-		color: var(--color-muted);
-		text-wrap: pretty;
+	/* A labelled plate comes in two drawings (rehype-photo-figure.ts): the wide one, and
+	   one laid out for a phone with its labels at reading size. */
+	.prose-figure img.is-phone {
+		display: none;
+	}
+
+	@media (width <= 30rem) {
+		.prose-figure img.is-wide {
+			display: none;
+		}
+
+		.prose-figure img.is-phone {
+			display: block;
+		}
 	}
 
 	/* AN UPRIGHT IN TWO THIRDS OF THE COLUMN, its caption beside it at its foot, as a
@@ -2591,7 +2790,7 @@
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 			column-gap: var(--space-group);
 			align-items: end;
-			max-width: var(--content-width);
+			max-inline-size: var(--content-width);
 		}
 
 		.prose-figure--upright .prose-figure-caption {
@@ -2602,12 +2801,12 @@
 	/* ============================================================
    Sidenotes — the apparatus in the margin.
 
-   Two corpora project their footnotes beside the line that cites them: the
+   Three corpora project their footnotes beside the line that cites them: the
    essays (mean 16,6 notes) and, since 2026-08-20, the fördjupning pillar
    pages (mean 46 — but over 2 800–4 500 words, so 1 note per 76 running
    words against the essays' 1 per 84; the margin carries the same load).
-   /svar/ is absent by nature, not by rule: those 64 pages carry no footnotes
-   at all, citing through a `sources:` array instead.
+   /svar/ joined on 2026-12-26, for the answers that carry notes; the older ones
+   cite through a `sources:` array alone and keep the centred column.
 
    The relocation happens at BUILD time in src/plugins/rehype-sidenotes.ts —
    see the reasoning there for why it is not a browser-side placement pass.
@@ -2652,21 +2851,23 @@
 		   so the prose is not displaced at all — the note simply hangs beside the line
 		   that introduced it. Floats also begin at the current line box, which is what
 		   aligns the note to its marker for free.
-		   `clear: right` stacks two notes that fall close together instead of letting
+		   `clear: inline-end` stacks two notes that fall close together instead of letting
 		   them overlap; the second drifts a line or two below its marker, which is the
 		   one thing a JavaScript placement pass would do better and is not worth
 		   shipping a resize observer for. */
 		.reading--notes .sidenote {
 			display: block;
-			float: right;
-			clear: right;
-			width: var(--sn-width);
-			margin-right: calc(-1 * var(--sn-track));
-			margin-bottom: var(--space-half);
+			float: inline-end;
+			clear: inline-end;
+			inline-size: var(--sn-width);
+			margin-inline-end: calc(-1 * var(--sn-track));
+			margin-block-end: var(--space-half);
 			font-family: var(--font-heading);
 			font-size: var(--step--4);
 			line-height: 1.45;
 			color: var(--color-muted);
+			/* At 38 characters a lone last word is a sixth of the line. */
+			text-wrap: pretty;
 			/* A marker can sit inside <em> or <cite>; the note must not inherit either. */
 			font-style: normal;
 			font-weight: 400;
@@ -2683,7 +2884,7 @@
 		}
 
 		.reading--notes .sidenote-num {
-			margin-right: 0.35em;
+			margin-inline-end: 0.35em;
 			font-variant-numeric: lining-nums;
 			/* --color-warm is the 3:1 UI/border tier (see tokens.css) and this is text:
 			   #998e7c measured 3.01:1 on the light ground at 11.9px, under AA's 4.5. The
@@ -2711,14 +2912,14 @@
 
 		/* And the section that holds it: a fördjupning's »Noter« stood here as a rule and
 		   a heading over nothing on every page from 65rem (found 2026-10-16). */
-		.reading--notes .article-section:has(.fordjupning-noter) {
+		.reading--notes .article-section:has(.note-slot) {
 			display: none;
 		}
 	}
 
 	/* Without scripts the notes are never moved into the slot (they stay at the foot of
 	   the body, where GFM put them), so an empty slot takes its heading with it. */
-	.article-section:has(.fordjupning-noter:empty) {
+	.article-section:has(.note-slot:empty) {
 		display: none;
 	}
 
@@ -2734,7 +2935,7 @@
 		}
 
 		.reading--notes .footnotes-relocated,
-		.reading--notes .article-section:has(.fordjupning-noter) {
+		.reading--notes .article-section:has(.note-slot) {
 			display: block;
 		}
 	}
@@ -2805,6 +3006,7 @@
 	}
 
 	.md-greg {
+		font-variant-numeric: lining-nums tabular-nums;
 		margin: 0;
 		color: var(--color-text);
 		text-transform: none;
@@ -2826,10 +3028,11 @@
 	}
 
 	.md-body {
-		min-width: 0;
+		min-inline-size: 0;
 	}
 
 	.md-name {
+		text-wrap: balance;
 		font-family: var(--font-heading);
 		font-size: var(--step--1);
 		font-weight: 500;
@@ -2838,12 +3041,13 @@
 	}
 
 	.md-note {
+		text-wrap: pretty;
 		font-family: var(--font-body);
 		font-size: var(--step--3);
 		line-height: 1.45;
 		color: var(--color-muted);
 		margin: 0.2rem 0 0;
-		max-width: 28rem;
+		max-inline-size: 28rem;
 	}
 
 	.md-hijri {
@@ -2863,8 +3067,8 @@
 
 	.md-standing {
 		margin: var(--space-unit) 0 0;
-		padding-top: var(--space-half);
-		border-top: var(--border-rule);
+		padding-block-start: var(--space-half);
+		border-block-start: var(--border-rule);
 	}
 
 	@media (width < 48rem) {
@@ -2876,7 +3080,7 @@
 				"hijri";
 			grid-template-rows: auto;
 			gap: 0.35rem;
-			padding-block: var(--space-unit);
+			padding-block: var(--space-half);
 		}
 	}
 
@@ -2942,7 +3146,7 @@
    grid that misaligns the two columns. Give every cell equal top padding so the
    columns read as one index. */
 	.home .archive-list .archive-item:first-child {
-		padding-top: var(--space-unit);
+		padding-block-start: var(--space-unit);
 	}
 
 	/* A RULE BETWEEN ROWS, NEVER UNDER THE LAST. The hairline under each item separates
@@ -2954,7 +3158,7 @@
 	   76rem canvas never holds three. */
 	@container (width >= 51rem) {
 		.home .archive-list .archive-item:nth-last-child(2):nth-child(odd) {
-			border-bottom: none;
+			border-block-end: none;
 		}
 	}
 
@@ -2963,7 +3167,7 @@
    ============================================================ */
 	@media (width < 48rem) {
 		.article-header {
-			margin-top: var(--space-unit);
+			margin-block-start: var(--space-unit);
 		}
 
 		/* The titles keep the title face's phone step (--step-1); only the tap margin is
@@ -2980,7 +3184,7 @@
 
 		/* Compensate tap-target padding so logo aligns with content column */
 		.site-home {
-			margin-left: -0.25rem;
+			margin-inline-start: -0.25rem;
 		}
 	}
 }

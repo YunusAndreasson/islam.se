@@ -13,8 +13,8 @@ describe('catmullRom — interpolates (passes through every control point)', () 
   );
   const polyline = fc.array(point, { minLength: 3, maxLength: 10 });
 
-  it('every input vertex appears on the resampled curve, and the curve is all-finite', () => {
-    fc.assert(
+  it('every input vertex appears on the resampled curve, and the curve is all-finite', async () => {
+    await fc.assert(
       fc.property(polyline, (line) => {
         const out = catmullRom(line);
         for (const o of out) {
@@ -58,10 +58,10 @@ describe('marchingSquares — level and sign invariances', () => {
       .flatMap(([a, b]) => [a, b])
       .sort((p, q) => p[0] - q[0] || p[1] - q[1]);
 
-  it('contouring at level L equals contouring the L-shifted field at level 0', () => {
+  it('contouring at level L equals contouring the L-shifted field at level 0', async () => {
     // The only thing `level` does is subtract from every corner — so shifting the field by
     // −L and contouring at 0 must reproduce the exact same segments (same float ops).
-    fc.assert(
+    await fc.assert(
       fc.property(field, level, (values, L) => {
         const atLevel = marchingSquares(lats, lons, values, L);
         const shifted = marchingSquares(
@@ -75,12 +75,12 @@ describe('marchingSquares — level and sign invariances', () => {
     );
   });
 
-  it('negating the field leaves the isoline through the same points', () => {
+  it('negating the field leaves the isoline through the same points', async () => {
     // The zero-contour is sign-agnostic in POSITION: negating every value flips each cell's
     // 4-bit code to its complement, which the switch maps to the same crossing points (only
     // the saddle PAIRING differs). IEEE negation is exact, so the endpoint multiset matches
     // exactly. Catches a `>` vs `>=` corner-classification slip the fixed examples miss.
-    fc.assert(
+    await fc.assert(
       fc.property(nonZeroField, (values) => {
         const pos = marchingSquares(lats, lons, values, 0);
         const neg = marchingSquares(

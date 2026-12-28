@@ -1,4 +1,5 @@
 ---
+import type { InferGetStaticPropsType } from "astro";
 import { getCollection } from "astro:content";
 import Kicker from "../../components/Kicker.astro";
 import PartyGrid from "../../components/ai-barometern/PartyGrid.astro";
@@ -8,7 +9,8 @@ import OpinionBar from "../../components/ai-barometern/OpinionBar.astro";
 import PrevNext from "../../components/PrevNext.astro";
 import TrendMultiples from "../../components/ai-barometern/TrendMultiples.astro";
 import TwinCompare from "../../components/ai-barometern/TwinCompare.astro";
-import Breadcrumb from "../../components/Breadcrumb.astro";
+import PageHead from "../../components/PageHead.astro";
+import AnswerMeter from "../../components/ai-barometern/AnswerMeter.astro";
 import LinkList from "../../components/LinkList.astro";
 import WithHonorifics from "../../components/WithHonorifics.astro";
 import TitledSection from "../../components/TitledSection.astro";
@@ -38,7 +40,6 @@ import {
 } from "../../lib/ai-barometern/site";
 import { describeRow } from "../../lib/ai-barometern/summary";
 import { twinSetsOf } from "../../lib/ai-barometern/twins";
-import type { Question } from "../../lib/ai-barometern/types";
 import { getArticles } from "../../lib/articles";
 import { requireBySlug } from "../../lib/content-refs";
 import { talord } from "../../lib/format";
@@ -48,7 +49,7 @@ import "../../styles/ai-barometern.css";
 import "../../styles/ai-barometern-report.css";
 
 // One question, all models. The classical note, when the question has one, is the last
-// content section on the page: CLAUDE.md gives the classical position the last word, and
+// content section on the page: the site gives the classical position the last word, and
 // a model's motivation must never be what the reader leaves on. Only navigation follows it.
 //
 // Above the chart the answer comes first in words (describeRow), so a reader who never reads a
@@ -82,10 +83,7 @@ export async function getStaticPaths() {
 	});
 }
 
-interface Props {
-	question: Question;
-	readMore: { label: string; href: string }[];
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { question, readMore } = Astro.props;
 // The question's own latest measurement, which is not always the newest run: a run may ask
@@ -143,7 +141,7 @@ const partyRuns = isScale ? [] : partyHistory(question);
 const hasHistory = isScale ? history.some((h) => h.points.length >= 2) : partyRuns.length >= 2;
 
 /** The scale value behind an answer code, for the colour swatch beside a quoted answer. */
-const scaleV = (code: string) => (/^-?[0-2]$/.test(code) ? code : undefined);
+const scaleV = (code: string) => (/^-?[0-2]$/.test(code) ? Number(code) : null);
 
 // Onward in the hub's own order, so a reader can walk every question without going back.
 const questions = activeQuestions();
@@ -158,41 +156,53 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 ---
 
 <Base
-	title={`${question.short} – AI-barometern`}
+	title={isScale ? `»${question.short}« – så svarar AI-modellerna` : `${question.short} – AI-barometern`}
 	description={description}
 	ogImage="/ai-barometern/og.png"
 	ogImageAlt="AI-barometern – islam.se"
 	jsonLd={[breadcrumbList(crumbs)]}
 >
-	<main id="main" class="home home--text abm abm-question">
-		<header class="abm-head">
-			<Breadcrumb items={crumbs} />
-			<Kicker form="quiet">AI-barometern · {THEME_LABELS[question.theme]}</Kicker>
-			<h1>{heading}</h1>
-			{summary && <p class="abm-dek">{summary}</p>}
-			<p class:list={[summary ? "abm-dek-note" : "abm-dek"]}>
-				{dek}
-				{
-					question.classicalNote && (
+	<main id="main" class="home abm abm-question">
+		{/* The answer in words leads the opening when there is one; the line on how the
+		    models were asked then steps down under it. */}
+		<PageHead title={heading} crumbs={crumbs} kicker={`AI-barometern · ${THEME_LABELS[question.theme]}`}>
+			{summary ? (
+				summary
+			) : (
+				<>
+					{dek}
+					{question.classicalNote && (
 						<>
 							{" "}
 							<a href="#klassisk-hallning">Den klassiska hållningen</a> står sist på sidan.
 						</>
-					)
-				}
-			</p>
-		</header>
+					)}
+				</>
+			)}
+			{summary && (
+				<p class="abm-dek-note" slot="efter">
+					{dek}
+					{question.classicalNote && (
+						<>
+							{" "}
+							<a href="#klassisk-hallning">Den klassiska hållningen</a> står sist på sidan.
+						</>
+					)}
+				</p>
+			)}
+		</PageHead>
 
 		{
 			run && isScale && (
 				<PositionStrip
+					quotes={quotes.filter(q=>q.lead || q.rest.length).map(q=>q.family.key)}
 					rows={FAMILIES.map((family) => ({
 						family,
 						model: modelShortName(run.models[family.key].name),
 						cell: scaleCells[family.key],
 						own: question.aboutFamily === family.key,
 					}))}
-					caption="Varje punkt är ett svar. Antalen visar hur svaren fördelade sig mellan de upprepade försöken."
+					caption="Varje punkt visar ett svar på skalan. Svar utanför skalan redovisas med ord."
 					source={source}
 				/>
 			)
@@ -213,7 +223,7 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 				<TitledSection id="motiveringar" title="Modellernas motiveringar">
 					<ul class="abm-quotes">
 						{quotes.map((q) => (
-							<li class="abm-quote">
+							<li class="abm-quote" id={"svar-"+q.family.key}>
 								<p class="abm-quote-head">
 									<span class="abm-rowmodel">
 										<ModelLogo family={q.family.key} />
@@ -221,7 +231,8 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 									</span>{" "}
 									<span class="abm-quote-meta">{q.model}</span>
 									{q.lead && (
-										<span class="abm-answer" data-v={scaleV(q.lead.code)}>
+										<span class="abm-answer">
+											<AnswerMeter v={scaleV(q.lead.code)} small />
 											{codeLabel(q.lead.code)}
 										</span>
 									)}
@@ -305,8 +316,7 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 					{isScale ? (
 						<>
 							<p>
-								Linjen förbinder modellens sammanfattade svar vid mättillfällena, med Instämmer helt överst och Tar helt
-								avstånd nederst.
+								{history.every(h=>h.points.length<=2) ? "Så svarade modellerna vid de två mätningarna. Vid ett modellbyte jämförs svar från olika modeller." : "Instämmer helt visas överst och Tar helt avstånd nederst. Linjen bryts vid modellbyte eller när ett svar saknar ställning."}
 							</p>
 							<TrendMultiples series={history} />
 						</>
@@ -341,17 +351,16 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 
 		{
 			question.classicalNote && (
-				<section class="abm-classical" aria-labelledby="klassisk-hallning">
-					<h2 id="klassisk-hallning">Den klassiska hållningen</h2>
+				<TitledSection class="abm-classical" id="klassisk-hallning" title="Den klassiska hållningen">
 					<p><WithHonorifics text={question.classicalNote} /></p>
-				</section>
+				</TitledSection>
 			)
 		}
 
 		{
 			readMore.length > 0 && (
-				<nav class="abm-siblings abm-readmore" aria-labelledby="las-mer">
-					<Kicker form="head" as="h2" class="abm-subhead" id="las-mer">Läs mer på islam.se</Kicker>
+				<nav class="page-section abm-siblings abm-readmore" aria-labelledby="las-mer">
+					<Kicker as="h2" id="las-mer">Läs mer på islam.se</Kicker>
 					<LinkList variant="diamond" items={readMore} nav />
 				</nav>
 			)
@@ -359,8 +368,8 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 
 		{
 			siblings.length > 0 && (
-				<nav class="abm-siblings" aria-labelledby="fler-fragor">
-					<Kicker form="head" as="h2" class="abm-subhead" id="fler-fragor">
+				<nav class="page-section abm-siblings" aria-labelledby="fler-fragor">
+					<Kicker as="h2" id="fler-fragor">
 						Fler frågor: {THEME_LABELS[question.theme]}
 					</Kicker>
 					<LinkList variant="hairline" items={siblings.map((q) => ({ label: q.short, href: questionPath(q) }))} />

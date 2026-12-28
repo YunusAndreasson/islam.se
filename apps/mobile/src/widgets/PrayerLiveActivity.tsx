@@ -91,16 +91,19 @@ function PrayerLiveActivityLayout(
   // dim always-on render, not a contrast bug, and the APCA floors that govern
   // theme/tokens.ts deliberately do not reach here.
   const dimmed = environment?.isLuminanceReduced === true;
+  // Always-On and simplified presentations show one fixed deadline. The
+  // environment restores the native timer on wake with no ActivityKit update.
+  const fixedTime = dimmed || environment?.levelOfDetail === 'simplified';
   const C = dimmed
     ? {
-        ink: '#b8b2a6', // dimmed cream — primary numerals (the big target time)
-        inkMuted: '#928a7c', // dimmed countdown + Swedish subtitle
+        ink: '#b8b2a6', // dimmed cream — primary countdown
+        inkMuted: '#928a7c', // dimmed clock time + Swedish subtitle
         inkFaint: '#7c7466', // dimmed section label ("NÄSTA BÖN")
         highlightText: '#a47d3a', // dimmed gold — the prayer name
       }
     : {
-        ink: '#f0ebe0', // bright cream — primary numerals (the big target time)
-        inkMuted: '#c2b8a6', // warm light grey — countdown + Swedish subtitle
+        ink: '#f0ebe0', // bright cream — primary countdown
+        inkMuted: '#c2b8a6', // warm light grey — clock time + Swedish subtitle
         inkFaint: '#a79d8b', // warm muted — the small section label ("NÄSTA BÖN")
         highlightText: '#d8a44c', // bright gold — the prayer name
       };
@@ -112,7 +115,8 @@ function PrayerLiveActivityLayout(
   const time = typeof p.nextTime === 'string' && p.nextTime ? p.nextTime : '–';
   const nextAtMs = typeof p.nextAtMs === 'number' ? p.nextAtMs : null;
   const startedAtMs = typeof p.startedAtMs === 'number' ? p.startedAtMs : null;
-  const kindLabel = p.isMarker === true ? 'NÄSTA TID' : 'NÄSTA BÖN';
+  const headline = p.isMarker ? 'Fajr slutar' : name;
+  const clock = time === '–' ? time : `kl. ${time}`;
   // The prayer has arrived (ActivityKit passed the staleDate): the countdown would only say
   // 0:00, so the views below say what has happened and what comes after it instead.
   const stale = environment?.isStale === true;
@@ -151,18 +155,12 @@ function PrayerLiveActivityLayout(
 
   return {
     // Lock Screen / notification banner — system supplies the material background.
-    // Laid out as aligned ROWS, not two free-floating columns: the target time rides
-    // the prayer name's baseline and the countdown rides the Swedish subtitle's, so
-    // every right-hand value lines up with its left-hand label instead of the right
-    // column floating at the HStack's vertical centre against a taller left column.
-    //
-    // No leading glyph: the name says which prayer it is, and without the icon column the
-    // label, name and subtitle start on the banner's own inset — the same single leading
-    // edge the app's dock and the home-screen widget use.
-    banner: environment?.levelOfDetail === 'simplified' ? (
+    // Expo's timed ProgressView supplies its own numeric label. Keep just
+    // the native Text timer, with the fixed clock time on the quieter row.
+    banner: fixedTime ? (
       <HStack alignment="firstTextBaseline" spacing={12} modifiers={[padding({ all: 16 })]}>
         <Text modifiers={[font({ size: 24, weight: 'bold' }), foregroundStyle(C.highlightText), lineLimit(1), minimumScaleFactor(0.7)]}>
-          {stale ? arrived : name}
+          {stale ? arrived : headline}
         </Text>
         <Spacer />
         <Text modifiers={[font({ size: 28, weight: 'bold' }), tabular, foregroundStyle(C.ink)]}>
@@ -194,25 +192,28 @@ function PrayerLiveActivityLayout(
       </VStack>
     ) : (
       <VStack alignment="leading" spacing={3} modifiers={[padding({ all: 16 })]}>
-        <Text
-          modifiers={[font({ size: 11, weight: 'semibold' }), tracked, foregroundStyle(C.inkFaint)]}>
-          {kindLabel}
-        </Text>
+        {!p.isMarker ? (
+          <Text modifiers={[font({ size: 11, weight: 'semibold' }), tracked, foregroundStyle(C.inkFaint)]}>
+            NÄSTA BÖN
+          </Text>
+        ) : null}
         <HStack alignment="firstTextBaseline" spacing={10}>
-          <Text modifiers={[font({ size: 20, weight: 'bold' }), foregroundStyle(C.highlightText)]}>
-            {name}
+          <Text modifiers={[font({ size: 20, weight: 'bold' }), foregroundStyle(C.highlightText), lineLimit(1), minimumScaleFactor(0.75)]}>
+            {headline}
           </Text>
           <Spacer />
-          <Text modifiers={[font({ size: 22, weight: 'bold' }), tabular, foregroundStyle(C.ink)]}>
-            {time}
-          </Text>
+          {countdown(26, C.ink)}
         </HStack>
         <HStack alignment="firstTextBaseline" spacing={10}>
           {swedish ? (
-            <Text modifiers={[font({ size: 13 }), foregroundStyle(C.inkMuted)]}>{swedish}</Text>
+            <Text modifiers={[font({ size: 13 }), foregroundStyle(C.inkMuted), lineLimit(1), minimumScaleFactor(0.8)]}>
+              {swedish}
+            </Text>
           ) : null}
           <Spacer />
-          {countdown(15, C.inkMuted)}
+          <Text modifiers={[font({ size: 15, weight: 'medium' }), tabular, foregroundStyle(C.inkMuted), lineLimit(1)]}>
+            {clock}
+          </Text>
         </HStack>
       </VStack>
     ),
@@ -225,10 +226,10 @@ function PrayerLiveActivityLayout(
     bannerSmall: (
       <HStack spacing={8} alignment="center" modifiers={[padding({ all: 10 })]}>
         <Text modifiers={[font({ size: 15, weight: 'bold' }), foregroundStyle(C.highlightText)]}>
-          {stale ? arrived : name}
+          {stale ? arrived : headline}
         </Text>
         <Spacer />
-        {stale ? (
+        {stale || fixedTime ? (
           <Text modifiers={[font({ size: 15, weight: 'semibold' }), tabular, foregroundStyle(C.ink)]}>
             {time}
           </Text>
@@ -242,11 +243,11 @@ function PrayerLiveActivityLayout(
     // without long-pressing to expand.
     compactLeading: (
       <Text modifiers={[font({ size: 13, weight: 'semibold' }), foregroundStyle(C.highlightText)]}>
-        {name}
+        {headline}
       </Text>
     ),
     // Once the prayer has arrived, its clock time: a finished countdown reads 0:00.
-    compactTrailing: stale ? (
+    compactTrailing: stale || fixedTime ? (
       <Text modifiers={[font({ size: 13, weight: 'semibold' }), tabular, foregroundStyle(C.ink)]}>
         {time}
       </Text>
@@ -272,15 +273,15 @@ function PrayerLiveActivityLayout(
     // Dynamic Island — expanded (long-press).
     expandedLeading: (
       <Text modifiers={[font({ size: 16, weight: 'bold' }), foregroundStyle(C.highlightText)]}>
-        {stale ? arrived : name}
+        {stale ? arrived : headline}
       </Text>
     ),
     expandedTrailing: (
-      <Text modifiers={[font({ size: 16, weight: 'bold' }), tabular, foregroundStyle(C.ink)]}>
-        {time}
+      <Text modifiers={[font({ size: 15, weight: 'medium' }), tabular, foregroundStyle(C.inkMuted)]}>
+        {stale ? time : clock}
       </Text>
     ),
-    expandedBottom: stale ? (
+    expandedBottom: fixedTime ? null : stale ? (
       <HStack spacing={6} alignment="firstTextBaseline">
         {thenLine ? (
           <Text modifiers={[font({ size: 14 }), foregroundStyle(C.inkMuted)]}>{thenLine}</Text>

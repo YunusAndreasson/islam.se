@@ -7,7 +7,7 @@
 // Every mosque is geocoded. The dataset deliberately carries NO denomination /
 // sect field (the web omits it as a speculative guess) and no phone/website — the only
 // outbound action is directions, derived from the coordinates (see ./directions.ts).
-import mosquesRaw from './data.json';
+import type { Feature, FeatureCollection, Point } from 'geojson';
 import type { LonLat } from '@/lib/coordinates';
 import { nearestHit } from '@/lib/map/nearestHit';
 
@@ -29,16 +29,18 @@ export interface Mosque {
   readonly postalCode?: string;
 }
 
-const MOSQUES: readonly Mosque[] = mosquesRaw;
-
 export function getMosques(): readonly Mosque[] {
-  return MOSQUES;
+  // Metro evaluates this bundled mirror on the first consumer and caches it.
+  return require('./data.json') as typeof import('./data.json');
 }
 
-const BY_ID = new Map<string, Mosque>(MOSQUES.map((m) => [m.id, m]));
+let byId: ReadonlyMap<string, Mosque> | undefined;
+function recordsById(): ReadonlyMap<string, Mosque> {
+  return byId ??= new Map(getMosques().map((record) => [record.id, record]));
+}
 
 export function mosqueById(id: string): Mosque | undefined {
-  return BY_ID.get(id);
+  return recordsById().get(id);
 }
 
 /**
@@ -49,10 +51,10 @@ export function mosqueById(id: string): Mosque | undefined {
  * @param at The touch point, `[lon, lat]` — `event.nativeEvent.lngLat`.
  */
 export function mosqueForPress(
-  features: readonly GeoJSON.Feature[] | undefined,
+  features: readonly Feature[] | undefined,
   at: LonLat,
 ): Mosque | undefined {
-  return nearestHit(features, at, BY_ID);
+  return nearestHit(features, at, recordsById());
 }
 
 // Short county form (from the GeoNames spine) → the proper Swedish län name. Kept
@@ -170,15 +172,7 @@ export function formatMosqueDistance(km: number): string {
   return `${Math.round(km).toLocaleString('sv-SE')} km`;
 }
 
-export interface MosqueFeatureCollection {
-  type: 'FeatureCollection';
-  features: {
-    type: 'Feature';
-    id: string;
-    geometry: { type: 'Point'; coordinates: [number, number] };
-    properties: { id: string; name: string; sort: number };
-  }[];
-}
+export type MosqueFeatureCollection = FeatureCollection<Point, { id: string; name: string; sort: number }>;
 
 /** Placement rank for mosques with no recorded opening year — sorts them behind every
  *  dated one. Past any real year in the set (1977–2026) and past any plausible future
@@ -198,7 +192,7 @@ export const UNDATED_SORT = 9999;
  *  makes an established, dated mosque outrank an undated one — and, more importantly,
  *  makes the surviving set stable instead of incidental. */
 export function toFeatureCollection(
-  mosques: readonly Mosque[] = MOSQUES,
+  mosques: readonly Mosque[] = getMosques(),
 ): MosqueFeatureCollection {
   return {
     type: 'FeatureCollection',

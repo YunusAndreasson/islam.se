@@ -4,11 +4,14 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { useKeepAwake } from 'expo-keep-awake';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
-import type { ReactElement, ReactNode } from 'react';
-import { BackHandler, useWindowDimensions } from 'react-native';
+import { useEffect, type ReactElement, type ReactNode } from 'react';
+import { AccessibilityInfo, BackHandler, useWindowDimensions } from 'react-native';
 
+import { TurnArc, TurnReadout } from '@/components/ui/TurnGuide';
+import { allOfType, oneOfType } from '@/test-utils/rendered';
 import Manen from '@/app/manen';
 import { hapticSuccess } from '@/lib/haptics';
 import { IntroProvider } from '@/lib/intro-context';
@@ -154,7 +157,7 @@ describe('Månen', () => {
     // state before the first reading — which only sky mode has. It must NOT say "kalibrera"
     // there: that asks the reader to fix something that has not gone wrong yet.
     await waitFor(() => expect(screen.getByText('Söker riktning…')).toBeTruthy());
-    // 18 February 2026 is 1 Ramaḍān 1447 in the tabular calendar — and the sky says the
+    // 18 February 2026 is 1 Ramaḍān 1447 in the calendar — and the sky says the
     // crescent is barely a day old, which is the agreement the whole screen is built to show.
     // Month and year share one line now — the year is a nested Text inside the month's, so
     // the match is on the composed string rather than on two separate nodes.
@@ -197,16 +200,16 @@ describe('Månen', () => {
     await renderSettled(withProviders(<Manen />));
 
     // A conjunction a fortnight out is not news, and does not get a permanent row.
-    expect(screen.queryByText(/^Nästa: (fullmåne|nymåne)/)).toBeNull();
+    expect(screen.queryByText(/^(Fullmåne|Nymåne) \d+/)).toBeNull();
 
     await act(async () => {
       await fireEvent.press(screen.getByRole('button', { name: 'Månens detaljer' }));
     });
 
-    await waitFor(() => expect(screen.getByText(/^Nästa: (fullmåne|nymåne)/)).toBeTruthy());
-    expect(screen.getByText('I natt')).toBeTruthy();
-    expect(screen.getByText('Nymåne')).toBeTruthy();
-    expect(screen.getByText('Förmörkelser')).toBeTruthy();
+    await waitFor(() => expect(screen.getByText(/^(Fullmåne|Nymåne) \d+/)).toBeTruthy());
+    for (const heading of ['Månens detaljer', 'I dag', 'Nymånen', 'Kommande', 'Månförmörkelse']) {
+      expect(screen.getByRole('header', { name: heading })).toBeTruthy();
+    }
     expect(screen.queryByLabelText('Stäng')).toBeNull();
     expect(screen.queryByRole('radio', { name: 'På himlen' })).toBeNull();
     // The two most opaque numbers on the screen — a percentage nobody acts on and an age in
@@ -222,13 +225,14 @@ describe('Månen', () => {
     await act(async () => {
       await fireEvent.press(screen.getByRole('button', { name: 'Stäng månens detaljer' }));
     });
-    await waitFor(() => expect(screen.queryByText(/^Nästa: (fullmåne|nymåne)/)).toBeNull());
+    await waitFor(() => expect(screen.queryByText(/^(Fullmåne|Nymåne) \d+/)).toBeNull());
   });
 
   it.each([
     { open: /^Månens detaljer$/, close: 'Stäng månens detaljer' },
   ])('closes $close with Android back and restores the screen beneath it', async ({ open, close }) => {
     const listen = jest.spyOn(BackHandler, 'addEventListener');
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     try {
       await renderSettled(withProviders(<Manen />));
       await fireEvent.press(screen.getByRole('button', { name: open }));
@@ -239,8 +243,12 @@ describe('Månen', () => {
       await act(async () => { expect(handler?.({ type: 'hardwareBackPress', timeStamp: Date.now() })).toBe(true); });
       expect(screen.queryByRole('button', { name: close })).toBeNull();
       expect(screen.getByLabelText('Stäng')).toBeTruthy();
+      // A screen reader goes back to the button it came from, not to the top of the screen.
+      focus.mockClear();
+      await waitFor(() => expect(focus).toHaveBeenCalledTimes(1));
     } finally {
       listen.mockRestore();
+      focus.mockRestore();
     }
   });
 
@@ -249,14 +257,33 @@ describe('Månen', () => {
     // is. A regression that dropped the window would leave this the same screen minus its
     // whole reason for existing, and nothing else here would notice.
     await renderSettled(withProviders(<Manen />));
-    // 1 Ramaḍān: the boundary is behind us, so the honest line is the evening the crescent
-    // already in the sky first became visible here — the checkable form of "has the calendar
-    // drifted", and the thing to hold the mosque's announcement against.
-    expect(screen.getByText(/Nymåne syntes/)).toBeTruthy();
+    // 1 Ramaḍān by the calendar, and the crescent's own evening is TONIGHT: at three in the
+    // afternoon the honest line is a forecast, whichever side of the month's edge we are on.
+    expect(screen.getByText(/^Nymånen bör synas 18 feb\. · bäst \d\d:\d\d · \d+ min efter solnedgången\.$/)).toBeTruthy();
     // A new-moon edge can also have a moonrise row. Keep only the primary crescent message on
     // the screen so the dial and date remain the focus; the complete list is in Almanacka.
     expect(screen.queryByText(/^(Upp|Ner) \d\d:\d\d/)).toBeNull();
     expect(screen.getByText('Månens detaljer')).toBeTruthy();
+  });
+
+  it('turns the crescent line into the past once the Moon has set, without claiming a sighting', async () => {
+    jest.setSystemTime(Date.UTC(2026, 1, 18, 22));
+    await renderSettled(withProviders(<Manen />));
+    expect(screen.getByText(/^Nymånen kunde ses först 18 feb\. · /)).toBeTruthy();
+    expect(screen.queryByText(/syntes/)).toBeNull();
+  });
+
+  it('shows the crescent before the advice to adjust the Hijri date', async () => {
+    // 9 March 2027 for a reader who follows a mosque two days behind: 28 Ramaḍān, and the full
+    // moon by that date is far enough off for the calendar row to be there as well.
+    jest.setSystemTime(Date.UTC(2027, 2, 9, 12));
+    await AsyncStorage.setItem('prayerSettings:v1', JSON.stringify({ hijriOffset: -2 }));
+    await renderSettled(withProviders(<Manen />));
+    await waitFor(() => expect(screen.getByText(/28 Ramaḍān/)).toBeTruthy());
+    expect(screen.getByText(/^Nymånen bör synas 9 mars · bäst 18:24/)).toBeTruthy();
+    expect(screen.queryByText(/Justera Hijri-datum/)).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Månens detaljer' }));
+    expect(screen.getByText(/Justera Hijri-datum/)).toBeTruthy();
   });
 
   it('opens the prayer dock calendar instead of a separate Hijri calendar', async () => {
@@ -266,26 +293,39 @@ describe('Månen', () => {
     expect(screen.queryByRole('button', { name: 'Stäng månaden' })).toBeNull();
   });
 
+  it('releases the heading sensor and display wake lock when reading lunar details', async () => {
+    const release = jest.fn();
+    const remove = jest.fn();
+    jest.mocked(useKeepAwake).mockImplementation(function useMockKeepAwake() {
+      useEffect(() => () => { release(); }, []);
+    });
+    try {
+      jest.mocked(Location.watchHeadingAsync).mockImplementation(async cb => {
+        cb({ trueHeading: 42, magHeading: 42, accuracy: 3 });
+        return { remove };
+      });
+      await renderSettled(withProviders(<Manen />));
+      await waitFor(() => expect(useKeepAwake).toHaveBeenCalled());
+      expect(release).not.toHaveBeenCalled();
+      await fireEvent.press(screen.getByRole('button', { name: 'Månens detaljer' }));
+      await waitFor(() => expect(release).toHaveBeenCalled());
+      expect(remove).toHaveBeenCalled();
+    } finally {
+      jest.mocked(useKeepAwake).mockReset();
+    }
+  });
+
   it('names the side to turn toward, and counts the turn down', async () => {
-    // The half of this mode that makes it usable in the dark. The dial says the direction;
-    // these two say it in words — the same instruction, in the same words, as the qibla
-    // compass, because a reader who has found Mecca once should not have to learn a second
-    // vocabulary for the same gesture.
     const emit = headingEmitter();
     await renderSettled(withProviders(<Manen />));
     // Facing 40° anticlockwise of the Moon: the short way back is clockwise — your right.
     await emit(MOON.azimuth - 40);
 
-    await waitFor(() => expect(screen.getByText('Vrid åt höger')).toBeTruthy());
-    // The pill speaks its own text and NOTHING else. Left to compose its label from its
-    // children, the leading glyph contributes an empty description and TalkBack reads
-    // ", Vrid åt höger" — a comma before every instruction. Only a device showed that; a
-    // query by text sails straight past it.
-    expect(screen.getByLabelText('Vrid åt höger')).toBeTruthy();
-    // The live count lives in the caption, NEVER in the pill: the pill is a polite live
-    // region and a value moving ten times a second would have TalkBack announcing over the
-    // reader continuously.
-    expect(screen.getByText(/40° kvar$/)).toBeTruthy();
+    await waitFor(() => expect(screen.getByText('40°')).toBeTruthy());
+    expect(screen.queryByText('Vrid åt höger')).toBeNull();
+    expect(screen.getByLabelText('Vrid åt höger').props.accessibilityLiveRegion).toBe('polite');
+    expect(oneOfType(TurnArc, 'turn arc').props.side).toBe('right');
+    expect(screen.getByText(/° upp$/)).toBeTruthy();
     expect(screen.getByLabelText(/40 grader kvar, vrid åt höger$/)).toBeTruthy();
   });
 
@@ -294,26 +334,38 @@ describe('Månen', () => {
     await renderSettled(withProviders(<Manen />));
     await emit(MOON.azimuth + 40);
 
-    await waitFor(() => expect(screen.getByText('Vrid åt vänster')).toBeTruthy());
+    await waitFor(() => expect(screen.getByLabelText('Vrid åt vänster')).toBeTruthy());
+    expect(oneOfType(TurnArc, 'turn arc').props.side).toBe('left');
   });
 
   it('fires once when the phone comes onto the Moon', async () => {
-    // The moment the whole mode exists for. One confirming tap (not a buzz per frame while it
-    // is held), and the pill stops instructing and starts confirming — while the caption turns
-    // the same number from an instruction into a measurement, because the lock holds out to 7°
-    // and "5° kvar" printed under "Du ser mot månen" is the screen arguing with itself.
     const emit = headingEmitter();
     await renderSettled(withProviders(<Manen />));
     await emit(MOON.azimuth);
 
-    await waitFor(() => expect(screen.getByText('Du ser mot månen')).toBeTruthy());
-    expect(screen.getByText(/0° från månen$/)).toBeTruthy();
+    await waitFor(() => expect(screen.getByLabelText('Du ser mot månen')).toBeTruthy());
+    expect(screen.getByText('0°')).toBeTruthy();
+    expect(screen.getByLabelText('0 grader från månen')).toBeTruthy();
+    expect(allOfType(TurnArc)).toHaveLength(0);
     expect(jest.mocked(hapticSuccess)).toHaveBeenCalledTimes(1);
 
     // Still on it, a degree over — inside the hysteresis band, so the lock holds and does NOT
     // re-fire. A tap on every frame while the phone is held is the failure this guards.
     await emit(MOON.azimuth + 1);
     expect(jest.mocked(hapticSuccess)).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the horizon warning on screen even when the bearing is aligned', async () => {
+    const night = Date.UTC(2026, 1, 18, 22);
+    jest.setSystemTime(night);
+    const moon = moonSky(HERE, new Date(night));
+    expect(moon.altitude).toBeLessThan(0);
+    const emit = headingEmitter();
+    await renderSettled(withProviders(<Manen />));
+    await emit(moon.azimuth);
+    expect(screen.getByText(/^Under horisonten/)).toBeTruthy();
+    expect(screen.getByLabelText('Månen är hitåt, men under horisonten')).toBeTruthy();
+    expect(screen.queryByLabelText('Du ser mot månen')).toBeNull();
   });
 
   it('withholds the direction while the compass is still calibrating', async () => {
@@ -326,7 +378,8 @@ describe('Månen', () => {
     await emit(MOON.azimuth, 0);
 
     await waitFor(() => expect(screen.getByText('Rör telefonen i en åtta')).toBeTruthy());
-    expect(screen.queryByText(/kvar$/)).toBeNull();
+    expect(allOfType(TurnReadout)).toHaveLength(0);
+    expect(allOfType(TurnArc)).toHaveLength(0);
     expect(jest.mocked(hapticSuccess)).not.toHaveBeenCalled();
   });
 
@@ -335,10 +388,6 @@ describe('Månen', () => {
     // and every tablet without a magnetometer lands in. The screen must not answer it with an
     // apology: where the Moon stands is a fact about the sky over this place, and the heading
     // only decides whether the DIAL can be turned the right way round.
-    //
-    // The two halves of that now sit in two places, which is the whole point of the split: the
-    // PILL says what the instrument can do (nothing but point north), the CAPTION says where
-    // the Moon is. Before, one line carried both and had to apologise mid-sentence.
     //
     // It is the CHECK that has to be denied, not the request: landing on this screen never
     // prompts (see the note on useAim in manen.tsx), so a test that only refuses the prompt
@@ -354,7 +403,7 @@ describe('Månen', () => {
 
     await renderSettled(withProviders(<Manen />));
 
-    await waitFor(() => expect(screen.getByText('Riktningen räknad från norr')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(`${Math.round(MOON.azimuth)}° från norr`)).toBeTruthy());
     // One line, asserted whole: the direction is still stated ("I sydost · 19° upp" /
     // "Under horisonten, i sydost"). Anchored at both ends, because the leading "I " half also
     // catches the date block's own "I dag · onsdag …" — the two start alike now that neither
@@ -404,7 +453,7 @@ describe('Månen', () => {
     await renderSettled(withProviders(<Manen />));
 
     await waitFor(() =>
-      expect(screen.getByLabelText(/Ingen plats vald/)).toBeTruthy(),
+      expect(screen.getByRole('button', { name: 'Välj ort' }).props.accessibilityHint).toBe('Tiderna gäller Stockholm tills du väljer.'),
     );
     expect(router.push).not.toHaveBeenCalled();
   });
