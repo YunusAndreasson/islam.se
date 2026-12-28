@@ -14,8 +14,8 @@
 # WHAT IT DOES (and deliberately does NOT do)
 #   * Builds ONLY the web package (`pnpm --filter @islam-se/web run build`). The web app has no
 #     workspace deps, so core/quotes/orchestrator are not rebuilt.
-#   * Renders the PDF. ⚠️ NOT optional, despite being irrelevant to prayer times: a Pages
-#     deploy is a full SNAPSHOT of dist/, so omitting the book step 404s the already-live
+#   * Renders the PDF. ⚠️ NOT optional, despite being irrelevant to prayer times: a
+#     publish is a full SNAPSHOT of dist/, so omitting the book step 404s the already-live
 #     /samlingsvolym.pdf and /samlingsvolym.epub that BookPod links to.
 #
 # WHAT THE NIGHT ACTUALLY COSTS (measured 2026-08-20, 8-core dev box, 2 473 pages)
@@ -25,7 +25,7 @@
 #   1st as on the 28th, so the .ics calendars (2 128) and the month PDFs (272) are
 #   deterministic per (ort, år, månad) and cached on disk under node_modules/.astro —
 #   recomputed when the month turns, copied every other night. Byte-identical output also
-#   means wrangler uploads none of those 101 MB again until the month rolls.
+#   means none of those 101 MB are uploaded again until the month rolls.
 #
 #   ⚠️ That cache lives in node_modules. A deploy host that wipes node_modules pays the
 #   cold cost (~310 s) on the next run — correct, just slower. Never "clean" it nightly.
@@ -42,16 +42,21 @@
 #   incremental build does not help here — it keys on getStaticPaths cacheKey plus the
 #   module graph, neither of which sees "the date changed", so it would either skip the
 #   very pages the job exists to refresh or invalidate them all anyway.
-#   * Deploys the static `dist/` to Cloudflare Pages, production branch `master`.
+#   * Publishes with apps/web/scripts/ship.mjs, as `pnpm ship` does: the Worker
+#     islam-se-site, a check that islam.se serves this build, and the version before it back
+#     if it does not. That fails this run, and the night's build is not live.
 #
 # REQUIREMENTS (for cron / CI, non-interactive)
 #   * pnpm + Node installed and on PATH.
 #   * The `typst` binary on PATH — scripts/generate-pdf.ts shells out to it.
 #   * The `zip` binary on PATH — scripts/generate-epub.ts builds the EPUB container with
 #     it. Ubuntu server images do not all ship it; `apt-get install zip`.
-#   * Wrangler authenticated WITHOUT a browser: export CLOUDFLARE_API_TOKEN (a token with the
-#     "Cloudflare Pages: Edit" permission) and CLOUDFLARE_ACCOUNT_ID in the environment.
+#   * cf authenticated WITHOUT a browser: export CLOUDFLARE_API_TOKEN and
+#     CLOUDFLARE_ACCOUNT_ID in the environment. The token needs two rights and no more:
+#       Account · Workers Scripts · Edit      (upload, publish, roll back)
+#       Zone islam.se · Workers Routes · Edit (every publish states the Worker's domain)
 #     ⚠️ Set them in cron's own environment; cron does not read your shell profile.
+#   * 1,5 GB of free disk beside the build: cf uploads from a copy, removed afterwards.
 #
 # USAGE
 #   scripts/deploy-bonetider-daily.sh
@@ -94,7 +99,7 @@ log() { printf '[deploy-bonetider-daily %s] %s\n' "$(date -u +%FT%TZ)" "$*"; }
 # and 6,5 CPU-minutes into a run that had already rebuilt the whole site. A build machine
 # is not a developer machine, and "it is installed everywhere" is a guess about someone
 # else's box.
-for binary in node pnpm wrangler typst zip git; do
+for binary in node pnpm typst zip git; do
 	command -v "$binary" >/dev/null || {
 		log "missing required binary: $binary — refusing to start a build that cannot finish"
 		exit 1
@@ -103,10 +108,10 @@ done
 
 # Check the credential BEFORE the seven-minute build, not at the deploy step after it.
 # On the unattended host the build peaks around 7 GB RSS; discovering a missing token
-# then means the box has swapped itself hoarse for nothing. An interactive `wrangler
+# then means the box has swapped itself hoarse for nothing. An interactive `cf auth
 # login` (the config below) counts too — that is how this runs from a laptop.
-if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] && [ ! -f "${HOME:-/root}/.config/.wrangler/config/default.toml" ]; then
-	log "no CLOUDFLARE_API_TOKEN and no wrangler login — refusing to build something it cannot deploy"
+if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] && [ ! -d "${HOME:-/root}/.config/cloudflare/config" ]; then
+	log "no CLOUDFLARE_API_TOKEN and no cf login — refusing to build something it cannot deploy"
 	exit 1
 fi
 
@@ -146,6 +151,15 @@ if [ "${SKIP_GIT_PULL:-0}" != "1" ]; then
 	fi
 fi
 
+# Fast no-op on days the lockfile is unchanged; installs new deps after a pull. Before the
+# live guard, which asks Cloudflare with the cf it installs.
+# Filtered to the web package and the Worker that serves it. They have no workspace deps,
+# while a full workspace install pulls @huggingface/transformers and onnxruntime for
+# packages this build never touches (2,1 GB against a few hundred MB) — weight the deploy
+# host has no use for.
+log "installing deps"
+pnpm install --filter "@islam-se/web..." --filter @islam-se/site --frozen-lockfile
+
 # The live site can be newer than master without master being rewritten: on 2026-12-12 a
 # session moved all work to a new `main` branch and shipped it by hand from there, while this
 # box kept pulling master (14 hours and 18 commits behind) and at 01:33 rebuilt the older tree
@@ -154,11 +168,9 @@ fi
 # unit say so. Once the newer commit is on master the next run passes on its own.
 #   SKIP_LIVE_GUARD=1 scripts/deploy-bonetider-daily.sh   # to overwrite the live site anyway
 if [ "${SKIP_LIVE_GUARD:-0}" != "1" ]; then
-	live_src="$(pnpm --silent --filter @islam-se/web exec wrangler pages deployment list \
-		--project-name islam-se --environment production --json 2>/dev/null |
-		node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const a=JSON.parse(s);process.stdout.write(String(a[0]?.Source??""))}catch{}})' || true)"
+	live_src="$(node "$REPO_DIR/apps/web/scripts/ship.mjs" --live-commit 2>/dev/null || true)"
 	if [ -z "$live_src" ]; then
-		log "live guard: could not read the live deployment's commit — continuing"
+		log "live guard: could not read the live version's commit — continuing"
 	else
 		git fetch --quiet origin 2>/dev/null || true
 		live_sha="$(git rev-parse --verify -q "$live_src^{commit}" 2>/dev/null || true)"
@@ -220,13 +232,6 @@ if [ "$head_now" != "$last_shipped" ]; then
 	find "$REPO_DIR/apps/web/node_modules/.astro" -maxdepth 1 -name data-store.json -delete 2>/dev/null || true
 fi
 
-# Fast no-op on days the lockfile is unchanged; installs new deps after a pull.
-# Filtered to the web package: it has no workspace deps, while a full workspace install
-# pulls @huggingface/transformers and onnxruntime for packages this build never touches
-# (2,1 GB against a few hundred MB) — weight the deploy host has no use for.
-log "installing deps"
-pnpm install --filter "@islam-se/web..." --frozen-lockfile
-
 # Parity check against adhan, run on the actual build date so a DST or edge-date regression
 # fails here instead of shipping 2 118 pages of wrong times.
 log "checking prayer-time parity"
@@ -245,13 +250,8 @@ pnpm --filter @islam-se/web run books
 log "running deploy guard"
 node "$REPO_DIR/apps/web/scripts/assert-full-build.mjs"
 
-# Deploy the freshly built static site to Cloudflare Pages (production).
-# ⚠️ --branch master, or Cloudflare files it as a Preview deploy and nothing goes live.
-log "deploying dist to Cloudflare Pages (project islam-se, branch master)"
-pnpm --filter @islam-se/web exec wrangler pages deploy dist \
-	--project-name islam-se \
-	--branch master \
-	--commit-dirty=true
+log "publishing dist to islam.se"
+node "$REPO_DIR/apps/web/scripts/ship.mjs"
 
 # Only a deploy that actually happened moves the mark the ship guard reads from.
 git rev-parse HEAD >"$DEPLOYED_SHA_FILE"
