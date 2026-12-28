@@ -54,7 +54,7 @@
 #   * cf authenticated WITHOUT a browser: export CLOUDFLARE_API_TOKEN and
 #     CLOUDFLARE_ACCOUNT_ID in the environment. The token needs two rights and no more:
 #       Account · Workers Scripts · Edit      (upload, publish, roll back)
-#       Zone islam.se · Workers Routes · Edit (every publish states the Worker's domain)
+#       Zone islam.se · Workers Routes · Edit (every publish states the Worker's route)
 #     ⚠️ Set them in cron's own environment; cron does not read your shell profile.
 #   * 1,5 GB of free disk beside the build: cf uploads from a copy, removed afterwards.
 #

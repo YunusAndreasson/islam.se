@@ -32,6 +32,9 @@ const CONFIG = "workers/site/cloudflare.config.ts";
 // Constants, never arguments: the one Worker this may replace and the one domain it serves.
 const WORKER = "islam-se-site";
 const DOMAIN = "islam.se";
+// A route, never a custom domain: that wants the domain's DNS record gone first, and for up to
+// half an hour some readers would be told that islam.se does not exist.
+const ROUTE = { type: "fetch", pattern: `${DOMAIN}/*`, zone: DOMAIN };
 
 class Refusal extends Error {}
 const refuse = (message) => {
@@ -62,7 +65,7 @@ export function shapeOf(config) {
 		"compatibilityDate",
 		"assets",
 		"env",
-		"domains",
+		"triggers",
 		"workersDev",
 		"previewUrls",
 	];
@@ -76,19 +79,19 @@ export function shapeOf(config) {
 	if (worker.name !== WORKER) {
 		refuse(`${CONFIG} names "${worker.name}". Only ${WORKER} may be published from here.`);
 	}
-	if (worker.domains === undefined && worker.workersDev === true && worker.previewUrls === false) {
+	if (worker.triggers === undefined && worker.workersDev === true && worker.previewUrls === false) {
 		return "beside";
 	}
 	if (
-		JSON.stringify(worker.domains) === JSON.stringify([DOMAIN]) &&
+		JSON.stringify(worker.triggers) === JSON.stringify([ROUTE]) &&
 		worker.workersDev === false &&
 		worker.previewUrls === false
 	) {
 		return "live";
 	}
 	return refuse(
-		`${CONFIG} must have one of two shapes. Beside the live site: no \`domains\`, workersDev true, previewUrls false. ` +
-			`Live: domains ["${DOMAIN}"], workersDev false, previewUrls false.`,
+		`${CONFIG} must have one of two shapes. Beside the live site: no \`triggers\`, workersDev true, previewUrls false. ` +
+			`Live: the one route ${ROUTE.pattern}, workersDev false, previewUrls false.`,
 	);
 }
 

@@ -104,20 +104,32 @@ async function serve(host) {
 
 // What it refuses, before anything is built or sent.
 const SHAPE = "\t\tworkersDev: true,\n\t\tpreviewUrls: false,\n";
-const LIVE = '\t\tdomains: ["islam.se"],\n\t\tworkersDev: false,\n\t\tpreviewUrls: false,\n';
+const route = (pattern) => `{ type: "fetch", pattern: "${pattern}", zone: "islam.se" }`;
+const LIVE = `\t\ttriggers: [${route("islam.se/*")}],\n\t\tworkersDev: false,\n\t\tpreviewUrls: false,\n`;
 const refusals = [
 	["another Worker's name", 'name: "islam-se-site"', 'name: "islam-se"', /names "islam-se"/],
-	["another domain", SHAPE, LIVE.replace("islam.se", "zuhd.news"), /one of two shapes/],
-	["a second domain", SHAPE, LIVE.replace("]", ', "www.islam.se"]'), /one of two shapes/],
-	["no domain and no workers.dev", SHAPE, SHAPE.replace("true", "false"), /one of two shapes/],
+	["another domain", SHAPE, LIVE.replace("islam.se/*", "zuhd.news/*"), /one of two shapes/],
+	[
+		"a second route",
+		SHAPE,
+		LIVE.replace("]", `, ${route("www.islam.se/*")}]`),
+		/one of two shapes/,
+	],
+	[
+		"a part of the site",
+		SHAPE,
+		LIVE.replace("islam.se/*", "islam.se/koran/*"),
+		/one of two shapes/,
+	],
+	["no route and no workers.dev", SHAPE, SHAPE.replace("true", "false"), /one of two shapes/],
 	[
 		"the domain beside workers.dev",
 		SHAPE,
-		`\t\tdomains: ["islam.se"],\n${SHAPE}`,
+		`\t\ttriggers: [${route("islam.se/*")}],\n${SHAPE}`,
 		/one of two shapes/,
 	],
-	["a route", SHAPE, `${SHAPE}\t\troutes: ["islam.se/*"],\n`, /also sets routes/],
-	["a trigger", SHAPE, `${SHAPE}\t\ttriggers: [],\n`, /also sets triggers/],
+	["a custom domain", SHAPE, `${SHAPE}\t\tdomains: ["islam.se"],\n`, /also sets domains/],
+	["an empty list of routes", SHAPE, `${SHAPE}\t\ttriggers: [],\n`, /one of two shapes/],
 	["another account", "\tworker: {", '\taccountId: "x",\n\tworker: {', /also sets accountId/],
 	["a function", "export default defineConfig({", "export default () => ({", /never a function/],
 ];
@@ -170,7 +182,7 @@ check(
 	"It touches no domain",
 	writes().every(
 		({ name }) => name.includes("/islam-se-site") || name.endsWith("/assets/upload"),
-	) && !writes().some(({ name }) => name.includes("domains")),
+	) && !writes().some(({ name }) => /domains|routes/.test(name)),
 	run,
 );
 
@@ -191,8 +203,9 @@ check(
 	run,
 );
 check(
-	"It attaches that domain alone",
-	sent("/domains/changeset") === '[{"hostname":"islam.se"}]',
+	"It takes that route alone, and touches no custom domain",
+	sent("/routes") === '[{"pattern":"islam.se/*","zone_name":"islam.se"}]' &&
+		!writes().some(({ name }) => name.includes("domains")),
 	run,
 );
 const message = JSON.parse(sent("/deployments") ?? "{}").annotations?.["workers/message"] ?? "";

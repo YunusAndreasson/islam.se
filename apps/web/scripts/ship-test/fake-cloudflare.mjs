@@ -51,13 +51,9 @@ export async function fakeCloudflare(state) {
 		[`GET ${SCRIPT}/subdomain`]: () => ({ enabled: false, previews_enabled: false }),
 		[`POST ${SCRIPT}/subdomain`]: (body) => JSON.parse(body),
 		[`PATCH ${SCRIPT}/script-settings`]: () => ({}),
-		[`POST ${SCRIPT}/domains/changeset`]: () => ({
-			added: [],
-			removed: [],
-			updated: [],
-			conflicting: [],
-		}),
-		[`PUT ${SCRIPT}/domains/records`]: () => [],
+		"GET /zones": () => [{ id: "zone", name: "islam.se" }],
+		"GET /zones/zone/workers/routes": () => [],
+		[`PUT ${SCRIPT}/routes`]: (body) => JSON.parse(body),
 	};
 	const server = createServer((request, response) => {
 		const chunks = [];

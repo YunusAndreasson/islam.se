@@ -76,7 +76,7 @@ publish. The server does, every night, with
 Both end in `scripts/ship.mjs`. It
 
 1. refuses a `workers/site/cloudflare.config.ts` with another Worker, another
-   domain, a route or anything else it does not know;
+   address or anything else it does not know;
 2. runs the publish dry, where it cannot reach Cloudflare;
 3. uploads what has changed since the last version;
 4. compares the served site with `dist/`: pages, redirects, 404s, caching,

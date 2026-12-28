@@ -5,9 +5,11 @@ import { bindings, defineConfig } from "cf/config";
 // and takes the finished site from apps/web/dist (wrangler.config.ts).
 //
 // scripts/ship.mjs publishes it and accepts two shapes:
-//   beside   no domain, workersDev: true, previewUrls: false. On workers.dev, never indexed.
-//   live     domains: ["islam.se"], workersDev: false, previewUrls: false.
-// A publish in the live shape takes islam.se over from Cloudflare Pages.
+//   beside   no route, workersDev: true, previewUrls: false. On workers.dev, never indexed.
+//   live     triggers: [triggers.fetch({ pattern: "islam.se/*", zone: "islam.se" })],
+//            workersDev: false, previewUrls: false.
+// In the live shape the Worker answers for islam.se, whatever the DNS record points at, as
+// long as the zone has a proxied one.
 export default defineConfig({
 	worker: {
 		name: "islam-se-site",
