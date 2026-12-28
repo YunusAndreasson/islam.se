@@ -1328,12 +1328,30 @@
 		animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
 	}
 
+	/* The new picture fades in over the old one, which stays whole beneath it. The browser's
+	   own pair fades both, and while the larger file was not yet painted the page showed
+	   through the old one: the photograph went pale for a frame (2026-12-28). */
 	::view-transition-old(cover),
 	::view-transition-new(cover) {
 		block-size: 100%;
 		object-fit: cover;
 		overflow: clip;
+		mix-blend-mode: normal;
+	}
+
+	::view-transition-old(cover) {
+		animation: none;
+	}
+
+	::view-transition-new(cover) {
+		animation-name: cover-in;
 		animation-duration: 240ms;
+	}
+
+	@keyframes cover-in {
+		from {
+			opacity: 0;
+		}
 	}
 
 	::view-transition-old(cover):only-child {

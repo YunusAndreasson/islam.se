@@ -46,9 +46,13 @@ function findCard(path: string): HTMLElement | null {
 	return null;
 }
 
+/** The frame the next page's picture grows out of, from the press until the swap. */
+let leaving: HTMLElement | null = null;
+
+export const coverTravels = (): boolean => leaving !== null;
+
 export function initCoverTransition(): void {
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-	let leaving: HTMLElement | null = null;
 	let picture: string | undefined;
 
 	document.addEventListener("astro:before-preparation", (event) => {
@@ -91,9 +95,11 @@ export function initCoverTransition(): void {
 						"background",
 						`url(${JSON.stringify(picture)}) center / cover`,
 					);
-					img?.addEventListener("load", () => arriving.style.removeProperty("background"), {
-						once: true,
-					});
+					// Until it is decoded, not only loaded: between the two the frame is empty.
+					void img
+						?.decode()
+						.catch(() => undefined)
+						.then(() => arriving.style.removeProperty("background"));
 				}
 				viewTransition.finished.finally(() => {
 					arriving.style.removeProperty("view-transition-name");

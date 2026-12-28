@@ -25,6 +25,8 @@
  * asked for the same page three times.
  */
 import type { TransitionBeforePreparationEvent } from "astro:transitions/client";
+import { coverTravels } from "./cover-transition";
+import { fetchPictures, holdPictures } from "./next-pictures";
 import { onPage } from "./page";
 
 export interface Page {
@@ -236,7 +238,10 @@ export function initPageLoader(): void {
 			const returning = navigation.navigationType === "traverse";
 			const page = await store.take(navigation.to.href, returning);
 			if (signal.aborted) return;
-			if (!(page && hand(navigation, page))) await routerLoader();
+			if (!(page && hand(navigation, page))) return routerLoader();
+			const pictures = fetchPictures(navigation.newDocument);
+			// A photograph on its way to its cover brings its own stand-in: nothing to wait for.
+			if (!coverTravels()) await pictures;
 		};
 
 		// The page the reader arrived on came as a document and is not in hand. Now that they
@@ -250,6 +255,7 @@ export function initPageLoader(): void {
 		);
 	});
 	document.addEventListener("astro:after-swap", settle);
+	document.addEventListener("astro:after-swap", holdPictures);
 	// Handed to the browser instead (another kind of file): back here, nothing is pending.
 	window.addEventListener("pageshow", settle);
 }
