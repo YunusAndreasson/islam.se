@@ -18,12 +18,12 @@ From this directory, install with Node 26 and pnpm 11. Use the local cf
 CLI with a Cloudflare login authorized for this zone.
 
 ```sh
-pnpm --ignore-workspace install --frozen-lockfile
+pnpm install --frozen-lockfile
 node check.mjs
-pnpm --ignore-workspace exec cf auth login
-pnpm --ignore-workspace exec cf build
-pnpm --ignore-workspace exec cf deploy --prebuilt --dry-run
-pnpm --ignore-workspace exec cf deploy --prebuilt
+pnpm exec cf auth login
+pnpm exec cf build
+pnpm exec cf deploy --prebuilt --dry-run
+pnpm exec cf deploy --prebuilt
 ```
 
 Check `https://islam.se/api/weather/v2/sweden` for JSON, compression, ETag
@@ -49,7 +49,7 @@ for file in /tmp/weather/grid-* /tmp/weather/sweden; do
   hash=$(sha256sum "$file" | cut -c1-32)
   key=$(basename "$file")
   [ "$key" = sweden ] && key=v2-sweden
-  pnpm --ignore-workspace exec cf kv keys put "$key" --namespace-id "$namespace" --file "$file" --metadata "{\"etag\":\"$hash\"}" || exit 1
+  pnpm exec cf kv keys put "$key" --namespace-id "$namespace" --file "$file" --metadata "{\"etag\":\"$hash\"}" || exit 1
 done
 ```
 

@@ -1,0 +1,9 @@
+# This folder is its own project with its own lockfile, apart from the
+# workspace at the root.
+packages: []
+
+# cf builds through wrangler, whose esbuild and workerd put their binaries in
+# place when they are installed.
+allowBuilds:
+  esbuild: true
+  workerd: true
