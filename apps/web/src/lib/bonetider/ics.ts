@@ -17,7 +17,7 @@
 // behöver bara ändras när månaden vänder. Därför är utdata avsiktligt deterministiskt
 // per (ort, år, månad) — DTSTAMP sätts av månaden och inte av byggtidpunkten — och
 // resultatet cachas på disk. Först då blir de 2 128 kalendrarna gratis 30 nätter av 31:
-// beräkningen hoppas över, och wrangler laddar inte upp en fil vars byte inte ändrats.
+// beräkningen hoppas över, och Cloudflare får inte en fil till vars byte inte ändrats.
 // Utan determinismen kostade de 150 s bygge och 80 MB uppladdning varje natt för att
 // säga exakt samma sak som kvällen innan.
 
@@ -191,7 +191,7 @@ function buildCalendar(
 	// DTSTAMP är månadens första sekund, inte byggtidpunkten. Det är hela skälet till att
 	// filen kan cachas: RFC 5545 kräver ett DTSTAMP, men inte att det rör sig när ingenting
 	// annat gör det, och en tidsstämpel som tickade varje natt hade gjort 80 MB identiska
-	// byte olika för wrangler.
+	// byte olika för uppladdningen.
 	const stamp = `${year0}${String(month0 + 1).padStart(2, "0")}01T000000Z`;
 	const coords = { latitude: place.lat, longitude: place.lon };
 	const lines = [

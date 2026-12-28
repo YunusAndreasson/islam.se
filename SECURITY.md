@@ -26,9 +26,9 @@ the App Store and Google Play. Fixes go out as a deploy or a new release.
 
 In scope:
 
-- https://islam.se, including its Pages Functions: the correction forms
+- https://islam.se, including the code of its Worker: the correction forms
   (`/api/rattelse`, `/api/moske-rattelse`), the news pages and the Markdown
-  responses (`apps/web/functions/`)
+  responses (`apps/web/workers/site/`)
 - the Worker that mails corrections (`apps/web/workers/rattelse-mailer/`)
 - the MCP server at https://mcp.islam.se (`apps/mcp-articles/`)
 - the islam.se app for iOS and Android (`apps/mobile/`)

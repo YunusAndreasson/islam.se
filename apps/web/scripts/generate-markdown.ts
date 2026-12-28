@@ -5,8 +5,8 @@ import { NodeHtmlMarkdown } from "node-html-markdown";
 import { SITE_URL } from "../src/lib/config";
 import { stripSidenotes } from "../src/lib/sidenotes";
 
-// Post-build: give every HTML page a markdown twin so the edge `_middleware`
-// can answer `Accept: text/markdown` with real markdown (see functions/_middleware.js).
+// Post-build: give every HTML page a markdown twin so the edge Worker
+// can answer `Accept: text/markdown` with real markdown (see workers/site/src/markdown.js).
 //
 // Essays already ship a hand-authored, cleaner twin at /{slug}.md (src/pages/[slug].md.ts)
 // — we SKIP those and only generate for the pages that lack one (home, bönetider,

@@ -237,7 +237,7 @@ ${body}
  * ⚠️ Anropar `typst` som underprocess. Binären finns på byggmaskinen och på
  * deploy-värden (mise), och `pnpm pdf` har krävt den sedan samlingsvolymen kom till.
  * Saknas den kastar den här funktionen — hellre ett brutet bygge än en deploy där
- * länken går till en 404, eftersom Cloudflare Pages är en ögonblicksbild av dist/.
+ * länken går till en 404, eftersom varje publicering är en ögonblicksbild av dist/.
  */
 export function monthPdf(place: PdfPlace, now = new Date()): Buffer {
 	const today = stockholmIsoDate(now);

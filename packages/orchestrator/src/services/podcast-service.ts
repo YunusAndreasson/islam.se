@@ -36,7 +36,7 @@ const PODCAST_CONFIG = {
 	maxChunkChars: 10000,
 	maxStitchedRequests: 3,
 	seed: 4242,
-	// Cloudflare Pages rejects any single file over 25 MiB, and the whole `pnpm ship`
+	// Cloudflare rejects any single file over 25 MiB, and the whole `pnpm ship`
 	// fails at upload — after the render has already been paid for. At 192 kbps mono
 	// that ceiling arrives around 18 minutes of narration.
 	maxFileBytes: 24 * 1024 * 1024,

@@ -1,5 +1,5 @@
 // Announce new and edited pages to IndexNow after a deploy. Runs from the root `ship`
-// script once wrangler has published dist/. IndexNow feeds Bing — and through it ChatGPT
+// script once ship.mjs has published dist/. IndexNow feeds Bing — and through it ChatGPT
 // search, Copilot and DuckDuckGo — which otherwise only learns about an edit on its next
 // sitemap poll.
 //

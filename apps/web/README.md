@@ -1,7 +1,7 @@
 # islam.se web
 
-Static Astro website with Cloudflare Pages Functions for Markdown negotiation,
-news rendering and reader corrections. Publishing content lives in `../../data`.
+Static Astro website, served by a Cloudflare Worker (`workers/site`) that adds
+Markdown negotiation, news rendering, byte ranges and reader corrections. Publishing content lives in `../../data`.
 
 ## Local setup
 
@@ -17,8 +17,14 @@ pnpm dev:status
 The dev server reports its URL; do not assume a fixed port. `pnpm dev:logs` shows
 logs and `pnpm dev:stop` stops it. Local databases are optional for the website:
 the build preserves committed library figures when the databases are absent.
-Production correction handlers require the bindings and secrets described in
-`.dev.vars.example` and `wrangler.jsonc`; do not commit real secret values.
+Astro's server has no Worker in front of it. To see a build as Cloudflare serves
+it, with a local database for the correction forms, run this in `workers/site`:
+
+```sh
+cp .dev.vars.example .dev.vars    # test values; never commit real ones
+pnpm exec cf d1 migrations apply e1c0c473-1167-4986-ac36-4136d4b86493 --local --dir ../../migrations
+pnpm exec cf dev
+```
 
 ## Quality checks
 
@@ -27,7 +33,7 @@ pnpm lint                    # web formatting and lint
 pnpm check                   # Astro + strict TypeScript, including checked edge JS
 pnpm test                    # web tests, no live services required
 pnpm knip                    # unused web files, exports and dependencies
-pnpm check:edge              # bundle Pages Functions and mailer without deploying
+pnpm check:edge              # test ship.mjs on this machine; bundle both Workers
 pnpm build:fast              # sampled city pages for iteration
 pnpm -w verify               # full workspace gate, full build and page budgets
 ```
@@ -35,8 +41,8 @@ pnpm -w verify               # full workspace gate, full build and page budgets
 Run `pnpm -w verify` before finishing a change. It includes the web unused-code
 and edge bundling checks. CI runs the same command on
 pull requests and pushes to master. The mobile app has its own isolated workflow.
-The root Knip configuration declares Pages routes, the mailer and maintenance
-scripts as entry points; update it when adding an independently invoked script.
+The root Knip configuration declares the Workers and maintenance scripts as
+entry points; update it when adding an independently invoked script.
 Do not ignore a finding simply to make the check pass.
 
 Tests should exercise observable behavior through public functions, with local
@@ -62,6 +68,35 @@ These are external CLI prerequisites, not npm dependencies.
 
 ## Deployment
 
-Only `pnpm -w ship` deploys the site. A sampled build must never be deployed:
-Cloudflare Pages replaces the whole deployment snapshot. CI verifies and builds;
-it does not deploy.
+Only `pnpm -w ship` publishes the site. A sampled build must never be published:
+each publish replaces the whole site. CI verifies and builds; it does not
+publish. The server does, every night, with
+`../../scripts/deploy-bonetider-daily.sh`.
+
+Both end in `scripts/ship.mjs`. It
+
+1. refuses a `workers/site/cloudflare.config.ts` with another Worker, another
+   domain, a route or anything else it does not know;
+2. runs the publish dry, where it cannot reach Cloudflare;
+3. uploads what has changed since the last version;
+4. compares the served site with `dist/`: pages, redirects, 404s, caching,
+   Markdown, byte ranges, news and the two correction forms;
+5. puts the version before it back if something is wrong.
+
+`node scripts/ship.mjs --dry-run` does all but the upload, against Cloudflare's
+server on this machine. `--check` compares islam.se with `dist/` and changes
+nothing.
+
+The Worker is a package of its own because `cf` runs `astro build` in any folder
+whose `package.json` names Astro. Its secrets, `IP_SALT` and `TURNSTILE_SECRET`,
+are set from there with `cf workers secrets update`. Migrations of the
+production database are applied by hand, with the command above without
+`--local`, before a publish that needs them.
+
+To go back by hand, pick a version from `pnpm exec cf workers deployments list
+--worker islam-se-site` and send it all the traffic:
+
+```sh
+pnpm exec cf workers deployments create --worker islam-se-site \
+  --body '{"strategy":"percentage","versions":[{"version_id":"<ID>","percentage":100}]}'
+```

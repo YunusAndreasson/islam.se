@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  A static Astro site on Cloudflare Pages, an Expo app that works out prayer times on the phone,<br>
+  A static Astro site on Cloudflare Workers, an Expo app that works out prayer times on the phone,<br>
   and the pipeline that drafts and checks the texts against a local library of sources.
 </p>
 
@@ -134,9 +134,9 @@ Go. See [mobile scripts](apps/mobile/package.json).
 
 ## Under the hood
 
-- [Astro](https://astro.build) on [Cloudflare Pages](https://pages.cloudflare.com),
-  with Pages Functions and [D1](https://developers.cloudflare.com/d1/) for
-  reader corrections
+- [Astro](https://astro.build) on
+  [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/),
+  with [D1](https://developers.cloudflare.com/d1/) for reader corrections
 - [adhan](https://github.com/batoulapps/adhan-js) for prayer times, on the site
   and in the app
 - [MapLibre](https://maplibre.org) for the maps, on the web and in React Native

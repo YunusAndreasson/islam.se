@@ -76,7 +76,7 @@ const BONETIDER_BUILD_LASTMOD = BUILD_LASTMOD;
 const sitemapSlug = (url: string): string => url.replace(`${SITE_URL}/`, "").replace(/\/$/, "");
 
 // Old WordPress URLs with no counterpart on the new site — 301'd to the homepage to
-// preserve SEO on the same domain. Emitted as a Cloudflare Pages `_redirects` file
+// preserve SEO on the same domain. Emitted as a Cloudflare `_redirects` file
 // (true edge 301s) by the integration below, and excluded from the sitemap. Pages
 // that DO have real content on the new site are deliberately not listed here.
 const oldPaths = [
@@ -1203,7 +1203,7 @@ export default defineConfig({
 				essaer: (item) => (essaySlugs.has(sitemapSlug(item.url)) ? item : undefined),
 			},
 		}),
-		// Emit a Cloudflare Pages `_redirects` file (true edge 301s) for the dead
+		// Emit a Cloudflare `_redirects` file (true edge 301s) for the dead
 		// legacy URLs, instead of Astro's default per-path meta-refresh HTML pages.
 		{
 			name: "legacy-redirects",

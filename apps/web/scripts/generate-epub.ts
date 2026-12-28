@@ -24,7 +24,7 @@
  * saying why. Hence the two `zip` invocations at the bottom — `-X -0` for the mimetype,
  * then `-X -r -9 -D -x` for everything else. Do not "simplify" them into one.
  *
- * ⚠️ A Cloudflare Pages deploy is a SNAPSHOT of dist/. A build that skips this script
+ * ⚠️ A publish is a SNAPSHOT of dist/. A build that skips this script
  * 404s a file the homepage links to, so scripts/assert-full-build.mjs checks for it.
  */
 

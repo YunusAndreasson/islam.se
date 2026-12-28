@@ -9,8 +9,9 @@ selection or prayer schedule.
 ## Deployment and verification
 
 This is an isolated Cloudflare CLI project. The Worker owns only
-`islam.se/api/weather/v2/*`. The website and its Pages Functions deploy
-separately. No GitHub secrets or R2 bucket are needed. The hourly trigger
+`islam.se/api/weather/v2/*`. The website is another Worker
+(`apps/web/workers/site`) on the domain itself and deploys separately: a route
+goes before a custom domain on the same host. No GitHub secrets or R2 bucket are needed. The hourly trigger
 runs at minute 06 UTC. Workers KV holds the most recent validated forecast
 and immutable grid files. The app drops data older than six hours.
 

@@ -1,5 +1,5 @@
 // Turnstile sitekeys are public by design — this one is rendered into the page.
-// Its secret half lives in the Pages project as TURNSTILE_SECRET.
+// Its secret half is the TURNSTILE_SECRET of the Worker in workers/site.
 //
 // The real widget only accepts islam.se and islam-se.pages.dev, so a local run has
 // to be built with PUBLIC_TURNSTILE_SITEKEY set to one of Cloudflare's test keys

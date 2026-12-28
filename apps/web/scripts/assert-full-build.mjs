@@ -6,7 +6,7 @@
 // variable leaked into the environment — which is exactly the case worth catching,
 // because the failure is silent and the damage is 2 118 dead pages.
 //
-// ⚠️ A Cloudflare Pages deploy is a full SNAPSHOT of dist/ — anything absent from the
+// ⚠️ A publish is a full SNAPSHOT of dist/ — anything absent from the
 // directory becomes a 404 live. Every artefact below has already shipped once, so a
 // build that omits it is a regression, not a no-op. The daily cron makes that the
 // difference between an unattended refresh and an unattended outage.
@@ -114,7 +114,7 @@ if (pillarsExpected > 0 && pillarsWithNotes !== null && pillarsWithNotes.length 
 	);
 }
 
-// A Pages deploy is a snapshot: a file missing from dist becomes a 404 live, and the
+// A publish is a snapshot: a file missing from dist becomes a 404 live, and the
 // city pages link to both of these. The counts are derived, not hardcoded, so adding a
 // town cannot silently lower the bar.
 const icsCount = countFiles("bonetider", "kalender.ics");

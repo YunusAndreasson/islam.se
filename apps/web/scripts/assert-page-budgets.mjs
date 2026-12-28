@@ -65,7 +65,7 @@ function visibleText(html) {
 }
 
 // ── Headers ────────────────────────────────────────────────────────────────────────────
-// FT sends HSTS; we did not. Pages comma-joins a header that two matching rules both
+// FT sends HSTS; we did not. Cloudflare comma-joins a header that two matching rules both
 // set, so each must appear exactly once in the file, not once per rule.
 if (existsSync(join(DIST, "_headers"))) {
 	const headers = read("_headers");

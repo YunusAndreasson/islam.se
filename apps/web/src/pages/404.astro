@@ -9,7 +9,7 @@ import { MAST_SECTION_LINKS, MAST_UTILITY_LINKS } from "../lib/navigation";
 const onward = [{ href: "/", label: "Startsidan" }, ...MAST_SECTION_LINKS, MAST_UTILITY_LINKS[0]!];
 ---
 
-{/* Cloudflare Pages serves this file with a real HTTP 404, so it is not indexable in
+{/* The Worker serves this file with a real HTTP 404, so it is not indexable in
     practice — but it is reachable at /404/ as an ordinary page, where it would emit a
     self-referencing canonical and an index directive for a page that says "här finns
     ingenting". `noindex, follow` costs nothing and removes the ambiguity. */}

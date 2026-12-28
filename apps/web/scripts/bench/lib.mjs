@@ -50,7 +50,7 @@ const TYPES = {
 };
 const TEXT = /^(text\/|application\/(json|xml|manifest\+json)|image\/svg)/;
 
-/** Cloudflare Pages' `_headers`: a path pattern, then indented `Name: value` lines. */
+/** Cloudflare's `_headers`: a path pattern, then indented `Name: value` lines. */
 function parseHeaders(text) {
 	const rules = [];
 	for (const line of text.split("\n")) {
@@ -73,7 +73,7 @@ function parseHeaders(text) {
 }
 
 /**
- * Serves a build the way Pages does, as far as a measurement needs: the `_headers`
+ * Serves a build the way Cloudflare does, as far as a measurement needs: the `_headers`
  * rules (every matching rule applies, duplicates comma-joined) and brotli on text.
  * Without the compression every weight figure would be the raw size, three to five
  * times what production sends.

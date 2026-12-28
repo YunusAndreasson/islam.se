@@ -5,7 +5,7 @@
 // stands on the rows that can be measured, so "better than FT" is a table and not a
 // feeling, and so a change that loses a row is seen before it ships.
 //
-//   pnpm bench                     # a dist-check (or dist) build, served as Pages would
+//   pnpm bench                     # a dist-check (or dist) build, served as Cloudflare would
 //   pnpm bench --base https://islam.se
 //   pnpm bench --runs 5 --json out.json
 //   pnpm bench --quick             # one Lighthouse run per page, no layout trace
