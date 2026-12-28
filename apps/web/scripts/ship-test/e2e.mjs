@@ -105,7 +105,12 @@ async function serve(host) {
 // What it refuses, before anything is built or sent.
 const SHAPE = "\t\tworkersDev: true,\n\t\tpreviewUrls: false,\n";
 const route = (pattern) => `{ type: "fetch", pattern: "${pattern}", zone: "islam.se" }`;
-const LIVE = `\t\ttriggers: [${route("islam.se/*")}],\n\t\tworkersDev: false,\n\t\tpreviewUrls: false,\n`;
+// What the repo's own config says. The test starts from the shape it had beside the live site.
+const LIVE = `\t\ttriggers: [triggers.fetch({ pattern: "islam.se/*", zone: "islam.se" })],
+\t\tworkersDev: false,
+\t\tpreviewUrls: false,
+`;
+edit(CONFIG, LIVE, SHAPE);
 const refusals = [
 	["another Worker's name", 'name: "islam-se-site"', 'name: "islam-se"', /names "islam-se"/],
 	["another domain", SHAPE, LIVE.replace("islam.se/*", "zuhd.news/*"), /one of two shapes/],
