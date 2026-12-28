@@ -1,4 +1,4 @@
-import { bindings, defineConfig } from "cf/config";
+import { bindings, defineConfig, triggers } from "cf/config";
 
 // The Worker that serves islam.se. It sits in a package of its own because `cf` runs
 // `astro build` in any folder whose package.json names Astro; here it bundles src/index.ts
@@ -16,7 +16,10 @@ export default defineConfig({
 		entrypoint: "src/index.ts",
 		compatibilityDate: "2026-02-15",
 
-		workersDev: true,
+		// Moved here from Cloudflare Pages on 2026-12-28. A route and no `domains`: see ROUTE in
+		// scripts/ship.mjs.
+		triggers: [triggers.fetch({ pattern: "islam.se/*", zone: "islam.se" })],
+		workersDev: false,
 		previewUrls: false,
 
 		assets: {
