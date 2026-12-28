@@ -226,8 +226,10 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
               <Path path={'M' + cursorX + ' ' + (ribbonTop - 2) + 'V' + barsBottom} style="stroke" strokeWidth={1.5} color={c.ink} />
             </Canvas>
             {/* Drawn, never touched: a press reports its x from the view it lands on, so a tap on
-                »Maghrib« would otherwise read as one at the far left of the day. */}
-            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+                »Maghrib« would otherwise read as one at the far left of the day.
+                The canvas knows no writing direction, so its labels must not either: on a phone set to
+                Arabic, `left` would mean right and every time would land on the wrong side of the day. */}
+            <View pointerEvents="none" style={styles.overlay}>
             {labels.map(({ key, at, label, left, labelWidth, row }) => (
               <Text maxFontSizeMultiplier={CHART_TEXT} key={key + at} numberOfLines={1} style={[type.micro, styles.label, {
                 left, width: labelWidth, top: (lanes - 1 - row) * lane,
@@ -265,6 +267,7 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
 
 const styles = StyleSheet.create({
   card: { ...card, paddingVertical: space.lg },
+  overlay: { ...StyleSheet.absoluteFill, direction: 'ltr' },
   label: { position: 'absolute', textAlign: 'center' },
   reading: { position: 'absolute' },
   extreme: { position: 'absolute', alignItems: 'center' },

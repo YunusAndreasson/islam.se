@@ -70,6 +70,17 @@ it('lets a tap on a label land on the hour under it', async () => {
   }
 });
 
+// The canvas always draws from left to right. In Arabic `left` means right to everything outside it.
+it('writes its labels from the left in every language', async () => {
+  const flat = { ...DRY };
+  await render(
+    <DayStrip forecast={{ at: () => flat, journey: () => flat, days: [], created: NOW, start: NOW }} point={STOCKHOLM} now={NOW}
+      origin={null} selected={null} onSelect={() => {}} next={null} days={[computePrayerTimes(STOCKHOLM, new Date(NOW), DEFAULT_SETTINGS)]} />,
+  );
+  await fireEvent(screen.getByTestId('day-strip'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 379, height: 0 } } });
+  expect(screen.getByText('Nu').parent).toHaveStyle({ direction: 'ltr' });
+});
+
 describe('the days ahead', () => {
   const friday = { start: Date.UTC(2026, 11, 17, 23), low: -5, high: -1, icon: 'rain' as const, condition: 'Regn', code: 19, probability: 70 };
   it.each([[411, 1], [360, 1], [320, 1.5], [320, 2]])('never cuts the time of Jumuʿah at %i dp and text size %d', async (width, fontScale) => {
