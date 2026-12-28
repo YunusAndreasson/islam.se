@@ -37,7 +37,7 @@ KEY = Path("/etc/redaktion/publish-key")
 REMOTE = "git@github.com:YunusAndreasson/islam.se.git"
 FOLDERS = ("data", "scripts", "apps/web/src/assets/images")
 BUILD_UNIT = "islam-se-deploy.service"
-LIVE = "https://islam-se.pages.dev"
+LIVE = "https://islam.se"
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 CATEGORIES = {"Skapelsen", "Koranen", "Själen", "Rättvisa", "Samhälle", "Livsfrågor", "Norden"}
@@ -256,9 +256,11 @@ def build() -> None:
 
 
 def is_live(slug: str) -> bool:
+    # Cloudflare answers Python's own user agent with 403.
+    page = urllib.request.Request(f"{LIVE}/{slug}/", headers={"User-Agent": "islam-se-publish"})
     for _ in range(18):
         try:
-            with urllib.request.urlopen(f"{LIVE}/{slug}/", timeout=20) as answer:
+            with urllib.request.urlopen(page, timeout=20) as answer:
                 if answer.status == 200:
                     return True
         except (urllib.error.URLError, TimeoutError):
