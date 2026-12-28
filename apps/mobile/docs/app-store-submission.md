@@ -78,10 +78,9 @@ because reporting continues automatically after opt-in. Before release, check th
 privacy policy and App Store Connect responses against the SDK settings, including the
 installation identifiers and IP-derived approximate location.
 
-The website change for version 1.3.21 is prepared in [privacy-policy.patch](privacy-policy.patch).
-Apply it from the repository root with `git apply apps/mobile/docs/privacy-policy.patch` and
-verify the live Swedish policy before submitting the build to either store. Keep the distinction
-between older versions and the new defaults while older versions remain in use.
+The website's policy describes these choices since 28 December 2026. Verify the live Swedish policy
+before submitting a build to either store. Keep the distinction between older versions and the new
+defaults while older versions remain in use.
 
 Why nothing else needs declaring:
 
