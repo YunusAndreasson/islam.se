@@ -73,6 +73,15 @@ https://:worker.:account.workers.dev/*
   Cross-Origin-Opener-Policy: same-origin
   Link: </llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"
 
+# Cloudflare names no character set for these on Workers, as it did on Pages, and a reader that
+# guesses gets å, ä and ö wrong. (Every HTML page says it itself.)
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/*.ics
+  Content-Type: text/calendar; charset=utf-8
+
 # Machine-readable files with no search value of their own: calendar feeds, the client
 # search index and the AI-barometern raw data. Keep them out of the index so they never
 # compete with the pages that present them. (The markdown twins get an HTTP canonical
