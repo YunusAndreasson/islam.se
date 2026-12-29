@@ -82,12 +82,37 @@ export async function hashIp(ip, salt) {
 		.slice(0, 32);
 }
 
-/** Insert only if this IP is below the shared rolling-hour cap.
+/** The id of the same mosque report from the same IP within the hour, or null. The app
+ * gives up after 15 s and offers to send again, although the first attempt was stored.
+ * @param {import("./types").CorrectionDatabase} db
+ * @param {import("./types").CorrectionInput} input
+ * @returns {Promise<number | null>} */
+export async function findRepeat(db, input) {
+	const row = await db
+		.prepare(`
+		SELECT id FROM corrections
+		WHERE ip_hash = ?1 AND mosque_id = ?2 AND reason = ?3 AND description = ?4
+			AND reporter_email IS ?5 AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')
+		LIMIT 1
+	`)
+		.bind(
+			input.ipHash,
+			input.mosqueId ?? null,
+			input.reason ?? null,
+			input.description,
+			input.reporterEmail || null,
+		)
+		.first();
+	return row?.id ?? null;
+}
+
+/** Insert only if this IP is below the shared rolling-hour cap, and has not already stored
+ * this same mosque report within the hour.
  * The condition and write execute as one statement, preventing concurrent
  * requests from all passing a separate COUNT query before any insert commits.
  * @param {import("./types").CorrectionDatabase} db
  * @param {import("./types").CorrectionInput} input
- * @returns {Promise<number | null>} null means the rate limit refused the insert. */
+ * @returns {Promise<number | null>} null means a repeat or the rate limit refused the insert. */
 export async function storeCorrection(db, input) {
 	const row = await db
 		.prepare(`
@@ -95,6 +120,9 @@ export async function storeCorrection(db, input) {
 		SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9
 		WHERE (SELECT COUNT(*) FROM corrections
 			WHERE ip_hash = ?7 AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')) < ?10
+		AND NOT EXISTS (SELECT 1 FROM corrections
+			WHERE ip_hash = ?7 AND mosque_id = ?8 AND reason = ?9 AND description = ?4
+				AND reporter_email IS ?6 AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour'))
 		RETURNING id
 	`)
 		.bind(

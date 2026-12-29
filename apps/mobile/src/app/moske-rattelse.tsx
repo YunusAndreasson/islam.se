@@ -54,9 +54,11 @@ import { hapticSuccess, hapticWarning } from '@/lib/haptics';
 import { formatMosqueAddress, locationLabel, mosqueById } from '@/lib/mosques';
 import {
   buildReportPayload,
+  loadReportDraft,
   MAX_DESCRIPTION,
   REASONS,
   reasonSpec,
+  saveReportDraft,
   submitMosqueReport,
   validateReport,
   type ReportReason,
@@ -105,6 +107,27 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
   const beginFeedback = useHapticFeedback();
   const submitting = useRef(false);
   const [discarded, setDiscarded] = useState(false);
+  const mosqueId = mosque?.id;
+  // Nothing is written before the kept draft has been read, or the empty form would erase it.
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    if (!mosqueId) return;
+    let gone = false;
+    void loadReportDraft(mosqueId).then((draft) => {
+      if (gone) return;
+      if (draft) {
+        // Whatever the reader has had time to enter already wins.
+        setReason((current) => current ?? draft.reason);
+        setDescription((current) => current || draft.description);
+      }
+      setRestored(true);
+    });
+    return () => { gone = true; };
+  }, [mosqueId]);
+  useEffect(() => {
+    if (!mosqueId || !restored || discarded || phase.state !== 'editing') return;
+    void saveReportDraft(mosqueId, { reason, description });
+  }, [mosqueId, restored, discarded, phase.state, reason, description]);
 
   // A swipe down, the ✕ or Android Back would otherwise throw away what the reader typed
   // without a word. Only typed text counts: a picked reason is one tap to redo and not worth
@@ -132,7 +155,14 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
     }
     Alert.alert('Släng rättelsen?', undefined, [
       { text: 'Fortsätt skriva', style: 'cancel' },
-      { text: 'Släng', style: 'destructive', onPress: leave },
+      {
+        text: 'Släng',
+        style: 'destructive',
+        onPress: () => {
+          if (mosqueId) void saveReportDraft(mosqueId, null);
+          leave();
+        },
+      },
     ]);
   });
 
@@ -175,6 +205,7 @@ function MosqueReport({ mosque }: { mosque: ReturnType<typeof mosqueById> }) {
       buildReportPayload(mosque, reason, description, email),
     );
     if (result.ok) {
+      void saveReportDraft(mosque.id, null);
       // An outcome the user asked for has landed — the one thing the haptics policy
       // reserves a success buzz for.
       setPhase({ state: 'sent' });

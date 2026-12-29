@@ -468,3 +468,33 @@ it('retries when the network returns, once, and only a request that failed', asy
   listen.mockImplementation(() => ({ remove: jest.fn() }));
   done();
 });
+
+// On a slow connection one limit of 30 s for both files was never enough, and every retry
+// started the national file from the beginning.
+it('gives each of the two files its own time to arrive on a slow connection', async () => {
+  jest.useFakeTimers({ now: start });
+  const {forecast, grid} = fixture();
+  const read = jest.spyOn(storage, 'getItem').mockResolvedValue(null);
+  const save = jest.spyOn(storage, 'setItem').mockResolvedValue(undefined);
+  const after = (ms: number, value: unknown) => (_url: unknown, init?: RequestInit) =>
+    new Promise<Response>((resolve, reject) => {
+      const timer = setTimeout(() => resolve(new Response(JSON.stringify(value))), ms);
+      init?.signal?.addEventListener('abort', () => { clearTimeout(timer); reject(new Error('aborted')); });
+    });
+  const fetch = jest.mocked(global.fetch);
+  fetch.mockClear();
+  fetch.mockImplementationOnce(after(60_000, forecast))
+    .mockImplementationOnce(after(60_000, grid));
+  try {
+    const view = await renderHook(() => useWeather(true, true, here, true));
+    await act(async () => { await jest.advanceTimersByTimeAsync(60_000); });
+    await act(async () => { await jest.advanceTimersByTimeAsync(60_000); });
+    expect(view.result.current?.at(Date.now())).toBeDefined();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    await view.unmount();
+  } finally {
+    read.mockRestore();
+    save.mockRestore();
+    jest.useRealTimers();
+  }
+});

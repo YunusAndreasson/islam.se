@@ -218,6 +218,9 @@ const FRAMING_PATIENCE_MS = 1500;
 // Long, on purpose: what it is covering is not a wait, it is the map's land without its
 // detail, so overshooting costs nothing and undershooting brings the flash back.
 const MAP_REVEAL_TIMEOUT_MS = 8000;
+// Offline, what can still draw comes from the phone's own cache, and one tile missing from it
+// keeps the map from ever reporting itself complete. Counted from the loaded style.
+const OFFLINE_REVEAL_MS = 2000;
 // The dissolve itself. Slower than `motion.base`, because this is one continuous surface
 // gaining detail rather than an element arriving — at 240 ms the tiles read as popping in.
 const MAP_REVEAL_MS = 520;
@@ -572,6 +575,11 @@ export default function Bonetider() {
   //     good map would be the app complaining about nothing.
   const { isInternetReachable } = useNetworkState();
   const offline = isInternetReachable === false;
+  useEffect(() => {
+    if (!offline || mapStyleRevision === 0 || mapPainted) return;
+    const timer = setTimeout(revealMap, OFFLINE_REVEAL_MS);
+    return () => clearTimeout(timer);
+  }, [offline, mapStyleRevision, mapPainted, revealMap]);
 
   const trouble: 'style' | 'network' | 'offline' | null =
     offline && (mapTrouble != null || !mapComplete) ? 'offline' : mapTrouble;

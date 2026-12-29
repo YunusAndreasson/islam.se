@@ -15,11 +15,14 @@ const QUICK_RETURN_MS = 2 * 60_000;
 // Each hourly run is 765 kB of the reader's data, which one icon on the map does not need.
 const REUSE_MS = 3 * HOUR;
 const RETRY_MS = [15_000, 60_000, 180_000];
+// For each of the two files. The national one needs about 70 kbit/s to arrive in this time.
+const TIMEOUT_MS = 90_000;
 
 type ForecastCache = { bundle?: Bundle; checkedAt?: number };
 
 // No place, clock or prayer data crosses this boundary.
-export async function refresh(previous: Bundle | undefined, signal: AbortSignal): Promise<Bundle | undefined> {
+export async function refresh(previous: Bundle | undefined, signal: AbortSignal,
+  beforeGrid?: () => void): Promise<Bundle | undefined> {
   const response = await fetch(endpoint + 'sweden', {
     signal, headers: previous?.etag ? { 'If-None-Match': previous.etag } : {},
   });
@@ -33,6 +36,7 @@ export async function refresh(previous: Bundle | undefined, signal: AbortSignal)
     && forecast.created < previous.forecast.created)) return;
   let grid = previous && previous.forecast.id === forecast.id ? previous.grid : undefined;
   if (!grid) {
+    beforeGrid?.();
     const geometry = await fetch(endpoint + 'grid-' + forecast.id, { signal });
     if (!geometry.ok) throw new Error('forecast grid ' + geometry.status);
     grid = await geometry.json();
@@ -56,10 +60,14 @@ function subscribeToForecast(cache: ForecastCache, fresh: boolean, setBundle: (v
     waiting = false;
     controller = new AbortController();
     const request = controller;
-    timeout = setTimeout(() => request.abort(), 30000);
+    const limit = () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => request.abort(), TIMEOUT_MS);
+    };
+    limit();
     let delay = 10 * 60000;
     try {
-      const next = await refresh(previous, request.signal);
+      const next = await refresh(previous, request.signal, limit);
       failures = 0;
       if (!stopped && !request.signal.aborted && next) {
         cache.checkedAt = Date.now();

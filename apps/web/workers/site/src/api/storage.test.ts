@@ -60,7 +60,7 @@ describe("atomic correction storage", () => {
 				const isMosque = index % 2 === 0;
 				const body = isMosque
 					? {
-							mosque_id: "test-mosque",
+							mosque_id: `test-mosque-${index}`,
 							mosque_name: "Test",
 							city_slug: "stockholm",
 							reason: "stangd",
@@ -82,6 +82,34 @@ describe("atomic correction storage", () => {
 		expect(responses.filter((response) => response.status === 429)).toHaveLength(12 - MAX_PER_HOUR);
 		expect(sqlite.prepare("SELECT count(*) AS n FROM corrections").get()?.n).toBe(MAX_PER_HOUR);
 		expect(mail).toHaveBeenCalledTimes(MAX_PER_HOUR);
+	});
+
+	// The app gives up after 15 s and offers to send again, although the report was stored.
+	it("stores and mails a repeated mosque report once, and answers with its number", async () => {
+		const mail = vi.fn(async () => ({ ok: true, status: 200 }));
+		const env = { IP_SALT: "test", RATTELSER: database, MAILER: { fetch: mail } };
+		const send = async (extra: Record<string, string> = {}) => {
+			const body = {
+				mosque_id: "test-mosque",
+				mosque_name: "Test",
+				city_slug: "stockholm",
+				reason: "stangd",
+				...extra,
+			};
+			const request = new Request("https://islam.se/api/correction", {
+				method: "POST",
+				headers: { "cf-connecting-ip": "203.0.113.4" },
+				body: JSON.stringify(body),
+			});
+			return (await mosque({ request, env })).json();
+		};
+		const first = await send();
+		expect(await send()).toEqual(first);
+		expect(mail).toHaveBeenCalledTimes(1);
+		// Something added is a new report.
+		expect(await send({ reporter_email: "someone@example.com" })).not.toEqual(first);
+		expect(mail).toHaveBeenCalledTimes(2);
+		expect(sqlite.prepare("SELECT count(*) AS n FROM corrections").get()?.n).toBe(2);
 	});
 
 	it("allows another IP and ignores expired reports", async () => {

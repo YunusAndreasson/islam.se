@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { HeaderHeightContext } from 'expo-router/react-navigation';
@@ -7,7 +7,7 @@ import { AccessibilityInfo, Alert, BackHandler, KeyboardAvoidingView, Platform, 
 import MoskeRattelse from '@/app/moske-rattelse';
 import { MosqueCard } from '@/components/map/MosqueCard';
 import { mosqueById } from '@/lib/mosques';
-import { REPORT_ENDPOINT } from '@/lib/mosques/report';
+import { REPORT_ENDPOINT, saveReportDraft } from '@/lib/mosques/report';
 import { allOfType, oneOfType } from '@/test-utils/rendered';
 import { jsonBodyOf } from '@/test-utils/fetch-body';
 
@@ -54,6 +54,11 @@ describe('mosque correction form', () => {
     jest.clearAllMocks();
     params.mockReturnValue({ id: MOSQUE_ID });
     respond(200, { ok: true, id: 7 });
+  });
+  // The form keeps what is typed, also across tests.
+  afterEach(async () => {
+    await saveReportDraft(MOSQUE_ID, null);
+    await saveReportDraft('karlshamn-mosken', null);
   });
 
   it('names the mosque being corrected so the subject is never in doubt', async () => {
@@ -298,6 +303,29 @@ describe('mosque correction form', () => {
   });
 
   describe('closing with a report half-written', () => {
+    // Android may close an app in the background at any time, and the text was in memory only.
+    it('brings the text back after the app was closed, until it is thrown away', async () => {
+      const first = await render(<MoskeRattelse />);
+      await act(async () => {});
+      const text = await fillValidReport();
+      await act(async () => {});
+      await first.unmount();
+
+      const second = await render(<MoskeRattelse />);
+      expect(await screen.findByDisplayValue(text)).toBeTruthy();
+
+      const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+      await act(async () => { closeGuard().onAttempt?.({ data: { action: { type: 'GO_BACK' } }, repeat: jest.fn() }); });
+      const [, , buttons] = alert.mock.calls[0] as [string, unknown, AlertButton[]];
+      await act(async () => { buttons.find((b) => b.style === 'destructive')?.onPress?.(); });
+      alert.mockRestore();
+      await second.unmount();
+
+      await render(<MoskeRattelse />);
+      await act(async () => {});
+      expect(screen.queryByDisplayValue(text)).toBeNull();
+    });
+
     it('lets an untouched form close freely, even with a reason picked', async () => {
       await render(<MoskeRattelse />);
       expect(closeGuard().holds).toBe(false);

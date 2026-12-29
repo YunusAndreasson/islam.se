@@ -274,6 +274,32 @@ describe('the network notice after a short interruption', () => {
   });
 });
 
+// The cover waits for a complete render, which offline with one tile missing never comes: the
+// cached map stayed hidden under it until the eight second net.
+describe('the cached map while offline', () => {
+  const cover = () => screen.queryByTestId('map-reveal-cover');
+  const styleLoaded = () => act(async () => {
+    await fireEvent(screen.getByTestId('sweden-map'), 'didFinishLoadingStyle');
+  });
+  const pass = (ms: number) => act(async () => { jest.advanceTimersByTime(ms); });
+
+  it('is uncovered shortly after its style has loaded', async () => {
+    networkState.mockReturnValue({ isConnected: false, isInternetReachable: false });
+    await launchMap();
+    await styleLoaded();
+    expect(cover()).toBeTruthy();
+    await pass(2_000);
+    expect(cover()).toBeNull();
+  });
+
+  it('stays covered on a working connection until it has drawn', async () => {
+    await launchMap();
+    await styleLoaded();
+    await pass(2_000);
+    expect(cover()).toBeTruthy();
+  });
+});
+
 describe('the prayer lines while offline', () => {
   // The map screen holds Skia back until the basemap's first full render (`gpuReady` in
   // app/bonetider — Sentry ISLAM-SE-J/K). Offline that render may never come, and the lines

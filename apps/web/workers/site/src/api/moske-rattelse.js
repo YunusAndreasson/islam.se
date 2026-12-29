@@ -30,6 +30,7 @@ import {
 	clampField,
 	EMAIL_PATTERN,
 	fail,
+	findRepeat,
 	hashIp,
 	notifyMailer,
 	readJsonObject,
@@ -121,7 +122,8 @@ export async function onRequestPost(context) {
 	// this mosque, which the triage tool links with the record id as the fragment.
 	const page = `/moskeer/${citySlug}/`;
 
-	const id = await storeCorrection(env.RATTELSER, {
+	/** @type {import("./types").CorrectionInput} */
+	const input = {
 		kind: "mosque",
 		page,
 		mosqueId,
@@ -130,8 +132,13 @@ export async function onRequestPost(context) {
 		description: description || "(ingen beskrivning)",
 		reporterEmail,
 		ipHash,
-	});
-	if (id === null) return fail("rate_limited", 429);
+	};
+	const id = await storeCorrection(env.RATTELSER, input);
+	if (id === null) {
+		// A report already stored is not mailed again, and the reader hears that it arrived.
+		const earlier = await findRepeat(env.RATTELSER, input);
+		return earlier === null ? fail("rate_limited", 429) : Response.json({ ok: true, id: earlier });
+	}
 
 	await notifyMailer(
 		env,

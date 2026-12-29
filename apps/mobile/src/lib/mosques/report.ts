@@ -17,6 +17,8 @@ import * as Application from 'expo-application';
 import Constants from 'expo-constants';
 import * as Network from 'expo-network';
 
+import { storage } from '@/lib/storage';
+
 import type { Mosque } from './index';
 
 /** The Pages Function backing this form. Same D1 table and mailer as the web's /ratta. */
@@ -171,6 +173,39 @@ export function validateReport(
     return { ok: false, field: 'email', message: 'Kontrollera e-postadressen, eller lämna fältet tomt.' };
   }
   return { ok: true };
+}
+
+// What is half written, kept on the phone so that it survives Android closing the app. One per
+// mosque, gone once it is sent or thrown away. Without the e-mail address: that is not kept on
+// the phone. Never rejects: a draft is a convenience.
+export type ReportDraft = { reason: ReportReason | null; description: string };
+
+const draftKey = (mosqueId: string) => 'mosqueReportDraft:v1:' + mosqueId;
+
+export async function loadReportDraft(mosqueId: string): Promise<ReportDraft | null> {
+  try {
+    const raw = await storage.getItem(draftKey(mosqueId));
+    if (!raw) return null;
+    const { reason, description } = JSON.parse(raw) as Record<string, unknown>;
+    if (typeof description !== 'string') return null;
+    return { reason: REASONS.find((spec) => spec.value === reason)?.value ?? null, description };
+  } catch {
+    return null;
+  }
+}
+
+/** Keeps the draft while it holds typed text, and removes it otherwise. */
+export async function saveReportDraft(mosqueId: string, draft: ReportDraft | null): Promise<void> {
+  const key = draftKey(mosqueId);
+  try {
+    if (draft?.description.trim()) {
+      await storage.setItem(key, JSON.stringify(draft));
+    } else {
+      await storage.removeItem(key);
+    }
+  } catch {
+    // The form still holds it.
+  }
 }
 
 // Server error codes → what the user reads.
