@@ -19,7 +19,9 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { lc, wcagContrast } from '@/test-utils/contrast';
-import { darkPalette, lightPalette, brand, type Palette } from './tokens';
+import { PRAYER_COLORS, PRAYER_TEXT_COLORS } from '@/lib/solar/palette';
+import { contrastPalettes, darkPalette, lightPalette, brand, type Palette } from './tokens';
+import { srgbTwin } from './wide-color';
 
 /** Each scheme with the grounds its foregrounds are actually painted on. */
 const SCHEMES: { name: string; p: Palette }[] = [
@@ -250,5 +252,73 @@ describe('brand mark', () => {
     expect(wcagContrast(lightPalette.scrubberKnob, lightPalette.paper)).toBeLessThan(3);
     expect(wcagContrast(lightPalette.scrubberRing, lightPalette.paper)).toBeGreaterThanOrEqual(3);
     expect(lc(darkPalette.scrubberKnob, darkPalette.paper)).toBeGreaterThanOrEqual(70);
+  });
+});
+
+describe('Display P3 (what iOS draws, plugins/with-display-p3.js)', () => {
+  // The same numbers read in the wider space: its transfer curve is sRGB's, its primaries not.
+  const linear = (hex: string) => [1, 3, 5].map((i) => {
+    const c = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  const p3Luminance = (hex: string) => {
+    const [r, g, b] = linear(hex);
+    return 0.22897 * r + 0.69174 * g + 0.07929 * b;
+  };
+  const p3Contrast = (a: string, b: string) => {
+    const [x, y] = [p3Luminance(a), p3Luminance(b)];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+
+  it.each(SCHEMES)('$name text keeps its contrast in the wider space', ({ name, p }) => {
+    const scheme = name as 'light' | 'dark';
+    for (const ground of [p.paper, p.surface]) {
+      for (const ink of [p.inkMuted, p.accent, p.highlightText, ...Object.values(PRAYER_TEXT_COLORS).map((c) => c[scheme])]) {
+        expect(p3Contrast(ink, ground)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    expect(p3Contrast(p.onAccent, p.accent)).toBeGreaterThanOrEqual(4.5);
+    expect(p3Contrast(p.onHighlight, p.highlightText)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // Skia and SF Symbols are given the twin. The golds lie past sRGB's edge and are clipped to it,
+  // which may not make them visibly lighter or darker than the view beside them.
+  it.each(SCHEMES)('$name twins are as light as what they stand in for', ({ name, p }) => {
+    const scheme = name as 'light' | 'dark';
+    for (const color of [p.ink, p.inkFaint, p.accent, p.highlight, p.highlightText, ...Object.values(PRAYER_COLORS).map((c) => c[scheme])]) {
+      const [r, g, b] = linear(srgbTwin(color));
+      const step = (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) / (p3Luminance(color) + 0.05);
+      expect(Math.max(step, 1 / step)).toBeLessThan(1.08);
+    }
+  });
+});
+
+describe('more contrast (Increase Contrast, High contrast text)', () => {
+  const PAIRS = [
+    { name: 'light', p: contrastPalettes.light, usual: lightPalette },
+    { name: 'dark', p: contrastPalettes.dark, usual: darkPalette },
+  ];
+
+  it.each(PAIRS)('$name reading inks clear 7:1 on page and card', ({ p }) => {
+    for (const ground of [p.paper, p.surface]) {
+      for (const ink of [p.ink, p.inkMuted, p.inkFaint, p.accent, p.highlightText]) {
+        expect(wcagContrast(ink, ground)).toBeGreaterThanOrEqual(7);
+      }
+    }
+  });
+
+  it.each(PAIRS)('$name edges and the brass graphic clear 3:1 on page and card', ({ p }) => {
+    for (const ground of [p.paper, p.surface]) {
+      expect(wcagContrast(p.border, ground)).toBeGreaterThanOrEqual(3);
+      expect(wcagContrast(p.highlight, ground)).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it.each(PAIRS)('$name steps up and never down, and the tiers keep their order', ({ p, usual }) => {
+    for (const token of ['inkMuted', 'inkFaint', 'border', 'separator', 'accent', 'highlight', 'highlightText'] as const) {
+      expect(wcagContrast(p[token], p.surface)).toBeGreaterThanOrEqual(wcagContrast(usual[token], usual.surface));
+    }
+    expect(lc(p.ink, p.paper)).toBeGreaterThan(lc(p.inkMuted, p.paper));
+    expect(lc(p.inkMuted, p.paper)).toBeGreaterThan(lc(p.inkFaint, p.paper));
   });
 });

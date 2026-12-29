@@ -420,9 +420,9 @@ const styles = StyleSheet.create({
   polarWrap: { alignItems: 'center' },
   // Letter-spaced and all-quiet — a caption, not a label chip. Quiet through its ink, NOT
   // through its size: it was 9 pt over 8, smaller than any name the basemap itself prints
-  // (10.5 at its least) and under every platform's floor for text, while its colour was
-  // being tuned by APCA to be "a whisper that can be made out". A whisper nobody can read is
-  // not one. The name is the `micro` tier now, the reason one point under it.
+  // (10.5 at its least) and under every platform's floor for text. The name is the `micro`
+  // tier now, the reason one point under it and lighter in weight, never faded: a fade took
+  // it under 4.5:1 in the twilight.
   polarName: { ...type.micro, fontWeight: '600', letterSpacing: 0.6 },
-  polarWhy: { ...type.micro, fontSize: 10, letterSpacing: 0.2, opacity: 0.85 },
+  polarWhy: { ...type.micro, fontSize: 10, letterSpacing: 0.2 },
 });

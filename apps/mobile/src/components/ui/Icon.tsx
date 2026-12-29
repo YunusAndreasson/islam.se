@@ -58,6 +58,7 @@
 //    glyph at all (only `wb_twilight`), so Shurūq and Maghrib would collapse into ONE glyph
 //    on Android.
 import { SymbolView, type AndroidSymbol } from 'expo-symbols';
+import { canvasColor } from '@/theme/wide-color';
 import type { SFSymbols4_2 } from 'sf-symbols-typescript';
 import {
   Platform,
@@ -260,7 +261,7 @@ export function Icon({ name, size = 24, color, style, ...rest }: IconProps) {
       <SymbolView
         name={icon}
         size={IOS ? Math.round(size * icon.ink) : androidGlyphSize(size, fontScale)}
-        tintColor={color}
+        tintColor={typeof color === 'string' ? canvasColor(color) : color}
         style={IOS ? undefined : { width: size, height: size }}
       />
     </View>

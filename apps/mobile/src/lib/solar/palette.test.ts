@@ -326,6 +326,16 @@ describe('POLAR_BOUNDARY_COLORS — the line and its caption are one hue', () =>
     }
   });
 
+  it.each(KINDS)('%s: the caption reads at 4.5:1 on every stop of the twilight', (kind) => {
+    for (const scheme of SCHEMES) {
+      const { text } = polarBoundaryColorFor(kind, scheme);
+      for (const stop of Object.values(washStopsFor(scheme))) {
+        const ground = over(stop, basemapGroundFor(scheme));
+        expect(wcagContrast(over(rgba(text), ground), ground)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   it('is quieter in dark, as the wash and the prayer lines are', () => {
     for (const kind of KINDS) {
       expect(POLAR_BOUNDARY_COLORS[kind].dark.lineAlpha).toBeLessThan(

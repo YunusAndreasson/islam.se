@@ -266,6 +266,42 @@ export const darkPalette: Palette = {
   shadow: '#000000',
 };
 
+/**
+ * The two palettes for a reader who has asked the system for more contrast (Increase Contrast on
+ * iOS, High contrast text on Android). Only what is quiet by design steps up: the second and
+ * third inks and the brass to 7:1 on a card, the edges to where they can be found. Hues, grounds
+ * and the order of the tiers stay. theme/tokens.test.ts holds what this promises.
+ */
+export const contrastPalettes: Record<'light' | 'dark', Palette> = {
+  light: {
+    ...lightPalette,
+    inkMuted: '#4b4338',
+    inkFaint: '#564d41',
+    border: '#958a77',
+    separator: '#b5ab99',
+    hairline: 'rgba(26,23,18,0.45)',
+    accent: '#2a3869',
+    onAccentSoft: '#2a3869',
+    highlight: '#96691b',
+    highlightText: '#694812',
+    track: 'rgba(26,23,18,0.35)',
+    handle: 'rgba(26,23,18,0.55)',
+  },
+  dark: {
+    ...darkPalette,
+    inkMuted: '#d6dae5',
+    inkFaint: '#c9cfde',
+    border: '#66708f',
+    separator: '#4a5372',
+    hairline: 'rgba(225,232,255,0.45)',
+    accent: '#c3cefb',
+    onAccentSoft: '#dbe2fe',
+    highlight: '#dcb062',
+    track: 'rgba(225,232,255,0.36)',
+    handle: 'rgba(225,232,255,0.55)',
+  },
+};
+
 // Type scale. System font (SF / Roboto — both clean and Nordic-friendly) with a
 // disciplined hierarchy: a few sizes, deliberate weights, generous line-height on
 // reading text, and a quiet sentence-case label for section headers. No arrays here so

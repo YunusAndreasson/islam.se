@@ -14,7 +14,8 @@
 import { type ColorSchemeName, useColorScheme } from 'react-native';
 
 import { useOptionalSettings } from '@/lib/settings/context';
-import { darkPalette, lightPalette, type Palette } from './tokens';
+import { contrastPalettes, darkPalette, lightPalette, type Palette } from './tokens';
+import { useMoreContrast } from './use-more-contrast';
 
 /** Resolve the active palette key (light or dark) for this render. Reads the
  *  user's saved theme preference: if `'system'` (the default) it follows the OS
@@ -40,6 +41,9 @@ export function useActiveScheme(): Extract<ColorSchemeName, 'light' | 'dark'> {
   return os === 'dark' ? 'dark' : 'light';
 }
 
+/** The active palette, or its higher-contrast twin when the reader has asked the system for one. */
 export function useColors(): Palette {
-  return useActiveScheme() === 'dark' ? darkPalette : lightPalette;
+  const scheme = useActiveScheme();
+  if (useMoreContrast()) return contrastPalettes[scheme];
+  return scheme === 'dark' ? darkPalette : lightPalette;
 }

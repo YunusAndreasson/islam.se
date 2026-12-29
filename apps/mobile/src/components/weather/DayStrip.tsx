@@ -23,6 +23,7 @@ import { hexToRgba } from '@/theme/rgba';
 import { card, mono, radius, space, type } from '@/theme/tokens';
 import { useActiveScheme, useColors } from '@/theme/useColors';
 import { weatherInk } from '@/theme/weather';
+import { canvasColor, canvasPalette } from '@/theme/wide-color';
 
 import { describe, type Slot } from './parts';
 
@@ -67,6 +68,7 @@ const CHART_TEXT = 1.5;
 
 function Strip({ forecast, point, now, origin, selected, onSelect, days, next, fajrAngle, ishaAngle, width }: Props & { width: number }) {
   const c = useColors();
+  const paint = canvasPalette(c);
   const scheme = useActiveScheme();
   const { wet } = weatherInk[scheme];
   // ⚠️ A chart's labels sit at measured places between its marks, so their growth is capped:
@@ -90,7 +92,7 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
       const at = from + (until - from) * i / steps;
       const sun = sunAt(latitude, longitude, at);
       const w = forecast.at(at);
-      colors.push(skyBand({ altitude: sun.altitude, hourAngle: sun.hourAngle, cloud: w?.cloud, code: w?.code, fajrAngle, ishaAngle }));
+      colors.push(canvasColor(skyBand({ altitude: sun.altitude, hourAngle: sun.hourAngle, cloud: w?.cloud, code: w?.code, fajrAngle, ishaAngle })));
       positions.push(i / steps);
     }
     return { colors, positions };
@@ -204,11 +206,11 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
             style={{ height }}>
             <Canvas pointerEvents="none" style={StyleSheet.absoluteFill}>
               <Path path={area}>
-                <LinearGradient start={vec(0, chartTop)} end={vec(0, chartBottom)} colors={[hexToRgba(c.accent, 0.16), hexToRgba(c.accent, 0)]} />
+                <LinearGradient start={vec(0, chartTop)} end={vec(0, chartBottom)} colors={[hexToRgba(paint.accent, 0.16), hexToRgba(paint.accent, 0)]} />
               </Path>
               {marks.map(({ key, at }) => (
                 <Path key={key + at} path={'M' + x(at) + ' ' + (ribbonTop + RIBBON + 2) + 'V' + barsBottom} style="stroke" strokeWidth={1}
-                  color={key === 'sunrise' ? c.inkFaint : prayerColorFor(key, scheme)} opacity={key === 'sunrise' ? 0.5 : 0.7} />
+                  color={key === 'sunrise' ? paint.inkFaint : canvasColor(prayerColorFor(key, scheme))} opacity={key === 'sunrise' ? 0.5 : 0.7} />
               ))}
               {wetHours && known.map(({ at, weather }) => {
                 // Full height at 4 mm/h, where SMHI's "kraftigt regn" begins.
@@ -217,13 +219,13 @@ function Strip({ forecast, point, now, origin, selected, onSelect, days, next, f
                 if (!tall || at - HOUR < from - HOUR / 2) return null;
                 const left = Math.max(PAD, x(at - HOUR)) + 1;
                 return <RoundedRect key={at} x={left} y={barsBottom - tall} width={Math.max(1, x(at) - left - 1)} height={tall}
-                  r={1.5} color={wet} opacity={0.3 + 0.7 * (weather.probability ?? 50) / 100} />;
+                  r={1.5} color={canvasColor(wet)} opacity={0.3 + 0.7 * (weather.probability ?? 50) / 100} />;
               })}
-              <Path path={curve} style="stroke" strokeWidth={2} strokeCap="round" strokeJoin="round" color={c.accent} />
+              <Path path={curve} style="stroke" strokeWidth={2} strokeCap="round" strokeJoin="round" color={paint.accent} />
               <RoundedRect x={PAD} y={ribbonTop} width={inner} height={RIBBON} r={RIBBON / 2}>
                 <LinearGradient start={vec(PAD, 0)} end={vec(PAD + inner, 0)} colors={ribbon.colors} positions={ribbon.positions} />
               </RoundedRect>
-              <Path path={'M' + cursorX + ' ' + (ribbonTop - 2) + 'V' + barsBottom} style="stroke" strokeWidth={1.5} color={c.ink} />
+              <Path path={'M' + cursorX + ' ' + (ribbonTop - 2) + 'V' + barsBottom} style="stroke" strokeWidth={1.5} color={paint.ink} />
             </Canvas>
             {/* Drawn, never touched: a press reports its x from the view it lands on, so a tap on
                 »Maghrib« would otherwise read as one at the far left of the day.

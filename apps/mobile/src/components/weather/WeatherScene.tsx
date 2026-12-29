@@ -26,7 +26,13 @@ import { type Forecast, phenomena, type Weather } from '@/lib/weather/forecast';
 import { across, skyAt, sunAt } from '@/lib/weather/sky-model';
 import { hexToLab, labToHex, mixLab } from '@/theme/oklab';
 import { hexToRgba } from '@/theme/rgba';
-import { sky } from '@/theme/weather';
+import { sky as skyColours } from '@/theme/weather';
+import { canvasColor, canvasPalette } from '@/theme/wide-color';
+
+// Skia reads a hex as sRGB, where iOS draws the rest of the app in Display P3.
+const { ridge, shore, spruce, sun: sunlight, ember, night, light, cloud, shadow } = skyColours;
+const sky = canvasPalette({ ridge, shore, spruce, sun: sunlight, ember, night, light, cloud, shadow });
+const SHADE = skyColours.shade.map(canvasColor);
 
 // The landscape is drawn in a 360 × 220 frame and stretched to the card. The Sun, the Moon
 // and the clouds are placed in real pixels so they stay round on a wide sheet.
@@ -153,7 +159,8 @@ function Scene({ point, at, weather, fajrAngle, ishaAngle, animate }: SceneProps
   const moonAt = Math.round(at / 300_000) * 300_000;
   const moon = useMemo(() => moonAppearance({ latitude, longitude }, new Date(moonAt)), [latitude, longitude, moonAt]);
   const air = phenomena(weather.code);
-  const tone = skyAt({ altitude: sun.altitude, hourAngle: sun.hourAngle, cloud: weather.cloud, code: weather.code, fajrAngle, ishaAngle });
+  const heaven = skyAt({ altitude: sun.altitude, hourAngle: sun.hourAngle, cloud: weather.cloud, code: weather.code, fajrAngle, ishaAngle });
+  const tone = { ...heaven, zenith: canvasColor(heaven.zenith), horizon: canvasColor(heaven.horizon) };
   // 0 in daylight, 1 once the Sun is well down: how much the land has lost its colour.
   const dusk = clamp(-sun.altitude / 12 + 0.25);
   const wind = weather.wind ?? 0;
@@ -253,7 +260,7 @@ function Scene({ point, at, weather, fajrAngle, ishaAngle, animate }: SceneProps
 
   return (
     // The sky's own colour under the canvas: what shows for the frame before Skia's first.
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: tone.zenith }]} onLayout={({ nativeEvent }) => setSize(nativeEvent.layout)}
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: heaven.zenith }]} onLayout={({ nativeEvent }) => setSize(nativeEvent.layout)}
       accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {width > 0 && height > 0 && (
         <Canvas style={StyleSheet.absoluteFill}>
@@ -346,7 +353,7 @@ function Scene({ point, at, weather, fajrAngle, ishaAngle, animate }: SceneProps
 
           {air.thunder && <Fill color={sky.light} opacity={flashOpacity} />}
           {/* Under the words: a shade from the left that is gone before the Sun's half. */}
-          <Fill><LinearGradient start={vec(0, 0)} end={vec(width * 0.8, 0)} colors={sky.shade} /></Fill>
+          <Fill><LinearGradient start={vec(0, 0)} end={vec(width * 0.8, 0)} colors={SHADE} /></Fill>
         </Canvas>
       )}
     </View>

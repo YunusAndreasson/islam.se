@@ -54,6 +54,7 @@ import { PRAYER_STROKES, polarBoundaryColorFor, prayerColorFor, washStopsFor } f
 import type { PolarBoundary } from '@/lib/solar/sun';
 import { plainTwilight, type Twilight } from '@/lib/solar/twilight';
 import { useActiveScheme } from '@/theme/useColors';
+import { canvasColor } from '@/theme/wide-color';
 import { WASH_SKSL, washPaletteUniforms } from './washShader';
 
 /** A camera move the map has just begun toward a prayer (the lean catching up after the app
@@ -335,7 +336,7 @@ export function SolarSkiaOverlay({
   const boundaryColors = useMemo(() => {
     const rgb = boundaryPalette.line.join(', ');
     const alpha = boundaryPalette.lineAlpha;
-    return [`rgba(${rgb}, 0)`, `rgba(${rgb}, ${alpha})`, `rgba(${rgb}, ${alpha})`, `rgba(${rgb}, 0)`];
+    return [0, alpha, alpha, 0].map((a) => canvasColor(`rgba(${rgb}, ${a})`));
   }, [boundaryPalette]);
   // The edge fade spans the live viewport width (the path is horizontal, so only x matters).
   const boundaryGradEnd = useDerivedValue(() =>
@@ -382,7 +383,7 @@ export function SolarSkiaOverlay({
       isNext={prayer === nextKey}
       imminent={prayer === imminentKey}
       scheme={scheme}
-      color={prayerColorFor(prayer, scheme)}
+      color={canvasColor(prayerColorFor(prayer, scheme))}
     />
   );
 
@@ -752,9 +753,9 @@ function ArrivalBloom({
   dayStart: number;
 }) {
   const progress = useSharedValue(1);
-  const color = useSharedValue(prayerColorFor('maghrib', scheme));
+  const color = useSharedValue(canvasColor(prayerColorFor('maghrib', scheme)));
   const trigger = arrival?.id;
-  const arrivalColor = arrival && prayerColorFor(arrival.prayer, scheme);
+  const arrivalColor = arrival && canvasColor(prayerColorFor(arrival.prayer, scheme));
   useEffect(() => {
     if (trigger === undefined || !arrivalColor || lastBloomId === trigger) return;
     lastBloomId = trigger;
@@ -762,7 +763,7 @@ function ArrivalBloom({
     progress.set(0);
     progress.set(withTiming(1, { duration: BLOOM_MS, easing: Easing.out(Easing.cubic) }));
   }, [trigger, arrivalColor, color, progress]);
-  const hues = useMemo(() => moments.map((m) => prayerColorFor(m.prayer, scheme)), [moments, scheme]);
+  const hues = useMemo(() => moments.map((m) => canvasColor(prayerColorFor(m.prayer, scheme))), [moments, scheme]);
   useAnimatedReaction(() => ({ now: renderNow.get(), day: dayStart }), ({ now, day }, prev) => {
     if (!prev || prev.day !== day || prev.now === now) return;
     const passed = momentPassed(moments, prev.now, now);

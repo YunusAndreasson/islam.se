@@ -8,6 +8,7 @@ import { latLngOf, type LonLat } from '@/lib/coordinates';
 import { slotFor } from '@/lib/map/layer-slots';
 import { greatCirclePoints, KAABA } from '@/lib/qibla';
 import { useActiveScheme, useColors } from '@/theme/useColors';
+import { canvasColor } from '@/theme/wide-color';
 
 /** Up to this zoom the app prints the reader's town itself, above the prayer lines
  *  (FirstCityLabel). From here on the mosque glyphs arrive, and the basemap's own copy is
@@ -115,7 +116,7 @@ export function LocationLayer({ point, showQibla, home }: Props) {
           type="circle"
           paint={{
             'circle-radius': 13,
-            'circle-color': colors.highlight,
+            'circle-color': canvasColor(colors.highlight),
             'circle-opacity': 0.16,
           }}
         />
@@ -126,7 +127,7 @@ export function LocationLayer({ point, showQibla, home }: Props) {
           paint={{
             // MapLibre draws the stroke outside the radius: 4 + 2 = the previous 6 dp.
             'circle-radius': 4,
-            'circle-color': colors.highlight,
+            'circle-color': canvasColor(colors.highlight),
             'circle-stroke-width': 2,
             'circle-stroke-color': scheme === 'dark' ? 'rgba(225,232,255,0.9)' : '#ffffff',
           }}

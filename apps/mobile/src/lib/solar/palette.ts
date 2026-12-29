@@ -144,16 +144,15 @@ export const POLAR_BOUNDARY_COLORS: Record<
   { light: PolarBoundaryColors; dark: PolarBoundaryColors }
 > = {
   'midnight-sun': {
-    light: { line: [150, 108, 34], lineAlpha: 0.42, text: 'rgba(120,86,24,0.78)' },
-    // Caption alphas in dark were 0.62 / 0.66 and measured Lc 45 / 41 over the navy land —
-    // the polar-night one under APCA's floor for anything meant to be read at all. Lifted
-    // to sit together near Lc 50: still a whisper next to the light captions' 55 / 62, but
-    // a whisper that can be made out. Measured by palette.test.ts as composited, at alpha.
-    dark: { line: [255, 224, 168], lineAlpha: 0.34, text: 'rgba(255,224,168,0.70)' },
+    light: { line: [150, 108, 34], lineAlpha: 0.42, text: 'rgb(66,42,4)' },
+    // The captions sit in the twilight as often as on plain land. Tuned against the land alone,
+    // the light ones fell to 2.8:1 on the pink of dusk. palette.test.ts measures them on every
+    // stop of the wash.
+    dark: { line: [255, 224, 168], lineAlpha: 0.34, text: 'rgba(255,224,168,0.88)' },
   },
   'polar-night': {
-    light: { line: [56, 92, 150], lineAlpha: 0.42, text: 'rgba(48,80,134,0.82)' },
-    dark: { line: [150, 196, 255], lineAlpha: 0.34, text: 'rgba(170,206,255,0.76)' },
+    light: { line: [56, 92, 150], lineAlpha: 0.42, text: 'rgb(24,46,90)' },
+    dark: { line: [150, 196, 255], lineAlpha: 0.34, text: 'rgba(170,206,255,0.92)' },
   },
 };
 

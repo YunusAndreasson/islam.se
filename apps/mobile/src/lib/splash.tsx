@@ -8,7 +8,9 @@ import { useSettings } from '@/lib/settings/context';
 
 // Pin the native launch surface before Router mounts its first route.
 void SplashScreen.preventAutoHideAsync().catch(() => {});
-SplashScreen.setOptions({ fade: false, duration: 0 });
+// `duration` is Android's fade from the mark to the app. iOS has nothing to fade: its launch screen
+// is the first screen's own ground (`fade: false`).
+SplashScreen.setOptions({ fade: false, duration: 200 });
 
 export function SplashGate() {
   const { loaded } = useSettings();

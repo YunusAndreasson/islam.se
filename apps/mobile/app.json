@@ -2,7 +2,7 @@
   "expo": {
     "name": "islam.se",
     "slug": "islam-se-mobile",
-    "version": "1.3.45",
+    "version": "1.3.47",
     "orientation": "portrait",
     "scheme": "islamse",
     "userInterfaceStyle": "automatic",
@@ -88,7 +88,14 @@
             "image": "./assets/images/launch-transparent.png",
             "imageWidth": 1
           },
-          "backgroundColor": "#ece6d8",
+          "android": {
+            "image": "./assets/images/splash-icon.png",
+            "imageWidth": 240,
+            "dark": {
+              "image": "./assets/images/splash-icon-dark.png"
+            }
+          },
+          "backgroundColor": "#f1ede2",
           "dark": {
             "backgroundColor": "#1d2233"
           }
@@ -214,7 +221,8 @@
       "./plugins/withExactAlarmPermissions",
       "./plugins/withAndroidBackupRules",
       "./plugins/withAndroidLinkIntent",
-      "./plugins/withAndroidAccent"
+      "./plugins/withAndroidAccent",
+      "./plugins/with-display-p3"
     ],
     "experiments": {
       "typedRoutes": true,

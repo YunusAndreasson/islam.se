@@ -19,6 +19,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { crescentGeometry } from '@/lib/moon/shape';
+import { canvasColor } from '@/theme/wide-color';
 
 /** Room left inside the box for the rim stroke, so it is not clipped by the canvas edge. */
 const RIM_WIDTH = 1;
@@ -120,9 +121,9 @@ function CanvasMoon({ size, illumination, tilt = 0, lit, dark, rim }: Props) {
     // convention means a moon riding a rotating needle composes with it for free.
     <View style={{ width: size, height: size, transform: [{ rotate: `${tilt}deg` }] }}>
       <Canvas style={{ width: size, height: size }}>
-        <Path path={paths.disc} color={dark} />
-        <Path path={paths.lit} color={lit} />
-        <Path path={paths.disc} style="stroke" strokeWidth={RIM_WIDTH} color={rim} />
+        <Path path={paths.disc} color={canvasColor(dark)} />
+        <Path path={paths.lit} color={canvasColor(lit)} />
+        <Path path={paths.disc} style="stroke" strokeWidth={RIM_WIDTH} color={canvasColor(rim)} />
       </Canvas>
     </View>
   );

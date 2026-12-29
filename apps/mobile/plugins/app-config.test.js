@@ -2,6 +2,7 @@ const { expect, it } = require('@jest/globals');
 const { readFileSync } = require('node:fs');
 
 const { expo } = require('../app.json');
+const { basemapGroundFor } = require('../src/lib/map/nordicStyle');
 
 const pluginOptions = name => expo.plugins.find(entry => entry[0] === name)[1];
 
@@ -34,4 +35,15 @@ it('offers the same widget choices on iPhone and Android', () => {
   const list = key => `arrayOf(${values.map(choice => `"${choice[key]}"`).join(', ')})`;
   expect(dialog).toContain(list('value'));
   expect(dialog).toContain(list('name'));
+});
+
+// The app opens on the map, so the launch screen is the map's own land. iOS wants nothing on it;
+// Android always shows a splash, and an empty one looks like an app that has hung.
+it('launches on the colour of the map, with the mark on Android only', () => {
+  const splash = pluginOptions('expo-splash-screen');
+  expect(splash.backgroundColor).toBe(basemapGroundFor('light'));
+  expect(splash.dark.backgroundColor).toBe(basemapGroundFor('dark'));
+  expect(splash).not.toHaveProperty('image');
+  expect(splash.android.image).toBe('./assets/images/splash-icon.png');
+  expect(splash.android.dark.image).toBe('./assets/images/splash-icon-dark.png');
 });

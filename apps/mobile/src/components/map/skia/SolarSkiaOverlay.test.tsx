@@ -12,6 +12,7 @@ import * as lineGeometry from '@/lib/map/line-geometry';
 import { type Camera, project } from '@/lib/map/projection';
 import { PRAYER_STROKES, prayerColorFor } from '@/lib/solar/palette';
 import * as theme from '@/theme/useColors';
+import { canvasColor } from '@/theme/wide-color';
 import * as renderClock from '@/lib/map/useSolarRenderNow';
 import * as visibility from '@/lib/map/visible-line';
 import { nextFrame } from '@/test-utils/animated';
@@ -181,7 +182,7 @@ it.each(['light', 'dark'] as const)('keeps the %s edge under the ink and reserve
   jest.spyOn(theme, 'useActiveScheme').mockReturnValue(scheme);
   const props = { lines: LINE, preview: true };
   const view = await renderOverlay(props);
-  const color = prayerColorFor('dhuhr', scheme);
+  const color = canvasColor(prayerColorFor('dhuhr', scheme));
   const { edge, edgeOpacity } = PRAYER_STROKES[scheme];
   const colors = () => strokes().map((node) => node.props.color);
   expect(colors()).toEqual([edge, edge, edge, color]);
