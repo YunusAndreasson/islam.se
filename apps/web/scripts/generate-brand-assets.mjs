@@ -107,6 +107,33 @@ const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 writeFileSync(join(WEB, "favicon.svg"), FAVICON);
 note(join(WEB, "favicon.svg"), "mark, transparent, scheme-aware");
 
+// Same mark for what can't read an SVG favicon: older Safari, feed readers, crawlers that
+// ask for /favicon.ico. An .ico is a list of PNGs behind a 6-byte header and 16 bytes each.
+const icoSizes = [32, 48];
+const icoImages = await Promise.all(
+	icoSizes.map((size) =>
+		sharp(Buffer.from(disc({ size, blue: BLUE, gold: GOLD, scale: 30 / 32 })))
+			.png()
+			.toBuffer(),
+	),
+);
+const icoHead = Buffer.alloc(6 + 16 * icoSizes.length);
+icoHead.writeUInt16LE(1, 2);
+icoHead.writeUInt16LE(icoSizes.length, 4);
+let icoOffset = icoHead.length;
+for (const [i, image] of icoImages.entries()) {
+	const entry = 6 + 16 * i;
+	icoHead.writeUInt8(icoSizes[i], entry);
+	icoHead.writeUInt8(icoSizes[i], entry + 1);
+	icoHead.writeUInt16LE(1, entry + 4);
+	icoHead.writeUInt16LE(32, entry + 6);
+	icoHead.writeUInt32LE(image.length, entry + 8);
+	icoHead.writeUInt32LE(icoOffset, entry + 12);
+	icoOffset += image.length;
+}
+writeFileSync(join(WEB, "favicon.ico"), Buffer.concat([icoHead, ...icoImages]));
+note(join(WEB, "favicon.ico"), "32 and 48, light pair");
+
 // Standalone vector mark, no tile. Used by the PDF title page (Typst) and anywhere
 // the mark must sit on a ground the file itself does not own.
 writeFileSync(
