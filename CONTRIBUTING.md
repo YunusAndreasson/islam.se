@@ -21,7 +21,9 @@ Before a pull request:
   run `pnpm install --frozen-lockfile` in `apps/mobile` first.
 - For a change to the app, `cd apps/mobile && pnpm install --frozen-lockfile &&
   pnpm verify` passes too: typecheck, lint, the deprecated-API and React
-  Compiler checks, and the tests with their coverage gate.
+  Compiler checks, and the tests with their coverage gate. In a fresh clone, run
+  `pnpm exec expo customize tsconfig.json` there once first: it writes the typed
+  routes that Git ignores, and without them the typecheck misses a mistyped route.
 - Anything a reader sees follows [DESIGN.md](DESIGN.md).
 - One change per pull request, with a commit message in the repository's
   style: `fix(bonetider): …`, `feat(mobile): …`, `docs: …`.

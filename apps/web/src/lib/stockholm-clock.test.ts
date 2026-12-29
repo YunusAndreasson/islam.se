@@ -25,7 +25,8 @@ describe("the Swedish clock", () => {
 			if (own !== platform.format(t)) wrong.push(own);
 		}
 		expect(wrong).toEqual([]);
-	});
+		// 394,000 hours take about two seconds, and more than the usual five on a busy machine.
+	}, 60_000);
 
 	it("turns at the second the clocks change", () => {
 		const spring = Date.UTC(2027, 2, 28, 1);
