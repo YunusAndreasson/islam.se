@@ -7,15 +7,9 @@ import { memoize } from "./cache";
 // essays, no authored link data (plan §11, citation index).
 const QURAN_FOOTNOTE = /\[\^[^\]]+\]:\s*(?:Koranen,\s*|sura\s+)[^0-9\n]*?(\d{1,3}):(\d{1,3})/g;
 
-interface VerseCitation {
-	ayahKey: string;
-	slug: string;
-	publishedAt: string;
-}
-
-async function build(): Promise<Map<string, VerseCitation[]>> {
+async function build(): Promise<Map<string, string[]>> {
 	const entries = await getCollection("articles");
-	const map = new Map<string, VerseCitation[]>();
+	const map = new Map<string, string[]>();
 
 	for (const entry of entries) {
 		const body = entry.body ?? "";
@@ -25,15 +19,9 @@ async function build(): Promise<Map<string, VerseCitation[]>> {
 			if (seen.has(key)) continue;
 			seen.add(key);
 			const arr = map.get(key) ?? [];
-			arr.push({ ayahKey: key, slug: entry.id, publishedAt: entry.data.publishedAt });
+			arr.push(entry.id);
 			map.set(key, arr);
 		}
-	}
-
-	// Order citers most-recent-first so related surfaces can point to the freshest
-	// essay that engages a verse.
-	for (const arr of map.values()) {
-		arr.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 	}
 
 	return map;
@@ -50,7 +38,7 @@ export async function getVersesByEssay(): Promise<Map<string, Set<string>>> {
 	const index = await getCitationIndex();
 	const byEssay = new Map<string, Set<string>>();
 	for (const [ayahKey, citers] of index) {
-		for (const { slug } of citers) {
+		for (const slug of citers) {
 			const set = byEssay.get(slug) ?? new Set<string>();
 			set.add(ayahKey);
 			byEssay.set(slug, set);

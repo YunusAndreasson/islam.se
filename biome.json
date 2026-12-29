@@ -31,7 +31,11 @@
 				"noDescendingSpecificity": "off"
 			},
 			"correctness": {
-				"noUndeclaredVariables": "error"
+				"noUndeclaredVariables": "error",
+				"noUnusedFunctionParameters": "error",
+				"noUnusedImports": "error",
+				"noUnusedPrivateClassMembers": "error",
+				"noUnusedVariables": "error"
 			},
 			"suspicious": {
 				"noDeprecatedImports": "error",

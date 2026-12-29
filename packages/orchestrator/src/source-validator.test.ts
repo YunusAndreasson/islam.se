@@ -148,34 +148,6 @@ describe("SourceValidator", () => {
 		});
 	});
 
-	describe("validateSources", () => {
-		it("validates multiple sources and returns stats", () => {
-			const urls = [
-				"https://lu.se/article1",
-				"https://aftonbladet.se/article2",
-				"https://wikipedia.org/wiki/Test",
-				"https://random-site.com/page",
-			];
-
-			const { validations, stats } = validator.validateSources(urls);
-
-			expect(validations).toHaveLength(4);
-			expect(stats.total, "Total should count all input URLs").toBe(4);
-			expect(stats.high, "lu.se + wikipedia.org should be high credibility").toBe(2);
-			expect(stats.medium, "aftonbladet.se should be medium credibility").toBe(1);
-			expect(stats.rejected, "No URLs should be rejected").toBe(0);
-			expect(stats.low, "random-site.com should be low credibility").toBe(1);
-		});
-
-		it("returns empty stats for empty input", () => {
-			const { validations, stats } = validator.validateSources([]);
-
-			expect(validations).toHaveLength(0);
-			expect(stats.total).toBe(0);
-			expect(stats.high).toBe(0);
-		});
-	});
-
 	describe("verifyUrl", () => {
 		it("returns exists=true for successful HEAD request", async () => {
 			// Mock fetch globally for this test

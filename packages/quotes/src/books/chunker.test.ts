@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-	type ChunkingOptions,
-	chunkBook,
-	chunkText,
-	detectChapters,
-	estimatePassageCount,
-} from "./chunker.js";
+import { chunkBook, chunkText, detectChapters } from "./chunker.js";
 
 describe("chunkText", () => {
 	it("returns single chunk for text shorter than targetSize", () => {
@@ -340,30 +334,5 @@ describe("chunker invariants", () => {
 					`Prev tail: "${prevTail.slice(0, 60)}..." Curr head: "${currHead.slice(0, 60)}..."`,
 			).toBeGreaterThan(0);
 		}
-	});
-});
-
-describe("estimatePassageCount", () => {
-	it("calculates correct estimates for default options", () => {
-		// targetSize=800, overlap=200 means effectiveStep=600
-		const options: ChunkingOptions = { targetSize: 800, overlap: 200 };
-
-		expect(estimatePassageCount(600, options)).toBe(1);
-		expect(estimatePassageCount(1200, options)).toBe(2);
-		expect(estimatePassageCount(1800, options)).toBe(3);
-	});
-
-	it("handles custom targetSize and overlap", () => {
-		// targetSize=1000, overlap=100 means effectiveStep=900
-		const options: ChunkingOptions = { targetSize: 1000, overlap: 100 };
-
-		expect(estimatePassageCount(900, options)).toBe(1);
-		expect(estimatePassageCount(1800, options)).toBe(2);
-	});
-
-	it("uses default values when options not provided", () => {
-		// Default: targetSize=800, overlap=200, effectiveStep=600
-		expect(estimatePassageCount(600)).toBe(1);
-		expect(estimatePassageCount(1200)).toBe(2);
 	});
 });

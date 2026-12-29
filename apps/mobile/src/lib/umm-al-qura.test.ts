@@ -1,14 +1,14 @@
 import { expect, it } from '@jest/globals';
 
-import { gregorianToJDN, islamicToJDN, jdnToGregorian, jdnToIslamic } from './hijri';
+import { gregorianToJDN, islamicToJDN, jdnToIslamic } from './hijri';
 
 // The reference the site reads (apps/web/src/lib/markesdagar.ts), from the platform itself.
 const reference = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
   year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC',
 });
 const hijriOf = (jdn: number) => {
-  const { year, month, day } = jdnToGregorian(jdn);
-  const parts = reference.formatToParts(new Date(Date.UTC(year, month - 1, day, 12)));
+  const days = jdn - gregorianToJDN(1970, 1, 1);
+  const parts = reference.formatToParts(new Date((days + 0.5) * 86_400_000));
   const n = (type: string) => Number.parseInt(parts.find((p) => p.type === type)!.value, 10);
   return { year: n('year'), month: n('month'), day: n('day') };
 };

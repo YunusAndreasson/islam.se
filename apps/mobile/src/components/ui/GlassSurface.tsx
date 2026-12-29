@@ -27,7 +27,6 @@ import {
   GlassView,
   isGlassEffectAPIAvailable,
   isLiquidGlassAvailable,
-  type GlassStyle,
 } from 'expo-glass-effect';
 import { BlurView } from 'expo-blur';
 import Animated from 'react-native-reanimated';
@@ -103,8 +102,6 @@ type Props = {
    * wrapper — so iOS Liquid Glass clips its own layer (it doesn't honour ancestor
    * `overflow: hidden`). Defaults to 0 (square). */
   borderRadius?: number;
-  /** Glass material on iOS 26+. 'regular' is the frosted default; 'clear' is lighter. */
-  glassEffectStyle?: GlassStyle;
   /** iOS 26+: lets the glass react to touches/scrolls beneath it. */
   interactive?: boolean;
 } & (
@@ -127,7 +124,6 @@ export function GlassSurface({
   children,
   style,
   borderRadius = 0,
-  glassEffectStyle = 'regular',
   interactive = false,
   tint,
   tintStyle,
@@ -145,7 +141,7 @@ export function GlassSurface({
     material = LIQUID_GLASS ? (
       <GlassView
         style={[StyleSheet.absoluteFill, radius]}
-        glassEffectStyle={glassEffectStyle}
+        glassEffectStyle="regular"
         isInteractive={interactive}
       />
     ) : (

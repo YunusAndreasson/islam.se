@@ -39,7 +39,7 @@ const VALID_TONES = ["hopeful", "somber", "reflective", "ironic", "warning", "ne
 /**
  * Schema for a Norse saga quote
  */
-export const NorseQuoteSchema = z.object({
+const NorseQuoteSchema = z.object({
 	text: z.string().describe("The quote text in English"),
 	author: z.string().describe("The saga or source name"),
 	workTitle: z.string().describe("The specific work or section"),
@@ -68,7 +68,7 @@ export type NorseQuote = z.infer<typeof NorseQuoteSchema>;
 /**
  * Schema for extraction result
  */
-export const NorseExtractionResultSchema = z.object({
+const NorseExtractionResultSchema = z.object({
 	quotes: z.array(NorseQuoteSchema),
 	sourceUrl: z.string(),
 	extractedAt: z.string(),

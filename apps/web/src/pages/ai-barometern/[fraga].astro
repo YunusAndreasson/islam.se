@@ -270,8 +270,8 @@ const siblings = questions.filter((q) => q.theme === question.theme && q.id !== 
 						Påståenden som bara skiljer sig i vem de gäller, eller som prövar en princip mot ett
 						fall, visar hur svaren skiljer sig mellan fallen. En skillnad i svar förklarar inte i sig varför modellen svarade så.
 					</p>
-					{twins.map((row, i) => (
-						<TwinCompare row={row} currentId={question.id} showKey={i === 0} />
+					{twins.map((row) => (
+						<TwinCompare row={row} />
 					))}
 				</TitledSection>
 			)

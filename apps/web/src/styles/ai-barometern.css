@@ -271,11 +271,6 @@
 	}
 
 	/* ---- position strip (question page) ----------------------------------- */
-	/* Balance the break: »Avstår eller vägrar« split 2/1 against its neighbours' even halves. */
-	.abm-colhead {
-		display: block;
-		text-wrap: balance;
-	}
 	/* The dots answer for the model named beside them, so they start from the same line. Both
 	   cells were centred instead, and since a label runs to two lines — three when it carries
 	   »Eget företag« — the marks sat 12px below the name, 23px on the taller row. */
@@ -971,12 +966,6 @@
 		.abm-matrix tbody th[scope="row"] {
 			overflow-wrap: anywhere;
 			hyphens: auto;
-		}
-		.abm-colhead {
-			display: inline-block;
-			writing-mode: vertical-rl;
-			rotate: 180deg;
-			white-space: nowrap;
 		}
 		.abm-matrix thead th:not(:first-child) {
 			min-inline-size: 0;

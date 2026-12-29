@@ -162,12 +162,11 @@
 @media (width < 60rem) {
 	/* Paint containment (content-visibility: auto on .home-movement) would clip the row
 	   at the canvas edge, exactly where the bleed begins. */
-	.front .home :is(.tradar-home[data-home-tabs], .fordjupning-home) {
+	.front .home .fordjupning-home {
 		content-visibility: visible;
 	}
 
 	:is(
-		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
 		.essay-connections .ec-cards,
 		.home .card-row,
@@ -191,7 +190,6 @@
 	}
 
 	:is(
-			.front .home .tradar-home .home-cards,
 			.front .home .fordjupning-home .card-list,
 			.essay-connections .ec-cards,
 			.home .card-row,
@@ -205,7 +203,6 @@
 
 	/* The scroller clips a ring drawn outside a card: hold keyboard focus inside it. */
 	:is(
-			.front .home .tradar-home .home-cards,
 			.front .home .fordjupning-home .card-list,
 			.essay-connections .ec-cards,
 			.home .card-row,
@@ -224,7 +221,6 @@
    off by accident (joint review, 2026-12-18). */
 @media (width < 40rem) {
 	:is(
-		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
 		.essay-connections .ec-cards,
 		.home .card-row,
@@ -239,7 +235,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
 	:is(
-		.front .home .tradar-home .home-cards,
 		.front .home .fordjupning-home .card-list,
 		.essay-connections .ec-cards,
 		.home .card-row,

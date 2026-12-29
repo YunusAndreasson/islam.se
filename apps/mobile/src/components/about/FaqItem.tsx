@@ -26,7 +26,6 @@ export function FaqItem({
   answer,
   extra,
   divider = false,
-  defaultExpanded = false,
 }: {
   question: string;
   answer: string;
@@ -36,12 +35,11 @@ export function FaqItem({
    *  question, whose answer describes six coloured lines it cannot name the colours of. */
   extra?: ReactNode;
   divider?: boolean;
-  defaultExpanded?: boolean;
 }) {
   const c = useColors();
   const styles = useMemo(() => makeStyles(c), [c]);
 
-  const [expanded, setExpanded] = useState(defaultExpanded);
+  const [expanded, setExpanded] = useState(false);
   const reveal = useReveal(expanded);
   const chevronStyle = {
     transform: [{ rotate: expanded ? '180deg' : '0deg' }],

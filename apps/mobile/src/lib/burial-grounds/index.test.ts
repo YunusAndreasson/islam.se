@@ -2,7 +2,6 @@ import { describe, expect, it } from '@jest/globals';
 
 import {
   type BurialGround,
-  burialGroundById,
   burialGroundForPress,
   getBurialGrounds,
   sectionLabel,
@@ -58,10 +57,6 @@ describe('sectionLabel', () => {
 });
 
 describe('the mirrored list', () => {
-  it('resolves every id back to its record', () => {
-    for (const g of grounds) expect(burialGroundById(g.id)).toBe(g);
-  });
-
   it('cites a source for every record', () => {
     expect(grounds.filter((g) => !g.source.startsWith('https://')).map((g) => g.id)).toEqual([]);
   });

@@ -86,8 +86,6 @@ export interface MoonAppearance {
   /** Topocentric azimuth (0 = north, 90 = east) and altitude, degrees, refraction included. */
   azimuth: number;
   altitude: number;
-  /** Apparent angular diameter, degrees. Feeds the crescent-width term in lib/moon/visibility. */
-  diameterDeg: number;
 }
 
 /** The Moon as it stands over one place at one instant, with its age. */
@@ -98,7 +96,7 @@ export interface MoonSky extends MoonAppearance {
 }
 
 /**
- * Everything a drawing needs: four library calls, no searches.
+ * Everything a drawing needs: a few library calls, no searches.
  *
  * The age is what costs — {@link lastNewMoon} walks conjunctions and is over half the work of
  * a full {@link moonSky}. The map's nav disc reads only the phase, the tilt and nothing else,
@@ -117,7 +115,6 @@ export function moonAppearance(coords: LatLng, at: Date): MoonAppearance {
     limbAngle: brightLimbAngle(moon, sun),
     azimuth: moon.azimuth,
     altitude: moon.altitude,
-    diameterDeg: Astronomy.Libration(at).diam_deg,
   };
 }
 
@@ -155,18 +152,16 @@ export function lastNewMoon(at: Date): Date {
   return found ? found.date : at;
 }
 
-/** The four named instants of the Swedish almanac, next after `from`. */
+/** The next new and full moon after `from`. */
 export interface NextPhases {
   newMoon: Date | null;
-  firstQuarter: Date | null;
   full: Date | null;
-  lastQuarter: Date | null;
 }
 
 export function nextPhases(from: Date): NextPhases {
   const at = (targetLon: number): Date | null =>
     Astronomy.SearchMoonPhase(targetLon, from, LUNATION_WINDOW_DAYS)?.date ?? null;
-  return { newMoon: at(0), firstQuarter: at(90), full: at(180), lastQuarter: at(270) };
+  return { newMoon: at(0), full: at(180) };
 }
 
 /**
@@ -219,7 +214,6 @@ export function sunsetAt(coords: LatLng, dayStart: Date, dayLengthMs = DAY_MS): 
  *  library; kept a plain record so the test can hand-write one. */
 export interface SkyGeometry {
   moonAltitude: number;
-  moonAzimuth: number;
   sunAltitude: number;
   sunAzimuth: number;
   /** Topocentric elongation Moon–Sun, degrees (the "arc of light"). */
@@ -240,7 +234,6 @@ export function skyGeometry(coords: LatLng, at: Date): SkyGeometry {
   const cosSep = Math.sin(am) * Math.sin(as) + Math.cos(am) * Math.cos(as) * Math.cos(dAz);
   return {
     moonAltitude: moon.altitude,
-    moonAzimuth: moon.azimuth,
     sunAltitude: sun.altitude,
     sunAzimuth: sun.azimuth,
     elongation: Math.acos(Math.min(1, Math.max(-1, cosSep))) / DEG,

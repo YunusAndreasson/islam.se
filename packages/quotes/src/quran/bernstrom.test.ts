@@ -1,11 +1,6 @@
 import Database from "better-sqlite3";
 import { beforeAll, describe, expect, it } from "vitest";
-import {
-	getBernstromRange,
-	getBernstromVerse,
-	resolveSurahNumber,
-	SURAH_NAMES,
-} from "./bernstrom.js";
+import { getBernstromRange, resolveSurahNumber, SURAH_NAMES } from "./bernstrom.js";
 
 function createDb(): Database.Database {
 	const db = new Database(":memory:");
@@ -39,7 +34,7 @@ function createDb(): Database.Database {
 	return db;
 }
 
-describe("getBernstromVerse / getBernstromRange", () => {
+describe("getBernstromRange", () => {
 	let db: Database.Database;
 	beforeAll(() => {
 		db = createDb();
@@ -48,22 +43,21 @@ describe("getBernstromVerse / getBernstromRange", () => {
 	it("returns Bernström verbatim — dashes and capitals as published", () => {
 		// The svar pipeline once rewrote the opening of 2:173 (»Vad Han har förbjudit …«)
 		// because a capital pronoun looked wrong. The house text is not normalised.
-		expect(getBernstromVerse(2, 173, db)).toBe(
+		expect(getBernstromRange(2, 173, 173, db)).toBe(
 			"Vad Han har förbjudit er är kött av självdöda djur, blod och svinkött - inte den som av trots överträder",
 		);
 	});
 
 	it("returns null for a missing verse or a verse without Bernström text", () => {
-		expect(getBernstromVerse(4, 60, db)).toBeNull();
-		expect(getBernstromVerse(4, 62, db)).toBeNull();
-		expect(getBernstromVerse(4.5, 1, db)).toBeNull();
+		expect(getBernstromRange(4, 60, 60, db)).toBeNull();
+		expect(getBernstromRange(4, 62, 62, db)).toBeNull();
+		expect(getBernstromRange(4.5, 1, 1, db)).toBeNull();
 	});
 
 	it("joins a range with single spaces", () => {
 		expect(getBernstromRange(4, 58, 59, db)).toBe(
 			"GUD befaller er att till den rättmätige ägaren återlämna det som ni fått er anförtrott TROENDE! Lyd Gud och lyd Sändebudet",
 		);
-		expect(getBernstromRange(4, 58, 58, db)).toBe(getBernstromVerse(4, 58, db));
 	});
 
 	it("refuses a range with a gap — a silently dropped verse would be a misquote", () => {

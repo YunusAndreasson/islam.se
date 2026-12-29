@@ -75,7 +75,7 @@ export interface PrayerLineData {
 }
 
 /** One of the viewed day's prayers at the reader's own place. */
-export interface PrayerMoment {
+interface PrayerMoment {
   prayer: PrayerKey;
   at: number;
 }

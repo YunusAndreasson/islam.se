@@ -10,7 +10,6 @@ interface SelectableListProps<T> {
 	onKey?: (input: string, item: T, index: number) => void;
 	onFocusChange?: (item: T, index: number) => void;
 	maxVisible?: number;
-	isActive?: boolean;
 }
 
 export function SelectableList<T>({
@@ -21,9 +20,8 @@ export function SelectableList<T>({
 	onKey,
 	onFocusChange,
 	maxVisible = 10,
-	isActive = true,
 }: SelectableListProps<T>): React.ReactElement {
-	const { isFocused } = useFocus({ autoFocus: true, isActive });
+	const { isFocused } = useFocus({ autoFocus: true });
 	const [selectedIndex, setSelectedIndex] = useState(0);
 
 	// Clamp selectedIndex if items change

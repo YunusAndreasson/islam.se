@@ -54,7 +54,7 @@ function plate(
 }
 
 export type Scheme = "light" | "dark";
-export type Variant = "home" | "full" | "screen";
+export type Variant = "full" | "screen";
 
 export interface FieldLocation {
 	name: string;
@@ -68,7 +68,7 @@ export interface FieldConfig {
 	scheme: Scheme;
 	variant: Variant;
 	/** Where the field is looking. Absent → the variant's default contain-fit of its
-	 *  own frame, which is what home and full have always done. */
+	 *  own frame, which is what full has always done. */
 	camera?: Camera;
 	/** True while a camera move is in flight. The renderer then takes its cheap path:
 	 *  no shadow blur (the single most expensive step, measured at 5–25 ms a frame at
@@ -257,10 +257,6 @@ const SCREEN_NEIGHBOR_EDGE = {
 	light: "rgba(26,23,18,0.17)",
 	dark: "rgba(232,229,224,0.17)",
 } as const;
-// Stroked under a prayer line, in the ground's own tone. A casing is how a printed map
-// keeps a route legible across everything it crosses; the glow this replaces was doing
-// the same job by smearing the line's own colour 36 px into the sea.
-const SCREEN_CASING = { light: "rgba(255,246,232,0.38)", dark: "rgba(20,17,12,0.36)" } as const;
 // Lower than the article map's 0.88: at 840 px the opaque plate read as a UI chip
 // dropped onto the map rather than a label belonging to it.
 const SCREEN_PLATE = { light: "rgba(255,246,232,0.52)", dark: "rgba(20,17,12,0.50)" } as const;
@@ -334,10 +330,6 @@ interface Cartography {
 	sea: string;
 	edge: string;
 	neighborEdge: string;
-	/** Screen only. A casing stroked under each prayer line so it stays readable over
-	 *  both the lit and the dark half of the same map — the modern cartographic way of
-	 *  doing what a glow was doing badly. Empty string = no casing (the article maps). */
-	casing: string;
 	/** The plate behind a label. The wall wants a scrim, not a chip. */
 	plate: string;
 	/** Screen only. A stroked halo instead of a plate — empty string keeps the plate. */
@@ -352,7 +344,6 @@ function cartographyFor(variant: Variant, scheme: Scheme): Cartography {
 			sea: SCREEN_SEA[scheme],
 			edge: SCREEN_EDGE[scheme],
 			neighborEdge: SCREEN_NEIGHBOR_EDGE[scheme],
-			casing: SCREEN_CASING[scheme],
 			plate: SCREEN_PLATE[scheme],
 			halo: SCREEN_HALO[scheme],
 		};
@@ -362,7 +353,6 @@ function cartographyFor(variant: Variant, scheme: Scheme): Cartography {
 		sea: SEA[scheme],
 		edge: EDGE[scheme],
 		neighborEdge: NEIGHBOR_EDGE[scheme],
-		casing: "",
 		plate: LABEL_PLATE[scheme],
 		halo: "",
 	};
@@ -474,7 +464,6 @@ const LINE_BBOX: [number, number, number, number] = [-16, 50, 52, 74];
 // The lattice covers the WIDEST frame a variant can show, never the current camera —
 // so zooming in costs no lattice work and a line does not stop at the old frame edge.
 const GRID_BOUNDS: Record<Variant, [number, number, number, number]> = {
-	home: LINE_BBOX,
 	full: LINE_BBOX,
 	// The wall's map runs to the screen edges and shows ~60° of longitude, so a lattice
 	// over LINE_BBOX ended every prayer line at lon −8 — Maghrib stopped dead in the
@@ -489,7 +478,6 @@ const GRID_BOUNDS: Record<Variant, [number, number, number, number]> = {
 // is in latitude. Spending the cells where the curvature is buys a visibly smoother
 // line at a wall's scale for far less than a uniform refinement would cost.
 const GRID_STEP: Record<Variant, { latStep: number; lonStep: number }> = {
-	home: { latStep: 0.6, lonStep: 0.95 },
 	full: { latStep: 0.4, lonStep: 0.6 },
 	screen: { latStep: 0.25, lonStep: 0.7 },
 };
@@ -499,14 +487,14 @@ const GRID_STEP: Record<Variant, { latStep: number; lonStep: number }> = {
  *
  * The literals throughout this file were tuned against a 384 px card. On a 1920×1080
  * wall they would be hairlines: a 1.5 px isoline core is invisible across a foyer, and
- * 11 px labels are unreadable at four metres. `u` is 1 for home and full, so those two
- * are byte-identical to what the site already ships, and rises to about 3 on a screen.
+ * 11 px labels are unreadable at four metres. `u` is 1 for full, so it
+ * is byte-identical to what the site already ships, and rises to about 3 on a screen.
  */
 interface Metrics {
 	u: number;
 }
 
-/** The page map's place names (home, full; the wall has APP_MAP): the mosque map's warm
+/** The page map's place names (the wall has APP_MAP): the mosque map's warm
  *  label inks (moskeer-map.ts PALETTE), so the site's two maps letter their places alike,
  *  and a scale on the wall's label sizes that sets a city at the anchors' 10 px. Added
  *  with the page's detail (map-detail-page.ts) when the user found the map »very boring
@@ -520,8 +508,7 @@ const PAGE_LABEL_METRICS = { u: 1.65 } as const;
 
 function metricsFor(variant: Variant, w: number, h: number): Metrics {
 	// 360 is the reference short edge the existing literals were tuned at (the full
-	// card is 384 px, the home card 304). Capped so a 4K panel does not draw a
-	// cartoon.
+	// card is 384 px). Capped so a 4K panel does not draw a cartoon.
 	if (variant !== "screen") return { u: 1 };
 	return { u: Math.min(3.5, Math.max(1, Math.min(w, h) / 360)) };
 }
@@ -539,14 +526,12 @@ interface Transform {
 }
 
 /**
- * The frame a variant draws into, including the band the home variant reserves at the
- * bottom for its floating readout — the silhouette is fitted ABOVE it, never under.
+ * The frame a variant draws into.
  *
  * Exported because the screen's engine has to build the same wide camera the renderer
  * would, in order to schedule a move toward the close one.
  */
 function viewportFor(w: number, h: number, variant: Variant): Viewport {
-	const reserveBottom = variant === "home" ? Math.max(74, h * 0.14) : 0;
 	// On the page at least the mosque map's 24px (SWEDEN_FIT in moskeer-map.ts): framed on
 	// Sweden, 4% of a 380px map left Skåne and the Malmö label on the bottom edge.
 	const pad = variant === "screen" ? h * 0.03 : Math.max(24, h * 0.04);
@@ -555,7 +540,7 @@ function viewportFor(w: number, h: number, variant: Variant): Viewport {
 		h,
 		padX: w * (variant === "screen" ? 0.03 : 0.05),
 		padTop: pad,
-		padBottom: pad + reserveBottom,
+		padBottom: pad,
 	};
 }
 
@@ -1447,17 +1432,15 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 		ctx.lineTo(t.w, y);
 		ctx.stroke();
 		ctx.setLineDash([]);
-		if (variant !== "home") {
-			ctx.font = `600 ${10 * m.u}px ${resolveLabelFont()}`;
-			ctx.textAlign = "left";
-			ctx.textBaseline = "alphabetic";
-			ctx.fillStyle = GRATICULE[scheme];
-			ctx.fillText("Polcirkeln", (t.safeLeft ?? 0) + 10 * m.u, y - 5 * m.u);
-		}
+		ctx.font = `600 ${10 * m.u}px ${resolveLabelFont()}`;
+		ctx.textAlign = "left";
+		ctx.textBaseline = "alphabetic";
+		ctx.fillStyle = GRATICULE[scheme];
+		ctx.fillText("Polcirkeln", (t.safeLeft ?? 0) + 10 * m.u, y - 5 * m.u);
 		ctx.restore();
 	}
 
-	/** Anchor cities — a dot each, named on the full variant. The current location
+	/** Anchor cities — a dot each, named. The current location
 	 *  is skipped; it already carries the brass marker. */
 	/** On the wall a city name gives way: skipped when it would be cut by the edge of the
 	 *  map, or would sit under a prayer line's label. */
@@ -1489,7 +1472,6 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 		t: Transform,
 		loc: FieldLocation,
 		scheme: Scheme,
-		variant: Variant,
 		m: Metrics,
 		avoid: readonly LabelBox[],
 		inset: number | null,
@@ -1510,10 +1492,8 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 			ctx.arc(x, y, 1.6 * m.u, 0, Math.PI * 2);
 			ctx.fillStyle = ANCHOR_DOT[scheme];
 			ctx.fill();
-			if (variant !== "home") {
-				ctx.fillStyle = ANCHOR_TEXT[scheme];
-				ctx.fillText(a.name, x + 4.5 * m.u, y);
-			}
+			ctx.fillStyle = ANCHOR_TEXT[scheme];
+			ctx.fillText(a.name, x + 4.5 * m.u, y);
 			placed.push(anchorBox(a.name, x, y, m));
 		}
 		ctx.restore();
@@ -1827,7 +1807,7 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 		ctx.lineWidth = 1.5 * m.u;
 		ctx.strokeStyle = ON_MARK[scheme];
 		ctx.stroke();
-		if (variant !== "home" && loc.name) {
+		if (loc.name) {
 			const size = markerLabelSize(variant, m);
 			ctx.font = `600 ${size}px ${resolveLabelFont()}`;
 			ctx.textBaseline = "middle";
@@ -1890,7 +1870,6 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 				t,
 				cfg.location,
 				ink,
-				cfg.variant,
 				m,
 				[...avoid, ...markerBoxes(t, cfg.location, cfg.variant, m)],
 				4,
@@ -2406,7 +2385,7 @@ export function createFieldRenderer(canvas: HTMLCanvasElement) {
 
 		const m = metricsFor(cfg.variant, w, h);
 		const vp = viewportFor(w, h, cfg.variant);
-		// No camera means "frame the whole country", which is what home and full have
+		// No camera means "frame the whole country", which is what full has
 		// always shown and what the screen shows for most of the day.
 		const t = transformForCamera(cfg.camera ?? cameraForBBox(VIEW_BBOX, vp), w, h);
 		t.safeLeft = cfg.occludedLeft ?? 0;

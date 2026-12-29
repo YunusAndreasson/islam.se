@@ -36,7 +36,6 @@
 		"books": "pnpm run pdf && pnpm run epub",
 		"test": "vitest run --project web",
 		"lint": "biome check .",
-		"knip": "knip --directory ../.. --workspace apps/web",
 		"check:edge": "node scripts/ship-test/e2e.mjs && pnpm --filter @islam-se/rattelse-mailer exec cf build"
 	},
 	"dependencies": {

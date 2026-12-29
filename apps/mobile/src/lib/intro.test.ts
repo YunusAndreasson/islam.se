@@ -8,7 +8,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { completeIntro, decideIntroHistory, decideIntroStatus, loadIntro, loadIntroStatus } from './intro';
+import { completeIntro, decideIntroHistory, decideIntroStatus, loadIntro } from './intro';
 import { SETTINGS_STORAGE_KEY } from './settings/store';
 
 const INTRO_KEY = 'introSeen:v1';
@@ -75,10 +75,10 @@ describe('the persisted record', () => {
   });
 
   it('is pending on a fresh install and done after the flow finishes', async () => {
-    expect(await loadIntroStatus()).toBe('pending');
+    expect((await loadIntro()).status).toBe('pending');
     await completeIntro();
     expect(await AsyncStorage.getItem(INTRO_KEY)).not.toBeNull();
-    expect(await loadIntroStatus()).toBe('done');
+    expect((await loadIntro()).status).toBe('done');
   });
 
   it('keeps how the pass ended, and reads it back with the gate', async () => {
@@ -94,7 +94,7 @@ describe('the persisted record', () => {
 
   it('is done for an upgrading user, without them touching anything', async () => {
     await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, SETTINGS_BLOB);
-    expect(await loadIntroStatus()).toBe('done');
+    expect((await loadIntro()).status).toBe('done');
   });
 
   it('lets the user through when storage cannot be read at all', async () => {
@@ -104,7 +104,7 @@ describe('the persisted record', () => {
     // be able to trap someone behind a wizard — so a failed read resolves to 'done'
     // rather than defaulting to 'pending' the way the hint stores do (a hint that
     // reappears is a nuisance; a wizard you cannot get past is a broken app).
-    expect(await loadIntroStatus()).toBe('done');
+    expect((await loadIntro()).status).toBe('done');
     jest.mocked(AsyncStorage.multiGet).mockRejectedValueOnce(new Error('storage unavailable'));
     expect(await loadIntro()).toEqual({ status: 'done', history: null });
   });
@@ -127,6 +127,6 @@ describe('the persisted record', () => {
 
     await AsyncStorage.removeItem(INTRO_KEY);
 
-    expect(await loadIntroStatus()).toBe('done');
+    expect((await loadIntro()).status).toBe('done');
   });
 });

@@ -5,10 +5,7 @@
 // Bernström (house translation for quotes) and sura names
 export {
 	getBernstromRange,
-	getBernstromVerse,
 	resolveSurahNumber,
-	SURAH_NAMES,
-	type SurahName,
 } from "./bernstrom.js";
 
 // Database
@@ -18,14 +15,10 @@ export {
 	deleteAllVerseEmbeddings,
 	getAllVerses,
 	getQuranStats,
-	getSurah,
 	getVerse,
 	initQuranDatabase,
 	insertVerse,
 	insertVerseEmbedding,
-	type QuranStats,
-	type QuranVerse,
-	rebuildQuranFts,
 	type StoredVerse,
 	searchVerses,
 	searchVersesSemantic,

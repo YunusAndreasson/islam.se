@@ -329,14 +329,3 @@ export function chunkBook(text: string, options: ChunkingOptions = {}): Chunking
 
 	return { chapters, chunks: allChunks };
 }
-
-/**
- * Estimates the number of passages that will be created for a given text length.
- */
-export function estimatePassageCount(textLength: number, options: ChunkingOptions = {}): number {
-	const targetSize = options.targetSize ?? 800;
-	const overlap = options.overlap ?? 200;
-	const effectiveStep = targetSize - overlap;
-
-	return Math.ceil(textLength / effectiveStep);
-}

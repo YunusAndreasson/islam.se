@@ -1,0 +1,77 @@
+{
+	// Unused files, exports, types and dependencies in every workspace. `pnpm knip` runs
+	// this and then the app's own apps/mobile/knip.jsonc (the app is a separate pnpm
+	// project, which knip does not take in as a workspace). Part of `pnpm verify` and CI.
+	//
+	// A file that a person or a skill runs by hand is an `entry`, not an `ignore`: then
+	// what it imports counts as used, and the rest of the file is still checked.
+	"$schema": "./node_modules/knip/schema.json",
+	"workspaces": {
+		".": {
+			"entry": [
+				// Run by the skills that own them.
+				".claude/skills/*/scripts/*.mjs",
+				// Run by hand (docs/context-eval).
+				"docs/context-eval/probe.cjs"
+			],
+			"project": ["scripts/*.mjs", "docs/**/*.cjs", ".claude/skills/**/*.mjs"],
+			// Named in the JSDoc types of .markdownlint-rules; markdownlint-cli2 brings it.
+			"ignoreDependencies": ["markdownlint"]
+		},
+		// Used only in this repository, so an export that no app reads is unused in their
+		// index files too.
+		"packages/*": {
+			"project": ["src/**/*.ts"],
+			"includeEntryExports": true
+		},
+		"apps/*": {
+			"project": ["src/**/*.{ts,tsx}"]
+		},
+		"apps/mcp-articles": {
+			"project": ["src/**/*.ts", "scripts/**/*.ts"],
+			"ignoreDependencies": ["wrangler"]
+		},
+		"apps/redaktion": {
+			"entry": ["src/{router,start}.{ts,tsx}!", "src/routes/**/*.{ts,tsx}!"],
+			"project": ["src/**/*.{ts,tsx,css}"]
+		},
+		"apps/web": {
+			"entry": [
+				"scripts/*.{ts,mjs}",
+				"scripts/ship-test/fake-network.mjs",
+				// Parked, not dead: the day's line, kept until the front page's six times as
+				// figures are accepted (docs/design-history.md). Use it or delete it then.
+				"src/components/PrayerHorizon.astro"
+			],
+			"project": ["src/**/*.{ts,astro}", "scripts/**/*.{ts,mjs}"]
+		},
+		"apps/web/workers/*": {
+			"project": ["src/**/*.{js,ts}"],
+			"ignoreDependencies": ["wrangler"]
+		},
+		// Its own pnpm project, so it is named here.
+		"scripts/weather": {
+			"entry": ["build.mjs"],
+			"project": ["*.{mjs,ts}"],
+			"ignoreDependencies": ["wrangler"]
+		}
+	},
+	// Checked with its own config.
+	"ignore": ["apps/mobile/**"],
+	// `shadcn add` writes these files whole.
+	"ignoreIssues": { "apps/redaktion/src/components/ui/**": ["exports", "types"] },
+	// Programs installed on the machine, not in the project; and cf, which scripts/weather
+	// installs from its own lockfile when it ships.
+	"ignoreBinaries": [
+		"cf",
+		"codex",
+		"expo",
+		"ffmpeg",
+		"ffprobe",
+		"hunspell",
+		"magick",
+		"pdftotext",
+		"typst",
+		"uvx"
+	]
+}

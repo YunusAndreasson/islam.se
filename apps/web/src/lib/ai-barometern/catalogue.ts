@@ -183,13 +183,3 @@ export function ignoreModel(file: ModelsFile, id: string, today: string, note: s
 export function pendingModels(file: ModelsFile): SeenModel[] {
 	return file.seen.filter((s) => s.decision === "pending" && !s.removedAt);
 }
-
-/** The model that stood for `family` on `date`. On a switch day the new model wins. */
-export function modelInForce(
-	file: ModelsFile,
-	family: FamilyKey,
-	date: string,
-): AdoptedModel | null {
-	const eligible = file.families[family].history.filter((h) => h.adoptedAt <= date);
-	return eligible.at(-1) ?? null;
-}

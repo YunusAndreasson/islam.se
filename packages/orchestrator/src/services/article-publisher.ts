@@ -321,10 +321,6 @@ export class ArticlePublisher {
 		return existsSync(join(this.articlesDir, `${slug}.md`));
 	}
 
-	getArticlesDir(): string {
-		return this.articlesDir;
-	}
-
 	getArticle(slug: string): string | null {
 		const filePath = join(this.articlesDir, `${slug}.md`);
 		if (!existsSync(filePath)) return null;

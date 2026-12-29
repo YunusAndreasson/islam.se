@@ -1,0 +1,28 @@
+{
+  // Unused files, exports, types and dependencies in the app: `pnpm exec knip` here, or
+  // `pnpm knip` in the repository's root, which also checks the other workspaces.
+  // It is not a script in package.json, because those are part of the native fingerprint.
+  "$schema": "../../node_modules/knip/schema.json",
+  // Run by hand, by CI or by the release scripts.
+  "entry": ["scripts/**/*.{js,mjs}", "store.config.js"],
+  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.{js,mjs}", "plugins/**/*.js", "*.{js,ts}"],
+  // Installed on the machine: draws the map's pins (scripts/build-map-pins.mjs).
+  "ignoreBinaries": ["rsvg-convert"],
+  "ignoreDependencies": [
+    // Unused, but a native module: taking it out changes the native build. Remove it
+    // from package.json and from here with the next native version.
+    "expo-store-review",
+    // Tools run by hand or by an agent.
+    "@expo/agent-cli",
+    "@swmansion/argent",
+    // Come with Expo, React Native Skia and MapLibre, at the version those need.
+    "@expo/config-plugins",
+    "babel-preset-expo",
+    "babel-plugin-react-compiler",
+    "expo-modules-autolinking",
+    "expo-modules-core",
+    "canvaskit-wasm",
+    "@maplibre/maplibre-gl-style-spec",
+    "geojson"
+  ]
+}

@@ -781,19 +781,4 @@ export class IdeationService {
 			return false;
 		}
 	}
-
-	/**
-	 * Get the output directory path for a topic
-	 */
-	getOutputDir(topic: string): string {
-		const topicSlug = slugify(topic);
-		return join(this.options.outputDir, "ideas", topicSlug);
-	}
-
-	/**
-	 * Get a topic slug from text
-	 */
-	getSlug(text: string): string {
-		return slugify(text);
-	}
 }

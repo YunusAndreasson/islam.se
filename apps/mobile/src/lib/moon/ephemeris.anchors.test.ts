@@ -143,18 +143,11 @@ describe('phase instants — against the published conjunction', () => {
     expect(isoDay(present(nextPhases(utc('2026-02-20T00:00:00Z')).full))).toBe('2026-03-03');
   });
 
-  it('returns the four quarters in the order they next occur', () => {
-    // Searched from just after a conjunction: the quarter, then full, then the last
-    // quarter, and only then the NEXT new moon a lunation away. A backwards window or a
-    // swapped target longitude scrambles this and nothing else notices.
+  it('returns the full moon before the new moon when searched from just after a conjunction', () => {
+    // The NEXT new moon is a lunation away. A backwards window or a swapped target
+    // longitude scrambles this and nothing else notices.
     const p = nextPhases(utc('2026-01-19T00:00:00Z'));
-    const first = present(p.firstQuarter).getTime();
-    const full = present(p.full).getTime();
-    const last = present(p.lastQuarter).getTime();
-    const next = present(p.newMoon).getTime();
-    expect(first).toBeLessThan(full);
-    expect(full).toBeLessThan(last);
-    expect(last).toBeLessThan(next);
+    expect(present(p.full).getTime()).toBeLessThan(present(p.newMoon).getTime());
   });
 });
 

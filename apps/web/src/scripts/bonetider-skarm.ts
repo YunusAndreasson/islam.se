@@ -78,7 +78,7 @@ function mount(root: HTMLElement): void {
 	// Framed means the builder's live preview. It is the real display page — that is the
 	// point of previewing it — but it must not take the wake lock, hide the cursor,
 	// schedule a reload or offer a fullscreen button inside somebody's settings form.
-	const preview = root.dataset.preview === "1" || window.self !== window.top;
+	const preview = window.self !== window.top;
 	const found = root.querySelector<HTMLCanvasElement>(".ms-canvas");
 	if (!found) return;
 	// Re-bound after the guard: TypeScript does not carry the narrowing into the nested

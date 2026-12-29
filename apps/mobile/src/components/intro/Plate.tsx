@@ -5,7 +5,7 @@
 // own blues with one brass light, and the same place repainted at night for the dark theme.
 // The frame adds nothing to them: no scrim, no wash, no gradient.
 import { type ReactNode, useState } from 'react';
-import { Image, type ImageSourcePropType, type StyleProp, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { Image, type ImageSourcePropType, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { radius, space } from '@/theme/tokens';
 import { useActiveScheme, useColors } from '@/theme/useColors';
@@ -24,12 +24,11 @@ const PLATES: Record<PlateScene, { ratio: number; sky: number; skyShort: number;
 const SHORT_WINDOW = 700;
 const LARGE_TEXT = 1.15;
 
-export function Plate({ scene, children, crowded, style }: {
+export function Plate({ scene, children, crowded }: {
   scene: PlateScene; children?: ReactNode;
   /** A good deal stands under the plate (the widget's three steps): it gives up sky a size
    *  early, so the beat's button stays on a short screen. */
   crowded?: boolean;
-  style?: StyleProp<ViewStyle>;
 }) {
   const c = useColors();
   const scheme = useActiveScheme();
@@ -47,7 +46,7 @@ export function Plate({ scene, children, crowded, style }: {
         const { width, height } = e.nativeEvent.layout;
         setFrame(old => (old.width === width && old.height === height ? old : { width, height }));
       }}
-      style={[styles.frame, { paddingTop: sky, backgroundColor: c.paperSunken, borderColor: c.hairline }, style]}
+      style={[styles.frame, { paddingTop: sky, backgroundColor: c.paperSunken, borderColor: c.hairline }]}
     >
       {frame.width > 0 && (
         <Image

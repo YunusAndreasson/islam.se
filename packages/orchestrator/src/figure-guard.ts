@@ -31,12 +31,12 @@ import { join } from "node:path";
 
 type FigureKind = "chart" | "table";
 
-export interface GuardDataset {
+interface GuardDataset {
 	id: string;
 	rows: Array<{ label: string; values: string[] }>;
 }
 
-export interface GuardVerdict {
+interface GuardVerdict {
 	ok: boolean;
 	/** Every reason the figure was refused, for the run log. Empty when ok. */
 	reasons: string[];

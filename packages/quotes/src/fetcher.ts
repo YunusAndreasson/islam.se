@@ -282,13 +282,6 @@ export async function fetchText(url: string): Promise<FetchResult> {
 }
 
 /**
- * Fetches multiple texts from URLs in parallel
- */
-export async function fetchTexts(urls: string[]): Promise<FetchResult[]> {
-	return Promise.all(urls.map(fetchText));
-}
-
-/**
  * Extracts metadata from URL and optional text header
  * Used for fixing existing database entries
  */

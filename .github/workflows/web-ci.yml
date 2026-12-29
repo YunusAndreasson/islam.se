@@ -45,6 +45,11 @@ jobs:
         with:
           typst-version: '0.15.1'
       - run: pnpm install --frozen-lockfile
+      # The app is its own pnpm project. `pnpm verify` runs knip over it too, and knip reads
+      # the app's Babel, ESLint and Jest configuration, which need their packages.
+      - name: Install the mobile app's packages
+        run: pnpm install --frozen-lockfile
+        working-directory: apps/mobile
       # Includes the full build and page budgets. No deployment or credentials.
       - name: Check mobile mirrors against canonical map data
         run: node apps/mobile/scripts/sync-web-data.mjs --check

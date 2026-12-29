@@ -32,7 +32,6 @@ export interface Viewport {
 	h: number;
 	padX: number;
 	padTop: number;
-	/** The home variant reserves a band here for its floating readout. */
 	padBottom: number;
 }
 
@@ -42,8 +41,8 @@ export type BBox = readonly [west: number, south: number, east: number, north: n
  * Contain-fit: the whole bbox inside the padded frame, centred.
  *
  * This reproduces the framing render-field.ts has always used, including its
- * asymmetric padding — the `padBottom − padTop` term is what keeps the silhouette
- * sitting above the home variant's reserved dock band rather than under it.
+ * asymmetric padding: the `padBottom − padTop` term keeps the silhouette above a band
+ * reserved at the bottom.
  */
 export function cameraForBBox(bbox: BBox, vp: Viewport): Camera {
 	const [west, south, east, north] = bbox;

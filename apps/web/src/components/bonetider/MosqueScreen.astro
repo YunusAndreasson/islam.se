@@ -36,14 +36,6 @@ import { PRAYER_COLORS } from "../../lib/bonetider/solar/palette";
 import { getMosques } from "../../lib/moskeer";
 import { SITE_URL } from "../../lib/config";
 
-interface Props {
-	/** The preview inside the builder is not the wall, and must not grab the wake lock,
-	 *  hide the cursor or schedule a reload. */
-	preview?: boolean;
-}
-
-const { preview = false } = Astro.props;
-
 // The one code on the screen that a phone can actually scan. A television has no
 // camera, so a QR is worthless for getting a URL ONTO the wall — but a foyer full of
 // people waiting for the iqāma is the best place on the internet to hand a Swedish
@@ -78,7 +70,7 @@ const rows = PRAYER_ORDER.map((key) => ({
 const lights = getMosques().map((m) => [Number(m.lng.toFixed(3)), Number(m.lat.toFixed(3))]);
 ---
 
-<div class="ms" class:list={{ "ms-preview": preview }} data-ready="0" data-preview={preview ? "1" : "0"}>
+<div class="ms" data-ready="0">
 	<JsonScript class="ms-lights" data={lights} />
 	<header class="ms-id">
 		<p class="ms-mosque"></p>

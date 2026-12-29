@@ -13,11 +13,9 @@ import { credit, type MosquePhoto } from "../../lib/moskeer/art";
 
 interface Props {
 	photo: MosquePhoto;
-	/** Set on the page's first image, which is its LCP candidate. */
-	eager?: boolean;
 }
 
-const { photo, eager = false } = Astro.props;
+const { photo } = Astro.props;
 ---
 
 <figure class="mk-hero">
@@ -27,8 +25,8 @@ const { photo, eager = false } = Astro.props;
 			alt={photo.alt}
 			widths={PAGE_HERO_WIDTHS}
 			sizes={PAGE_HERO_SIZES}
-			loading={eager ? "eager" : "lazy"}
-			fetchpriority={eager ? "high" : "auto"}
+			loading="lazy"
+			fetchpriority="auto"
 		/>
 	</div>
 	<figcaption>

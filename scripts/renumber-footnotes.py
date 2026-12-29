@@ -28,7 +28,6 @@ def renumber_footnotes(filepath: str) -> tuple[bool, str]:
             body_lines.append(line)
 
     body_text = "\n".join(body_lines)
-    footnote_text = "\n".join(footnote_lines)
 
     # Find all footnote references in body text, in order of first appearance
     body_refs = re.findall(r'\[\^(\d+)\](?!:)', body_text)
@@ -70,7 +69,6 @@ def renumber_footnotes(filepath: str) -> tuple[bool, str]:
     defined_nums = set(footnote_defs.keys())
     referenced_nums = set(ordered_refs)
     orphan_defs = defined_nums - referenced_nums
-    missing_defs = referenced_nums - defined_nums
 
     if already_sequential and not orphan_defs:
         return False, f"{filepath}: already sequential ({len(ordered_refs)} footnotes)"

@@ -44,10 +44,6 @@ function recordsById(): ReadonlyMap<string, BurialGround> {
   return byId ??= new Map(getBurialGrounds().map((record) => [record.id, record]));
 }
 
-export function burialGroundById(id: string): BurialGround | undefined {
-  return recordsById().get(id);
-}
-
 /** Which burial ground a tap meant: the nearest hit, for the reason nearestHit documents. */
 export function burialGroundForPress(
   features: readonly Feature[] | undefined,

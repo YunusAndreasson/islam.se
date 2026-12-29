@@ -21,7 +21,7 @@ const year = new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Euro
   <PageHead title="Bönetider" />
   <PlaceSearch />
   <section class="today" aria-label="Dagens bönetider">
-   <PrayerField location={stockholm} variant="full" fixed={false} caption cityLayout>
+   <PrayerField location={stockholm} fixed={false} caption cityLayout>
 		<PrayerWeather slot="weather" />
 		<Fragment slot="legend">Linjerna visar var bönetiderna infaller just nu. Färgerna följer tiderna i listan.</Fragment>
 		<Fragment slot="tools">

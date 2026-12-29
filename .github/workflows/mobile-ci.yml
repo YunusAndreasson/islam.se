@@ -66,3 +66,9 @@ jobs:
       # needs only node_modules: it fingerprints the tree and compares native-runtimes.json.
       - name: Verify
         run: pnpm verify
+
+      # Unused files, exports, types and packages (knip.jsonc). Not in `verify`: the scripts
+      # in package.json are part of the native fingerprint, so a new one there needs a new
+      # version in the stores. The root's `pnpm verify` runs it as well.
+      - name: Dead code
+        run: pnpm exec knip

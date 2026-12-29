@@ -29,24 +29,7 @@ export interface TopicSummary {
 	ideaCount: number;
 	doneCount: number;
 	batchVersion: number;
-	articleStatus: ArticleStatus;
 	generatedAt: string;
-}
-
-export interface ArticleStatus {
-	exists: boolean;
-	stages: {
-		research: boolean;
-		factCheck: boolean;
-		draft: boolean;
-		review: boolean;
-		final: boolean;
-	};
-	metadata?: {
-		producedAt: string;
-		qualityScore: number;
-		wordCount: number;
-	};
 }
 
 type StageStatus = "pending" | "running" | "complete" | "failed";
@@ -77,18 +60,6 @@ interface PreviewSnippet {
 export interface PipelineStatus {
 	topic: string;
 	ideaTitle: string;
-	currentStage:
-		| "research"
-		| "factCheck"
-		| "authoring"
-		| "review"
-		| "polish"
-		| "deepen"
-		| "ground"
-		| "swedishVoice"
-		| "figures"
-		| "complete"
-		| "failed";
 	stages: {
 		research: StageInfo;
 		factCheck: StageInfo;
@@ -97,8 +68,6 @@ export interface PipelineStatus {
 		polish: StageInfo;
 		deepen: StageInfo;
 		ground: StageInfo;
-		detox: StageInfo;
-		language: StageInfo;
 		swedishVoice: StageInfo;
 		figures: StageInfo;
 	};
@@ -114,8 +83,6 @@ export interface QueuedIdea {
 }
 
 export interface BatchItemResult {
-	ideaId: number;
-	ideaTitle: string;
 	success: boolean;
 	error?: string;
 	articleSlug?: string;

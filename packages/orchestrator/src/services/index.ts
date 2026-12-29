@@ -1,5 +1,5 @@
 /**
- * Orchestrator services - integrations with quote and book databases
+ * Orchestrator services
  */
 
 // Article publisher
@@ -12,27 +12,12 @@ export {
 export {
 	buildCorpusBrief,
 	type CorpusAngles,
-	type CorpusBrief,
-	type CorpusBriefInput,
 	formatCorpusBrief,
 } from "./corpus-brief.js";
 // Ideation service
 export {
 	type EnrichedIdea,
 	type EnrichedIdeationOutput,
-	type EnrichedQuote,
-	type Idea,
-	type IdeaProductionStatus,
-	type IdeationOutput,
 	IdeationService,
-	type IdeationServiceOptions,
 } from "./ideation-service.js";
-export { type PodcastResult, PodcastService } from "./podcast-service.js";
-// Quote service
-export {
-	formatQuotesForPrompt,
-	type QuoteSearchOptions,
-	type QuoteSearchResult,
-	quotesToResearchFormat,
-	searchQuotesComprehensive,
-} from "./quote-service.js";
+export { PodcastService } from "./podcast-service.js";

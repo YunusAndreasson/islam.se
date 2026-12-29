@@ -29,14 +29,13 @@ interface Correction {
 	source: string | null;
 	reporter_email: string | null;
 	status: string;
-	handled_at: string | null;
 	note: string | null;
 }
 
 // Every column show() and the fix/reject confirmations read. Kept as one constant so the
 // SELECT and the two RETURNING clauses cannot drift apart.
 const COLUMNS =
-	"id, created_at, kind, page, mosque_id, reason, passage, description, source, reporter_email, status, handled_at, note";
+	"id, created_at, kind, page, mosque_id, reason, passage, description, source, reporter_email, status, note";
 
 // Mirrors REASON_LABELS in workers/rattelse-mailer/src/index.js.
 const REASON_LABELS: Record<string, string> = {

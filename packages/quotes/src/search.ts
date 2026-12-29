@@ -1,6 +1,6 @@
 import type Database from "better-sqlite3";
 import { initDatabase, parseQuoteRow, type QuoteWithScore, type RawQuoteRow } from "./database.js";
-import { generateEmbedding, generateLocalEmbedding } from "./embeddings/index.js";
+import { generateLocalEmbedding } from "./embeddings/index.js";
 
 // ============================================================================
 // Inventory
@@ -9,10 +9,9 @@ import { generateEmbedding, generateLocalEmbedding } from "./embeddings/index.js
 export interface Inventory {
 	total: number;
 	categories: { name: string; count: number; quality: number }[];
-	tones: { name: string; count: number }[];
 	authors: { name: string; count: number }[];
 	languages: { sv: number; ar: number; en: number };
-	quality: { standalone4Plus: number; standalone5: number };
+	quality: { standalone4Plus: number };
 }
 
 /**
@@ -40,17 +39,6 @@ export function getInventory(db?: Database.Database): Inventory {
 		ORDER BY count DESC
 	`)
 		.all() as { name: string; count: number; quality: number }[];
-
-	// Tones
-	const tones = database
-		.prepare(`
-		SELECT tone as name, COUNT(*) as count
-		FROM quotes
-		WHERE tone IS NOT NULL AND tone != ''
-		GROUP BY tone
-		ORDER BY count DESC
-	`)
-		.all() as { name: string; count: number }[];
 
 	// Authors (top 50)
 	const authors = database
@@ -86,87 +74,14 @@ export function getInventory(db?: Database.Database): Inventory {
 			count: number;
 		}
 	).count;
-	const standalone5 = (
-		database.prepare("SELECT COUNT(*) as count FROM quotes WHERE standalone = 5").get() as {
-			count: number;
-		}
-	).count;
 
 	return {
 		total,
 		categories,
-		tones,
 		authors,
 		languages: { sv: svCount, ar: arCount, en: enCount },
-		quality: { standalone4Plus, standalone5 },
+		quality: { standalone4Plus },
 	};
-}
-
-export interface SearchOptions {
-	limit?: number;
-	language?: "sv" | "ar" | "en";
-}
-
-/**
- * Performs semantic search on quotes using vector similarity
- */
-export async function searchQuotes(
-	query: string,
-	options?: SearchOptions | number,
-): Promise<QuoteWithScore[]> {
-	// Input validation
-	if (!query?.trim()) {
-		throw new Error("Search query cannot be empty");
-	}
-	if (query.length > 10000) {
-		throw new Error("Search query too long (max 10000 characters)");
-	}
-
-	const database = initDatabase();
-
-	// Handle backward compatibility: if options is a number, treat it as limit
-	const opts: SearchOptions = typeof options === "number" ? { limit: options } : (options ?? {});
-	const limit = opts.limit ?? 10;
-
-	// Generate embedding for the query
-	const queryEmbedding = await generateEmbedding(query);
-	const queryBuffer = Buffer.from(new Uint8Array(queryEmbedding.buffer));
-
-	// Build query with optional language filter using parameterized query
-	const params: (Buffer | string | number)[] = [queryBuffer];
-	const languageFilter = opts.language ? "AND q.language = ?" : "";
-	if (opts.language) params.push(opts.language);
-	params.push(limit);
-
-	const stmt = database.prepare(`
-		SELECT
-			q.id,
-			q.text,
-			q.author,
-			q.work_title as workTitle,
-			q.category,
-			q.keywords,
-			q.tone,
-			q.standalone,
-			q.length,
-			q.language,
-			q.source_type as sourceType,
-			q.created_at as createdAt,
-			vec_distance_cosine(e.embedding, ?) as distance
-		FROM quote_embeddings e
-		JOIN quotes q ON e.rowid = q.id
-		WHERE 1=1 ${languageFilter}
-		ORDER BY distance ASC
-		LIMIT ?
-	`);
-
-	const rows = stmt.all(...params) as (RawQuoteRow & { distance: number })[];
-
-	// Convert distance to similarity score (1 - distance for cosine)
-	return rows.map((row) => ({
-		...parseQuoteRow(row),
-		score: 1 - row.distance,
-	}));
 }
 
 /**
@@ -189,7 +104,7 @@ export function getCategories(db?: Database.Database): { category: string; count
 /**
  * Formatted quote for use in text by author agent
  */
-export interface FormattedQuote {
+interface FormattedQuote {
 	text: string;
 	attribution: string;
 	category: string;
@@ -570,123 +485,6 @@ function applyAuthorDiversity<T extends { id: number; author: string }>(
 }
 
 /**
- * LLM-optimized quote search with quality defaults and diversity.
- * Defaults to minStandalone=4 and applies MMR for diverse results.
- */
-export async function findQuotesForLLM(
-	topic: string,
-	options?: {
-		limit?: number;
-		language?: "sv" | "ar" | "en";
-		category?: string;
-		tone?: string;
-		length?: "short" | "medium" | "long";
-		minStandalone?: number;
-		diverse?: boolean;
-	},
-): Promise<FormattedQuoteWithId[]> {
-	// Input validation
-	if (!topic?.trim()) {
-		throw new Error("Search topic cannot be empty");
-	}
-	if (topic.length > 10000) {
-		throw new Error("Search topic too long (max 10000 characters)");
-	}
-
-	const database = initDatabase();
-	const limit = options?.limit ?? 5;
-	const minStandalone = options?.minStandalone ?? 4;
-	const diverse = options?.diverse ?? true;
-
-	// Fetch more candidates for filtering and diversity
-	const fetchLimit = diverse ? limit * 3 : limit * 2;
-
-	// Generate embedding for the query
-	const queryEmbedding = await generateEmbedding(topic);
-	const queryBuffer = Buffer.from(new Uint8Array(queryEmbedding.buffer));
-
-	// Build query with parameterized language filter
-	const params: (Buffer | string | number)[] = [queryBuffer, minStandalone];
-	const languageFilter = options?.language ? "AND q.language = ?" : "";
-	if (options?.language) params.push(options.language);
-	params.push(fetchLimit);
-
-	const stmt = database.prepare(`
-		SELECT
-			q.id,
-			q.text,
-			q.author,
-			q.work_title as workTitle,
-			q.category,
-			q.keywords,
-			q.tone,
-			q.standalone,
-			q.length,
-			q.language,
-			q.source_type as sourceType,
-			q.created_at as createdAt,
-			e.embedding,
-			vec_distance_cosine(e.embedding, ?) as distance
-		FROM quote_embeddings e
-		JOIN quotes q ON e.rowid = q.id
-		WHERE q.standalone >= ? ${languageFilter}
-		ORDER BY distance ASC
-		LIMIT ?
-	`);
-
-	const rows = stmt.all(...params) as (RawQuoteRow & {
-		distance: number;
-		embedding: Buffer;
-	})[];
-
-	// Convert to QuoteWithScore with embeddings
-	let candidates = rows.map((row) => {
-		const embedding = new Float32Array(
-			row.embedding.buffer,
-			row.embedding.byteOffset,
-			row.embedding.length / 4,
-		);
-		return {
-			...parseQuoteRow(row),
-			score: 1 - row.distance,
-			embedding,
-		};
-	});
-
-	// Apply additional filters
-	if (options?.category) {
-		const categoryFilter = options.category.toLowerCase();
-		candidates = candidates.filter((r) => r.category?.toLowerCase().includes(categoryFilter));
-	}
-	if (options?.tone) {
-		candidates = candidates.filter((r) => r.tone === options.tone);
-	}
-	if (options?.length) {
-		candidates = candidates.filter((r) => r.length === options.length);
-	}
-
-	// Apply MMR for diversity if enabled
-	const results = diverse ? applyMMR(candidates, limit) : candidates.slice(0, limit);
-
-	// Format for LLM use
-	return results.map((q) => ({
-		id: q.id,
-		text: q.text,
-		attribution:
-			q.language === "ar"
-				? `— ${q.author}، ${q.workTitle}` // Arabic comma
-				: `— ${q.author}, ${q.workTitle}`, // Swedish/Latin comma
-		category: q.category ?? (q.language === "ar" ? "غير مصنف" : "okategoriserad"),
-		keywords: q.keywords ?? [],
-		tone: q.tone ?? "neutral",
-		standalone: q.standalone ?? 3,
-		length: q.length ?? "medium",
-		language: q.language ?? "sv",
-		score: q.score,
-	}));
-}
-
-/**
  * LLM-optimized quote search using LOCAL embeddings - NO API key required.
  * Uses multilingual-e5-small model which supports Swedish and Arabic.
  *
@@ -801,35 +599,4 @@ export async function findQuotesLocal(
 		language: q.language ?? "sv",
 		score: q.score,
 	}));
-}
-
-/**
- * Finds quotes in both Swedish and Arabic for a topic.
- * Useful for universal concepts that benefit from both perspectives.
- */
-export async function findQuotesPaired(
-	topic: string,
-	options?: {
-		limitPerLanguage?: number;
-		minStandalone?: number;
-	},
-): Promise<{ swedish: FormattedQuoteWithId[]; arabic: FormattedQuoteWithId[] }> {
-	const limitPerLanguage = options?.limitPerLanguage ?? 3;
-	const minStandalone = options?.minStandalone ?? 4;
-
-	// Search both languages in parallel using LOCAL embeddings (no API required)
-	const [swedish, arabic] = await Promise.all([
-		findQuotesLocal(topic, {
-			limit: limitPerLanguage,
-			language: "sv",
-			minStandalone,
-		}),
-		findQuotesLocal(topic, {
-			limit: limitPerLanguage,
-			language: "ar",
-			minStandalone,
-		}),
-	]);
-
-	return { swedish, arabic };
 }

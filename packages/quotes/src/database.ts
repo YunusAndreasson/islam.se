@@ -454,21 +454,6 @@ export function getQuote(id: number): StoredQuote | null {
 	return row ? parseQuoteRow(row) : null;
 }
 
-/**
- * Gets all quotes
- */
-export function getAllQuotes(): StoredQuote[] {
-	const database = initDatabase();
-
-	const stmt = database.prepare(`
-		SELECT id, text, author, work_title as workTitle, category, keywords, tone, standalone, length, created_at as createdAt
-		FROM quotes
-		ORDER BY created_at DESC
-	`);
-
-	return (stmt.all() as RawQuoteRow[]).map(parseQuoteRow);
-}
-
 export interface DatabaseStats {
 	totalQuotes: number;
 	authors: number;
@@ -617,22 +602,6 @@ export function commitTransaction(): void {
 export function rollbackTransaction(): void {
 	const database = initDatabase();
 	database.exec("ROLLBACK");
-}
-
-/**
- * Executes a function within a transaction.
- * Automatically commits on success or rolls back on error.
- */
-export function runInTransaction<T>(fn: () => T): T {
-	beginTransaction();
-	try {
-		const result = fn();
-		commitTransaction();
-		return result;
-	} catch (error) {
-		rollbackTransaction();
-		throw error;
-	}
 }
 
 /**

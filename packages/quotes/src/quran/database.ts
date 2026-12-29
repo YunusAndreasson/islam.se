@@ -205,26 +205,6 @@ export function getVerse(surahNumber: number, verseNumber: number): StoredVerse 
 }
 
 /**
- * Gets all verses from a surah
- */
-export function getSurah(surahNumber: number): StoredVerse[] {
-	const database = initQuranDatabase();
-
-	const stmt = database.prepare(`
-		SELECT
-			id, surah_number as surahNumber, surah_name_arabic as surahNameArabic,
-			surah_name_swedish as surahNameSwedish, verse_number as verseNumber,
-			text_swedish as textSwedish, text_arabic as textArabic,
-			commentary, translator, created_at as createdAt, text_bernstrom as textBernstrom
-		FROM verses
-		WHERE surah_number = ?
-		ORDER BY verse_number
-	`);
-
-	return stmt.all(surahNumber) as StoredVerse[];
-}
-
-/**
  * Gets all verses
  */
 export function getAllVerses(): StoredVerse[] {
@@ -340,14 +320,6 @@ export function searchVerses(query: string, limit = 20): StoredVerse[] {
 	`);
 
 	return stmt.all(ftsQuery, limit) as StoredVerse[];
-}
-
-/**
- * Rebuilds the FTS5 index for Quran verses from existing data.
- */
-export function rebuildQuranFts(): void {
-	const database = initQuranDatabase();
-	database.exec("INSERT INTO verses_fts(verses_fts) VALUES('rebuild')");
 }
 
 /**

@@ -9,7 +9,6 @@ import {
 
 // Mock the embeddings module to avoid loading the 470MB model
 vi.mock("./embeddings/index.js", () => ({
-	generateEmbedding: vi.fn(async (text: string) => generateFakeEmbedding(text)),
 	generateLocalEmbedding: vi.fn(async (text: string) => generateFakeEmbedding(text)),
 }));
 

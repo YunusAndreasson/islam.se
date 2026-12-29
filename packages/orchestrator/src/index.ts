@@ -367,7 +367,7 @@ export function formatQuranReferences(
 	return `## QURAN REFERENCES\nA Quran blockquote is Bernström's wording, verbatim; shorten only at a sentence boundary with […].\n${lines.join("\n")}`;
 }
 
-export type StageName =
+type StageName =
 	| "research"
 	| "factCheck"
 	| "authoring"
@@ -457,7 +457,7 @@ export interface Draft {
 }
 
 /** See OrchestratorOptions.lessons. Each value is a finished block, or "". */
-export interface EditorLessons {
+interface EditorLessons {
 	/** What the editor has settled in substance: for every stage that writes or edits. */
 	positions?: string;
 	/** Rules and earlier comments on how a text is built: for the author and the reviewer. */
@@ -756,13 +756,10 @@ export interface ProductionResult {
 		figures?: StageResult<FiguresOutput>;
 	};
 	finalArticle?: string;
-	bibliography?: string;
 	totalDuration?: number;
 	publishedSlug?: string;
 	/** The editor's list of what no gate resolved (see writeOpenIssues). */
 	openIssuesPath?: string;
-	/** Set when the run stopped where `stopAfter` said, with its checkpoints saved. */
-	stoppedAfter?: "factCheck";
 }
 
 export interface IdeaContext {
@@ -3263,7 +3260,6 @@ ${JSON.stringify(opts.independent.findings)}
 			this.logger.log("⏸  Stannar efter faktakontrollen, som begärt");
 			this.logFile = undefined;
 			result.success = true;
-			result.stoppedAfter = "factCheck";
 			result.totalDuration = Date.now() - startTime;
 			return result;
 		}
@@ -4286,7 +4282,6 @@ ${JSON.stringify(opts.independent.findings)}
 
 		result.success = true;
 		result.finalArticle = finalText;
-		result.bibliography = bibliography;
 
 		result.totalDuration = Date.now() - startTime;
 
@@ -4404,11 +4399,11 @@ ${JSON.stringify(opts.independent.findings)}
 export { ClaudeRunner, type ClaudeRunOptions } from "./claude-runner.js";
 // Exposed for the desk (apps/redaktion), which runs single model calls, applies the
 // editor's comments as guarded patches and shows the same checks the pipeline runs.
-export { type CodexOptions, type CodexResult, digest, runCodex } from "./codex-runner.js";
+export { runCodex } from "./codex-runner.js";
 // Exposed for the retro-fit `produce figures` command, which proposes a figure for an
 // already-published essay and must run it through exactly the same guard the pipeline does.
-export { applyFigure, type GuardDataset, type GuardVerdict } from "./figure-guard.js";
-export { checkHouseRules, type HouseFinding } from "./house-checks.js";
+export { applyFigure } from "./figure-guard.js";
+export { checkHouseRules } from "./house-checks.js";
 // Exposed for sibling producers that run a research stage of their own: the /fordjupning/
 // pipeline reuses this schema so its output is accepted by runFactCheck() unchanged, and
 // therefore passes the same code-enforced credibility gate the essays do.
@@ -4423,39 +4418,23 @@ export {
 	ArticlePublisher,
 	buildCorpusBrief,
 	type CorpusAngles,
-	type CorpusBrief,
-	type CorpusBriefInput,
 	type EnrichedIdea,
 	type EnrichedIdeationOutput,
-	type EnrichedQuote,
 	formatCorpusBrief,
-	formatQuotesForPrompt,
-	type Idea,
-	type IdeaProductionStatus,
-	type IdeationOutput,
 	IdeationService,
-	type IdeationServiceOptions,
-	type PodcastResult,
 	PodcastService,
 	type PublishedArticle,
 	parseFrontmatter,
-	type QuoteSearchOptions,
-	type QuoteSearchResult,
-	quotesToResearchFormat,
-	searchQuotesComprehensive,
 } from "./services/index.js";
 export {
-	linkEssayReferences,
 	type PublishedEssay,
 	readPublishedEssays,
 } from "./services/related-essays.js";
-export { type PublicationRecord, publicationFromRun } from "./services/run-publication.js";
+export type { PublicationRecord } from "./services/run-publication.js";
 export { SourceValidator } from "./source-validator.js";
 export { newMisspellings } from "./spellguard.js";
 export {
 	applyTextPatches,
-	locatePatch,
-	type PatchApplication,
 	type TextPatch,
 } from "./text-patches.js";
-export { loadSourceDocs, RESEARCH_ALLOWED_TOOLS, type SourceDoc, slugify } from "./utils.js";
+export { loadSourceDocs, RESEARCH_ALLOWED_TOOLS, slugify } from "./utils.js";

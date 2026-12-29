@@ -40,7 +40,7 @@ const VALID_TONES = ["hopeful", "somber", "reflective", "ironic", "warning", "ne
 /**
  * Schema for a single extracted quote
  */
-export const QuoteSchema = z.object({
+const QuoteSchema = z.object({
 	text: z.string().describe("The quote text"),
 	author: z.string().describe("The author of the work"),
 	workTitle: z.string().describe("The title of the work"),
@@ -69,7 +69,7 @@ export type Quote = z.infer<typeof QuoteSchema>;
 /**
  * Schema for extraction result
  */
-export const ExtractionResultSchema = z.object({
+const ExtractionResultSchema = z.object({
 	quotes: z.array(QuoteSchema),
 	sourceUrl: z.string(),
 	extractedAt: z.string(),

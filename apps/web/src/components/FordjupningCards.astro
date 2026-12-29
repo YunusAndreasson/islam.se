@@ -10,7 +10,6 @@ interface Props {
 	}[];
 	headingLevel?: 2 | 3;
 	compact?: boolean;
-	showCounts?: boolean;
 	sizes?: string;
 }
 
@@ -18,14 +17,12 @@ const {
 	entries,
 	headingLevel = 2,
 	compact = true,
-	showCounts = false,
 	sizes = "(width >= 79rem) 24rem, (width >= 63rem) 30vw, (width >= 42rem) 45vw, 100vw",
 } = Astro.props;
 const items = entries.map(({ entry, hero }) => ({
 	href: `/fordjupning/${entry.id}/`,
 	title: entry.data.term,
 	description: entry.data.blurb ?? entry.data.seoDescription ?? entry.data.description,
-	...(showCounts && entry.data.related.length > 0 ? { meta: `${entry.data.related.length} frågor` } : {}),
 	image: hero && {
 		...(hero.src === undefined ? {} : { src: hero.src }),
 		...(hero.article === undefined ? {} : { article: hero.article }),

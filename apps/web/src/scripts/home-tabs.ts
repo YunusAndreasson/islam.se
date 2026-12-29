@@ -1,6 +1,5 @@
-// TABS ON THE FRONT PAGE — one behaviour for every set of them: the essays by ämne
-// (AmnenHome), the essäserier (TradarHome) and AI-barometern's findings (BarometerRail),
-// all drawn by HomeTabs.astro, which imports this.
+// TABS ON THE FRONT PAGE — AI-barometern's findings (BarometerRail), drawn by
+// HomeTabs.astro, which imports this.
 //
 // The markup is a list of links and a list of panels, and works as that without this
 // script: the first panel is served open, the others carry `hidden`, and every tab is a

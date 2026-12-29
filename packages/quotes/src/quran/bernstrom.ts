@@ -13,25 +13,6 @@ import type Database from "better-sqlite3";
 import { initQuranDatabase } from "./database.js";
 
 /**
- * Bernström's text of one verse, or null if the verse does not exist or has no
- * Bernström text.
- */
-export function getBernstromVerse(
-	surah: number,
-	ayah: number,
-	db?: Database.Database,
-): string | null {
-	if (!(Number.isInteger(surah) && Number.isInteger(ayah))) return null;
-	const database = db ?? initQuranDatabase();
-	const row = database
-		.prepare(
-			"SELECT text_bernstrom AS text FROM verses WHERE surah_number = ? AND verse_number = ?",
-		)
-		.get(surah, ayah) as { text: string | null } | undefined;
-	return row?.text ? row.text : null;
-}
-
-/**
  * Bernström's text of verses `fromAyah`..`toAyah` (inclusive) of one sura, joined with a
  * space. Null unless EVERY verse in the range has a text: a range with a silent gap
  * would be a misquotation.

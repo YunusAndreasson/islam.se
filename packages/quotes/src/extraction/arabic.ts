@@ -16,7 +16,7 @@ const EXTRACTED_DIR = join(PROJECT_ROOT, "data", "extracted");
  */
 const validTones = ["hopeful", "somber", "reflective", "ironic", "warning", "neutral"] as const;
 
-export const ArabicQuoteSchema = z.object({
+const ArabicQuoteSchema = z.object({
 	text: z.string().describe("The Arabic quote text"),
 	author: z.string().describe("The author name in Arabic"),
 	workTitle: z.string().describe("The book title in Arabic"),
@@ -37,7 +37,7 @@ export const ArabicQuoteSchema = z.object({
 
 export type ArabicQuote = z.infer<typeof ArabicQuoteSchema>;
 
-export const ArabicExtractionResultSchema = z.object({
+const ArabicExtractionResultSchema = z.object({
 	quotes: z.array(ArabicQuoteSchema),
 	sourceUrl: z.string(),
 	extractedAt: z.string(),

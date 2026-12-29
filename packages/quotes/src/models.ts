@@ -35,9 +35,6 @@ export type ModelTier = keyof typeof MODEL_MAP;
 /** A concrete model ID passed to the `claude` CLI or the SDK. */
 export type ModelId = (typeof MODEL_MAP)[ModelTier];
 
-/** The two tiers the content pipeline offers on the command line. */
-export type PipelineModelTier = Extract<ModelTier, "opus" | "sonnet">;
-
 /** Resolve a tier to the model ID currently serving it. */
 export function getModelId(tier: ModelTier): ModelId {
 	return MODEL_MAP[tier];

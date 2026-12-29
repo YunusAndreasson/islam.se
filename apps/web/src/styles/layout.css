@@ -1078,57 +1078,6 @@
 		display: none;
 	}
 
-	/* ON A PHONE THE TABS ARE ONE ROW THAT SCROLLS SIDEWAYS (2026-10-16). Six ämnen
-	   wrapped into two rows at 390px, each with its own rule, and the chosen tab's line
-	   stood on the upper one: two bars, the second reading as a sub-menu of the first.
-	   The row runs to the screen edges like the card rows (editorial.css, »A row of
-	   cards that scrolls sideways«), so the tab that does not fit leaves the screen
-	   rather than stopping at an invisible margin. Its rule is drawn in the background
-	   instead of as a border: inside the canvas, where every rule on the page stands,
-	   and still while the labels scroll over it. The barometer's tabs stand as a column
-	   under 48rem (BarometerRail) and are not this rule's.
-
-	   `position: relative` is load-bearing. Each tab carries an .sr-only label, which
-	   is absolutely positioned; a static scroller is not its containing block, so the
-	   labels escaped the clip and the front page panned 234px sideways on a phone
-	   (measured 2026-10-17, both engines). */
-	@media (width < 48rem) {
-		.tradar-home .home-tabs {
-			position: relative;
-			flex-wrap: nowrap;
-			overflow-x: auto;
-			overscroll-behavior-x: contain;
-			scrollbar-width: none;
-			margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
-			padding-block: 0 1px;
-			padding-inline: var(--safe-left) var(--safe-right);
-			scroll-padding-inline: var(--safe-left) var(--safe-right);
-			border-block-end: 0;
-			background:
-				linear-gradient(var(--color-rule), var(--color-rule)) no-repeat var(--safe-left) 100% /
-				calc(100% - var(--safe-left) - var(--safe-right)) 1px;
-		}
-
-		.tradar-home .home-tabs::-webkit-scrollbar {
-			display: none;
-		}
-
-		.tradar-home .home-tab {
-			flex: none;
-			padding-inline: 0.35rem;
-			margin-inline: -0.35rem;
-			--focus-offset: -2px;
-		}
-
-		/* Eases the row's scroll to a chosen tab (home-tabs.ts), which passed an explicit
-		   "smooth" and so overrode the reduced-motion kill-switch. */
-		@media (prefers-reduced-motion: no-preference) {
-			.tradar-home .home-tabs {
-				scroll-behavior: smooth;
-			}
-		}
-	}
-
 	/* Shared by linked topics and section headings, regardless of heading level. */
 	.home-kicker {
 		display: flex;
@@ -1198,16 +1147,6 @@
 	.home-cards .essay-card--plain {
 		border-block-start: var(--border-row);
 		padding-block-start: var(--space-half);
-	}
-
-	.home-tab-more {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 0.35rem 1rem;
-		margin: var(--space-group) 0 0;
-		font-size: var(--step--2);
 	}
 
 	@media (width >= 60rem) {
@@ -1475,12 +1414,6 @@
 		:root.page-scrolled &::after {
 			opacity: 1;
 		}
-	}
-
-	.nav-dot {
-		color: var(--color-divider);
-		font-size: 1.25em;
-		line-height: 1;
 	}
 
 	/* Home link — flex container so ۞ and text align perfectly */
@@ -2362,15 +2295,14 @@
 		color: var(--color-muted);
 	}
 
-	/* »DEL 3« — A SERIES PART'S NUMBER over its title, wherever a part is listed: the front
-	   page's essäserier (TradarHome, each card resetting the counter to its own part, since
-	   the newest are shown first), the series page (EssayCollectionPage, counted by the
-	   list) and the next part at an essay's end (EssayConnections, written out). In the
+	/* »DEL 3« — A SERIES PART'S NUMBER over its title, wherever a part is listed: the
+	   series page (EssayCollectionPage, counted by the list) and the next part at an
+	   essay's end (EssayConnections, written out). In the
 	   brass every ordinal on the page is set in (DESIGN.md, »The Browse Axes«); the counter
 	   sits in the title, so a screen reader hears »Del 3, …« as the link's name. Three
 	   components each wrote these nine declarations out. */
 	.part-ordinal,
-	:is(.collection-delar .archive-title, .trad-delar .essay-card-title)::before {
+	.collection-delar .archive-title::before {
 		display: block;
 		margin-block-end: 0.2rem;
 		font-family: var(--font-heading);
@@ -2381,12 +2313,12 @@
 		color: var(--color-brass-ink);
 	}
 
-	:is(.collection-delar .archive-title, .trad-delar .essay-card-title)::before {
+	.collection-delar .archive-title::before {
 		content: "Del " counter(del);
 	}
 
 	/* A read part steps back with its title, and its number says why. */
-	:is(.collection-delar, .trad-delar) > .archive-item[data-read] .archive-title::before {
+	.collection-delar > .archive-item[data-read] .archive-title::before {
 		content: "Del " counter(del) " · läst";
 		color: var(--color-muted);
 	}
@@ -2427,19 +2359,6 @@
 	/* A sans h2 opens without a kicker's rank above it, so it takes a φ. */
 	.page-section--first.tool-section {
 		margin-block-start: var(--space-phi);
-	}
-
-	/* Hide section entirely when its list is empty (e.g. "Lasta" with 0 read articles) */
-	.archive-section:has(> .archive-list:empty) {
-		display: none;
-	}
-
-	.archive-section .archive-list {
-		margin-block-end: 0;
-	}
-
-	.archive-section:last-child .archive-list {
-		margin-block-end: var(--space-phi2);
 	}
 
 	/* Archive list */

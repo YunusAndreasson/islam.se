@@ -162,7 +162,6 @@ function mountOne(el: HTMLElement): void {
 		latitude: Number(el.dataset.lat ?? "59.3293"),
 		longitude: Number(el.dataset.lon ?? "18.0686"),
 	};
-	const variant = el.dataset.variant === "full" ? "full" : "home";
 	const fixed = el.dataset.fixed === "1";
 
 	const times = new Map<PrayerKey, HTMLElement>();
@@ -207,7 +206,7 @@ function mountOne(el: HTMLElement): void {
 		inst.observed = canvas;
 		inst.startRenderer = () => {
 			delete inst.startRenderer;
-			whenIdle(() => void loadRenderer(inst, canvas, variant));
+			whenIdle(() => void loadRenderer(inst, canvas));
 		};
 		visObserver.observe(canvas);
 		const toggle = el.querySelector<HTMLButtonElement>(".bf-map-toggle");
@@ -271,17 +270,13 @@ function loadPageDetail(): Promise<boolean> {
 /** Fetch the renderer alongside the readout paint, so it is normally in place before the
  *  field scrolls into view. Until it resolves `inst.render` is undefined and paint() just
  *  skips the canvas, exactly as it already does for an off-screen field. Never rejects. */
-async function loadRenderer(
-	inst: Instance,
-	canvas: HTMLCanvasElement,
-	variant: "home" | "full",
-): Promise<void> {
+async function loadRenderer(inst: Instance, canvas: HTMLCanvasElement): Promise<void> {
 	try {
 		const { createFieldRenderer } = await import("../lib/bonetider/render-field");
 		if (!inst.el.isConnected) return;
 		const r = createFieldRenderer(canvas);
 		inst.render = (cfg, now) =>
-			r.render({ ...cfg, variant, ...(pageDetail ? { detail: pageDetail } : {}) }, now);
+			r.render({ ...cfg, ...(pageDetail ? { detail: pageDetail } : {}) }, now);
 		// The first delivery paints an already-visible field. Later deliveries keep
 		// the canvas bitmap in step with its CSS size so resizing cannot stretch it.
 		inst.resizeObserver = new ResizeObserver(() => {
@@ -332,7 +327,7 @@ function paint(inst: Instance, now: Date): void {
 	const st = ensureState(inst, now, location, settings);
 	// Skip the (expensive) canvas render when the field is scrolled off-screen; the
 	// cheap readout below still updates so times are fresh the moment it scrolls in.
-	if (inst.visible) inst.render?.({ location, settings, scheme, variant: "home" }, now);
+	if (inst.visible) inst.render?.({ location, settings, scheme, variant: "full" }, now);
 	if (inst.readout.dayIcon) inst.readout.dayIcon.dataset.day = String(isDaylight(location, now));
 	if (inst.horizon && inst.visible) {
 		// Only a prayer still due TODAY is marked on the line; after Isha the target is

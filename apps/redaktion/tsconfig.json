@@ -19,6 +19,7 @@
 		// Rows, regex groups and model answers are read by index: prove the item is there.
 		"noUncheckedIndexedAccess": true,
 		"noUnusedLocals": true,
-		"noUnusedParameters": true
+		"noUnusedParameters": true,
+		"allowUnreachableCode": false
 	}
 }

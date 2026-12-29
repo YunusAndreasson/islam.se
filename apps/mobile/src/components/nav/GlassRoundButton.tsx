@@ -23,10 +23,6 @@ interface ButtonProps {
   tintOpacity?: number;
   /** Hairline rim colour around the disc. */
   rim: string;
-  /** Dims the disc and blocks the press — a control that can go stale within its own
-   *  card (MapLessonCard's "Föregående exempel" on the first example) rather than one
-   *  that opens or closes a screen, which is what every other caller uses this for. */
-  disabled?: boolean;
   /** The pressable itself — for a caller that has to move screen-reader focus onto it
    *  (MapNav, when the disc beside this one leaves the screen). */
   ref?: Ref<ViewInstance>;
@@ -50,7 +46,6 @@ export function GlassRoundButton({
   rim,
   target,
   metrics,
-  disabled,
   ref,
 }: Props) {
   const size = metrics?.disc ?? 36;
@@ -69,13 +64,11 @@ export function GlassRoundButton({
       style={[styles.target, styles[target], spacing]}
       // Only lesson steps trigger haptics, handled by the caller.
       onPress={onPress}
-      disabled={disabled}
       accessibilityRole="button"
       accessibilityShowsLargeContentViewer={Platform.OS === 'ios'}
       accessibilityLargeContentTitle={largeContentTitle ?? accessibilityLabel}
       accessibilityLabel={android && accessibilityValue ? `${accessibilityLabel}, ${accessibilityValue}` : accessibilityLabel}
       accessibilityValue={!android && accessibilityValue ? { text: accessibilityValue } : undefined}
-      accessibilityState={disabled ? { disabled: true } : undefined}
     >
       {({ pressed }) => (
         <GlassSurface
@@ -84,7 +77,6 @@ export function GlassRoundButton({
             { width: size, height: size, borderRadius: radius, borderColor: rim },
             // Keep press feedback on platforms without interactive glass.
             pressed && dim.pressed,
-            disabled && dim.disabled,
           ]}
           borderRadius={radius}
           interactive

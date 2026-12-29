@@ -1,14 +1,12 @@
 ---
-// THE TABS (DESIGN.md, »One tab grammar«): the essays by ämne, the essäserier and
-// AI-barometern's findings show one of several behind the same row. Links on one base
+// THE TABS (DESIGN.md, »One tab grammar«): AI-barometern's findings show one of several
+// behind a row. Links on one base
 // rule, the chosen one in ink over the accent (layout.css, `.home-tabs`), arrow keys
 // between them (scripts/home-tabs.ts), and without scripts the links they are written as.
 //
 // The caller marks the set with `data-home-tabs` and writes its own panels
 // (`data-tab-panel`, one per tab and in the same order, all but the first served
-// `hidden`); what a panel holds differs too much between the three to be this
-// component's. The row and its script are one thing: the essäserier's tabs worked only
-// because the essays by ämne above them happened to import the script.
+// `hidden`). The row and its script are one thing.
 import type { HTMLAttributes } from "astro/types";
 
 interface HomeTab {

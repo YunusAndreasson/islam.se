@@ -311,9 +311,9 @@ def check_repetitions(body_lines: list[str], window: int = 8, min_len: int = 4) 
                 text = " ".join(para_lines)
                 text = re.sub(r"\*+", "", text)
                 text = re.sub(r"\[\^[^\]]*\]", "", text)
-                tokens = [(t, t.lower()) for t in re.findall(r"[A-Za-zÀ-öø-ÿ]+", text)]
+                tokens = [t.lower() for t in re.findall(r"[A-Za-zÀ-öø-ÿ]+", text)]
                 seen = {}
-                for i, (orig, norm) in enumerate(tokens):
+                for i, norm in enumerate(tokens):
                     if len(norm) < min_len or norm in stop_words:
                         continue
                     if norm in seen and (i - seen[norm]) <= window:
@@ -326,9 +326,9 @@ def check_repetitions(body_lines: list[str], window: int = 8, min_len: int = 4) 
         text = " ".join(para_lines)
         text = re.sub(r"\*+", "", text)
         text = re.sub(r"\[\^[^\]]*\]", "", text)
-        tokens = [(t, t.lower()) for t in re.findall(r"[A-Za-zÀ-öø-ÿ]+", text)]
+        tokens = [t.lower() for t in re.findall(r"[A-Za-zÀ-öø-ÿ]+", text)]
         seen = {}
-        for i, (orig, norm) in enumerate(tokens):
+        for i, norm in enumerate(tokens):
             if len(norm) < min_len or norm in stop_words:
                 continue
             if norm in seen and (i - seen[norm]) <= window:

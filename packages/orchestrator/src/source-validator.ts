@@ -195,35 +195,6 @@ export class SourceValidator {
 	}
 
 	/**
-	 * Validate multiple sources and return statistics
-	 */
-	public validateSources(urls: string[]): {
-		validations: Array<SourceValidation & { url: string }>;
-		stats: {
-			total: number;
-			high: number;
-			medium: number;
-			low: number;
-			rejected: number;
-		};
-	} {
-		const validations = urls.map((url) => ({
-			url,
-			...this.validateSource(url),
-		}));
-
-		const stats = {
-			total: validations.length,
-			high: validations.filter((v) => v.credibility === "high").length,
-			medium: validations.filter((v) => v.credibility === "medium").length,
-			low: validations.filter((v) => v.credibility === "low").length,
-			rejected: validations.filter((v) => v.credibility === "rejected").length,
-		};
-
-		return { validations, stats };
-	}
-
-	/**
 	 * Verify that a URL actually exists via HTTP HEAD request
 	 */
 	public async verifyUrl(url: string, timeoutMs = 10000): Promise<UrlVerification> {

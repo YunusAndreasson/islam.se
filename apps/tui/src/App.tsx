@@ -146,7 +146,6 @@ export function App(): React.ReactElement {
 			const initialStatus: PipelineStatus = {
 				topic: idea.thesis,
 				ideaTitle: idea.title,
-				currentStage: "research",
 				stages: {
 					research: { status: "pending" },
 					factCheck: { status: "pending" },
@@ -155,8 +154,6 @@ export function App(): React.ReactElement {
 					polish: { status: "pending" },
 					deepen: { status: "pending" },
 					ground: { status: "pending" },
-					detox: { status: "pending" },
-					language: { status: "pending" },
 					swedishVoice: { status: "pending" },
 					figures: { status: "pending" },
 				},
@@ -181,7 +178,6 @@ export function App(): React.ReactElement {
 						...s,
 						pipelineStatus: {
 							...s.pipelineStatus,
-							currentStage: event.stage,
 							stages: {
 								...s.pipelineStatus.stages,
 								[event.stage]: {
@@ -366,7 +362,6 @@ export function App(): React.ReactElement {
 							currentPipelineStatus: {
 								topic: idea.thesis,
 								ideaTitle: idea.title,
-								currentStage: "research",
 								stages: {
 									research: { status: "pending" },
 									factCheck: { status: "pending" },
@@ -375,8 +370,6 @@ export function App(): React.ReactElement {
 									polish: { status: "pending" },
 									deepen: { status: "pending" },
 									ground: { status: "pending" },
-									detox: { status: "pending" },
-									language: { status: "pending" },
 									swedishVoice: { status: "pending" },
 									figures: { status: "pending" },
 								},
@@ -394,7 +387,6 @@ export function App(): React.ReactElement {
 					runner.on("stage", (event: StageEvent) => {
 						updatePipeline((ps) => ({
 							...ps,
-							currentStage: event.stage,
 							stages: {
 								...ps.stages,
 								[event.stage]: {
@@ -446,8 +438,6 @@ export function App(): React.ReactElement {
 							qualityScore?: number;
 						}) => {
 							resolve({
-								ideaId: idea.id,
-								ideaTitle: idea.title,
 								success: r.success,
 								error: r.error,
 								articleSlug: r.articleSlug,
@@ -460,8 +450,6 @@ export function App(): React.ReactElement {
 
 					runner.produce(idea, topicSlug).catch((err) => {
 						resolve({
-							ideaId: idea.id,
-							ideaTitle: idea.title,
 							success: false,
 							error: err instanceof Error ? err.message : "Unknown error",
 							duration: Date.now() - itemStart,

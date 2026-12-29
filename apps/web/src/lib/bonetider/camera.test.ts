@@ -89,7 +89,7 @@ describe("cameraForBBox reproduces the framing the site already ships", () => {
 
 	it("puts the reserved band at the bottom, never under the silhouette", () => {
 		// The asymmetric-padding term is easy to drop in a refactor and the failure is
-		// subtle: the map slides down behind the home variant's floating readout.
+		// subtle: the map slides down behind whatever the band is reserved for.
 		const vp: Viewport = { w: 304, h: 380, padX: 15.2, padTop: 15.2, padBottom: 68.2 };
 		const cam = cameraForBBox(VIEW_BBOX, vp);
 		const t = transformForCamera(cam, vp.w, vp.h);

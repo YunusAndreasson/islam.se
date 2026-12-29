@@ -1,12 +1,10 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ContentOrchestrator, type EnrichedIdeationOutput } from "@islam-se/orchestrator";
-import type { ArticleStatus, TopicSummary } from "../types/index.js";
+import type { EnrichedIdeationOutput } from "@islam-se/orchestrator";
+import type { TopicSummary } from "../types/index.js";
 import { findOutputDir } from "../utils/paths.js";
 
-const OUTPUT_DIR = findOutputDir();
-const IDEAS_DIR = join(OUTPUT_DIR, "ideas");
-const ARTICLES_DIR = OUTPUT_DIR;
+const IDEAS_DIR = join(findOutputDir(), "ideas");
 
 export function loadTopics(): TopicSummary[] {
 	if (!existsSync(IDEAS_DIR)) {
@@ -26,11 +24,6 @@ export function loadTopics(): TopicSummary[] {
 			const content = readFileSync(ideationPath, "utf-8");
 			const ideation = JSON.parse(content) as EnrichedIdeationOutput;
 
-			const orchestrator = new ContentOrchestrator({
-				outputDir: ARTICLES_DIR,
-			});
-			const articleStatus = orchestrator.getStatus(dir.name);
-
 			// Count ideas with done status
 			const doneCount = ideation.ideas.filter(
 				(idea) => idea.productionStatus?.status === "done",
@@ -42,7 +35,6 @@ export function loadTopics(): TopicSummary[] {
 				ideaCount: ideation.ideas.length,
 				doneCount,
 				batchVersion: ideation.batchVersion ?? 1,
-				articleStatus: articleStatus as ArticleStatus,
 				generatedAt: ideation.generatedAt,
 			});
 		} catch {

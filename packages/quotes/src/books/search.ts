@@ -18,7 +18,7 @@ import { cleanPassageText } from "./pages.js";
 // Types
 // ============================================================================
 
-export interface PassageSearchOptions {
+interface PassageSearchOptions {
 	/** Maximum number of results (default: 10) */
 	limit?: number;
 	/** Minimum similarity score 0-1 (default: 0.3) */
@@ -31,7 +31,7 @@ export interface PassageSearchOptions {
 	language?: "sv" | "ar" | "en";
 }
 
-export interface ConceptSearchOptions {
+interface ConceptSearchOptions {
 	/** Maximum number of results (default: 10) */
 	limit?: number;
 	/** Minimum similarity score 0-1 (default: 0.3) */
@@ -69,7 +69,7 @@ export interface HybridSearchResult {
 	combined: PassageWithScore[]; // Passages re-ranked with concept relevance
 }
 
-export interface ConceptMatch {
+interface ConceptMatch {
 	type: "book" | "chapter";
 	entityId: number;
 	bookId: number;
@@ -90,7 +90,7 @@ export interface ConceptMatch {
  * Search passages by semantic similarity.
  * Uses local embeddings (FREE).
  */
-export async function searchPassages(
+async function searchPassages(
 	query: string,
 	options: PassageSearchOptions = {},
 ): Promise<PassageWithScore[]> {
@@ -167,7 +167,7 @@ export async function searchPassages(
  * Uses local embeddings (FREE).
  * Optimized with JOINs to avoid N+1 queries.
  */
-export async function searchConcepts(
+async function searchConcepts(
 	query: string,
 	options: ConceptSearchOptions = {},
 ): Promise<ConceptMatch[]> {
@@ -345,37 +345,6 @@ export async function searchBooks(
 	};
 }
 
-// ============================================================================
-// Utility Functions
-// ============================================================================
-
-/**
- * Get all passages for a specific book.
- */
-export function getBookPassages(bookId: number, limit?: number): PassageWithContext[] {
-	const database = initBookDatabase();
-
-	let sql = `
-		SELECT
-			p.id, p.book_id as bookId, p.chapter_id as chapterId,
-			p.passage_number as passageNumber, p.text,
-			p.start_position as startPosition, p.end_position as endPosition,
-			b.title as bookTitle, b.author as bookAuthor,
-			c.title as chapterTitle, c.chapter_number as chapterNumber
-		FROM passages p
-		JOIN books b ON p.book_id = b.id
-		LEFT JOIN chapters c ON p.chapter_id = c.id
-		WHERE p.book_id = ?
-		ORDER BY p.passage_number
-	`;
-
-	if (limit) {
-		sql += ` LIMIT ${limit}`;
-	}
-
-	return database.prepare(sql).all(bookId) as PassageWithContext[];
-}
-
 /**
  * Get book inventory for including in prompts.
  */
@@ -465,7 +434,7 @@ function buildBooksFts5Phrase(query: string): string {
 	return tokens.length > 0 ? `"${tokens.join(" ")}"` : "";
 }
 
-export interface TextSearchOptions {
+interface TextSearchOptions {
 	limit?: number;
 	bookId?: number;
 	/** Filter by several book IDs (see findBooks) */
@@ -479,10 +448,7 @@ export interface TextSearchOptions {
  * Text-based search using FTS5 with BM25 ranking.
  * No embeddings needed (FREE).
  */
-export function searchPassagesText(
-	query: string,
-	options: TextSearchOptions = {},
-): PassageWithContext[] {
+function searchPassagesText(query: string, options: TextSearchOptions = {}): PassageWithContext[] {
 	const { limit = 10, bookId, bookIds, language, phrase = false } = options;
 	if (bookIds && bookIds.length === 0) return [];
 	const database = initBookDatabase();
@@ -545,7 +511,7 @@ export interface BookPassageSearchOptions {
 	maxPerAuthor?: number;
 }
 
-export interface BookPassageHit {
+interface BookPassageHit {
 	id: number;
 	bookId: number;
 	bookTitle: string;

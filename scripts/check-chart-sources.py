@@ -85,7 +85,6 @@ def fold(text: str) -> str:
 
 
 MADHHABS = ("hanafi", "maliki", "shafii", "hanbali")
-TRAP_CHART_ONLY = re.compile("|".join(MADHHABS))
 
 # Fyra är fyra. Samma regel som rule_shia_sufi_mention i check-house-style.py driver i prosan.
 FIVE_SCHOOLS = re.compile(r"\b(de\s+)?fem\s+(rätts)?skolor", re.I)

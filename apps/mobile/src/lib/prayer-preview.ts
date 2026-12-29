@@ -1,13 +1,7 @@
 import type { PrayerTimes } from 'adhan';
 import { PRAYER_ORDER, type PrayerKey } from './prayer-times';
-import { zoneParts } from './zone-time';
 
 export type PrayerSelection = { key: PrayerKey; at: number };
-
-export function prayerDateKey(ms: number): string {
-  const { y, mo, d } = zoneParts(ms);
-  return [y, String(mo).padStart(2, '0'), String(d).padStart(2, '0')].join('-');
-}
 
 // Schedules can overlap at high latitudes. Compare absolute instants across
 // all three dates instead of stepping through array indices.

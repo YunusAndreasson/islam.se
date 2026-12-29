@@ -32,16 +32,16 @@ pnpm exec cf dev
 pnpm lint                    # web formatting and lint
 pnpm check                   # Astro + strict TypeScript, including checked edge JS
 pnpm test                    # web tests, no live services required
-pnpm knip                    # unused web files, exports and dependencies
+pnpm -w knip                 # unused files, exports and dependencies, whole repository
 pnpm check:edge              # test ship.mjs on this machine; bundle both Workers
 pnpm build:fast              # sampled city pages for iteration
 pnpm -w verify               # full workspace gate, full build and page budgets
 ```
 
-Run `pnpm -w verify` before finishing a change. It includes the web unused-code
+Run `pnpm -w verify` before finishing a change. It includes the unused-code
 and edge bundling checks. CI runs the same command on
 pull requests and pushes to master. The mobile app has its own isolated workflow.
-The root Knip configuration declares the Workers and maintenance scripts as
+The root's `knip.jsonc` declares the Workers and maintenance scripts as
 entry points; update it when adding an independently invoked script.
 Do not ignore a finding simply to make the check pass.
 

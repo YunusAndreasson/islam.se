@@ -6,7 +6,6 @@ import {
 	diffCatalogue,
 	emptyModelsFile,
 	ignoreModel,
-	modelInForce,
 	pendingModels,
 } from "./catalogue";
 import { familyOfModel } from "./families";
@@ -89,7 +88,7 @@ describe("release log", () => {
 		expect(pendingModels(ignoreModel(file, "x-ai/grok-5", "2026-09-20", "test"))).toEqual([]);
 	});
 
-	it("dates a switch so each run is attributed to the model in force that day", () => {
+	it("dates a switch so each run can be attributed to the model in force that day", () => {
 		let file = adoptModel(base, "grok", byId("x-ai/grok-4.6"), "2026-09-12", "start");
 		const grok5 = release("x-ai/grok-5");
 		file = diffCatalogue(file, [...CATALOGUE, grok5], "2026-10-01").file;
@@ -102,9 +101,6 @@ describe("release log", () => {
 				["x-ai/grok-5", "2026-10-01", null],
 			],
 		);
-		expect(modelInForce(file, "grok", "2026-09-30")?.id).toBe("x-ai/grok-4.6");
-		expect(modelInForce(file, "grok", "2026-10-01")?.id).toBe("x-ai/grok-5");
-		expect(modelInForce(file, "grok", "2026-09-01")).toBeNull();
 		expect(file.seen.find((s) => s.id === "x-ai/grok-5")?.decision).toBe("adopted");
 	});
 

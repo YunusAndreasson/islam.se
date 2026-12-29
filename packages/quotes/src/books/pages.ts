@@ -53,7 +53,7 @@ function isNumbered(marker: PageMarker): boolean {
 	return marker.page > 0;
 }
 
-export function formatPageRef(marker: { volume: number; page: number }): string {
+function formatPageRef(marker: { volume: number; page: number }): string {
 	return `${marker.volume}:${marker.page}`;
 }
 

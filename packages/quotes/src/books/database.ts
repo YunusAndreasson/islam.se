@@ -58,16 +58,6 @@ export interface PassageWithScore extends PassageWithContext {
 	score: number;
 }
 
-export interface ChapterWithScore extends Chapter {
-	bookTitle: string;
-	bookAuthor: string;
-	score: number;
-}
-
-export interface BookWithScore extends Book {
-	score: number;
-}
-
 // ============================================================================
 // Author / metadata normalization
 // ============================================================================
@@ -485,31 +475,6 @@ export function insertPassage(passage: Omit<Passage, "id">): number {
 	return result.lastInsertRowid as number;
 }
 
-export function getPassage(id: number): PassageWithContext | null {
-	const database = initBookDatabase();
-	const stmt = database.prepare(`
-		SELECT p.id, p.book_id as bookId, p.chapter_id as chapterId, p.passage_number as passageNumber,
-			   p.text, p.start_position as startPosition, p.end_position as endPosition,
-			   b.title as bookTitle, b.author as bookAuthor,
-			   c.title as chapterTitle, c.chapter_number as chapterNumber
-		FROM passages p
-		JOIN books b ON p.book_id = b.id
-		LEFT JOIN chapters c ON p.chapter_id = c.id
-		WHERE p.id = ?
-	`);
-	return stmt.get(id) as PassageWithContext | null;
-}
-
-export function getPassagesByBook(bookId: number): Passage[] {
-	const database = initBookDatabase();
-	const stmt = database.prepare(`
-		SELECT id, book_id as bookId, chapter_id as chapterId, passage_number as passageNumber,
-			   text, start_position as startPosition, end_position as endPosition
-		FROM passages WHERE book_id = ? ORDER BY passage_number
-	`);
-	return stmt.all(bookId) as Passage[];
-}
-
 export function getPassagesByChapter(chapterId: number): Passage[] {
 	const database = initBookDatabase();
 	const stmt = database.prepare(`
@@ -712,30 +677,6 @@ export function commitBookTransaction(): void {
 export function rollbackBookTransaction(): void {
 	const database = initBookDatabase();
 	database.exec("ROLLBACK");
-}
-
-/**
- * Executes a function within a transaction.
- * Automatically commits on success or rolls back on error.
- */
-export function runInBookTransaction<T>(fn: () => T): T {
-	beginBookTransaction();
-	try {
-		const result = fn();
-		commitBookTransaction();
-		return result;
-	} catch (error) {
-		rollbackBookTransaction();
-		throw error;
-	}
-}
-
-/**
- * Rebuilds the FTS5 index for book passages from existing data.
- */
-export function rebuildBooksFts(): void {
-	const database = initBookDatabase();
-	database.exec("INSERT INTO passages_fts(passages_fts) VALUES('rebuild')");
 }
 
 // ============================================================================

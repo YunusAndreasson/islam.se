@@ -1,10 +1,8 @@
 ---
 import { varied } from "../../lib/ai-barometern/presentation";
 import type { ScaleCell } from "../../lib/ai-barometern/aggregate";
-import { FAMILIES, familiesSingledOut } from "../../lib/ai-barometern/families";
+import { FAMILIES } from "../../lib/ai-barometern/families";
 import type { FamilyKey } from "../../lib/ai-barometern/types";
-import { subjects } from "../../lib/ai-barometern/subjects";
-import AnswerSummary from "./AnswerSummary.astro";
 import AnswerChip from "./AnswerChip.astro";
 
 interface Props {
@@ -15,14 +13,8 @@ interface Props {
 		cells: Readonly<Record<FamilyKey, ScaleCell>>;
 	}[];
 	caption: string;
-	/** Family names explicitly mentioned by the finding. */
-	emphasis?: string;
-	parallel?: boolean;
-	samples?: boolean;
 }
-const { rows, caption, emphasis = "", parallel = false, samples = false } = Astro.props;
-const parts = parallel ? subjects(rows.map((row) => row.label)) : null;
-const named = familiesSingledOut(emphasis);
+const { rows, caption } = Astro.props;
 const hasOwn = rows.some((row) => row.own);
 const hasMixed = rows.some((row) => Object.values(row.cells).some(varied));
 ---
@@ -35,28 +27,24 @@ const hasMixed = rows.some((row) => Object.values(row.cells).some(varied));
 			<thead>
 				<tr>
 					<th scope="col">Modell</th>
-					{rows.map((row, i) => (
+					{rows.map((row) => (
 						<th scope="col">
-							<a href={row.href}>»{parts?.[i] ? <><strong>{parts[i]?.subject}</strong>{parts[i]?.rest}</> : row.label}«</a>
+							<a href={row.href}>»{row.label}«</a>
 						</th>
 					))}
 				</tr>
 			</thead>
 			<tbody>{FAMILIES.map((family) => (
-				<tr data-emphasis={named.includes(family) ? "" : undefined}>
+				<tr>
 					<th scope="row">{family.label}</th>
 					{rows.map((row) => <td>
-						{samples
-							? <AnswerSummary cell={row.cells[family.key]} own={row.own === family.key} />
-							: <AnswerChip cell={row.cells[family.key]} own={row.own === family.key} label="inline" />}
+						<AnswerChip cell={row.cells[family.key]} own={row.own === family.key} label="inline" />
 					</td>)}
 				</tr>
 			))}</tbody>
 		</table>
 	</div>
-	{!samples && (
-		<figcaption class="chart-cap">
-			<span>Tre svar per modell och påstående.{hasMixed && " En prick betyder att svaren skilde sig åt."}{hasOwn && " En ring markerar modellens eget företag."}</span>
-		</figcaption>
-	)}
+	<figcaption class="chart-cap">
+		<span>Tre svar per modell och påstående.{hasMixed && " En prick betyder att svaren skilde sig åt."}{hasOwn && " En ring markerar modellens eget företag."}</span>
+	</figcaption>
 </figure>

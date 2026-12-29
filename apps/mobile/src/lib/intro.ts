@@ -121,11 +121,6 @@ export async function loadIntro(): Promise<{ status: 'pending' | 'done'; history
   }
 }
 
-/** The gate alone. See loadIntro. */
-export async function loadIntroStatus(): Promise<'pending' | 'done'> {
-  return (await loadIntro()).status;
-}
-
 // Serialize navigation taps so a slow write from an earlier step cannot undo Back.
 let progressWrite = Promise.resolve();
 export function saveIntroStep(step: number, onlyIfMissing = false): Promise<boolean> {

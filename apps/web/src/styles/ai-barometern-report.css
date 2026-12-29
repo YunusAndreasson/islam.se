@@ -164,9 +164,6 @@
 			}
 		}
 	}
-	.abm-labelled-comparison tbody tr[data-emphasis] {
-		background: var(--surface-2);
-	}
 	.abm-answer-summary {
 		display: block;
 	}

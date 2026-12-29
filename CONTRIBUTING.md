@@ -17,7 +17,8 @@ Before a pull request:
 - `pnpm install --frozen-lockfile && pnpm verify` passes at the root: Biome,
   types, unused code, the edge bundles, the tests, the content checkers, the
   full build and the page budgets. The tests make no network calls and need
-  none of the local databases.
+  none of the local databases. The unused-code check covers the app as well, so
+  run `pnpm install --frozen-lockfile` in `apps/mobile` first.
 - For a change to the app, `cd apps/mobile && pnpm install --frozen-lockfile &&
   pnpm verify` passes too: typecheck, lint, the deprecated-API and React
   Compiler checks, and the tests with their coverage gate.

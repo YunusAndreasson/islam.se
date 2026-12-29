@@ -15,8 +15,7 @@ import { PRAYER_COLORS } from "../../lib/bonetider/solar/palette";
 
 interface Props {
 	location: { name: string; latitude: number; longitude: number };
-	variant?: "home" | "full";
-	/** City pages pin the location; home/hub may be overridden by the visitor's choice. */
+	/** City pages pin the location; the hub may be overridden by the visitor's choice. */
 	fixed?: boolean;
 	/** Names the place and day the times belong to. The hub needs it — its H1 is national
 	 *  but the times below it are one town's, which is unreadable in HTML without this. */
@@ -27,7 +26,7 @@ interface Props {
 	cityLayout?: boolean;
 }
 
-const { location, variant = "home", fixed = false, caption = false, scheduleFirst = false, cityLayout = false } = Astro.props;
+const { location, fixed = false, caption = false, scheduleFirst = false, cityLayout = false } = Astro.props;
 
 // Build-time "today" with default settings — the no-JS / no-flash baseline. The client
 // recomputes live against the real now and the visitor's saved settings.
@@ -49,27 +48,14 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 
 <div
 	class="bonetider-field"
-	class:list={[`bf-${variant}`, { "bf-schedule-first": scheduleFirst, "bf-city": cityLayout }]}
+	class:list={["bf-full", { "bf-schedule-first": scheduleFirst, "bf-city": cityLayout }]}
 	data-name={location.name}
 	data-lat={location.latitude}
 	data-lon={location.longitude}
-	data-variant={variant}
 	data-fixed={fixed ? "1" : "0"}
 >
 	{!cityLayout && <div class="bf-stage">
 		<canvas class="bf-canvas" aria-hidden="true"></canvas>
-		{variant === "home" && (
-			<div class="bf-overlay">
-				<p class="bf-next">
-					<span class="bf-next-prayer">
-						<span class="bf-next-name">{PRAYER_LABELS[nextKey]}</span>
-						<span class="bf-next-sub">{PRAYER_SWEDISH_NAMES[nextKey]}</span>
-					</span>
-					<span class="bf-countdown">{formatTime(nextTime)}</span>
-				</p>
-				<p class="bf-place">{location.name}</p>
-			</div>
-		)}
 	</div>}
 
 	{
@@ -103,7 +89,7 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		{rows.map((r) => (
 			<li
 				class="bf-t"
-				id={variant === "full" ? `bt-${r.key}` : undefined}
+				id={`bt-${r.key}`}
 				data-prayer={r.key}
 				class:list={{ "is-next-today": r.key === nextKey && nextTime.getTime() === times[r.key].getTime() }}
 				style={`--prayer-line: ${r.line}`}
@@ -142,9 +128,6 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		grid-template-columns: 1fr;
 	}
 
-	.bf-home {
-		--bf-stage-w: 19rem;
-	}
 	.bf-full {
 		--bf-stage-w: 24rem;
 	}
@@ -173,11 +156,8 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 
 	/* The map stage. Pre-JS it's a calm sea rectangle; the canvas paints the silhouette,
 	   twilight wash and sweeping prayer lines over it once mounted. */
-	/* Shared so the stage radius and the overlay's concentric inner radius cannot drift
-	   apart — change the radius here and the corner geometry stays correct. */
 	.bonetider-field {
 		--bf-radius: var(--radius-lg); /* the mosque map's, so the two maps are one shape */
-		--bf-inset: 0.55rem;
 	}
 
 	.bf-stage {
@@ -202,39 +182,6 @@ const { key: nextKey, at: nextTime } = nextPrayer(location, times, now, DEFAULT_
 		display: block;
 		inline-size: 100%;
 		block-size: 100%;
-	}
-
-	/* Floating glass readout — the app's PrayerDock, distilled. Mostly opaque so its
-	   rounded corners stay crisp over the colour-shifting wash. */
-	.bf-overlay {
-		position: absolute;
-		inset-inline: var(--bf-inset);
-		inset-block-end: var(--bf-inset);
-		padding: 0.5rem 0.7rem;
-		/* ⚠️ Concentric, not eyeballed: an inner radius must be the outer radius MINUS
-		   the inset, or the two curves stop running parallel and the corner reads as a
-		   mistake. This was 0.7rem (11.2px) against a 14px stage inset by 8.8px, where
-		   the geometry asks for 5.2px — more than double, and it was the reason the
-		   panel looked stuck on rather than set in. */
-		border-radius: calc(var(--bf-radius) - var(--bf-inset));
-		/* The page's own warm ground as glass, not near-white: over the night sea a
-		   near-white picked up enough blue showthrough to read as a cold grey slab on
-		   a warm page. Plus a hairline: a translucent panel over a busy image needs a
-		   defined edge, which a downward drop shadow alone does not give it. The mosque
-		   map's callout is the same panel (moskeer.astro). */
-		background: var(--glass);
-		border: var(--border-row);
-		backdrop-filter: blur(8px);
-		box-shadow: var(--shadow-raised);
-	}
-
-	/* The map now letters the marker with the town's name and the section heading
-	   carries it too, so the dock repeating it made three "Stockholm" inside 300 px.
-	   The home variant keeps it — there the marker is not lettered.
-	   Scoped to the overlay: .bf-caption reuses .bf-place so the existing readout code
-	   renames it, and that one must stay visible. */
-	.bf-full .bf-overlay .bf-place {
-		display: none;
 	}
 
 	/* Which town and which day the times belong to. The hub's H1 is national, so without

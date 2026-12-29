@@ -382,7 +382,6 @@ function shingles(tokens: string[], n = 4): Set<string> {
 export interface RewriteExtent {
 	/** Words removed plus words added, over the length of the text that was reviewed. */
 	changedRatio: number;
-	changedWords: number;
 	/** Paragraphs of 20+ words in the rewrite that are mostly new text. */
 	newParagraphs: string[];
 }
@@ -412,7 +411,7 @@ export function measureRewrite(before: string, after: string): RewriteExtent {
 			const known = own.filter((s) => beforeShingles.has(s)).length;
 			return own.length > 0 && known / own.length < 0.5;
 		});
-	return { changedRatio: a.length ? changedWords / a.length : 0, changedWords, newParagraphs };
+	return { changedRatio: a.length ? changedWords / a.length : 0, newParagraphs };
 }
 
 /** The share of words a »publish« round may change and still count as cosmetic. */

@@ -303,13 +303,12 @@ export function getParseStats(verses: QuranVerse[]): {
 	totalVerses: number;
 	surahs: number;
 	versesWithCommentary: number;
-	surahBreakdown: Record<number, number>;
 } {
-	const surahBreakdown: Record<number, number> = {};
+	const surahs = new Set<number>();
 	let versesWithCommentary = 0;
 
 	for (const verse of verses) {
-		surahBreakdown[verse.surahNumber] = (surahBreakdown[verse.surahNumber] || 0) + 1;
+		surahs.add(verse.surahNumber);
 		if (verse.commentary) {
 			versesWithCommentary++;
 		}
@@ -317,8 +316,7 @@ export function getParseStats(verses: QuranVerse[]): {
 
 	return {
 		totalVerses: verses.length,
-		surahs: Object.keys(surahBreakdown).length,
+		surahs: surahs.size,
 		versesWithCommentary,
-		surahBreakdown,
 	};
 }

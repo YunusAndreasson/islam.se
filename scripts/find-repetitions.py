@@ -102,13 +102,6 @@ def find_repetitions(text: str, window: int, min_len: int) -> list[tuple[str, in
     return results
 
 
-def extract_context(text: str, word: str) -> str:
-    """Highlight repeated word in the text."""
-    # Bold the repeated word for visibility
-    pattern = re.compile(re.escape(word), re.IGNORECASE)
-    return pattern.sub(f">>>{word}<<<", text)
-
-
 def process_file(path: Path, window: int, min_len: int) -> list[dict]:
     content = path.read_text(encoding="utf-8")
     lines = content.splitlines()

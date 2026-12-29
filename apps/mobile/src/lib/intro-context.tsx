@@ -88,7 +88,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Optimistic in both directions: the in-memory value is the navigation truth, and the
-  // write trails it. loadIntroStatus already treats a failed read as 'done', so the
+  // write trails it. loadIntro already treats a failed read as 'done', so the
   // worst case of a failed WRITE is that the intro is offered once more — never a user
   // stuck behind it because a disk write was slow.
   //
