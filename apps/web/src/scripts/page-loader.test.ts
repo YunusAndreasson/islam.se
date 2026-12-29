@@ -86,8 +86,8 @@ describe("PageStore", () => {
 		expect((await store.take(A, false))?.url).toBe(B);
 	});
 
-	it("keeps ten pages, the ones used last", async () => {
-		for (let i = 0; i < 10; i++) await store.take(`https://islam.se/${i}/`, false);
+	it("keeps twenty pages, the ones used last", async () => {
+		for (let i = 0; i < 20; i++) await store.take(`https://islam.se/${i}/`, false);
 		await store.take("https://islam.se/0/", true);
 		await store.take(A, false);
 		expect(store.has("https://islam.se/0/"), "used since: stays").toBe(true);

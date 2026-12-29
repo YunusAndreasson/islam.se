@@ -196,7 +196,7 @@ const sections = headings.filter((h) => h.depth === 2 && h.slug !== "footnote-la
 		};
 		addEventListener("scroll", queue, { passive: true, signal });
 		addEventListener("resize", queue, { passive: true, signal });
-		spy();
+		queue();
 
 		// A click names the section outright. Hold it until the smooth scroll lands, or the
 		// highlight walks through every section in between on its way there.

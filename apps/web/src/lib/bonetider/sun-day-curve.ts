@@ -21,6 +21,7 @@
 // which is wall-clock. Plotted in CET, a midsummer Ẓuhr dot sat at 11:51 on the axis
 // while the legend beside it said 12:51. The offset is taken once per day, which is
 // exact for every date except the two switch days themselves.
+import { lazy } from "../lazy";
 import { TIME_ZONE } from "./prayer-times";
 import { solarParams, sunPositionAt } from "./solar/sun";
 
@@ -54,14 +55,19 @@ export interface SunDayCurve {
 	readonly midnightSun: boolean;
 }
 
-const OFFSET_FORMAT = new Intl.DateTimeFormat("en-US", {
-	timeZone: TIME_ZONE,
-	timeZoneName: "longOffset",
-});
+const OFFSET_FORMAT = lazy(
+	() =>
+		new Intl.DateTimeFormat("en-US", {
+			timeZone: TIME_ZONE,
+			timeZoneName: "longOffset",
+		}),
+);
 
 /** Stockholm's UTC offset in minutes at an instant, e.g. 60 (CET) or 120 (CEST). */
 export function stockholmOffsetMin(date: Date): number {
-	const name = OFFSET_FORMAT.formatToParts(date).find((p) => p.type === "timeZoneName")?.value;
+	const name = OFFSET_FORMAT()
+		.formatToParts(date)
+		.find((p) => p.type === "timeZoneName")?.value;
 	const m = name ? /GMT([+-])(\d{2}):(\d{2})/.exec(name) : null;
 	if (!m) return name === "GMT" ? 0 : 60;
 	const sign = m[1] === "-" ? -1 : 1;

@@ -12,6 +12,12 @@ import {
 	Shafaq,
 } from "adhan";
 
+import {
+	SWEDISH_MONTHS,
+	SWEDISH_WEEKDAYS,
+	SWEDISH_WEEKDAYS_SHORT,
+	stockholmClock,
+} from "../stockholm-clock";
 import { asrShadow } from "./asr-shadow";
 import {
 	type CalculationMethodKey,
@@ -109,54 +115,29 @@ function coordsValid(coords: LatLng): boolean {
 // build host's timezone decide which Swedish calendar day is being calculated.
 export const TIME_ZONE = "Europe/Stockholm";
 
-const STOCKHOLM_TIME_FORMAT = new Intl.DateTimeFormat("sv-SE", {
-	timeZone: TIME_ZONE,
-	hour: "2-digit",
-	minute: "2-digit",
-});
-const STOCKHOLM_MONTH_FORMAT = new Intl.DateTimeFormat("sv-SE", {
-	timeZone: TIME_ZONE,
-	month: "long",
-});
-const STOCKHOLM_WEEKDAY_FORMAT = new Intl.DateTimeFormat("sv-SE", {
-	timeZone: TIME_ZONE,
-	weekday: "short",
-});
+const two = (n: number): string => String(n).padStart(2, "0");
 
 /** Abbreviated Swedish weekday, shared by static and refreshed prayer tables. */
 export function stockholmWeekdayLabel(date: Date): string {
-	return STOCKHOLM_WEEKDAY_FORMAT.format(date);
+	return SWEDISH_WEEKDAYS_SHORT[stockholmClock(date).weekday] ?? "";
 }
-
-const STOCKHOLM_DATE_FORMAT = new Intl.DateTimeFormat("sv-SE", {
-	timeZone: TIME_ZONE,
-	year: "numeric",
-	month: "2-digit",
-	day: "2-digit",
-});
 
 /** ISO calendar date for datetime attributes and daily build caches. */
 export function stockholmIsoDate(date: Date): string {
-	return STOCKHOLM_DATE_FORMAT.format(date);
+	const { year, month, day } = stockholmClock(date);
+	return `${year}-${two(month + 1)}-${two(day)}`;
 }
-
-const DATE_LABEL_OPTIONS = { timeZone: TIME_ZONE, day: "numeric", month: "long" } as const;
-const DATE_LABEL_FORMATS = {
-	short: new Intl.DateTimeFormat("sv-SE", DATE_LABEL_OPTIONS),
-	weekday: new Intl.DateTimeFormat("sv-SE", { ...DATE_LABEL_OPTIONS, weekday: "long" }),
-	full: new Intl.DateTimeFormat("sv-SE", {
-		...DATE_LABEL_OPTIONS,
-		weekday: "long",
-		year: "numeric",
-	}),
-};
 
 /** Shared by the server baseline and live updates; retain each surface's date detail. */
 export function stockholmDateLabel(
 	date: Date,
-	detail: keyof typeof DATE_LABEL_FORMATS = "weekday",
+	detail: "short" | "weekday" | "full" = "weekday",
 ): string {
-	return DATE_LABEL_FORMATS[detail].format(date);
+	const { year, month, day, weekday } = stockholmClock(date);
+	const short = `${day} ${SWEDISH_MONTHS[month]}`;
+	if (detail === "short") return short;
+	const named = `${SWEDISH_WEEKDAYS[weekday]} ${short}`;
+	return detail === "full" ? `${named} ${year}` : named;
 }
 
 export interface StockholmDateParts {
@@ -167,13 +148,8 @@ export interface StockholmDateParts {
 }
 
 export function stockholmDateParts(date: Date): StockholmDateParts {
-	const parts = STOCKHOLM_DATE_FORMAT.formatToParts(date);
-	const value = (type: string) => Number(parts.find((p) => p.type === type)?.value);
-	return {
-		year: value("year"),
-		month: value("month") - 1,
-		day: value("day"),
-	};
+	const { year, month, day } = stockholmClock(date);
+	return { year, month, day };
 }
 
 /**
@@ -204,8 +180,7 @@ export function dateForStockholmDay(year: number, month: number, day: number): D
  *  above it must name the same month, so both read it from here. */
 export function stockholmMonthLabel(date: Date): string {
 	const { year, month } = stockholmDateParts(date);
-	const name = STOCKHOLM_MONTH_FORMAT.format(dateForStockholmDay(year, month, 15));
-	return `${name} ${year}`;
+	return `${SWEDISH_MONTHS[month]} ${year}`;
 }
 
 function calculationDateForStockholmDay(date: Date): Date {
@@ -430,7 +405,8 @@ export const PRAYER_SWEDISH_NAMES: Record<PrayerKey, string> = {
  */
 export function formatTime(date: Date | null | undefined): string {
 	if (!(date instanceof Date) || Number.isNaN(date.getTime())) return "—";
-	return STOCKHOLM_TIME_FORMAT.format(date);
+	const { hour, minute } = stockholmClock(date);
+	return `${two(hour)}:${two(minute)}`;
 }
 
 /**

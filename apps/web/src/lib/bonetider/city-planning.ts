@@ -1,3 +1,4 @@
+import { gregorianToHijri } from "../markesdagar";
 import { computePrayerTimes, dateForStockholmDay, stockholmDateParts } from "./prayer-times";
 import type { PrayerSettings } from "./settings";
 
@@ -9,15 +10,11 @@ export function cityPlanning(
 ) {
 	const { year, month, day } = stockholmDateParts(now);
 	const tomorrow = dateForStockholmDay(year, month, day + 1);
-	const hijriDate = dateForStockholmDay(year, month, day + settings.hijriOffset);
-	const hijriMonth = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", {
-		month: "numeric",
-		timeZone: "Europe/Stockholm",
-	}).format(hijriDate);
+	const hijri = gregorianToHijri(dateForStockholmDay(year, month, day + settings.hijriOffset));
 	return {
 		tomorrow,
 		times: computePrayerTimes(location, tomorrow, settings),
-		isRamadan: hijriMonth === "9",
+		isRamadan: hijri.m === 9,
 		today: computePrayerTimes(location, now, settings),
 	};
 }

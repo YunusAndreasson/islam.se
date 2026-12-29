@@ -264,6 +264,11 @@ if (articleMeta) {
 
 				stamp(); // the reason this script is inline and in the head
 
+				// A page not begun at its top is laid out whole, or the browser would look for
+				// the reader's place among rough heights (scripts/page-parts.ts).
+				if (location.hash || performance.getEntriesByType("navigation")[0]?.type !== "navigate")
+					document.documentElement.dataset.whole = "";
+
 				document.addEventListener("change", (e) => {
 					const t = e.target;
 					if (!t || t.name !== "theme-choice") return;
@@ -410,13 +415,18 @@ if (articleMeta) {
 		<script>
 			import { initCoverTransition } from "../scripts/cover-transition";
 			import { initPageLoader } from "../scripts/page-loader";
+			import { initPageParts } from "../scripts/page-parts";
+			import { initPageSwap } from "../scripts/page-swap";
 
 			initPageLoader();
+			initPageSwap();
+			initPageParts();
 			initCoverTransition();
 		</script>
 		<script>
 			import { flashText, shareOrCopy } from "../scripts/clipboard";
 			import { onPage } from "../scripts/page";
+			import { pageIsWhole } from "../scripts/page-parts";
 			import { proseProgress, recordProgress } from "../scripts/reading-progress";
 
 			onPage((signal) => {
@@ -440,7 +450,8 @@ if (articleMeta) {
 				// The bar above still follows the page.
 				const prose = document.querySelector(".article-body");
 				const saveProgress = () => {
-					if (slug) recordProgress(slug, prose ? proseProgress(prose) : scrollPct());
+					// A fraction of a page with rough heights in it is not the reader's (page-parts.ts).
+					if (slug && pageIsWhole()) recordProgress(slug, prose ? proseProgress(prose) : scrollPct());
 				};
 
 				const updateScroll = () => {

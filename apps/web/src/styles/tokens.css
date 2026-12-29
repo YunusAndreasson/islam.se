@@ -20,6 +20,14 @@
    participate in these conflicts. */
 @layer reset, base, primitives, layout, components;
 
+/* Registered so that it resolves to pixels: Header.astro compares the mast as drawn with
+   what this file states, and writes the property only where they differ. */
+@property --mast-height {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 92px;
+}
+
 :root {
 	color-scheme: light dark;
 }
@@ -519,12 +527,13 @@
 	--title-cover: 2.5rem;
 	--title-cover-long: var(--title-cover);
 
-	/* The sticky mast: its block padding around one row of 2.75rem tap targets, 92px on
-	   a desktop and 84px under 48rem (measured 2026-10-17). Header.astro measures the
-	   real height and sets it on <html>, inline, so this value covers only the first
-	   frame: an anchor arrival on load, a sticky head before the script runs. Everything
-	   that sticks under the mast or clears it reads this one value; until 2026-10-17
-	   each did with a fallback of its own, from 0 to 88px. */
+	/* The sticky mast: its block padding around one row of 2.75rem tap targets, 92px from
+	   48rem and 84px on the smallest phones; other phones have a line of their own below
+	   (measured 2026-12-28). Header.astro measures the
+	   real height and overrides this on <html>, inline, only where the two differ: a
+	   write there restyles every element on the page. So keep it true for the ordinary
+	   mast. Everything that sticks under the mast or clears it reads this one value;
+	   until 2026-10-17 each did with a fallback of its own, from 0 to 88px. */
 	--mast-height: calc(2 * var(--padding-inline) + var(--tap-target));
 
 	/* Safe-area-aware padding (used by header, hero, content column, FABs) */
@@ -590,6 +599,14 @@
 		--step-2-sans: 1.562rem; /* 25px — unchanged; the apparatus does not move */
 		--step-3: 1.7671rem; /* 28.3px — collection h1 */
 		--step-4: 1.885rem; /* 30.2px — h1 (was 32px of Source Sans) */
+	}
+}
+
+/* On a phone the prayer chip has the place under the time, and those two lines are taller
+   than a tap target: a mast of 89.28px. Under 22.5rem it is one line again (editorial.css). */
+@media (22.5rem <= width < 48rem) {
+	:root {
+		--mast-height: 5.58rem;
 	}
 }
 

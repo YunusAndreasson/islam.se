@@ -12,6 +12,7 @@ import { SITE_URL } from "./src/lib/config";
 import { inlineHashes, widenPolicy } from "./src/lib/csp-site-wide";
 import { variantsOf } from "./src/lib/fonts";
 import { MOSKEER_DATA_DATE } from "./src/lib/moskeer/meta";
+import { largeSheets, sharedPieces, splitSharedStyles } from "./src/lib/shared-styles.ts";
 import { hoverWhereItHovers } from "./src/plugins/postcss-hover";
 import { rehypeChart } from "./src/plugins/rehype-chart";
 import { rehypeHeadingAnchor } from "./src/plugins/rehype-heading-anchor";
@@ -1237,6 +1238,17 @@ export default defineConfig({
 					const files = readdirSync(root, { recursive: true, encoding: "utf-8" })
 						.filter((f) => f.endsWith(".html"))
 						.map((f) => join(root, f));
+					// First the sheet every page shares gets an element of its own, which the router
+					// then keeps between pages (src/lib/shared-styles.ts). Before the hashes are
+					// collected, since it changes them.
+					const sheets = new Set(files.flatMap((f) => largeSheets(readFileSync(f, "utf-8"))));
+					const shared = sharedPieces(sheets);
+					if (shared.size === 0) logger.warn("no stylesheet is shared by the site's pages");
+					for (const file of files) {
+						const html = readFileSync(file, "utf-8");
+						const split = splitSharedStyles(html, shared);
+						if (split !== html) writeFileSync(file, split);
+					}
 					const styles = new Set<string>();
 					const scripts = new Set<string>();
 					for (const file of files) {

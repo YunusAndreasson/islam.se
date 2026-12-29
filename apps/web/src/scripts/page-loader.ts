@@ -10,6 +10,12 @@
  *   90 ms), or when a mouse rests on a link. The router then takes that same request. A
  *   finger that turns out to be scrolling fires `pointercancel`, and the request is dropped.
  *
+ *   A few pages are in hand before that: the links a page expects to be followed, the menu's
+ *   once it is open, and the first ones to stay on screen for a moment, four to a screen and
+ *   twelve to a page. They are read into documents while the browser is idle, which is 60 to
+ *   90 ms of a tap on a phone. The pictures and fonts of the first four come along, except on
+ *   mobile data. All other pictures are asked for when the finger lands.
+ *
  *   THE WAY BACK. Pages the reader has been to are kept in memory, so Back and Forward swap
  *   at once, as the browser's own back/forward cache does. Through the router each Back was
  *   a new request: after a swipe the old page stood there until the network answered.
@@ -26,7 +32,9 @@
  */
 import type { TransitionBeforePreparationEvent } from "astro:transitions/client";
 import { coverTravels } from "./cover-transition";
-import { fetchPictures, holdPictures } from "./next-pictures";
+import { whenIdle } from "./idle";
+import { loadFontsAhead } from "./next-fonts";
+import { fetchPictures, fetchPicturesAhead, holdPictures } from "./next-pictures";
 import { onPage } from "./page";
 
 export interface Page {
@@ -34,14 +42,21 @@ export interface Page {
 	/** Where it was found: another address than the one asked for, if it was moved. */
 	url: string;
 	at: number;
+	/** The page read into a document ahead of time. The router takes the nodes out of it, so
+	 *  it serves one navigation; the next is read from `html` again. */
+	read?: Document;
 }
 
 /** A page fetched ahead stands in for the request this long; after that it is asked for again. */
-const FRESH = 30_000;
+const FRESH = 5 * 60_000;
+/** The news is written while the reader reads, so what stands in for it must be newer. */
+const FRESH_NEWS = 30_000;
+const isNews = (url: string): boolean => new URL(url).pathname.startsWith("/nyheter/");
+const freshFor = (url: string): number => (isNews(url) ? FRESH_NEWS : FRESH);
 /** Back and Forward show the page the reader left, up to an hour after it was fetched. */
 const RETURN = 60 * 60_000;
 /** Pages kept, the least recently used going first. They are some 150 kB of text each. */
-const KEEP = 10;
+const KEEP = 20;
 
 /** A page's address without its fragment: »/a/« and »/a/#b« are one document. */
 const pageKey = (url: string | URL): string => {
@@ -105,9 +120,21 @@ export class PageStore {
 	/** Asks for a page the reader seems about to open. True if that took a new request. */
 	ahead(url: string, init: RequestInit = {}): boolean {
 		const key = pageKey(url);
-		if (this.flights.has(key) || this.inHand(key, FRESH)) return false;
+		if (this.flights.has(key) || this.inHand(key, freshFor(key))) return false;
 		void this.start(url, init);
 		return true;
+	}
+
+	/** The page if it is here already, without asking for it. */
+	ready(url: string): Page | undefined {
+		const key = pageKey(url);
+		return this.inHand(key, freshFor(key));
+	}
+
+	/** Settles when a page asked for ahead is here, or is known not to come. */
+	async arrival(url: string): Promise<Page | undefined> {
+		await this.flights.get(pageKey(url))?.page;
+		return this.ready(url);
 	}
 
 	/** The reader was scrolling, not pressing. */
@@ -120,7 +147,7 @@ export class PageStore {
 	/** The page for a navigation. A kept copy also answers when the network does not. */
 	async take(url: string, returning: boolean): Promise<Page | null> {
 		const key = pageKey(url);
-		const page = this.inHand(key, returning ? RETURN : FRESH);
+		const page = this.inHand(key, returning ? RETURN : freshFor(key));
 		return page ?? (await this.start(url, {})) ?? this.kept.get(key) ?? null;
 	}
 }
@@ -142,6 +169,13 @@ function sparing(): boolean {
 	return Boolean(connection?.saveData || connection?.effectiveType?.includes("2g"));
 }
 
+/** Pictures nobody has asked for are for a line that is not paid for by the megabyte. Only
+ *  Chrome on Android says which line it is on; a computer or an iPhone has nothing to say. */
+function onMobileData(): boolean {
+	const { connection } = navigator as { connection?: { type?: string } };
+	return connection?.type === "cellular";
+}
+
 /** The next document, as the router's own loader leaves it. False if it is not the router's. */
 function hand(event: TransitionBeforePreparationEvent, page: Page): boolean {
 	if (pageKey(page.url) !== pageKey(event.to)) {
@@ -150,15 +184,62 @@ function hand(event: TransitionBeforePreparationEvent, page: Page): boolean {
 		moved.hash = event.to.hash;
 		event.to = moved;
 	}
-	const next = new DOMParser().parseFromString(page.html, "text/html");
+	const next = readPage(page);
+	delete page.read;
 	if (!next.querySelector('[name="astro-view-transitions-enabled"]')) return false;
-	for (const el of next.querySelectorAll("noscript")) el.remove();
 	event.newDocument = next;
 	return true;
 }
 
+/** The page as a document. */
+function readPage(page: Page): Document {
+	page.read ??= withoutNoscript(new DOMParser().parseFromString(page.html, "text/html"));
+	return page.read;
+}
+
+/** Without the parts for a reader who has no scripts: the parser gives them as elements. */
+function withoutNoscript(next: Document): Document {
+	for (const el of next.querySelectorAll("noscript")) el.remove();
+	return next;
+}
+
+/** Characters read at a time ahead of a press: some 25 ms on a mid-range phone. */
+const PIECE = 24_000;
+
+/** The same document, read a piece at a time while the browser is idle. In one piece it held
+ *  the main thread for 60 to 100 ms, four times over, just as the reader began to scroll. */
+function readInPieces(page: Page, signal: AbortSignal, done: (next: Document) => void): void {
+	const next = document.implementation.createHTMLDocument();
+	next.open();
+	let at = 0;
+	const piece = () => {
+		// Pressed in the meantime, the page was read at once.
+		if (signal.aborted || page.read) return;
+		next.write(page.html.slice(at, at + PIECE));
+		at += PIECE;
+		if (at < page.html.length) {
+			whenIdle(piece);
+			return;
+		}
+		next.close();
+		page.read = withoutNoscript(next);
+		done(next);
+	};
+	whenIdle(piece);
+}
+
 /** How long a pointer or the focus rests on a link before its page is asked for. */
 const REST = 65;
+/** How long a link stays on screen before its page is worth having. */
+const DWELL = 600;
+/** How many a screen may have asked for that way: some 200 kB, less than one of its
+ *  photographs. The pictures come along for as many, and no more. */
+const AHEAD = 4;
+/** How many a page may, however often the reader stops. */
+const MOST = 12;
+/** The menu's destinations: whoever opens it is about to press one. */
+const MENU = "a.palette-dest";
+const EXPECTED = `[data-page-ahead], ${MENU}`;
 
 export function initPageLoader(): void {
 	const store = new PageStore();
@@ -179,6 +260,9 @@ export function initPageLoader(): void {
 		(event) => {
 			const link = event.button === 0 ? pageLink(event.target, here()) : undefined;
 			pressed = link && store.ahead(link.href) ? link.href : undefined;
+			// In hand and read already: the wait for its pictures can start with the press.
+			const read = link && store.ready(link.href)?.read;
+			if (read) void fetchPictures(read);
 		},
 		{ passive: true },
 	);
@@ -199,20 +283,66 @@ export function initPageLoader(): void {
 		if (target instanceof Element && target.matches(":focus-visible")) restOn(target);
 	});
 
-	// The few links a page expects to be followed (`data-page-ahead`) once they are on screen.
-	onPage(() => {
-		const links = document.querySelectorAll<HTMLAnchorElement>("a[data-page-ahead]");
-		if (links.length === 0 || sparing()) return;
-		const seen = new IntersectionObserver((entries) => {
-			for (const { isIntersecting, target } of entries) {
-				if (!isIntersecting) continue;
-				seen.unobserve(target);
-				store.ahead((target as HTMLAnchorElement).href, { priority: "low" });
-			}
+	// The links a page expects to be followed (`data-page-ahead`, and the menu's own once it is
+	// open) when they come on screen, and the first others that stay there: a reader who scrolls
+	// past has not asked for anything. True if it took a new request.
+	const readAhead = (href: string, pictures: boolean, signal: AbortSignal): boolean => {
+		const asked = store.ahead(href, { priority: "low" });
+		void store.arrival(href).then((page) => {
+			if (!page || page.read) return;
+			readInPieces(page, signal, (next) => {
+				if (!pictures || onMobileData()) return;
+				fetchPicturesAhead(next);
+				loadFontsAhead(next);
+			});
 		});
-		for (const link of links) seen.observe(link);
-		return () => seen.disconnect();
-	});
+		return asked;
+	};
+	onPage(
+		(signal) => {
+			if (sparing()) return;
+			const asked = new Set<string>();
+			let left = AHEAD;
+			const dwelling = new Map<Element, ReturnType<typeof setTimeout>>();
+			const consider = (target: Element) => {
+				seen.unobserve(target);
+				const link = pageLink(target, here());
+				if (!link || isNews(link.href) || asked.has(pageKey(link.href))) return;
+				if (left === 0 || asked.size >= MOST) return;
+				asked.add(pageKey(link.href));
+				if (readAhead(link.href, asked.size <= AHEAD, signal)) left -= 1;
+			};
+			const seen = new IntersectionObserver((entries) => {
+				for (const { isIntersecting, target } of entries) {
+					clearTimeout(dwelling.get(target));
+					dwelling.delete(target);
+					if (!isIntersecting) continue;
+					const wait = target.matches(EXPECTED) ? 0 : DWELL;
+					dwelling.set(target, setTimeout(consider, wait, target));
+				}
+			});
+			const stop = () => {
+				seen.disconnect();
+				for (const timer of dwelling.values()) clearTimeout(timer);
+				dwelling.clear();
+			};
+			// Every screen the reader stops at has its own few: those on the first one are
+			// seldom the ones a reader who has scrolled on will press.
+			const look = () => {
+				stop();
+				if (asked.size >= MOST) return;
+				left = AHEAD;
+				for (const link of document.querySelectorAll(`main a[href], ${MENU}`)) seen.observe(link);
+			};
+			look();
+			document.addEventListener("scrollend", look, { signal });
+			// The menu, opened. The event does not bubble.
+			document.addEventListener("toggle", look, { capture: true, signal });
+			return stop;
+		},
+		// After the page's own pictures and fonts: this must never compete with them.
+		{ when: "load" },
+	);
 
 	// --- the navigation ----------------------------------------------------
 	const root = document.documentElement;

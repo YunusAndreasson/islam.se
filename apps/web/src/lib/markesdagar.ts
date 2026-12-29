@@ -7,6 +7,8 @@
 // sighting uncertainty is inherent: dates are presented as observed, not oracle.
 
 import { MS_PER_DAY } from "./daily";
+import { lazy } from "./lazy";
+import { stockholmClock } from "./stockholm-clock";
 
 const HIJRI_MONTHS = [
 	"",
@@ -24,12 +26,15 @@ const HIJRI_MONTHS = [
 	"Dhū al-ḥijja",
 ];
 
-const hijriFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
-	year: "numeric",
-	month: "numeric",
-	day: "numeric",
-	timeZone: "UTC",
-});
+const hijriFmt = lazy(
+	() =>
+		new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+			year: "numeric",
+			month: "numeric",
+			day: "numeric",
+			timeZone: "UTC",
+		}),
+);
 
 export interface Hijri {
 	y: number;
@@ -37,8 +42,31 @@ export interface Hijri {
 	d: number;
 }
 
+/** Days whose islamic date came with the page, by their ISO date (UTC, as hijriFmt reads). */
+const known = new Map<string, Hijri>();
+const isoDay = (date: Date): string => date.toISOString().slice(0, 10);
+
+/** The islamic dates of `days` days from `first`, written into a page for learnHijri: the
+ *  front page then shows its date without having the browser load its calendars, 125 ms of a
+ *  phone's time (lib/stockholm-clock.ts). */
+export function hijriDays(first: Date, days: number): string {
+	return Array.from({ length: days }, (_, i) => {
+		const date = new Date(first.getTime() + i * MS_PER_DAY);
+		const { y, m, d } = gregorianToHijri(date);
+		return `${isoDay(date)}=${y}-${m}-${d}`;
+	}).join(" ");
+}
+
+/** Takes in what hijriDays wrote. A day it does not hold is worked out as before. */
+export function learnHijri(written: string | undefined): void {
+	for (const [, day = "", y, m, d] of written?.matchAll(/(\S+)=(\d+)-(\d+)-(\d+)/g) ?? [])
+		known.set(day, { y: Number(y), m: Number(m), d: Number(d) });
+}
+
 export function gregorianToHijri(date: Date): Hijri {
-	const parts = hijriFmt.formatToParts(date);
+	const day = known.size > 0 ? known.get(isoDay(date)) : undefined;
+	if (day) return day;
+	const parts = hijriFmt().formatToParts(date);
 	const get = (t: string) => Number.parseInt(parts.find((p) => p.type === t)?.value ?? "0", 10);
 	return { y: get("year"), m: get("month"), d: get("day") };
 }
@@ -64,19 +92,11 @@ export function hijriMonthLabel(date: Date): string {
 	return `${HIJRI_MONTHS[h.m]} ${h.y}`;
 }
 
-const STOCKHOLM_DATE = new Intl.DateTimeFormat("en-CA", {
-	timeZone: "Europe/Stockholm",
-	year: "numeric",
-	month: "numeric",
-	day: "numeric",
-});
-
 /** Noon UTC of the Swedish calendar day an instant falls on, shifted by whole days — the
  *  safe argument for hijriLabel/gregorianToHijri, which read their instant in UTC. */
 export function stockholmNoon(instant: Date, dayOffset = 0): Date {
-	const parts = STOCKHOLM_DATE.formatToParts(instant);
-	const n = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
-	return new Date(Date.UTC(n("year"), n("month") - 1, n("day") + dayOffset, 12));
+	const { year, month, day } = stockholmClock(instant);
+	return new Date(Date.UTC(year, month, day + dayOffset, 12));
 }
 
 /**

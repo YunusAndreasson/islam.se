@@ -1,19 +1,24 @@
-// Shared Swedish number formatters. Cached module-level instances (constructing an
-// Intl.NumberFormat is not free) reused across the bönetider/moskeer pages, which
-// each previously declared their own identical `nf0`. Swedish locale gives the
+// Shared Swedish number formatters. One instance each, made on first use (lib/lazy.ts:
+// constructing an Intl.NumberFormat is not free, and the search dialog imports this file on
+// every page), reused across the bönetider/moskeer pages, which each previously declared
+// their own identical `nf0`. Swedish locale gives the
 // space-grouped thousands ("4 102") the design calls for.
 
+import { lazy } from "./lazy";
+
 /** Integer — no decimals (populations, densities, counts). */
-export const nf0 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 });
+const integer = lazy(() => new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 }));
+export const nf0 = { format: (n: number): string => integer().format(n) };
 
 /** One decimal (areas, solar-depression degrees). */
-export const nf1 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 1 });
+const oneDecimal = lazy(() => new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 1 }));
+export const nf1 = { format: (n: number): string => oneDecimal().format(n) };
 
-const conjunction = new Intl.ListFormat("sv-SE");
-const disjunction = new Intl.ListFormat("sv-SE", { type: "disjunction" });
+const conjunction = lazy(() => new Intl.ListFormat("sv-SE"));
+const disjunction = lazy(() => new Intl.ListFormat("sv-SE", { type: "disjunction" }));
 
 export function joinSwedish(items: readonly string[], word: "och" | "eller" = "och"): string {
-	return (word === "och" ? conjunction : disjunction).format(items);
+	return (word === "och" ? conjunction() : disjunction()).format(items);
 }
 
 const TALORD = [

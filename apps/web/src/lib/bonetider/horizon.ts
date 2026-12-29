@@ -10,23 +10,15 @@
 // mast already ships to every page. The horizon is a straight line, not the altitude
 // curve, so it costs the client a few hundred bytes rather than the contour renderer.
 
+import { stockholmClock } from "../stockholm-clock";
 import { PRAYER_ORDER, type PrayerKey } from "./prayer-times";
 
 export type DayTimes = Record<PrayerKey, Date>;
 
-const STOCKHOLM_CLOCK = new Intl.DateTimeFormat("en-GB", {
-	timeZone: "Europe/Stockholm",
-	hour: "2-digit",
-	minute: "2-digit",
-	second: "2-digit",
-	hourCycle: "h23",
-});
-
 /** Minutes since Swedish midnight for an instant, whatever the reader's own zone. */
 export function stockholmMinuteOfDay(instant: Date): number {
-	const parts = STOCKHOLM_CLOCK.formatToParts(instant);
-	const n = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
-	return n("hour") * 60 + n("minute") + n("second") / 60;
+	const { hour, minute, second } = stockholmClock(instant);
+	return hour * 60 + minute + second / 60;
 }
 
 /** The instant of Swedish midnight that opens `now`'s day. Off by the DST hour only on the

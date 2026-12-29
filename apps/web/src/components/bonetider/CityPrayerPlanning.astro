@@ -1,6 +1,7 @@
 ---
 import PrayerSettings from "./PrayerSettings.astro";
 import { cityPlanning } from "../../lib/bonetider/city-planning";
+import { hijriDays, stockholmNoon } from "../../lib/markesdagar";
 import { stockholmDateLabel, formatTime, PRAYER_LABELS, PRAYER_ORDER } from "../../lib/bonetider/prayer-times";
 import { DEFAULT_SETTINGS } from "../../lib/bonetider/settings";
 import { methodLabel, madhabLabel } from "../../lib/bonetider/settings-options";
@@ -14,7 +15,7 @@ const plan = cityPlanning(location, new Date(), DEFAULT_SETTINGS);
 const dateLabel = stockholmDateLabel(plan.tomorrow, "short");
 ---
 
-<div class="city-planning" data-follow={followLocation || undefined} data-lat={location.latitude} data-lon={location.longitude}>
+<div class="city-planning" data-follow={followLocation || undefined} data-lat={location.latitude} data-lon={location.longitude} data-hijri={hijriDays(stockholmNoon(new Date(), -2), 8)}>
 	<p class="city-ramadan" hidden={!plan.isRamadan}>
 		<strong>Fastan i dag:</strong> Suhūr slutar <span data-fasting="fajr">{formatTime(plan.today.fajr)}</span>
 		· Iftar <span data-fasting="maghrib">{formatTime(plan.today.maghrib)}</span>.
@@ -51,6 +52,7 @@ const dateLabel = stockholmDateLabel(plan.tomorrow, "short");
 
 <script>
 	import { cityPlanning } from "../../lib/bonetider/city-planning";
+	import { learnHijri } from "../../lib/markesdagar";
 	import { stockholmDateLabel, formatTime, PRAYER_ORDER, stockholmDayKey } from "../../lib/bonetider/prayer-times";
 	import { methodLabel, madhabLabel } from "../../lib/bonetider/settings-options";
 	import { CHANGE_EVENT, loadLocation, loadSettings, MINUTE_EVENT } from "../../lib/bonetider/storage";
@@ -67,6 +69,7 @@ const dateLabel = stockholmDateLabel(plan.tomorrow, "short");
 			const key = `${stockholmDayKey(now)}|${JSON.stringify(settings)}|${place.latitude}|${place.longitude}`;
 			if (el.dataset.rendered === key) continue;
 			el.dataset.rendered = key;
+			learnHijri(el.dataset.hijri);
 			const plan = cityPlanning(place, now, settings);
 			const method = el.querySelector("[data-city-method]");
 			if (method) method.textContent = `${methodLabel(settings)} · ${madhabLabel(settings)}`;

@@ -402,6 +402,7 @@ const figureBlocks = await figureJsonLd(
 <script>
 	import { navigate, type TransitionBeforePreparationEvent } from "astro:transitions/client";
 	import { onPage } from "../scripts/page";
+	import { layOutPage } from "../scripts/page-parts";
 	import {
 		proseProgress,
 		READ_AT,
@@ -462,6 +463,7 @@ const figureBlocks = await figureJsonLd(
 				};
 				pill.querySelector(".resume-dismiss")?.addEventListener("click", retire, { signal: watch.signal });
 				pill.querySelector(".resume-go")?.addEventListener("click", () => {
+					layOutPage();
 					const target = prose
 						? scrollForProse(prose, savedPct)
 						: (document.documentElement.scrollHeight - window.innerHeight) * savedPct;

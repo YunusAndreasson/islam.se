@@ -71,11 +71,13 @@ function paint(root: HTMLElement): void {
 function uppdatera(): () => void {
 	const observers: ResizeObserver[] = [];
 	for (const root of document.querySelectorAll<HTMLElement>(".arslinje[data-start]")) {
-		paint(root);
-		// The line is a fraction of the window: a rotated phone has a different one.
-		let seen = root.getBoundingClientRect().width;
-		const observer = new ResizeObserver(() => {
-			const w = root.getBoundingClientRect().width;
+		// Drawn when the line is laid out, and that is when the observer first reports it: the
+		// line stands far down the front page in a movement content-visibility skips, and
+		// measuring it from here laid that movement out during the first load. Later reports
+		// are a new width: the line is a fraction of the window, and a phone gets turned.
+		let seen = 0;
+		const observer = new ResizeObserver(([entry]) => {
+			const w = entry?.contentRect.width ?? 0;
 			if (Math.abs(w - seen) < 1) return;
 			seen = w;
 			paint(root);
@@ -89,5 +91,4 @@ function uppdatera(): () => void {
 	};
 }
 
-// It measures the line as drawn, so it waits for the finished page (page.ts, "load").
-onPage(uppdatera, { when: "load" });
+onPage(uppdatera);

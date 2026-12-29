@@ -118,25 +118,45 @@ const KATEGORI_SV = {
  *  reader — the explicit zone is not optional here. */
 const TIDSZON = "Europe/Stockholm";
 
-const klockformat = new Intl.DateTimeFormat("sv-SE", {
-	hour: "2-digit",
-	minute: "2-digit",
-	timeZone: TIDSZON,
-});
-const dagformat = new Intl.DateTimeFormat("sv-SE", {
-	day: "numeric",
-	month: "long",
-	timeZone: TIDSZON,
-});
+/** Made on first use and kept, as in src/lib/lazy.ts: the front page loads this module, and
+ *  five formatters at its top held a phone's main thread before the feed had answered.
+ *  @template T
+ *  @param {() => T} skapa
+ *  @returns {() => T} */
+function lat(skapa) {
+	/** @type {T | undefined} */
+	let varde;
+	return () => (varde ??= skapa());
+}
+
+const klockformat = lat(
+	() =>
+		new Intl.DateTimeFormat("sv-SE", {
+			hour: "2-digit",
+			minute: "2-digit",
+			timeZone: TIDSZON,
+		}),
+);
+const dagformat = lat(
+	() =>
+		new Intl.DateTimeFormat("sv-SE", {
+			day: "numeric",
+			month: "long",
+			timeZone: TIDSZON,
+		}),
+);
 /** `sv-SE` renders a bare date as `YYYY-MM-DD`, so this key both compares and
  *  sorts as a plain string — and it is computed in Stockholm, which is the
  *  whole point: the day a notice belongs to is the reader's day, not UTC's. */
-const dagnyckelformat = new Intl.DateTimeFormat("sv-SE", { timeZone: TIDSZON });
-const veckodagformat = new Intl.DateTimeFormat("sv-SE", {
-	weekday: "long",
-	timeZone: TIDSZON,
-});
-const relativformat = new Intl.RelativeTimeFormat("sv", { numeric: "auto" });
+const dagnyckelformat = lat(() => new Intl.DateTimeFormat("sv-SE", { timeZone: TIDSZON }));
+const veckodagformat = lat(
+	() =>
+		new Intl.DateTimeFormat("sv-SE", {
+			weekday: "long",
+			timeZone: TIDSZON,
+		}),
+);
+const relativformat = lat(() => new Intl.RelativeTimeFormat("sv", { numeric: "auto" }));
 
 /** @param {unknown} value */
 export function esc(value) {
@@ -229,14 +249,14 @@ export function tidsetiketter(a, now = Date.now()) {
 	const minuter = Math.round((ms - now) / 60000);
 	const relativ =
 		Math.abs(minuter) < 60
-			? relativformat.format(minuter, "minute")
+			? relativformat().format(minuter, "minute")
 			: Math.abs(minuter) < 60 * 24
-				? relativformat.format(Math.round(minuter / 60), "hour")
-				: relativformat.format(Math.round(minuter / 1440), "day");
+				? relativformat().format(Math.round(minuter / 60), "hour")
+				: relativformat().format(Math.round(minuter / 1440), "day");
 	return {
 		datetime: d.toISOString(),
-		klocka: klockformat.format(d),
-		dag: dagformat.format(d),
+		klocka: klockformat().format(d),
+		dag: dagformat().format(d),
 		relativ,
 	};
 }
@@ -384,7 +404,7 @@ export function radHtml(a, { variant = "rail", lead = false, now = Date.now() } 
 /** Which calendar day a notice belongs to, in Stockholm.
  *  @param {number} ms */
 function dagnyckel(ms) {
-	return dagnyckelformat.format(new Date(ms));
+	return dagnyckelformat().format(new Date(ms));
 }
 
 /**
@@ -402,7 +422,7 @@ export function dagetikett(ms, now = Date.now()) {
 	const nyckel = dagnyckel(ms);
 	if (nyckel === dagnyckel(now)) return "I dag";
 	if (nyckel === dagnyckel(now - 86_400_000)) return "I går";
-	return veckodagformat.format(new Date(ms));
+	return veckodagformat().format(new Date(ms));
 }
 
 /**
@@ -487,7 +507,7 @@ export function listaHtml(artiklar, opts = {}) {
 				// reader reads the heading's text content, and without it the day
 				// announces itself as "Idag22 augusti".
 				`<h3 class="nyheter-dagrubrik">${esc(dagetikett(d.ms, now))} ` +
-				`<span class="nyheter-dagdatum">${esc(dagformat.format(new Date(d.ms)))}</span>` +
+				`<span class="nyheter-dagdatum">${esc(dagformat().format(new Date(d.ms)))}</span>` +
 				"</h3>" +
 				`<ol class="nyheter-lista">${d.rader.map((a) => radHtml(a, opts)).join("")}</ol>` +
 				"</section>",

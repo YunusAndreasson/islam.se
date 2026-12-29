@@ -36,7 +36,8 @@ import {
 } from "../lib/bonetider/storage";
 import { LOCATING, locationFailed } from "../lib/geolocation";
 import { nearest } from "../lib/geom";
-import { hijriAtLabel } from "../lib/markesdagar";
+import { hijriAtLabel, learnHijri } from "../lib/markesdagar";
+import { whenIdle } from "./idle";
 import { onPage } from "./page";
 import { paintHorizon } from "./prayer-horizon";
 import { currentScheme, watchScheme } from "./scheme";
@@ -53,11 +54,16 @@ interface Instance {
 	el: HTMLElement;
 	fixed: boolean;
 	base: FieldLocation;
-	/** Whether the field is on (or near) screen. The per-minute canvas render is
-	 *  skipped while off-screen — it's pure GPU/CPU waste on a long page. Defaults
-	 *  true (fail-open: a field always renders unless proven off-screen). */
+	/** Whether the field is on (or near) screen. The canvas and the front page's horizon are
+	 *  drawn only while it is: the one is pure GPU/CPU waste on a long page, and the other
+	 *  measures its labels, which forces the layout of a movement content-visibility had
+	 *  left alone. A plain readout has nothing to skip and is always »visible«. */
 	visible: boolean;
 	canvas: HTMLCanvasElement | null;
+	/** The front page's prayer-day line (prayer-horizon.ts). */
+	horizon: boolean;
+	/** What `visObserver` watches, if anything. */
+	observed?: Element;
 	startRenderer?: () => void;
 	/** Present for map fields; absent for the canvas-less top strip. */
 	render?: (
@@ -120,12 +126,12 @@ function invalidateStorageCache(): void {
 	storedLocationLoaded = false;
 }
 
-// Skip the canvas render for off-screen fields. rootMargin pre-renders just before
+// Skip the drawing for off-screen fields. rootMargin pre-renders just before
 // a field scrolls in, so there's no pop-in.
 const visObserver = new IntersectionObserver(
 	(entries) => {
 		for (const e of entries) {
-			const inst = instances.find((i) => i.canvas === e.target);
+			const inst = instances.find((i) => i.observed === e.target);
 			if (!inst) continue;
 			const wasVisible = inst.visible;
 			inst.visible = e.isIntersecting;
@@ -179,6 +185,7 @@ function mountOne(el: HTMLElement): void {
 		base,
 		visible: true,
 		canvas,
+		horizon: el.classList.contains("bonetider-horizon"),
 		readout: {
 			nextName: el.querySelector(".bf-next-name"),
 			nextSub: el.querySelector(".bf-next-sub"),
@@ -197,6 +204,7 @@ function mountOne(el: HTMLElement): void {
 		// A collapsed city map has no layout box. Observe the canvas itself so
 		// reading the timetable alone never requests either map chunk.
 		inst.visible = false;
+		inst.observed = canvas;
 		inst.startRenderer = () => {
 			delete inst.startRenderer;
 			whenIdle(() => void loadRenderer(inst, canvas, variant));
@@ -214,26 +222,22 @@ function mountOne(el: HTMLElement): void {
 	}
 	// The front page's horizon fits its labels to the line as drawn, so a resize (a phone
 	// turned, a window dragged) re-runs the fit instead of waiting for the minute tick.
-	if (el.classList.contains("bonetider-horizon")) {
-		inst.resizeObserver = new ResizeObserver(() => {
-			if (el.isConnected) paint(inst, new Date());
+	if (inst.horizon) {
+		inst.visible = false;
+		inst.observed = el;
+		visObserver.observe(el);
+		let drawn = 0;
+		inst.resizeObserver = new ResizeObserver(([entry]) => {
+			const width = entry?.contentRect.width ?? 0;
+			if (width === drawn) return;
+			// The first report is the line's own first layout, which the visibility
+			// observer answers.
+			const resized = drawn !== 0;
+			drawn = width;
+			if (resized && inst.visible && el.isConnected) paint(inst, new Date());
 		});
 		inst.resizeObserver.observe(el);
 	}
-	paint(inst, new Date());
-}
-
-type IdleWindow = Window &
-	typeof globalThis & {
-		requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-	};
-
-/** Run after the browser has finished the work the reader is waiting for. The timeout is
- *  the backstop for a tab that never goes idle; Safari has no rIC, hence the fallback. */
-function whenIdle(fn: () => void): void {
-	const ric = (window as IdleWindow).requestIdleCallback;
-	if (ric) ric(fn, { timeout: 2000 });
-	else window.setTimeout(fn, 200);
 }
 
 /** The page map's detail (lib/bonetider/map-detail-page.ts): the wall's Natural Earth lakes,
@@ -330,7 +334,7 @@ function paint(inst: Instance, now: Date): void {
 	// cheap readout below still updates so times are fresh the moment it scrolls in.
 	if (inst.visible) inst.render?.({ location, settings, scheme, variant: "home" }, now);
 	if (inst.readout.dayIcon) inst.readout.dayIcon.dataset.day = String(isDaylight(location, now));
-	if (inst.el.classList.contains("bonetider-horizon")) {
+	if (inst.horizon && inst.visible) {
 		// Only a prayer still due TODAY is marked on the line; after Isha the target is
 		// tomorrow's Fajr, which the horizon does not draw.
 		const nextToday = st.target === st.today[st.nextKey].getTime() ? st.nextKey : null;
@@ -338,6 +342,9 @@ function paint(inst: Instance, now: Date): void {
 	}
 	writeReadout(inst, now, st, location);
 }
+
+/** The days worked out so far, by PrayerState.key. Shared by every field that asks for one. */
+const states = new Map<string, PrayerState>();
 
 // The day's prayer times depend only on (day, settings, location); the next-prayer target only
 // advances when a prayer passes. Compute both lazily and cache on the instance, so the
@@ -357,10 +364,18 @@ function ensureState(
 	const key = `${stockholmDayKey(now)}|${cachedSettingsKey}|${location.latitude},${location.longitude}`;
 	let st = inst.state;
 	if (!st || st.key !== key) {
-		const today = computePrayerTimes(location, now, settings);
-		st = { key, today, ...resolveNext(today, now, location, settings) };
+		// The mast on the page before this one asked the same question, and so did the field
+		// beside it: the day is worked out once per place.
+		st = states.get(key);
+		if (!st) {
+			const today = computePrayerTimes(location, now, settings);
+			st = { key, today, ...resolveNext(today, now, location, settings) };
+			if (states.size >= 8) states.clear();
+			states.set(key, st);
+		}
 		inst.state = st;
-	} else if (now.getTime() >= st.target) {
+	}
+	if (now.getTime() >= st.target) {
 		Object.assign(st, resolveNext(st.today, now, location, settings));
 	}
 	return st;
@@ -529,6 +544,17 @@ function wireGeolocation(): void {
 	});
 }
 
+/** Lets go of the fields of a page that has been swapped out. */
+function prune(): void {
+	for (let i = instances.length - 1; i >= 0; i--) {
+		const inst = instances[i];
+		if (!inst || inst.el.isConnected) continue;
+		if (inst.observed) visObserver.unobserve(inst.observed);
+		inst.resizeObserver?.disconnect();
+		instances.splice(i, 1);
+	}
+}
+
 let lastMinute = -1;
 let clockTimer: number | undefined;
 
@@ -563,16 +589,8 @@ function runTick(): void {
 	// `lastMinute` is already consumed above, so a throwing paint is not retried 60
 	// times a minute — it is retried once, at the next minute boundary.
 	try {
-		// Iterate backwards so detached fields (after a view transition) can be pruned.
-		for (let i = instances.length - 1; i >= 0; i--) {
-			const inst = instances[i];
-			if (!inst) continue;
-			if (!inst.el.isConnected) {
-				if (inst.canvas) visObserver.unobserve(inst.canvas);
-				inst.resizeObserver?.disconnect();
-				instances.splice(i, 1);
-				continue;
-			}
+		prune();
+		for (const inst of instances) {
 			if (repaint) paint(inst, now);
 			else updateCountdownOnly(inst, now); // cheap per-second countdown (cached state)
 		}
@@ -640,10 +658,13 @@ function mountAll(): void {
 }
 
 let booted = false;
+/** Mounts the page's fields and paints each of them once. */
 function boot(): void {
+	learnHijri(document.querySelector<HTMLElement>("[data-hijri]")?.dataset.hijri);
 	mountAll();
 	hideUnsupportedGeo();
 	if (booted) {
+		prune();
 		repaintAll();
 		// A navigation can add or remove a countdown, so re-pick the cadence now.
 		scheduleTick();
@@ -657,6 +678,19 @@ function boot(): void {
 	watchScheme(onThemeChange);
 }
 
-// Mount when the page is there and after every swap (page.ts). It booted on parse and
-// again at the router's first page-load, so a cold visit repainted every field twice.
-onPage(boot);
+// Mount when the page is there and after every swap (page.ts). On the page the reader
+// arrives on, the times are worked out once the browser has a moment: the build has already
+// written a time in the mast, and the first paint and the first tap come before correcting
+// it. After a swap the new mast is painted in the same frame as its page, from the day
+// already in hand, so the build's time never shows.
+let arrived = false;
+onPage((signal) => {
+	if (arrived) {
+		boot();
+		return;
+	}
+	arrived = true;
+	whenIdle(() => {
+		if (!signal.aborted) boot();
+	}, 500);
+});

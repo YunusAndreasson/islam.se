@@ -37,7 +37,10 @@
 		}
 	}
 
-	::selection {
+	/* Not on <html>, which holds no text of its own. There it made Chrome work out the style
+	   of every element on the page anew each time the root's was touched, and a view
+	   transition touches it twice: 240 ms of a tap on a phone (bisected 2026-12-28). */
+	:not(:root)::selection {
 		background: var(--wash-mark);
 		color: var(--color-text);
 	}
@@ -912,9 +915,9 @@
 		}
 
 		/* The kill-switch can't reach the view-transition pseudo-tree. */
-		::view-transition-group(*),
-		::view-transition-old(*),
-		::view-transition-new(*) {
+		html::view-transition-group(*),
+		html::view-transition-old(*),
+		html::view-transition-new(*) {
 			animation: none !important;
 		}
 

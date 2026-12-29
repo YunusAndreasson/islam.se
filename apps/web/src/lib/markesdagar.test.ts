@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hijriLabel, untilLabel } from "./markesdagar";
+import { gregorianToHijri, hijriDays, hijriLabel, learnHijri, untilLabel } from "./markesdagar";
 
 describe("hijriLabel", () => {
 	it("names the Umm al-Qura day with the site's own spelling", () => {
@@ -47,5 +47,26 @@ describe("untilLabel", () => {
 	it("says nothing once an observance is over", () => {
 		expect(untilLabel("2027-02-08", "2027-03-08", "2027-03-09")).toBe("");
 		expect(untilLabel("2027-03-09", "2027-03-09", "2027-03-10")).toBe("");
+	});
+});
+
+// The front page carries the days around its build, so that it need not ask the browser's
+// calendars. What it carries must be read back, and a day outside it worked out as before.
+describe("hijriDays and learnHijri", () => {
+	it("gives back the days it wrote", () => {
+		const first = new Date("2027-02-06T12:00:00Z");
+		const written = hijriDays(first, 4);
+		expect(written.split(" ")).toHaveLength(4);
+		expect(written).toContain("2027-02-08=1448-9-1");
+		// A date no calendar gives, to see that the page's own is the one read.
+		learnHijri("2027-02-20=1400-1-2");
+		expect(gregorianToHijri(new Date("2027-02-20T12:00:00Z"))).toEqual({ y: 1400, m: 1, d: 2 });
+		learnHijri(written);
+		expect(hijriLabel(new Date("2027-02-08T12:00:00Z"))).toBe("1 Ramaḍān 1448");
+		expect(hijriLabel(new Date("2027-02-10T12:00:00Z"))).toBe("3 Ramaḍān 1448");
+	});
+
+	it("takes a page without any", () => {
+		expect(() => learnHijri(undefined)).not.toThrow();
 	});
 });

@@ -899,6 +899,43 @@
 		margin-block-start: var(--space-phi);
 	}
 
+	/* ============================================================
+   The page below the fold. On every other page the parts under the first screens may be
+   skipped until the reader comes near, and scripts/page-parts.ts lays them all out for good
+   a moment after the page is up. So the heights here are rough on purpose: they stand for a
+   second, and scroll anchoring keeps the reader's place while they are corrected. A browser
+   without it lays the page out whole, as does a page not begun at the top (`data-whole`), a
+   screen so tall that more than the first few parts show at once, and print.
+
+   The margin round the clip is for what hangs outside its part: a note in the margin, a row
+   that bleeds to the edge of the screen. The front page's movements have measured heights of
+   their own, above.
+   ============================================================ */
+	@supports (overflow-anchor: auto) {
+		@media screen and (height < 80rem) {
+			:root[data-js]:not([data-whole])
+				:is(
+					.article-body > :nth-child(n + 8),
+					.reading > :not(article),
+					.page-section:not(.page-section--first),
+					.card-list > :nth-child(n + 9),
+					.site-footer
+				) {
+				content-visibility: auto;
+				contain-intrinsic-block-size: auto 50rem;
+				overflow-clip-margin: 30rem;
+			}
+
+			:root[data-js]:not([data-whole]) .article-body > :nth-child(n + 8) {
+				contain-intrinsic-block-size: auto 11rem;
+			}
+
+			:root[data-js]:not([data-whole]) .card-list > :nth-child(n + 9) {
+				contain-intrinsic-block-size: auto 22rem;
+			}
+		}
+	}
+
 	/* The gap between movements is set by editorial.css (`.home .home-movement`,
 	   --space-section). That file is unlayered, so it outranks everything in this one:
 	   the φ³ act openers that stood here (.fakta-band, .tradar-home, .bookpod) had
@@ -1251,24 +1288,24 @@
 	   own group that fades for 180 ms, so the section underline moving is the only
 	   change a reader sees. Do not reintroduce transition:animate or transition:name —
 	   anything they emit is blocked. (transition:persist emits no style and is fine.) */
-	::view-transition-old(root) {
+	html::view-transition-old(root) {
 		animation: none;
 		opacity: 0;
 	}
 
-	::view-transition-new(root) {
+	html::view-transition-new(root) {
 		animation: none;
 	}
 
-	::view-transition-group(root) {
+	html::view-transition-group(root) {
 		animation: none;
 	}
 
-	::view-transition-old(mast) {
+	html::view-transition-old(mast) {
 		animation: 180ms cubic-bezier(0.76, 0, 0.24, 1) both mast-fade-out;
 	}
 
-	::view-transition-new(mast) {
+	html::view-transition-new(mast) {
 		animation: 180ms cubic-bezier(0.76, 0, 0.24, 1) both mast-fade-in;
 	}
 
@@ -1305,17 +1342,17 @@
 	}
 
 	/* The player goes on playing across pages (transition:persist) and does not move. */
-	::view-transition-old(player) {
+	html::view-transition-old(player) {
 		animation: none;
 		opacity: 0;
 	}
 
-	::view-transition-new(player),
-	::view-transition-group(player) {
+	html::view-transition-new(player),
+	html::view-transition-group(player) {
 		animation: none;
 	}
 
-	::view-transition-group(player) {
+	html::view-transition-group(player) {
 		z-index: 1;
 	}
 
@@ -1323,7 +1360,7 @@
 	   goes back to its card on the way out: it is the same picture, so it is not drawn
 	   twice. scripts/cover-transition.ts names the two frames, through the CSSOM, which the
 	   CSP allows. A frame with no partner on the other page swaps in place with the rest. */
-	::view-transition-group(cover) {
+	html::view-transition-group(cover) {
 		animation-duration: 360ms;
 		animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
 	}
@@ -1331,19 +1368,19 @@
 	/* The new picture fades in over the old one, which stays whole beneath it. The browser's
 	   own pair fades both, and while the larger file was not yet painted the page showed
 	   through the old one: the photograph went pale for a frame (2026-12-28). */
-	::view-transition-old(cover),
-	::view-transition-new(cover) {
+	html::view-transition-old(cover),
+	html::view-transition-new(cover) {
 		block-size: 100%;
 		object-fit: cover;
 		overflow: clip;
 		mix-blend-mode: normal;
 	}
 
-	::view-transition-old(cover) {
+	html::view-transition-old(cover) {
 		animation: none;
 	}
 
-	::view-transition-new(cover) {
+	html::view-transition-new(cover) {
 		animation-name: cover-in;
 		animation-duration: 240ms;
 	}
@@ -1354,17 +1391,17 @@
 		}
 	}
 
-	::view-transition-old(cover):only-child {
+	html::view-transition-old(cover):only-child {
 		animation: none;
 		opacity: 0;
 	}
 
-	::view-transition-new(cover):only-child {
+	html::view-transition-new(cover):only-child {
 		animation: none;
 	}
 
 	/* The photograph passes under the mast, as it does when the page scrolls. */
-	::view-transition-group(mast) {
+	html::view-transition-group(mast) {
 		z-index: 1;
 	}
 

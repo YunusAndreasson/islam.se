@@ -873,7 +873,7 @@ if (hasScb) {
 <script>
 	import { stockholmIsoDate, stockholmDateLabel } from "../../lib/bonetider/prayer-times";
 	import { CHANGE_EVENT, loadSettings, MINUTE_EVENT } from "../../lib/bonetider/storage";
-	import { hijriLabel, stockholmNoon } from "../../lib/markesdagar";
+	import { hijriLabel, learnHijri, stockholmNoon } from "../../lib/markesdagar";
 	import { onPage } from "../../scripts/page";
 
 	// The page is statically built, so the server-rendered date is the build date.
@@ -893,6 +893,7 @@ if (hasScb) {
 		// astronomical and never move with it. Noon UTC of the Swedish calendar day,
 		// because hijriLabel reads its instant in UTC.
 		const hijriEl = document.querySelector<HTMLElement>(".bt-today-hijri");
+		learnHijri(document.querySelector<HTMLElement>("[data-hijri]")?.dataset.hijri);
 		if (hijriEl) hijriEl.textContent = hijriLabel(stockholmNoon(now, loadSettings().hijriOffset));
 	}
 
