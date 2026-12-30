@@ -15,7 +15,7 @@ import DefinitionList from "../components/DefinitionList.astro";
 import Honorific from "../components/Honorific.astro";
 import MarkesdagList from "../components/MarkesdagList.astro";
 import TitledSection from "../components/TitledSection.astro";
-import { CalendarPlus, Download } from "@lucide/astro";
+import { CalendarPlus, Clock, Download } from "@lucide/astro";
 import { fastRows } from "../lib/fastelangd";
 import { breadcrumbList, faqPageJsonLd } from "../lib/jsonld";
 import { SITE_URL } from "../lib/config";
@@ -175,6 +175,14 @@ const description =
 
 		{/* The calendar's two ways in, as the podcast's and the book's are offered: pills. */}
 		<p class="md-subscribe">
+			{/* The date is answered above, and in the search result. What's left to ask is the
+			    clock, and the city tables and their sheets are what those searches click. */}
+			{ramadan && (
+				<a class="pill" href="/bonetider/ramadan/">
+					<Clock size={14} stroke-width={1.75} aria-hidden="true" />
+					Iftar och suhūr på din ort
+				</a>
+			)}
 			<a class="pill" href="webcal://islam.se/det-islamiska-aret.ics">
 				<CalendarPlus size={14} stroke-width={1.75} aria-hidden="true" />
 				Prenumerera på kalendern
@@ -205,7 +213,7 @@ const description =
 						{fast.map((r) => (
 							<tr>
 								<th scope="row">
-									<a href={`/bonetider/${r.slug}/`}>{r.name}</a>
+									<a href={`/bonetider/${r.slug}/#bt-stad-ramadan`}>{r.name}</a>
 									<span class="md-fast-lat">{r.latText}</span>
 								</th>
 								<td>{r.first}</td>
@@ -221,6 +229,12 @@ const description =
 					{" "}<a href="/fordjupning/ramadan/">Fördjupningen om ramadan</a> går igenom hur den ordningen
 					kom till, och <a href="/bonetider/ramadan/">iftar och suhūr ort för ort</a> ger klockslagen
 					för fler orter än de fem här.
+				</p>
+				<p class="md-fast-note">
+					Hela månaden på ett A4-ark att skriva ut:
+					{fast.map((r, i) => (
+						<>{i === 0 ? " " : i === fast.length - 1 ? " och " : ", "}<a href={`/bonetider/${r.slug}/ramadan.pdf`} type="application/pdf">{r.name}</a></>
+					))}.
 				</p>
 			</TitledSection>
 		)}
