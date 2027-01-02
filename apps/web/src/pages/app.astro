@@ -5,6 +5,7 @@ import appQibla from "../assets/app/app-qibla.png";
 import appTider from "../assets/app/app-tider.png";
 import AppPromo from "../components/AppPromo.astro";
 import PageHead from "../components/PageHead.astro";
+import changelog from "../data/app-changelog.json";
 import Base from "../layouts/Base.astro";
 import { APP_FEATURES, APP_STORE_URL, PLAY_STORE_URL } from "../lib/app";
 import { ORG_ID, breadcrumbList, webPageJsonLd } from "../lib/jsonld";
@@ -98,6 +99,9 @@ const shots = [
 		<p class="app-note">
 			Se <a href="/bonetider/">bönetiderna för din ort</a> eller
 			läs om <a href="/bonetider/metod/">hur tiderna beräknas</a>.
+			{changelog.length > 0 && (
+				<a class="app-changes" href="/app/andringar/">Ändringar i appen</a>
+			)}
 		</p>
 	</main>
 </Base>
@@ -206,5 +210,12 @@ const shots = [
 
 	.app-note a {
 		color: var(--color-accent);
+	}
+
+	.app-note .app-changes {
+		display: block;
+		inline-size: fit-content;
+		margin-block-start: var(--space-half);
+		color: inherit;
 	}
 </style>

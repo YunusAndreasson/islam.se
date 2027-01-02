@@ -6,6 +6,7 @@ import { rehypeHeadingIds, type UnifiedProcessorOptions, unified } from "@astroj
 import sitemap, { ChangeFreqEnum } from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 import remarkSmartypants from "remark-smartypants";
+import appChangelog from "./src/data/app-changelog.json" with { type: "json" };
 import { AI_BAROMETERN_DATA_DATE } from "./src/lib/ai-barometern/meta";
 import { BONETIDER_DATA_DATE } from "./src/lib/bonetider/meta";
 import { SITE_URL } from "./src/lib/config";
@@ -1133,6 +1134,8 @@ export default defineConfig({
 					// display carries no content of its own until a mosque puts its config in
 					// the fragment, which a crawler never sees.
 					page.includes("/bonetider/skarm") ||
+					// Noindex until the app's changelog has its first entry.
+					(appChangelog.length === 0 && page.endsWith("/app/andringar/")) ||
 					oldPaths.some((p) => page.endsWith(`${p}/`) || page.endsWith(p))
 				),
 			serialize(item) {

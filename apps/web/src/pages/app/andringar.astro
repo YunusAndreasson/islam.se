@@ -1,0 +1,45 @@
+---
+import ArticlePage from "../../components/ArticlePage.astro";
+import changelog from "../../data/app-changelog.json";
+import { breadcrumbList, webPageJsonLd } from "../../lib/jsonld";
+
+// Written by the release script, newest first. While it is empty nothing links here,
+// the sitemap leaves the page out (astro.config.ts) and the page asks not to be indexed.
+const releases: { version: string; date: string; notes: string[] }[] = changelog;
+
+const title = "Ändringar i appen";
+const description = "Vad som har ändrats i appen islam.se för iPhone och Android, version för version.";
+const monthYear = new Intl.DateTimeFormat("sv-SE", { month: "long", year: "numeric", timeZone: "UTC" });
+const when = (date: string) => {
+	const text = monthYear.format(new Date(date));
+	return text.charAt(0).toUpperCase() + text.slice(1);
+};
+---
+
+<ArticlePage
+	title={title}
+	description={description}
+	noindex={releases.length === 0}
+	jsonLd={[
+		webPageJsonLd({ name: title, description, url: "/app/andringar" }),
+		breadcrumbList([
+			{ name: "Hem", url: "/" },
+			{ name: "Appen", url: "/app" },
+			{ name: title, url: "/app/andringar" },
+		]),
+	]}
+>
+	<div class="article-body prose">
+		{releases.map((release) => (
+			<section>
+				<h2>{release.version}</h2>
+				<p class="meta-line">
+					<time datetime={release.date}>{when(release.date)}</time>
+				</p>
+				<ul>
+					{release.notes.map((note) => <li>{note}</li>)}
+				</ul>
+			</section>
+		))}
+	</div>
+</ArticlePage>
